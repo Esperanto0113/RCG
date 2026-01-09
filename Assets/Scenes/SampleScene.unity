@@ -680,6 +680,7 @@ GameObject:
   - component: {fileID: 2093823066}
   - component: {fileID: 2093823071}
   - component: {fileID: 2093823070}
+  - component: {fileID: 2093823072}
   m_Layer: 0
   m_Name: Dongwhi
   m_TagString: Player
@@ -823,6 +824,28 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &2093823072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093823065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d10f5ccc67f244438c3e0fd2624d440, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  attackPower: 100
+  maxHP: 1000
+  currentHP: 0
+  defense: 0
+  criticalChance: 0
+  criticalDamage: 150
+  armorIgnoreRate: 0
+  attackSpeed: 1
+  rewardGainRate: 100
+  expGainRate: 100
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

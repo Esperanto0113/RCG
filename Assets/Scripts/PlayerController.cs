@@ -10,15 +10,15 @@ public class PlayerController : MonoBehaviour
         Dead        // 사망 상태 (이동 불가)
     }
 
-    [Header("Movement")] // 이동 관련 설정을 header로 묶음
+    [Header("이동 관련 설정")] // 이동 관련 설정을 header로 묶음
     public float moveSpeed = 2f;
 
     public int moveDirection = 1; // 1 오른쪽 -1 왼쪽
 
-    [Header("Battle Detection")] // 전투 감지 관련 설정
+    [Header("전투 감지 관련 설정")] // 전투 감지 관련 설정
     public float battleStartDistance = 15f; // 이 거리 이내면 전투 시작
 
-    [Header("State")] // 상태 관련 설정
+    [Header("상태 관련 설정")] // 상태 관련 설정
     public PlayerState currentState = PlayerState.Moving;
 
     private Rigidbody rb;

@@ -2,25 +2,40 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
-    [Header("Base Combat Stats")] // 기본 스텟
+    [Header("플레이어 기본 정보")] // 플레이어 기본 정보
 
-    public float attackPower = 100f;    // 공격력
+    public float CurrentExp = 0; //현재 경험치
+    public float MaxExp = 0; //다음 레벨업까지 필요한 경험치
+    public float Level;
+    public float balance = 0; //잔고
+
+    // 경험치 계산식 y = a + a(n%)
+    // y = 다음 레벨업까지 필요한 경험치
+    // a = 내 현재 경험치
+    // ex) 다음 레벨까지 쌓아야하는 경험치 = 현재 경험치(100) + 현재 경험치(100) * (레벨업 퍼센트(n%)) = 
+    // 몇퍼센트로 설정할지 생각해 놓을 것
+
+    [Header("기본 스텟")] // 기본 스텟 //레벨로 업
+
     public float maxHP = 1000f;          // 최대 체력
     public float currentHP;              // 현재 체력
     public float defense = 0f;           // 방어력 (적 공격 시 사용)
 
-    [Header("Offensive Stats")] // 보조 스텟
+    public float attackPowerlev = 100f;    // 스탯으로 올리는 공격력 스킬빌드
+    public float attackSpeedlev = 1f;        // 스탯으로 올리는 공격 속도 (초당 공격 횟수) 평타빌드
+
+    [Header("보조 스텟")] // 보조 스텟 //골드로 업
 
     [Range(0f, 100f)] //치확 범위 제한
-    public float criticalChance = 0f;   // 치명타 확률 (%)
 
-    public float criticalDamage = 150f;  // 치명타 데미지 (%)
+    public float criticalChance = 0f;   // 치명타 확률 (%) 우리가 필수로 100까지 채워야하는거
+    public float criticalDamage = 150f;  // 치명타 데미지 (%) 공용
+    public float armorIgnoreRate = 0f;    // 방어력 무시율 (%) 우리가 필수로 100까지 채워야하는거
 
-    public float armorIgnoreRate = 0f;    // 방어력 무시율 (%)
+    public float attackPowergold = 100f;    // 골드로 올리는 공격력 스킬빌드
+    public float attackSpeedgold = 1f;        // 골드로 올리는 공격 속도 (초당 공격 횟수) 평타빌드
 
-    public float attackSpeed = 1f;        // 공격 속도 (초당 공격 횟수)
-
-    [Header("Growth Stats")] // 성장 보조 스텟
+    [Header("성장 보조 스텟")] // 성장 보조 스텟
 
     public float rewardGainRate = 100f;   // 재화 획득률 (%)
     public float expGainRate = 100f;      // 경험치 획득률 (%)

@@ -8,6 +8,8 @@ public class PlayerStats : MonoBehaviour
     public float MaxExp = 0; //다음 레벨업까지 필요한 경험치
     public float Level;
     public float balance = 0; //잔고
+    public float attackPower = 100f; //기본 공격력 
+    public float attackSpeed = 1f; //기본 공격 속도 (초당 공격 횟수)
 
     // 경험치 계산식 y = a + a(n%)
     // y = 다음 레벨업까지 필요한 경험치
@@ -21,8 +23,8 @@ public class PlayerStats : MonoBehaviour
     public float currentHP;              // 현재 체력
     public float defense = 0f;           // 방어력 (적 공격 시 사용)
 
-    public float attackPowerlev = 100f;    // 스탯으로 올리는 공격력 스킬빌드
-    public float attackSpeedlev = 1f;        // 스탯으로 올리는 공격 속도 (초당 공격 횟수) 평타빌드
+    public float attackPowerlev = 1f;    // 스탯으로 올리는 공격력 스킬빌드
+    public float attackSpeedlev = 0f;        // 스탯으로 올리는 공격 속도 (초당 공격 횟수) 평타빌드
 
     [Header("보조 스텟")] // 보조 스텟 //골드로 업
 
@@ -32,8 +34,8 @@ public class PlayerStats : MonoBehaviour
     public float criticalDamage = 150f;  // 치명타 데미지 (%) 공용
     public float armorIgnoreRate = 0f;    // 방어력 무시율 (%) 우리가 필수로 100까지 채워야하는거
 
-    public float attackPowergold = 100f;    // 골드로 올리는 공격력 스킬빌드
-    public float attackSpeedgold = 1f;        // 골드로 올리는 공격 속도 (초당 공격 횟수) 평타빌드
+    public float attackPowergold = 1f;    // 골드로 올리는 공격력 스킬빌드
+    public float attackSpeedgold = 0f;        // 골드로 올리는 공격 속도 (초당 공격 횟수) 평타빌드
 
     [Header("성장 보조 스텟")] // 성장 보조 스텟
 
@@ -43,6 +45,8 @@ public class PlayerStats : MonoBehaviour
     void Awake() // 체력 초기화
     {
         currentHP = maxHP;
+        attackPower += (attackPowerlev + attackPowergold);//기본 공격력에 스탯과 골드로 올리는 공격력 더함
+        attackSpeed += (attackSpeedlev + attackSpeedgold);//기본 공격속도에 스탯과 골드로 올리는 공격속도 더함
     }
 
     public void TakeDamage(float damage) // 피해처리

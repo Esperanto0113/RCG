@@ -2,10 +2,7 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
-    /* =========================
-     * 레벨 / 경험치
-     * ========================= */
-    [Header("레벨 / 경험치")]
+    [Header("레벨")]
     public int level = 1;
     public float currentExp = 0f;
     public float maxExp = 100f;
@@ -13,68 +10,106 @@ public class PlayerStats : MonoBehaviour
     [Header("재화")]
     public float gold = 0f;
 
-    [Header("자유 스탯 포인트")]
-    public int statPoints = 0;
-    public int statPointsPerLevel = 5;
-
-    /* =========================
-     * 공격력
-     * ========================= */
     [Header("공격력")]
-    public float baseAttackPower = 100f;     // 캐릭터 기본
-    public float levelAttackPower = 0f;      // 레벨업/포인트
-    public float goldAttackPower = 0f;       // 골드 강화
+    public float baseAttackPower = 100f;
+    public float levelAttackPower = 0f;
 
-    /* =========================
-     * 공격 속도
-     * ========================= */
-    [Header("공격 속도")]
+    [Header("공격속도")]
     public float baseAttackSpeed = 1f;
     public float levelAttackSpeed = 0f;
-    public float goldAttackSpeed = 0f;
 
-    /* =========================
-     * 체력 / 방어
-     * ========================= */
     [Header("체력 / 방어")]
     public float maxHP = 1000f;
     public float currentHP;
-    public float defenseRate = 0f; // 퍼센트 방어율
+    public float defense = 5f;
 
-    /* =========================
-     * 보조 스탯
-     * ========================= */
+    [Header("체력 재생")]
+    public float baseHPRegen = 1f;
+    public float levelHPRegen = 0f;
+
     [Header("보조 스탯")]
-    [Range(0f, 100f)]
     public float criticalChance = 0f;
     public float criticalDamage = 150f;
     public float armorIgnoreRate = 0f;
 
-    void Awake()
+    void Awake() // 초기화
     {
         currentHP = maxHP;
-        Debug.Log($"[PlayerStats] 초기화 | 최종 공격력:{GetFinalAttackPower()}");
+        Debug.Log("[PlayerStats] 초기화 완료");
     }
 
-    /* =========================
-     * 최종 스탯 계산
-     * ========================= */
-    public float GetFinalAttackPower()
+    void Update() // 프라임마다 체력 재생
     {
-        return baseAttackPower + levelAttackPower + goldAttackPower;
+        RegenerateHP();
     }
 
-    public float GetFinalAttackSpeed()
+    /* ================= 체력 재생 ================= */
+
+    void RegenerateHP() 
     {
-        return baseAttackSpeed + levelAttackSpeed + goldAttackSpeed;
+        if (currentHP <= 0f) return;
+        if (currentHP >= maxHP) return;
+
+        float regen = GetFinalHPRegen() * Time.deltaTime; // 초당 재생량 계산
+        currentHP += regen; // 현재 체력에 추가
+        currentHP = Mathf.Clamp(currentHP, 0f, maxHP); // 최대체력 초과 방지 
+
+       //Debug.Log($"[HP REGEN] +{regen:F2} | HP {currentHP:F1}/{maxHP}");
     }
 
-    /* =========================
-     * 경험치 / 레벨업
-     * ========================= */
-    public void AddExp(float amount)
+    public float GetFinalHPRegen() // 최종 채력 계산량(두개로 나누는게 나중에 장비효과 같은거 추가할 때 편함)
     {
-        currentExp += amount * level * 20f;
+        return baseHPRegen + levelHPRegen;
+    }
+
+    /* ================= 공격 ================= */
+
+    public float GetFinalAttackPower() // 최종 공격력 계산
+    {
+        return baseAttackPower + levelAttackPower;
+    }
+
+    public float GetFinalAttackSpeed() // 최종 공속 계산
+    {
+        return baseAttackSpeed + levelAttackSpeed;
+    }
+
+    public float RollAttackDamage() // 치명타를 포함한 데미지 계산
+    {
+        float damage = GetFinalAttackPower();
+
+        if (Random.Range(0f, 100f) <= criticalChance) // 치확
+        {
+            damage *= criticalDamage / 100f; // 치피적용
+            Debug.Log($"[CRIT] 치명타 발생! {damage}");
+        }
+
+        return damage;
+    }
+
+    /* ================= 피격 ================= */
+
+    public void TakeDamage(float enemyAttack) // 받는 게미지 계산
+    {
+        float finalDamage = enemyAttack - defense; // 단순 계산 적 공격력 - 플레이어 방어력
+        currentHP -= finalDamage;
+
+        Debug.Log(
+            $"[피격] 적ATK:{enemyAttack} DEF:{defense} → 피해:{finalDamage} | HP:{currentHP}/{maxHP}"
+        );
+
+        if (currentHP <= 0f)
+        {
+            Debug.Log("[플레이어 사망]");
+            GetComponent<PlayerController>()?.OnDeath();
+        }
+    }
+
+    /* ================= 경험치 ================= */
+
+    public void AddExp(float amount) // 경험치 추가
+    {
+        currentExp += amount;
         Debug.Log($"[EXP] +{amount} ({currentExp}/{maxExp})");
 
         while (currentExp >= maxExp)
@@ -84,112 +119,20 @@ public class PlayerStats : MonoBehaviour
         }
     }
 
-    void LevelUp()
+    void LevelUp() // 레벨업
     {
         level++;
-        statPoints += statPointsPerLevel;
 
-        maxExp = Mathf.Floor(maxExp * 1.1f);
+        maxExp = Mathf.Floor(maxExp * 1.1f); // 자동으로 올라가는 스텟들(경험치 체력체젠 공격력 공속) // 나중에 스텟 포인트를 만들면 공격력과 공속은 따로 뺄예정
         maxHP = Mathf.Floor(maxHP * 1.1f);
         currentHP = maxHP;
 
-        Debug.Log($"[LEVEL UP] Lv.{level} | 포인트 +{statPointsPerLevel}");
-    }
+        levelAttackPower += 5f;
+        levelAttackSpeed += 0.05f;
+        levelHPRegen += 0.5f;
 
-    /* =========================
-     * 스탯 투자 (자유 포인트)
-     * ========================= */
-    public void AddLevelAttackPower(float value)
-    {
-        if (!UsePoint()) return;
-        levelAttackPower += value;
-        LogAttackPower();
-    }
-
-    public void AddLevelAttackSpeed(float value)
-    {
-        if (!UsePoint()) return;
-        levelAttackSpeed += value;
-        LogAttackSpeed();
-    }
-
-    public void AddDefenseRate(float value)
-    {
-        if (!UsePoint()) return;
-        defenseRate += value;
-        Debug.Log($"[DEF] 방어력 증가 → {defenseRate}%");
-    }
-
-    public void AddMaxHP(float value)
-    {
-        if (!UsePoint()) return;
-        maxHP += value;
-        currentHP = maxHP;
-        Debug.Log($"[HP] 최대 체력 증가 → {maxHP}");
-    }
-
-    bool UsePoint()
-    {
-        if (statPoints <= 0)
-        {
-            Debug.Log("[STAT] 포인트 부족");
-            return false;
-        }
-        statPoints--;
-        return true;
-    }
-
-    /* =========================
-     * 골드 강화
-     * ========================= */
-    public void UpgradeAttackPowerWithGold(float value, float cost)
-    {
-        if (gold < cost) return;
-
-        gold -= cost;
-        goldAttackPower += value;
-
-        Debug.Log($"[GOLD 강화] 공격력 +{value} (골드 강화 누적:{goldAttackPower})");
-        LogAttackPower();
-    }
-
-    public void UpgradeAttackSpeedWithGold(float value, float cost)
-    {
-        if (gold < cost) return;
-
-        gold -= cost;
-        goldAttackSpeed += value;
-
-        Debug.Log($"[GOLD 강화] 공격속도 +{value} (골드 강화 누적:{goldAttackSpeed})");
-        LogAttackSpeed();
-    }
-
-    /* =========================
-     * 전투
-     * ========================= */
-    public float RollAttackDamage()
-    {
-        float damage = GetFinalAttackPower();
-
-        if (Random.Range(0f, 100f) <= criticalChance)
-        {
-            damage *= (criticalDamage / 100f);
-            Debug.Log($"[CRIT] 치명타 발생! 데미지:{damage}");
-        }
-
-        return damage;
-    }
-
-    /* =========================
-     * 로그 유틸
-     * ========================= */
-    void LogAttackPower()
-    {
-        Debug.Log($"[ATK] 기본:{baseAttackPower} | 레벨:{levelAttackPower} | 골드:{goldAttackPower} → 최종:{GetFinalAttackPower()}");
-    }
-
-    void LogAttackSpeed()
-    {
-        Debug.Log($"[SPD] 기본:{baseAttackSpeed} | 레벨:{levelAttackSpeed} | 골드:{goldAttackSpeed} → 최종:{GetFinalAttackSpeed()}");
+        Debug.Log(
+            $"[LEVEL UP] Lv.{level} | ATK:{GetFinalAttackPower()} | SPD:{GetFinalAttackSpeed()} | REGEN:{GetFinalHPRegen()}"
+        );
     }
 }

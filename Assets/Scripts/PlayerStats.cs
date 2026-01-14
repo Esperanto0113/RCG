@@ -2,86 +2,194 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
-    [Header("플레이어 기본 정보")] // 플레이어 기본 정보
+    /* =========================
+     * 레벨 / 경험치
+     * ========================= */
+    [Header("레벨 / 경험치")]
+    public int level = 1;
+    public float currentExp = 0f;
+    public float maxExp = 100f;
 
-    public float CurrentExp = 0; //현재 경험치
-    public float MaxExp = 0; //다음 레벨업까지 필요한 경험치
-    public float Level;
-    public float balance = 0; //잔고
-    public float attackPower = 100f; //기본 공격력 
-    public float attackSpeed = 1f; //기본 공격 속도 (초당 공격 횟수)
+    [Header("재화")]
+    public float gold = 0f;
 
-    // 경험치 계산식 y = a + a(n%)
-    // y = 다음 레벨업까지 필요한 경험치
-    // a = 내 현재 경험치
-    // ex) 다음 레벨까지 쌓아야하는 경험치 = 현재 경험치(100) + 현재 경험치(100) * (레벨업 퍼센트(n%)) = 
-    // 몇퍼센트로 설정할지 생각해 놓을 것
+    [Header("자유 스탯 포인트")]
+    public int statPoints = 0;
+    public int statPointsPerLevel = 5;
 
-    [Header("기본 스텟")] // 기본 스텟 //레벨로 업
+    /* =========================
+     * 공격력
+     * ========================= */
+    [Header("공격력")]
+    public float baseAttackPower = 100f;     // 캐릭터 기본
+    public float levelAttackPower = 0f;      // 레벨업/포인트
+    public float goldAttackPower = 0f;       // 골드 강화
 
-    public float maxHP = 1000f;          // 최대 체력
-    public float currentHP;              // 현재 체력
-    public float defense = 0f;           // 방어력 (적 공격 시 사용)
+    /* =========================
+     * 공격 속도
+     * ========================= */
+    [Header("공격 속도")]
+    public float baseAttackSpeed = 1f;
+    public float levelAttackSpeed = 0f;
+    public float goldAttackSpeed = 0f;
 
-    public float attackPowerlev = 1f;    // 스탯으로 올리는 공격력 스킬빌드
-    public float attackSpeedlev = 0f;        // 스탯으로 올리는 공격 속도 (초당 공격 횟수) 평타빌드
+    /* =========================
+     * 체력 / 방어
+     * ========================= */
+    [Header("체력 / 방어")]
+    public float maxHP = 1000f;
+    public float currentHP;
+    public float defenseRate = 0f; // 퍼센트 방어율
 
-    [Header("보조 스텟")] // 보조 스텟 //골드로 업
+    /* =========================
+     * 보조 스탯
+     * ========================= */
+    [Header("보조 스탯")]
+    [Range(0f, 100f)]
+    public float criticalChance = 0f;
+    public float criticalDamage = 150f;
+    public float armorIgnoreRate = 0f;
 
-    [Range(0f, 100f)] //치확 범위 제한
-
-    public float criticalChance = 0f;   // 치명타 확률 (%) 우리가 필수로 100까지 채워야하는거
-    public float criticalDamage = 150f;  // 치명타 데미지 (%) 공용
-    public float armorIgnoreRate = 0f;    // 방어력 무시율 (%) 우리가 필수로 100까지 채워야하는거
-
-    public float attackPowergold = 1f;    // 골드로 올리는 공격력 스킬빌드
-    public float attackSpeedgold = 0f;        // 골드로 올리는 공격 속도 (초당 공격 횟수) 평타빌드
-
-    [Header("성장 보조 스텟")] // 성장 보조 스텟
-
-    public float rewardGainRate = 100f;   // 재화 획득률 (%)
-    public float expGainRate = 100f;      // 경험치 획득률 (%)
-
-    void Awake() // 체력 초기화
+    void Awake()
     {
         currentHP = maxHP;
-        attackPower += (attackPowerlev + attackPowergold);//기본 공격력에 스탯과 골드로 올리는 공격력 더함
-        attackSpeed += (attackSpeedlev + attackSpeedgold);//기본 공격속도에 스탯과 골드로 올리는 공격속도 더함
+        Debug.Log($"[PlayerStats] 초기화 | 최종 공격력:{GetFinalAttackPower()}");
     }
 
-    public void TakeDamage(float damage) // 피해처리
+    /* =========================
+     * 최종 스탯 계산
+     * ========================= */
+    public float GetFinalAttackPower()
     {
-        currentHP -= damage;
-        currentHP = Mathf.Clamp(currentHP, 0f, maxHP);
+        return baseAttackPower + levelAttackPower + goldAttackPower;
+    }
 
-        if (currentHP <= 0f) // 사망
+    public float GetFinalAttackSpeed()
+    {
+        return baseAttackSpeed + levelAttackSpeed + goldAttackSpeed;
+    }
+
+    /* =========================
+     * 경험치 / 레벨업
+     * ========================= */
+    public void AddExp(float amount)
+    {
+        currentExp += amount * level * 20f;
+        Debug.Log($"[EXP] +{amount} ({currentExp}/{maxExp})");
+
+        while (currentExp >= maxExp)
         {
-            OnDeath();
+            currentExp -= maxExp;
+            LevelUp();
         }
     }
 
-    void OnDeath()
+    void LevelUp()
     {
-        Debug.Log("플레이어 사망");
+        level++;
+        statPoints += statPointsPerLevel;
 
-        //playercontroller가 존재하면 죽음을 호출(" ? " 는 null조건 연산자임)
-        GetComponent<PlayerController>()?.OnDeath();
+        maxExp = Mathf.Floor(maxExp * 1.1f);
+        maxHP = Mathf.Floor(maxHP * 1.1f);
+        currentHP = maxHP;
+
+        Debug.Log($"[LEVEL UP] Lv.{level} | 포인트 +{statPointsPerLevel}");
     }
 
-
-    public bool IsCriticalHit() // 치명타 확률 적용
+    /* =========================
+     * 스탯 투자 (자유 포인트)
+     * ========================= */
+    public void AddLevelAttackPower(float value)
     {
-        return Random.Range(0f, 100f) <= criticalChance;
+        if (!UsePoint()) return;
+        levelAttackPower += value;
+        LogAttackPower();
     }
 
-    public float GetFinalAttackPower() // 치명타 포함된 최종 공격력
+    public void AddLevelAttackSpeed(float value)
     {
-        if (IsCriticalHit())
+        if (!UsePoint()) return;
+        levelAttackSpeed += value;
+        LogAttackSpeed();
+    }
+
+    public void AddDefenseRate(float value)
+    {
+        if (!UsePoint()) return;
+        defenseRate += value;
+        Debug.Log($"[DEF] 방어력 증가 → {defenseRate}%");
+    }
+
+    public void AddMaxHP(float value)
+    {
+        if (!UsePoint()) return;
+        maxHP += value;
+        currentHP = maxHP;
+        Debug.Log($"[HP] 최대 체력 증가 → {maxHP}");
+    }
+
+    bool UsePoint()
+    {
+        if (statPoints <= 0)
         {
-            return attackPower * (criticalDamage / 100f);
+            Debug.Log("[STAT] 포인트 부족");
+            return false;
+        }
+        statPoints--;
+        return true;
+    }
+
+    /* =========================
+     * 골드 강화
+     * ========================= */
+    public void UpgradeAttackPowerWithGold(float value, float cost)
+    {
+        if (gold < cost) return;
+
+        gold -= cost;
+        goldAttackPower += value;
+
+        Debug.Log($"[GOLD 강화] 공격력 +{value} (골드 강화 누적:{goldAttackPower})");
+        LogAttackPower();
+    }
+
+    public void UpgradeAttackSpeedWithGold(float value, float cost)
+    {
+        if (gold < cost) return;
+
+        gold -= cost;
+        goldAttackSpeed += value;
+
+        Debug.Log($"[GOLD 강화] 공격속도 +{value} (골드 강화 누적:{goldAttackSpeed})");
+        LogAttackSpeed();
+    }
+
+    /* =========================
+     * 전투
+     * ========================= */
+    public float RollAttackDamage()
+    {
+        float damage = GetFinalAttackPower();
+
+        if (Random.Range(0f, 100f) <= criticalChance)
+        {
+            damage *= (criticalDamage / 100f);
+            Debug.Log($"[CRIT] 치명타 발생! 데미지:{damage}");
         }
 
-        return attackPower;
+        return damage;
+    }
+
+    /* =========================
+     * 로그 유틸
+     * ========================= */
+    void LogAttackPower()
+    {
+        Debug.Log($"[ATK] 기본:{baseAttackPower} | 레벨:{levelAttackPower} | 골드:{goldAttackPower} → 최종:{GetFinalAttackPower()}");
+    }
+
+    void LogAttackSpeed()
+    {
+        Debug.Log($"[SPD] 기본:{baseAttackSpeed} | 레벨:{levelAttackSpeed} | 골드:{goldAttackSpeed} → 최종:{GetFinalAttackSpeed()}");
     }
 }
-

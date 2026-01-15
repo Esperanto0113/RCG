@@ -38,6 +38,12 @@ public class PlayerStats : MonoBehaviour
         Debug.Log("[PlayerStats] 초기화 완료");
     }
 
+    void Start()
+    {
+        SaveManager.LoadPlayer(this);
+    }
+
+
     void Update() // 프라임마다 체력 재생
     {
         RegenerateHP();
@@ -135,4 +141,32 @@ public class PlayerStats : MonoBehaviour
             $"[LEVEL UP] Lv.{level} | ATK:{GetFinalAttackPower()} | SPD:{GetFinalAttackSpeed()} | REGEN:{GetFinalHPRegen()}"
         );
     }
+
+    /* ================= 저장/불러오기 ================= */
+    
+    void OnApplicationQuit()
+    {
+        SaveManager.SavePlayer(this);
+    }
+
+    void OnApplicationPause(bool pause)
+    {
+        if (pause)
+        {
+            SaveManager.SavePlayer(this);
+        }
+    }
+
+    [ContextMenu("DEBUG / 강제 저장")]
+    void DebugSave()
+    {
+        SaveManager.SavePlayer(this);
+    }
+
+    [ContextMenu("DEBUG / 강제 로드")]
+    void DebugLoad()
+    {
+        SaveManager.LoadPlayer(this);
+    }
+
 }

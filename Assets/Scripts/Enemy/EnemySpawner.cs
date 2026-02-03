@@ -1,4 +1,5 @@
 using UnityEngine;
+<<<<<<< Updated upstream
 
 public class EnemySpawner : MonoBehaviour
 {
@@ -32,3 +33,90 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 }
+=======
+using System.Collections.Generic;
+
+public class EnemySpawner : MonoBehaviour
+{
+    [Header("스폰 설정")]
+    public SpawnArea spawnArea;
+    public GameObject[] enemyPrefabs;
+
+    [Range(1, 10)]
+    public int minSpawnCount = 3;
+    [Range(1, 10)]
+    public int maxSpawnCount = 5;
+
+    [Header("겹침 방지")]
+    public float minDistanceBetweenEnemies = 1.5f;
+    public int maxTryCount = 30;
+
+    List<GameObject> spawnedEnemies = new List<GameObject>();
+
+    void Start()
+    {
+        SpawnEnemies();
+    }
+
+    public void SpawnEnemies()
+    {
+        if (spawnArea == null)
+        {
+            Debug.LogError("[EnemySpawner] SpawnArea가 지정되지 않음");
+            return;
+        }
+
+        int spawnCount = Random.Range(minSpawnCount, maxSpawnCount + 1);
+        Debug.Log($"[EnemySpawner] 적 {spawnCount}마리 소환 시작");
+
+        List<Vector3> usedPositions = new List<Vector3>();
+
+        for (int i = 0; i < spawnCount; i++)
+        {
+            Vector3 spawnPos = FindValidPosition(usedPositions);
+
+            GameObject prefab =
+                enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+
+            GameObject enemy = Instantiate(prefab, spawnPos, Quaternion.identity);
+            spawnedEnemies.Add(enemy);
+            usedPositions.Add(spawnPos);
+
+            Debug.Log($"[EnemySpawner] 적 생성 → {enemy.name} @ {spawnPos}");
+        }
+    }
+
+    Vector3 FindValidPosition(List<Vector3> usedPositions)
+    {
+        for (int i = 0; i < maxTryCount; i++)
+        {
+            Vector3 pos = spawnArea.GetRandomPosition();
+
+            bool overlapped = false;
+
+            foreach (Vector3 used in usedPositions)
+            {
+                if (Vector3.Distance(pos, used) < minDistanceBetweenEnemies)
+                {
+                    overlapped = true;
+                    break;
+                }
+            }
+
+            if (!overlapped)
+                return pos;
+        }
+
+        Debug.LogWarning("[EnemySpawner] 겹침 없는 위치 찾기 실패 → 강제 배치");
+        return spawnArea.GetRandomPosition();
+    }
+
+    // 스테이지 클리어 체크용
+    public bool IsAllEnemiesDead()
+    {
+        spawnedEnemies.RemoveAll(e => e == null);
+        return spawnedEnemies.Count == 0;
+    }
+}
+
+>>>>>>> Stashed changes

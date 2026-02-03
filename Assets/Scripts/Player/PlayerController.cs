@@ -15,7 +15,7 @@ public class PlayerController : MonoBehaviour
     public int moveDirection = 1;
 
     [Header("전투")]
-    public float battleStartDistance = 10f;
+    public float battleStartDistance = 2f;
 
     [Header("상태")]
     public PlayerState currentState = PlayerState.Moving;
@@ -72,6 +72,7 @@ public class PlayerController : MonoBehaviour
             0f
         );
     }
+
 
     /* ================= 전투 감지 ================= */
 

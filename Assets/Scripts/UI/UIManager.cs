@@ -13,6 +13,7 @@ public class UIManager : MonoBehaviour
     public TMP_Text speedText;
     public TMP_Text regenText;
     public TMP_Text hpText;
+    public TMP_Text goldText;
 
     void Start()
     {
@@ -34,6 +35,7 @@ public class UIManager : MonoBehaviour
         attackText.text = $"ATK : {player.GetFinalAttackPower()}";
         speedText.text = $"SPD : {player.GetFinalAttackSpeed():F2}";
         regenText.text = $"REGEN : {player.GetFinalHPRegen():F1}/s";
+        goldText.text = $"GOLD : {player.gold:F0}";
 
         UpdateHPUI();
     }

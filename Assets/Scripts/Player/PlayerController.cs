@@ -10,6 +10,8 @@ public class PlayerController : MonoBehaviour
         Dead
     }
 
+    public UIManager uiManager;
+
     [Header("이동")]
     public float moveSpeed = 2f;
     public int moveDirection = 1;
@@ -155,6 +157,8 @@ public class PlayerController : MonoBehaviour
         currentState = PlayerState.Moving;
 
         Debug.Log("[전투 종료]");
+
+        uiManager.RefreshStatsUI();
     }
 
 

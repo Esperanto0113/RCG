@@ -1,4 +1,4 @@
-using UnityEngine;
+/*using UnityEngine;
 using System.IO;
 
 public static class SaveManager
@@ -6,7 +6,7 @@ public static class SaveManager
     static string SavePath =>
         Path.Combine(Application.persistentDataPath, "player_save.json");
 
-    /* ================= 저장 ================= */
+    /* ================= 저장 ================= 
 
     public static void SavePlayer(PlayerStats stats)
     {
@@ -37,7 +37,7 @@ public static class SaveManager
         Debug.Log($"[SAVE] 저장 완료 → {SavePath}");
     }
 
-    /* ================= 불러오기 ================= */
+    /* ================= 불러오기 ================= 
 
     public static void LoadPlayer(PlayerStats stats)
     {
@@ -70,5 +70,5 @@ public static class SaveManager
 
         Debug.Log("[LOAD] 플레이어 데이터 로드 완료");
     }
-}
+} */
  

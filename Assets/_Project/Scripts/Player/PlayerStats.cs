@@ -1,0 +1,243 @@
+using UnityEngine;
+
+// 역할: 플레이어의 모든 성장 수치와 최종 스탯 계산을 담당하는 중심 데이터입니다.
+public class PlayerStats : MonoBehaviour
+{
+    public UIManager uiManager;
+
+    /* ================= 레벨 ================= */
+
+    public int level = 1;
+    public float currentExp = 0f;
+    public float maxExp = 100f;
+
+    /* ================= 자유 포인트 ================= */
+
+    public int freeStatPoint = 0;
+
+    /* ================= 재화 ================= */
+
+    public float gold = 0f;
+
+    /* ================= 공격력 ================= */
+
+    public float baseAttackPower = 100f;
+    public float levelAttackPower = 0f;
+    public float goldAttackPower = 0f;
+    public int goldAttackPowerLevel = 0;
+
+    /* ================= 공격속도 ================= */
+
+    public float baseAttackSpeed = 1f;
+    public float levelAttackSpeed = 0f;
+    public float goldAttackSpeed = 0f;
+    public int goldAttackSpeedLevel = 0;
+
+    /* ================= 체력 / 방어 ================= */
+
+    public float maxHP = 1000f;
+    public float currentHP;
+    public float defense = 5f;
+
+    /* ================= 체력 재생 ================= */
+
+    public float baseHPRegen = 1f;
+    public float levelHPRegen = 0f;
+    public float goldHPRegen = 0f;
+    public int goldHPRegenLevel = 0;
+
+    /* ================= 보조 스탯 ================= */
+
+    public float criticalChance = 0f;
+    public int goldCriticalChanceLevel = 0;
+
+    public float criticalDamage = 150f;
+    public int goldCriticalDamageLevel = 0;
+
+    public float armorIgnoreRate = 0f;
+    public int goldArmorIgnoreLevel = 0;
+
+    /* ================= 장비 보너스 ================= */
+
+    public EquipmentStatBonus equipmentBonus = new EquipmentStatBonus();
+
+    void Awake()
+    {
+        currentHP = GetFinalMaxHP();
+    }
+
+    void Update()
+    {
+        RegenerateHP();
+    }
+
+    /* ================= 최종 스탯 ================= */
+
+    EquipmentStatBonus GetEquipmentBonus()
+    {
+        if (equipmentBonus == null)
+            equipmentBonus = new EquipmentStatBonus();
+
+        return equipmentBonus;
+    }
+
+    public float GetFinalAttackPower()
+        => baseAttackPower + levelAttackPower + goldAttackPower + GetEquipmentBonus().attackPower;
+
+    public float GetFinalAttackSpeed()
+        => baseAttackSpeed + levelAttackSpeed + goldAttackSpeed + GetEquipmentBonus().attackSpeed;
+
+    public float GetFinalHPRegen()
+        => baseHPRegen + levelHPRegen + goldHPRegen + GetEquipmentBonus().hpRegen;
+
+    public float GetFinalMaxHP()
+        => maxHP + GetEquipmentBonus().maxHP;
+
+    public float GetFinalDefense()
+        => defense + GetEquipmentBonus().defense;
+
+    public float GetFinalCriticalChance()
+        => criticalChance + GetEquipmentBonus().criticalChance;
+
+    public float GetFinalCriticalDamage()
+        => criticalDamage + GetEquipmentBonus().criticalDamage;
+
+    public float GetFinalArmorIgnoreRate()
+        => armorIgnoreRate + GetEquipmentBonus().armorIgnoreRate;
+
+    public void SetEquipmentBonus(EquipmentStatBonus bonus)
+    {
+        // 장비로 최대 체력이 바뀌어도 현재 HP 비율은 유지한다.
+        float oldMaxHP = Mathf.Max(GetFinalMaxHP(), 1f);
+        float hpRatio = Mathf.Clamp01(currentHP / oldMaxHP);
+
+        equipmentBonus = bonus ?? new EquipmentStatBonus();
+
+        float newMaxHP = GetFinalMaxHP();
+        currentHP = Mathf.Clamp(newMaxHP * hpRatio, 0f, newMaxHP);
+
+        uiManager?.RefreshStatsUI();
+    }
+
+    /* ================= 체력 재생 ================= */
+
+    void RegenerateHP()
+    {
+        float finalMaxHP = GetFinalMaxHP();
+
+        if (currentHP <= 0f || currentHP >= finalMaxHP) return;
+
+        currentHP += GetFinalHPRegen() * Time.deltaTime;
+        currentHP = Mathf.Clamp(currentHP, 0f, finalMaxHP);
+    }
+
+    /* ================= 공격 계산 ================= */
+
+    public float RollAttackDamage()
+    {
+        // 기본 공격력에 치명타 확률/피해량을 반영해 이번 공격 데미지를 뽑습니다.
+        float damage = GetFinalAttackPower();
+
+        if (Random.Range(0f, 100f) <= GetFinalCriticalChance())
+            damage *= GetFinalCriticalDamage() / 100f;
+
+        return damage;
+    }
+
+    /* ================= 피격 ================= */
+
+    public void TakeDamage(float enemyAttack)
+    {
+        // 방어력을 적용하되 최소 1 피해는 들어오게 합니다.
+        float damage = Mathf.Max(enemyAttack - GetFinalDefense(), 1f);
+        currentHP -= damage;
+
+        if (currentHP <= 0f)
+            GetComponent<PlayerController>()?.OnDeath();
+    }
+
+    /* ================= 경험치 ================= */
+
+    public void AddExp(float amount)
+    {
+        // 경험치가 여러 레벨 분량으로 들어와도 while로 한 번에 처리합니다.
+        currentExp += amount;
+
+        while (currentExp >= maxExp)
+        {
+            currentExp -= maxExp;
+            LevelUp();
+        }
+    }
+
+    void LevelUp()
+    {
+        level++;
+        freeStatPoint += 10;
+
+        maxExp = Mathf.Floor(maxExp * 1.1f);
+        maxHP = Mathf.Floor(maxHP * 1.1f);
+        currentHP = GetFinalMaxHP();
+
+        uiManager?.RefreshStatsUI();
+    }
+
+    /* ================= 자유 스탯 강화 ================= */
+
+    public void AddAttackPower()
+    {
+        if (freeStatPoint <= 0) return;
+        freeStatPoint--;
+        levelAttackPower += 1f;
+        uiManager?.RefreshStatsUI();
+    }
+
+    public void AddAttackSpeed()
+    {
+        if (freeStatPoint <= 0) return;
+        freeStatPoint--;
+        levelAttackSpeed += 0.01f;
+        uiManager?.RefreshStatsUI();
+    }
+
+    public void AddHPRegen()
+    {
+        if (freeStatPoint <= 0) return;
+        freeStatPoint--;
+        levelHPRegen += 0.1f;
+        uiManager?.RefreshStatsUI();
+    }
+
+    /* ================= 골드 강화 ================= */
+
+    bool TryGoldUpgrade(ref float stat, ref int level, float cost, float add)
+    {
+        // 골드 강화 공통 처리: 비용 확인, 골드 차감, 스탯 증가, UI 갱신.
+        if (gold < cost) return false;
+
+        gold -= cost;
+        stat += add;
+        level++;
+
+        uiManager?.RefreshStatsUI();
+        return true;
+    }
+
+    public bool UpgradeAttackPower(float cost)
+        => TryGoldUpgrade(ref goldAttackPower, ref goldAttackPowerLevel, cost, 5f);
+
+    public bool UpgradeAttackSpeed(float cost)
+        => TryGoldUpgrade(ref goldAttackSpeed, ref goldAttackSpeedLevel, cost, 0.02f);
+
+    public bool UpgradeHPRegen(float cost)
+        => TryGoldUpgrade(ref goldHPRegen, ref goldHPRegenLevel, cost, 0.2f);
+
+    public bool UpgradeCriticalChance(float cost)
+        => TryGoldUpgrade(ref criticalChance, ref goldCriticalChanceLevel, cost, 1f);
+
+    public bool UpgradeCriticalDamage(float cost)
+        => TryGoldUpgrade(ref criticalDamage, ref goldCriticalDamageLevel, cost, 5f);
+
+    public bool UpgradeArmorIgnore(float cost)
+        => TryGoldUpgrade(ref armorIgnoreRate, ref goldArmorIgnoreLevel, cost, 1f);
+}

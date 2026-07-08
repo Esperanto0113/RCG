@@ -1,2 +1,5 @@
-뭐 일단 만들어둠
-몬헌부터하고 생각할까?
+# RCG
+
+Unity idle RPG project.
+
+Project layout guide: [Docs/PROJECT_STRUCTURE.md](Docs/PROJECT_STRUCTURE.md)

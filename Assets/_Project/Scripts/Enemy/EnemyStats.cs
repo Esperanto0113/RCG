@@ -23,6 +23,7 @@ public class EnemyStats : MonoBehaviour
     public bool logLifecycle = false;
     public bool logCombatDetails = false;
 
+    public EnemySpawner spawner;
     // ===== 내부 상태 =====
     bool isDead = false;   // ★ 사망 중복 방지 플래그
 
@@ -79,9 +80,11 @@ public class EnemyStats : MonoBehaviour
             {
                 controller.ExitBattle();
             }
-        }
+            //적이 죽었다고 스포너에게 알림
+            spawner?.EnemyDead();
 
-        Destroy(gameObject);
+            Destroy(gameObject);
+        }
     }
 
     void LogLifecycle(string message)

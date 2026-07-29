@@ -40,6 +40,11 @@ public class StageManager : MonoBehaviour
 
         if (fadeImage == null)
             fadeImage = CreateFadeImage();
+
+        // A transparent UI Image still receives raycasts by default. The fade
+        // overlay must never consume clicks intended for the game's UI.
+        if (fadeImage != null)
+            fadeImage.raycastTarget = false;
     }
 
     void Start()

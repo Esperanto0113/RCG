@@ -37,6 +37,7 @@ public class EnemySpawner : MonoBehaviour
         }
 
         Debug.Log($"Stage {StageManager.Instance.currentStage} 시작! 적 {spawnCount}마리 생성");
+        Debug.Log("SpawnEnemy 끝");
     }
 
     public void EnemyDead()

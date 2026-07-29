@@ -55,13 +55,13 @@ public class EnemyStats : MonoBehaviour
 
     void OnDeath()
     {
-        // 보상 지급과 플레이어 전투 종료를 한 번만 처리합니다.
-        if (isDead) return;   // ★ 중복 사망 방지
+        if (isDead) return;
         isDead = true;
 
         LogLifecycle($"[Enemy] {enemyName} 사망");
 
         GameObject player = GameObject.FindGameObjectWithTag("Player");
+
         if (player != null)
         {
             PlayerStats stats = player.GetComponent<PlayerStats>();
@@ -80,11 +80,11 @@ public class EnemyStats : MonoBehaviour
             {
                 controller.ExitBattle();
             }
-            //적이 죽었다고 스포너에게 알림
-            spawner?.EnemyDead();
-
-            Destroy(gameObject);
         }
+
+        // 플레이어가 없어도 적은 정상적으로 처리
+        spawner?.EnemyDead();
+        Destroy(gameObject);
     }
 
     void LogLifecycle(string message)

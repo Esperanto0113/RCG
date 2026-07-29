@@ -69,7 +69,7 @@ public class PlayerController : MonoBehaviour
 
     void AutoMove()
     {
-        rb.linearVelocity = new Vector3(              
+        rb.linearVelocity = new Vector3(
             moveDirection * moveSpeed,
             rb.linearVelocity.y,
             0f
@@ -78,7 +78,7 @@ public class PlayerController : MonoBehaviour
 
     void StopMove()
     {
-        rb.linearVelocity = new Vector3(              
+        rb.linearVelocity = new Vector3(
             0f,
             rb.linearVelocity.y,
             0f
@@ -208,5 +208,13 @@ public class PlayerController : MonoBehaviour
     {
         if (logCombatDetails)
             Debug.Log(message);
+    }
+
+    public void SetMoveEnabled(bool enable)
+    {
+        if (enable)
+            currentState = PlayerState.Moving;
+        else
+            currentState = PlayerState.Fighting; // 이동만 막는 용도
     }
 }

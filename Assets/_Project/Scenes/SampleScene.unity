@@ -9244,6 +9244,7 @@ GameObject:
   - component: {fileID: 2093823070}
   - component: {fileID: 2093823072}
   - component: {fileID: 2150000001}
+  - component: {fileID: 2150000003}
   m_Layer: 0
   m_Name: Dongwhi
   m_TagString: Player
@@ -10117,6 +10118,31 @@ MonoBehaviour:
     instanceId: 
     data: {fileID: 0}
     enhanceLevel: 0
+--- !u!114 &2150000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093823065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a05ac17b7b4745d1a3926ceac41bf63a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentRewardManager
+  equipmentManager: {fileID: 2150000001}
+  equipmentPool:
+  - {fileID: 11400000, guid: 64fc4b7519c34b1a8e05814332f54c16, type: 2}
+  - {fileID: 11400000, guid: 11f6e6723b824538a62662215211c83d, type: 2}
+  - {fileID: 11400000, guid: cb7dbba52a784a86a42cc2da118c7b84, type: 2}
+  - {fileID: 11400000, guid: 0da7236dc08949a49d0c5346c39cb780, type: 2}
+  normalDropChance: 5
+  bossDropChance: 100
+  commonWeight: 70
+  uncommonWeight: 20
+  rareWeight: 8
+  epicWeight: 1.8
+  legendaryWeight: 0.2
 --- !u!114 &2150000002
 MonoBehaviour:
   m_ObjectHideFlags: 0

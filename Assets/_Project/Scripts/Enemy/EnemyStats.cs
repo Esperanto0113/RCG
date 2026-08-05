@@ -19,6 +19,10 @@ public class EnemyStats : MonoBehaviour
     public float rewardGold = 3f;
     public float rewardExp = 5f;
 
+    [Header("장비 드롭")]
+    [Tooltip("보스는 EquipmentRewardManager의 보스 드롭 확률을 사용합니다.")]
+    public bool isBoss = false;
+
     [Header("디버그")]
     public bool logLifecycle = false;
     public bool logCombatDetails = false;
@@ -74,6 +78,8 @@ public class EnemyStats : MonoBehaviour
                 stats.uiManager?.RefreshStatsUI();
             }
 
+            GiveEquipmentReward(player);
+
             LogLifecycle($"[보상] 골드:{rewardGold} EXP:{rewardExp}");
 
             if (controller != null)
@@ -85,6 +91,18 @@ public class EnemyStats : MonoBehaviour
         // 플레이어가 없어도 적은 정상적으로 처리
         spawner?.EnemyDead();
         Destroy(gameObject);
+    }
+
+    void GiveEquipmentReward(GameObject player)
+    {
+        EquipmentRewardManager rewardManager = player.GetComponent<EquipmentRewardManager>();
+        if (rewardManager == null) return;
+
+        int stageLevel = StageManager.Instance != null ? StageManager.Instance.currentStage : 1;
+        OwnedEquipment reward = rewardManager.TryDropEquipment(stageLevel, isBoss);
+
+        if (reward?.data != null)
+            Debug.Log($"[장비 획득] {reward.data.equipmentName} ({reward.data.grade})");
     }
 
     void LogLifecycle(string message)

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,6 +6,9 @@ using UnityEngine;
 public class EquipmentManager : MonoBehaviour
 {
     public PlayerStats player;
+
+    // 장비 획득, 장착, 강화처럼 인벤토리 표시를 다시 그려야 하는 변경을 알립니다.
+    public event Action EquipmentChanged;
 
     [Header("시작 보유 장비")]
     public bool addStartingInventoryOnStart = true;
@@ -18,6 +22,10 @@ public class EquipmentManager : MonoBehaviour
     public OwnedEquipment detergent;
     public OwnedEquipment gloves;
     public OwnedEquipment workwear;
+
+    [Header("장비 강화")]
+    [Min(0f)] public float enhanceBaseCost = 20f;
+    [Min(1f)] public float enhanceCostGrowth = 1.35f;
 
     void Awake()
     {
@@ -43,6 +51,7 @@ public class EquipmentManager : MonoBehaviour
 
         OwnedEquipment equipment = new OwnedEquipment(data);
         inventory.Add(equipment);
+        NotifyEquipmentChanged();
         return equipment;
     }
 
@@ -71,6 +80,7 @@ public class EquipmentManager : MonoBehaviour
         // 장비는 인벤토리에 남겨두고, 해당 슬롯 참조만 교체한다.
         SetEquippedSlot(equipment.data.slot, equipment);
         RefreshEquipmentStats();
+        NotifyEquipmentChanged();
         return true;
     }
 
@@ -79,6 +89,7 @@ public class EquipmentManager : MonoBehaviour
         // 해당 슬롯을 비우고 최종 스탯을 다시 계산합니다.
         SetEquippedSlot(slot, null);
         RefreshEquipmentStats();
+        NotifyEquipmentChanged();
     }
 
     public OwnedEquipment GetEquipped(EquipmentSlot slot)
@@ -106,6 +117,36 @@ public class EquipmentManager : MonoBehaviour
             || detergent == equipment
             || gloves == equipment
             || workwear == equipment;
+    }
+
+    public float GetEnhanceCost(OwnedEquipment equipment)
+    {
+        if (equipment == null) return 0f;
+
+        // +0 -> +1 비용부터 시작하며, 강화할수록 비용이 증가합니다.
+        return Mathf.Floor(enhanceBaseCost * Mathf.Pow(enhanceCostGrowth, equipment.enhanceLevel));
+    }
+
+    public bool TryEnhance(OwnedEquipment equipment)
+    {
+        if (equipment?.data == null || player == null) return false;
+        if (inventory == null || !inventory.Contains(equipment)) return false;
+
+        float cost = GetEnhanceCost(equipment);
+        if (player.gold < cost) return false;
+
+        // 강화는 확정 성공입니다. 실제 옵션 수치는 OwnedEquipment의 배율로 계산됩니다.
+        player.gold -= cost;
+        equipment.enhanceLevel++;
+        RefreshEquipmentStats();
+        player.uiManager?.RefreshStatsUI();
+        NotifyEquipmentChanged();
+        return true;
+    }
+
+    void NotifyEquipmentChanged()
+    {
+        EquipmentChanged?.Invoke();
     }
 
     void SetEquippedSlot(EquipmentSlot slot, OwnedEquipment equipment)

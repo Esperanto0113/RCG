@@ -32,6 +32,7 @@ public class EquipmentWindowUI : MonoBehaviour
     TMP_Text emptyInventoryText;
     GameObject confirmPopup;
     TMP_Text confirmText;
+    Button enhanceButton;
 
     OwnedEquipment selectedEquipment;
     EquipmentSlot selectedSlot;
@@ -42,7 +43,23 @@ public class EquipmentWindowUI : MonoBehaviour
         EnsureEquipmentManager();
         EnsureStartingInventory();
         BuildIfNeeded();
+        SubscribeToEquipmentChanges();
         RefreshAll();
+    }
+
+    void OnDisable()
+    {
+        if (equipmentManager != null)
+            equipmentManager.EquipmentChanged -= RefreshAll;
+    }
+
+    void SubscribeToEquipmentChanges()
+    {
+        if (equipmentManager == null) return;
+
+        // OnEnable이 반복되어도 중복 구독 없이 한 번만 갱신되게 합니다.
+        equipmentManager.EquipmentChanged -= RefreshAll;
+        equipmentManager.EquipmentChanged += RefreshAll;
     }
 
     void EnsureEquipmentManager()
@@ -139,10 +156,13 @@ public class EquipmentWindowUI : MonoBehaviour
 
         confirmText = CreateText("ConfirmText", popupRect, "", 15f, new Vector2(0f, 24f), new Vector2(220f, 40f), TextAlignmentOptions.Center);
 
-        Button yesButton = CreateButton("ConfirmYes", popupRect, "확인", new Vector2(-54f, -30f), new Vector2(88f, 30f), confirmButtonSprite, actionButtonPressedSprite);
+        enhanceButton = CreateButton("Enhance", popupRect, "강화", new Vector2(-78f, -30f), new Vector2(68f, 30f), actionButtonSprite, actionButtonPressedSprite);
+        enhanceButton.onClick.AddListener(OnEnhanceClicked);
+
+        Button yesButton = CreateButton("ConfirmYes", popupRect, "확인", new Vector2(0f, -30f), new Vector2(68f, 30f), confirmButtonSprite, actionButtonPressedSprite);
         yesButton.onClick.AddListener(OnConfirmYes);
 
-        Button noButton = CreateButton("ConfirmNo", popupRect, "취소", new Vector2(54f, -30f), new Vector2(88f, 30f), cancelButtonSprite, slotButtonPressedSprite);
+        Button noButton = CreateButton("ConfirmNo", popupRect, "취소", new Vector2(78f, -30f), new Vector2(68f, 30f), cancelButtonSprite, slotButtonPressedSprite);
         noButton.onClick.AddListener(HideConfirm);
 
         confirmPopup.SetActive(false);
@@ -236,7 +256,8 @@ public class EquipmentWindowUI : MonoBehaviour
         }
 
         EquipmentData data = selectedEquipment.data;
-        detailText.text = $"{data.equipmentName}\n{SlotLabel(data.slot)} / {GradeLabel(data.grade)}\n{OptionSummary(data)}";
+        float multiplier = selectedEquipment.GetEnhanceMultiplier();
+        detailText.text = $"{data.equipmentName} +{selectedEquipment.enhanceLevel}\n{SlotLabel(data.slot)} / {GradeLabel(data.grade)}\n{OptionSummary(data, multiplier)}";
     }
 
     void OnInventoryEquipmentClicked(OwnedEquipment equipment)
@@ -274,6 +295,18 @@ public class EquipmentWindowUI : MonoBehaviour
         if (confirmPopup == null || confirmText == null) return;
 
         confirmText.text = message;
+        if (enhanceButton != null)
+        {
+            bool canEnhance = !confirmUnequip && selectedEquipment?.data != null && equipmentManager != null;
+            enhanceButton.gameObject.SetActive(canEnhance);
+
+            if (canEnhance)
+            {
+                float cost = equipmentManager.GetEnhanceCost(selectedEquipment);
+                enhanceButton.GetComponentInChildren<TMP_Text>().text = $"강화\n{cost:F0}G";
+                enhanceButton.interactable = equipmentManager.player != null && equipmentManager.player.gold >= cost;
+            }
+        }
         confirmPopup.SetActive(true);
     }
 
@@ -298,7 +331,22 @@ public class EquipmentWindowUI : MonoBehaviour
         RefreshAll();
     }
 
-    string OptionSummary(EquipmentData data)
+    void OnEnhanceClicked()
+    {
+        if (equipmentManager == null || selectedEquipment?.data == null) return;
+
+        float cost = equipmentManager.GetEnhanceCost(selectedEquipment);
+        if (!equipmentManager.TryEnhance(selectedEquipment))
+        {
+            ShowConfirm($"골드가 부족합니다.\n강화 비용: {cost:F0}G");
+            return;
+        }
+
+        RefreshAll();
+        ShowConfirm($"{selectedEquipment.data.equipmentName}\n+{selectedEquipment.enhanceLevel} 강화 완료!");
+    }
+
+    string OptionSummary(EquipmentData data, float multiplier = 1f)
     {
         if (data.options == null || data.options.Count == 0)
             return "옵션 없음";
@@ -306,7 +354,7 @@ public class EquipmentWindowUI : MonoBehaviour
         List<string> parts = new List<string>();
         foreach (EquipmentOption option in data.options)
         {
-            parts.Add($"{StatLabel(option.statType)} +{option.value:g}");
+            parts.Add($"{StatLabel(option.statType)} +{option.value * multiplier:g}");
         }
 
         return string.Join(", ", parts);

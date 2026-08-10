@@ -39,12 +39,15 @@ public class MenuBarUI : MonoBehaviour
 
     void ApplyLayout()
     {
-        // 씬에 있는 메뉴 버튼들을 현재 UI 스타일에 맞게 위치와 크기를 보정합니다.
+        // 세로 화면 하단에서 세 버튼이 같은 폭과 충분한 터치 높이를 갖도록 배치합니다.
         RectTransform rect = GetComponent<RectTransform>();
         if (rect != null)
         {
-            rect.anchoredPosition = new Vector2(-190f, 0f);
-            rect.sizeDelta = new Vector2(380f, 56f);
+            rect.anchorMin = new Vector2(0f, 0f);
+            rect.anchorMax = new Vector2(1f, 0f);
+            rect.pivot = new Vector2(0.5f, 0f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(-48f, 150f);
         }
 
         Image background = GetComponent<Image>();
@@ -56,34 +59,36 @@ public class MenuBarUI : MonoBehaviour
             background.raycastTarget = false;
         }
 
-        ConfigureButton(playerButton, "정보", new Vector2(6f, 6f));
-        ConfigureButton(upgradeButton, "강화", new Vector2(131f, 6f));
-        ConfigureButton(itemButton, "장비", new Vector2(256f, 6f));
+        ConfigureButton(playerButton, "정보", 0);
+        ConfigureButton(upgradeButton, "강화", 1);
+        ConfigureButton(itemButton, "장비", 2);
 
         SetTabListener(playerButton, SelectPlayer);
         SetTabListener(upgradeButton, SelectUpgrade);
         SetTabListener(itemButton, SelectItem);
     }
 
-    void ConfigureButton(Button button, string label, Vector2 anchoredPosition)
+    void ConfigureButton(Button button, string label, int index)
     {
         if (button == null) return;
 
         RectTransform rect = button.GetComponent<RectTransform>();
         if (rect != null)
         {
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.zero;
-            rect.pivot = Vector2.zero;
-            rect.anchoredPosition = anchoredPosition;
-            rect.sizeDelta = new Vector2(118f, 44f);
+            float minX = index / 3f;
+            float maxX = (index + 1f) / 3f;
+            rect.anchorMin = new Vector2(minX, 0f);
+            rect.anchorMax = new Vector2(maxX, 1f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(-16f, -20f);
         }
 
         TMP_Text text = button.GetComponentInChildren<TMP_Text>();
         if (text != null)
         {
             text.text = label;
-            text.fontSize = 18f;
+            text.fontSize = 36f;
             text.alignment = TextAlignmentOptions.Center;
             text.color = new Color(0.196f, 0.196f, 0.196f, 1f);
             text.raycastTarget = false;

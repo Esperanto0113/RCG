@@ -76,32 +76,32 @@ public class UpgradeWindowUI : MonoBehaviour
         HideLegacyUpgradeUI();
 
         root = CreateRect("UpgradeWindowRoot", transform);
-        Stretch(root, new Vector2(10f, 10f), new Vector2(-10f, -10f));
+        Stretch(root, new Vector2(18f, 18f), new Vector2(-18f, -18f));
 
-        CreateText("Title", root, "업그레이드", 16f, new Vector2(0f, 96f), new Vector2(340f, 24f), TextAlignmentOptions.Center);
+        CreateText("Title", root, "업그레이드", 38f, new Vector2(0f, 292f), new Vector2(900f, 56f), TextAlignmentOptions.Center);
 
-        levelTabButton = CreateButton("LevelTab", root, "포인트", new Vector2(-54f, 70f), new Vector2(96f, 28f), primaryButtonSprite, primaryButtonPressedSprite);
+        levelTabButton = CreateButton("LevelTab", root, "포인트", new Vector2(-130f, 226f), new Vector2(236f, 72f), primaryButtonSprite, primaryButtonPressedSprite);
         levelTabButton.onClick.AddListener(ShowLevelUpgrade);
 
-        goldTabButton = CreateButton("GoldTab", root, "골드", new Vector2(54f, 70f), new Vector2(96f, 28f), normalButtonSprite, normalButtonPressedSprite);
+        goldTabButton = CreateButton("GoldTab", root, "골드", new Vector2(130f, 226f), new Vector2(236f, 72f), normalButtonSprite, normalButtonPressedSprite);
         goldTabButton.onClick.AddListener(ShowGoldUpgrade);
 
-        resourceText = CreateText("ResourceText", root, "", 12.5f, new Vector2(0f, 45f), new Vector2(340f, 20f), TextAlignmentOptions.Center);
+        resourceText = CreateText("ResourceText", root, "", 28f, new Vector2(0f, 172f), new Vector2(900f, 42f), TextAlignmentOptions.Center);
 
         levelContent = CreateRect("LevelContent", root);
-        SetRect(levelContent, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -25f), new Vector2(344f, 132f));
-        CreateUpgradeCard(levelContent, "공격력", "levelAttack", "포인트 1", new Vector2(0f, 44f), new Vector2(330f, 38f), () => player?.AddAttackPower());
-        CreateUpgradeCard(levelContent, "공격속도", "levelSpeed", "포인트 1", new Vector2(0f, 0f), new Vector2(330f, 38f), () => player?.AddAttackSpeed());
-        CreateUpgradeCard(levelContent, "체력 회복", "levelRegen", "포인트 1", new Vector2(0f, -44f), new Vector2(330f, 38f), () => player?.AddHPRegen());
+        SetRect(levelContent, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -66f), new Vector2(940f, 448f));
+        CreateUpgradeCard(levelContent, "공격력", "levelAttack", "포인트 1", new Vector2(0f, 138f), new Vector2(900f, 124f), () => player?.AddAttackPower());
+        CreateUpgradeCard(levelContent, "공격속도", "levelSpeed", "포인트 1", new Vector2(0f, 0f), new Vector2(900f, 124f), () => player?.AddAttackSpeed());
+        CreateUpgradeCard(levelContent, "체력 회복", "levelRegen", "포인트 1", new Vector2(0f, -138f), new Vector2(900f, 124f), () => player?.AddHPRegen());
 
         goldContent = CreateRect("GoldContent", root);
-        SetRect(goldContent, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -25f), new Vector2(344f, 132f));
-        CreateUpgradeCard(goldContent, "공격력", "goldAttack", "", new Vector2(-86f, 44f), new Vector2(164f, 38f), UpgradeGoldAttack);
-        CreateUpgradeCard(goldContent, "공격속도", "goldSpeed", "", new Vector2(86f, 44f), new Vector2(164f, 38f), UpgradeGoldSpeed);
-        CreateUpgradeCard(goldContent, "체력 회복", "goldRegen", "", new Vector2(-86f, 0f), new Vector2(164f, 38f), UpgradeGoldRegen);
-        CreateUpgradeCard(goldContent, "치명타 확률", "goldCritChance", "", new Vector2(86f, 0f), new Vector2(164f, 38f), UpgradeGoldCritChance);
-        CreateUpgradeCard(goldContent, "치명타", "goldCritDamage", "", new Vector2(-86f, -44f), new Vector2(164f, 38f), UpgradeGoldCritDamage);
-        CreateUpgradeCard(goldContent, "관통", "goldArmorIgnore", "", new Vector2(86f, -44f), new Vector2(164f, 38f), UpgradeGoldArmorIgnore);
+        SetRect(goldContent, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -66f), new Vector2(940f, 448f));
+        CreateUpgradeCard(goldContent, "공격력", "goldAttack", "", new Vector2(-228f, 138f), new Vector2(438f, 124f), UpgradeGoldAttack);
+        CreateUpgradeCard(goldContent, "공격속도", "goldSpeed", "", new Vector2(228f, 138f), new Vector2(438f, 124f), UpgradeGoldSpeed);
+        CreateUpgradeCard(goldContent, "체력 회복", "goldRegen", "", new Vector2(-228f, 0f), new Vector2(438f, 124f), UpgradeGoldRegen);
+        CreateUpgradeCard(goldContent, "치명타 확률", "goldCritChance", "", new Vector2(228f, 0f), new Vector2(438f, 124f), UpgradeGoldCritChance);
+        CreateUpgradeCard(goldContent, "치명타", "goldCritDamage", "", new Vector2(-228f, -138f), new Vector2(438f, 124f), UpgradeGoldCritDamage);
+        CreateUpgradeCard(goldContent, "관통", "goldArmorIgnore", "", new Vector2(228f, -138f), new Vector2(438f, 124f), UpgradeGoldArmorIgnore);
     }
 
     public void ShowLevelUpgrade()
@@ -290,27 +290,25 @@ public class UpgradeWindowUI : MonoBehaviour
     {
         RectTransform card = CreatePanel($"{key}Card", parent, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), anchoredPosition, size, insetPanelSprite);
 
-        bool compactCard = size.x < 200f;
-        float labelX = -size.x * 0.5f + 46f;
-        float buttonX = size.x * 0.5f - 32f;
-        Vector2 costPosition = compactCard ? new Vector2(buttonX, 10f) : new Vector2(buttonX - 58f, 0f);
-        Vector2 costSize = compactCard ? new Vector2(54f, 10f) : new Vector2(70f, 18f);
-        Vector2 buttonPosition = compactCard ? new Vector2(buttonX, -7f) : new Vector2(buttonX, 0f);
-        Vector2 buttonSize = compactCard ? new Vector2(54f, 20f) : new Vector2(54f, 24f);
+        bool compactCard = size.x < 600f;
+        float halfWidth = size.x * 0.5f;
+        float labelX = compactCard ? -halfWidth + 88f : -halfWidth + 170f;
+        float buttonWidth = compactCard ? 148f : 184f;
+        float buttonX = halfWidth - buttonWidth * 0.5f - 18f;
+        float costWidth = compactCard ? 96f : 148f;
+        float costX = buttonX - buttonWidth * 0.5f - costWidth * 0.5f - 12f;
+        float labelWidth = compactCard ? 140f : 300f;
 
-        TMP_Text labelText = CreateText($"{key}Label", card, label, 10f, new Vector2(labelX, 8f), new Vector2(88f, 12f), TextAlignmentOptions.Left);
+        TMP_Text labelText = CreateText($"{key}Label", card, label, 24f, new Vector2(labelX, 22f), new Vector2(labelWidth, 30f), TextAlignmentOptions.Left);
         labelText.color = new Color(0.38f, 0.31f, 0.22f, 1f);
 
-        TMP_Text valueText = CreateText($"{key}Value", card, "-", 12f, new Vector2(labelX, -8f), new Vector2(88f, 16f), TextAlignmentOptions.Left);
+        TMP_Text valueText = CreateText($"{key}Value", card, "-", 31f, new Vector2(labelX, -22f), new Vector2(labelWidth, 38f), TextAlignmentOptions.Left);
         valueTexts[key] = valueText;
 
-        TMP_Text costText = CreateText($"{key}Cost", card, cost, compactCard ? 8.5f : 10.5f, costPosition, costSize, compactCard ? TextAlignmentOptions.Center : TextAlignmentOptions.Right);
+        TMP_Text costText = CreateText($"{key}Cost", card, cost, compactCard ? 22f : 25f, new Vector2(costX, 0f), new Vector2(costWidth, 44f), TextAlignmentOptions.Center);
         costTexts[key] = costText;
 
-        Button button = CreateButton($"{key}Button", card, "강화", buttonPosition, buttonSize, primaryButtonSprite, primaryButtonPressedSprite);
-        TMP_Text buttonText = button.GetComponentInChildren<TMP_Text>();
-        if (buttonText != null && compactCard)
-            buttonText.fontSize = 10f;
+        Button button = CreateButton($"{key}Button", card, "강화", new Vector2(buttonX, 0f), new Vector2(buttonWidth, 82f), primaryButtonSprite, primaryButtonPressedSprite);
 
         button.onClick.AddListener(() => InvokeUpgrade(onClick));
         actionButtons[key] = button;
@@ -382,7 +380,7 @@ public class UpgradeWindowUI : MonoBehaviour
             button.spriteState = state;
         }
 
-        CreateText("Text", rect, label, 12f, Vector2.zero, size, TextAlignmentOptions.Center);
+        CreateText("Text", rect, label, 28f, Vector2.zero, size, TextAlignmentOptions.Center);
         return button;
     }
 

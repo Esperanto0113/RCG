@@ -109,37 +109,37 @@ public class EquipmentWindowUI : MonoBehaviour
         }
 
         root = CreateRect("EquipmentWindowRoot", transform);
-        Stretch(root, new Vector2(10f, 10f), new Vector2(-10f, -10f));
+        Stretch(root, new Vector2(18f, 18f), new Vector2(-18f, -18f));
 
-        RectTransform leftPanel = CreatePanel("EquippedSlots", root, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(8f, 0f), new Vector2(158f, 220f), panelSprite);
-        CreateText("EquippedTitle", leftPanel, "장착 장비", 16f, new Vector2(0f, 96f), new Vector2(140f, 24f), TextAlignmentOptions.Center);
+        RectTransform leftPanel = CreatePanel("EquippedSlots", root, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(8f, 0f), new Vector2(340f, 640f), panelSprite);
+        CreateText("EquippedTitle", leftPanel, "장착 장비", 34f, new Vector2(0f, 286f), new Vector2(300f, 52f), TextAlignmentOptions.Center);
 
-        CreateEquippedSlot(leftPanel, EquipmentSlot.CleaningTool, "청소도구", new Vector2(0f, 55f));
-        CreateEquippedSlot(leftPanel, EquipmentSlot.Detergent, "세제", new Vector2(0f, 12f));
-        CreateEquippedSlot(leftPanel, EquipmentSlot.Gloves, "장갑", new Vector2(0f, -31f));
-        CreateEquippedSlot(leftPanel, EquipmentSlot.Workwear, "작업복", new Vector2(0f, -74f));
+        CreateEquippedSlot(leftPanel, EquipmentSlot.CleaningTool, "청소도구", new Vector2(0f, 190f));
+        CreateEquippedSlot(leftPanel, EquipmentSlot.Detergent, "세제", new Vector2(0f, 62f));
+        CreateEquippedSlot(leftPanel, EquipmentSlot.Gloves, "장갑", new Vector2(0f, -66f));
+        CreateEquippedSlot(leftPanel, EquipmentSlot.Workwear, "작업복", new Vector2(0f, -194f));
 
-        RectTransform rightPanel = CreatePanel("InventoryPanel", root, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-8f, 0f), new Vector2(190f, 220f), panelSprite);
-        CreateText("InventoryTitle", rightPanel, "인벤토리", 16f, new Vector2(0f, 96f), new Vector2(170f, 24f), TextAlignmentOptions.Center);
+        RectTransform rightPanel = CreatePanel("InventoryPanel", root, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-8f, 0f), new Vector2(600f, 640f), panelSprite);
+        CreateText("InventoryTitle", rightPanel, "인벤토리", 34f, new Vector2(0f, 286f), new Vector2(550f, 52f), TextAlignmentOptions.Center);
 
         inventoryGrid = CreateRect("InventoryGrid", rightPanel);
-        SetRect(inventoryGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 18f), new Vector2(178f, 132f));
+        SetRect(inventoryGrid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 62f), new Vector2(550f, 390f));
 
-        emptyInventoryText = CreateText("EmptyInventory", rightPanel, "보유 장비가 없습니다", 13f, new Vector2(0f, 20f), new Vector2(170f, 40f), TextAlignmentOptions.Center);
-        detailText = CreateText("DetailText", rightPanel, "장비를 선택하면 착용 여부를 물어봅니다.", 12f, new Vector2(0f, -82f), new Vector2(170f, 52f), TextAlignmentOptions.TopLeft);
+        emptyInventoryText = CreateText("EmptyInventory", rightPanel, "보유 장비가 없습니다", 28f, new Vector2(0f, 62f), new Vector2(520f, 64f), TextAlignmentOptions.Center);
+        detailText = CreateText("DetailText", rightPanel, "장비를 선택하면 착용 여부를 물어봅니다.", 24f, new Vector2(0f, -238f), new Vector2(530f, 112f), TextAlignmentOptions.TopLeft);
 
         BuildConfirmPopup();
     }
 
     void CreateEquippedSlot(RectTransform parent, EquipmentSlot slot, string label, Vector2 anchoredPosition)
     {
-        Button button = CreateButton($"{slot}Slot", parent, "", anchoredPosition, new Vector2(142f, 34f), slotButtonSprite, slotButtonPressedSprite);
+        Button button = CreateButton($"{slot}Slot", parent, "", anchoredPosition, new Vector2(300f, 112f), slotButtonSprite, slotButtonPressedSprite);
         button.onClick.AddListener(() => OnEquippedSlotClicked(slot));
 
-        Image icon = CreateImage($"{slot}Icon", button.transform, null, new Vector2(-52f, 0f), new Vector2(24f, 24f));
-        TMP_Text labelText = CreateText($"{slot}Label", button.transform, label, 10f, new Vector2(10f, 9f), new Vector2(100f, 12f), TextAlignmentOptions.Left);
+        Image icon = CreateImage($"{slot}Icon", button.transform, null, new Vector2(-106f, 0f), new Vector2(64f, 64f));
+        TMP_Text labelText = CreateText($"{slot}Label", button.transform, label, 22f, new Vector2(38f, 25f), new Vector2(200f, 30f), TextAlignmentOptions.Left);
         labelText.color = new Color(0.38f, 0.31f, 0.22f, 1f);
-        TMP_Text nameText = CreateText($"{slot}Name", button.transform, "비어 있음", 12f, new Vector2(10f, -7f), new Vector2(100f, 18f), TextAlignmentOptions.Left);
+        TMP_Text nameText = CreateText($"{slot}Name", button.transform, "비어 있음", 29f, new Vector2(38f, -20f), new Vector2(200f, 40f), TextAlignmentOptions.Left);
 
         equippedIconImages[slot] = icon;
         equippedNameTexts[slot] = nameText;
@@ -147,22 +147,22 @@ public class EquipmentWindowUI : MonoBehaviour
 
     void BuildConfirmPopup()
     {
-        confirmPopup = CreatePanel("ConfirmPopup", root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(260f, 112f), panelSprite).gameObject;
+        confirmPopup = CreatePanel("ConfirmPopup", root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(700f, 300f), panelSprite).gameObject;
 
         RectTransform popupRect = confirmPopup.GetComponent<RectTransform>();
         Image popupImage = confirmPopup.GetComponent<Image>();
         if (popupImage != null)
             popupImage.raycastTarget = true;
 
-        confirmText = CreateText("ConfirmText", popupRect, "", 15f, new Vector2(0f, 24f), new Vector2(220f, 40f), TextAlignmentOptions.Center);
+        confirmText = CreateText("ConfirmText", popupRect, "", 34f, new Vector2(0f, 66f), new Vector2(620f, 96f), TextAlignmentOptions.Center);
 
-        enhanceButton = CreateButton("Enhance", popupRect, "강화", new Vector2(-78f, -30f), new Vector2(68f, 30f), actionButtonSprite, actionButtonPressedSprite);
+        enhanceButton = CreateButton("Enhance", popupRect, "강화", new Vector2(-210f, -82f), new Vector2(180f, 82f), actionButtonSprite, actionButtonPressedSprite);
         enhanceButton.onClick.AddListener(OnEnhanceClicked);
 
-        Button yesButton = CreateButton("ConfirmYes", popupRect, "확인", new Vector2(0f, -30f), new Vector2(68f, 30f), confirmButtonSprite, actionButtonPressedSprite);
+        Button yesButton = CreateButton("ConfirmYes", popupRect, "확인", new Vector2(0f, -82f), new Vector2(180f, 82f), confirmButtonSprite, actionButtonPressedSprite);
         yesButton.onClick.AddListener(OnConfirmYes);
 
-        Button noButton = CreateButton("ConfirmNo", popupRect, "취소", new Vector2(78f, -30f), new Vector2(68f, 30f), cancelButtonSprite, slotButtonPressedSprite);
+        Button noButton = CreateButton("ConfirmNo", popupRect, "취소", new Vector2(210f, -82f), new Vector2(180f, 82f), cancelButtonSprite, slotButtonPressedSprite);
         noButton.onClick.AddListener(HideConfirm);
 
         confirmPopup.SetActive(false);
@@ -216,8 +216,8 @@ public class EquipmentWindowUI : MonoBehaviour
         emptyInventoryText.gameObject.SetActive(equipmentManager.inventory.Count == 0);
 
         const int columns = 4;
-        Vector2 cardSize = new Vector2(38f, 38f);
-        Vector2 spacing = new Vector2(43f, 43f);
+        Vector2 cardSize = new Vector2(112f, 112f);
+        Vector2 spacing = new Vector2(126f, 126f);
 
         for (int i = 0; i < equipmentManager.inventory.Count; i++)
         {
@@ -236,10 +236,10 @@ public class EquipmentWindowUI : MonoBehaviour
         Button button = CreateButton("InventoryEquipment", parent, "", anchoredPosition, size, slotButtonSprite, slotButtonPressedSprite);
         button.onClick.AddListener(() => OnInventoryEquipmentClicked(equipment));
 
-        Image icon = CreateImage("Icon", button.transform, equipment?.data?.icon, Vector2.zero, new Vector2(28f, 28f));
+        Image icon = CreateImage("Icon", button.transform, equipment?.data?.icon, Vector2.zero, new Vector2(82f, 82f));
         icon.color = equipment?.data?.icon != null ? Color.white : GradeColor(equipment?.data?.grade ?? EquipmentGrade.Common);
 
-        TMP_Text mark = CreateText("EquippedMark", button.transform, equipmentManager != null && equipmentManager.IsEquipped(equipment) ? "E" : "", 10f, new Vector2(13f, -12f), new Vector2(16f, 14f), TextAlignmentOptions.Center);
+        TMP_Text mark = CreateText("EquippedMark", button.transform, equipmentManager != null && equipmentManager.IsEquipped(equipment) ? "E" : "", 24f, new Vector2(38f, -38f), new Vector2(30f, 30f), TextAlignmentOptions.Center);
         mark.color = new Color(0.1f, 0.35f, 0.9f, 1f);
 
         return button;
@@ -487,7 +487,7 @@ public class EquipmentWindowUI : MonoBehaviour
         }
 
         if (!string.IsNullOrEmpty(label))
-            CreateText("Text", rect, label, 14f, Vector2.zero, size, TextAlignmentOptions.Center);
+            CreateText("Text", rect, label, 28f, Vector2.zero, size, TextAlignmentOptions.Center);
 
         return button;
     }

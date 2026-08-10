@@ -10310,7 +10310,7 @@ MonoBehaviour:
   legacyBackground: {fileID: 1923051027}
   tileNamePrefix: Stage1_BackgroundTile_
   originX: 2.88
-  centerY: 2.3
+  centerY: 2.8
   z: 5
   tileWidth: 30
   tileHeight: 7.5

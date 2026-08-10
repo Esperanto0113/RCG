@@ -53,33 +53,33 @@ public class PlayerInfoWindowUI : MonoBehaviour
         HideLegacyPlayerInfo();
 
         root = CreateRect("PlayerInfoWindowRoot", transform);
-        Stretch(root, new Vector2(10f, 10f), new Vector2(-10f, -10f));
+        Stretch(root, new Vector2(18f, 18f), new Vector2(-18f, -18f));
 
-        RectTransform portraitPanel = CreatePanel("PortraitPanel", root, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(8f, 0f), new Vector2(140f, 220f), panelSprite);
-        CreateText("PortraitTitle", portraitPanel, "청소부", 16f, new Vector2(0f, 96f), new Vector2(120f, 24f), TextAlignmentOptions.Center);
+        RectTransform portraitPanel = CreatePanel("PortraitPanel", root, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(8f, 0f), new Vector2(300f, 640f), panelSprite);
+        CreateText("PortraitTitle", portraitPanel, "청소부", 34f, new Vector2(0f, 286f), new Vector2(260f, 52f), TextAlignmentOptions.Center);
 
         Sprite portraitFrameSprite = accentPanelSprite != null ? accentPanelSprite : insetPanelSprite;
-        RectTransform portraitFrame = CreatePanel("PortraitFrame", portraitPanel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 8f), new Vector2(118f, 152f), portraitFrameSprite);
-        portraitImage = CreateRawImage("Portrait", portraitFrame, ResolvePortraitTexture(), Vector2.zero, new Vector2(106f, 140f));
-        CreateText("JobTitle", portraitPanel, "초보 청소부", 13f, new Vector2(0f, -82f), new Vector2(120f, 22f), TextAlignmentOptions.Center);
+        RectTransform portraitFrame = CreatePanel("PortraitFrame", portraitPanel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 42f), new Vector2(260f, 400f), portraitFrameSprite);
+        portraitImage = CreateRawImage("Portrait", portraitFrame, ResolvePortraitTexture(), Vector2.zero, new Vector2(236f, 376f));
+        CreateText("JobTitle", portraitPanel, "초보 청소부", 28f, new Vector2(0f, -250f), new Vector2(260f, 44f), TextAlignmentOptions.Center);
 
-        RectTransform statsPanel = CreatePanel("StatsPanel", root, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-8f, 0f), new Vector2(210f, 220f), panelSprite);
-        CreateText("StatsTitle", statsPanel, "플레이어 정보", 16f, new Vector2(0f, 96f), new Vector2(190f, 24f), TextAlignmentOptions.Center);
+        RectTransform statsPanel = CreatePanel("StatsPanel", root, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-8f, 0f), new Vector2(640f, 640f), panelSprite);
+        CreateText("StatsTitle", statsPanel, "플레이어 정보", 34f, new Vector2(0f, 286f), new Vector2(600f, 52f), TextAlignmentOptions.Center);
 
-        CreateStatCard(statsPanel, "레벨", "level", new Vector2(-65f, 66f), new Vector2(58f, 26f));
-        CreateStatCard(statsPanel, "포인트", "point", new Vector2(0f, 66f), new Vector2(58f, 26f));
-        CreateStatCard(statsPanel, "골드", "gold", new Vector2(65f, 66f), new Vector2(58f, 26f));
+        CreateStatCard(statsPanel, "레벨", "level", new Vector2(-200f, 226f), new Vector2(180f, 68f));
+        CreateStatCard(statsPanel, "포인트", "point", new Vector2(0f, 226f), new Vector2(180f, 68f));
+        CreateStatCard(statsPanel, "골드", "gold", new Vector2(200f, 226f), new Vector2(180f, 68f));
 
-        CreateStatCard(statsPanel, "체력", "hp", new Vector2(0f, 34f), new Vector2(188f, 28f));
+        CreateStatCard(statsPanel, "체력", "hp", new Vector2(0f, 148f), new Vector2(580f, 72f));
 
-        CreateStatCard(statsPanel, "공격력", "attack", new Vector2(-49f, 2f), new Vector2(92f, 26f));
-        CreateStatCard(statsPanel, "공격속도", "speed", new Vector2(49f, 2f), new Vector2(92f, 26f));
-        CreateStatCard(statsPanel, "체력 회복", "regen", new Vector2(-49f, -29f), new Vector2(92f, 26f));
-        CreateStatCard(statsPanel, "방어력", "defense", new Vector2(49f, -29f), new Vector2(92f, 26f));
-        CreateStatCard(statsPanel, "치명타 확률", "critChance", new Vector2(-49f, -60f), new Vector2(92f, 26f));
-        CreateStatCard(statsPanel, "치명타", "critDamage", new Vector2(49f, -60f), new Vector2(92f, 26f));
-        CreateStatCard(statsPanel, "관통", "armorIgnore", new Vector2(-49f, -91f), new Vector2(92f, 26f));
-        CreateStatCard(statsPanel, "경험치", "exp", new Vector2(49f, -91f), new Vector2(92f, 26f));
+        CreateStatCard(statsPanel, "공격력", "attack", new Vector2(-150f, 64f), new Vector2(280f, 72f));
+        CreateStatCard(statsPanel, "공격속도", "speed", new Vector2(150f, 64f), new Vector2(280f, 72f));
+        CreateStatCard(statsPanel, "체력 회복", "regen", new Vector2(-150f, -18f), new Vector2(280f, 72f));
+        CreateStatCard(statsPanel, "방어력", "defense", new Vector2(150f, -18f), new Vector2(280f, 72f));
+        CreateStatCard(statsPanel, "치명타 확률", "critChance", new Vector2(-150f, -100f), new Vector2(280f, 72f));
+        CreateStatCard(statsPanel, "치명타", "critDamage", new Vector2(150f, -100f), new Vector2(280f, 72f));
+        CreateStatCard(statsPanel, "관통", "armorIgnore", new Vector2(-150f, -182f), new Vector2(280f, 72f));
+        CreateStatCard(statsPanel, "경험치", "exp", new Vector2(150f, -182f), new Vector2(280f, 72f));
     }
 
     void HideLegacyPlayerInfo()
@@ -140,8 +140,8 @@ public class PlayerInfoWindowUI : MonoBehaviour
     void CreateStatCard(RectTransform parent, string label, string key, Vector2 anchoredPosition, Vector2 size)
     {
         RectTransform card = CreatePanel($"{key}Card", parent, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), anchoredPosition, size, insetPanelSprite);
-        CreateText($"{key}Label", card, label, 9.5f, new Vector2(0f, 6f), new Vector2(size.x - 10f, 10f), TextAlignmentOptions.Center).color = new Color(0.38f, 0.31f, 0.22f, 1f);
-        TMP_Text valueText = CreateText($"{key}Value", card, "-", 12f, new Vector2(0f, -6f), new Vector2(size.x - 10f, 14f), TextAlignmentOptions.Center);
+        CreateText($"{key}Label", card, label, 21f, new Vector2(0f, 17f), new Vector2(size.x - 20f, 26f), TextAlignmentOptions.Center).color = new Color(0.38f, 0.31f, 0.22f, 1f);
+        TMP_Text valueText = CreateText($"{key}Value", card, "-", 28f, new Vector2(0f, -15f), new Vector2(size.x - 20f, 34f), TextAlignmentOptions.Center);
         valueTexts[key] = valueText;
     }
 

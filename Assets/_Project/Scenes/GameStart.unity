@@ -175,6 +175,7 @@ GameObject:
   - component: {fileID: 276088943}
   - component: {fileID: 276088942}
   - component: {fileID: 276088941}
+  - component: {fileID: 2201000001}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -211,10 +212,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1080, y: 1920}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -518,11 +519,11 @@ RectTransform:
   - {fileID: 1963487448}
   m_Father: {fileID: 276088944}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -3.7022552, y: -190.98111}
-  m_SizeDelta: {x: 160, y: 30}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 180}
+  m_SizeDelta: {x: 480, y: 120}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1444846978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -835,6 +836,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1963487447}
   m_CullTransparentMesh: 1
+--- !u!114 &2201000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 276088940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c6e09bd38d54dc9bdf4da1278981f44, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::MobilePortraitLayout
+  referenceResolution: {x: 1080, y: 1920}
+  horizontalMargin: 24
+  bottomNavigationHeight: 150
+  windowHeight: 720
+  windowGap: 12
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

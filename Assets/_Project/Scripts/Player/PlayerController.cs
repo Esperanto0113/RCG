@@ -182,10 +182,15 @@ public class PlayerController : MonoBehaviour
 
     public void OnDeath()
     {
+        if (currentState == PlayerState.Dead) return;
+
         if (attackCoroutine != null)
         {
             StopCoroutine(attackCoroutine);
+            attackCoroutine = null;
         }
+
+        currentEnemyController?.StopAttack();
 
         currentState = PlayerState.Dead;
         currentEnemy = null;
@@ -195,7 +200,23 @@ public class PlayerController : MonoBehaviour
         StopMove();
         LogState("[PlayerController] 플레이어 사망");
 
-        Destroy(this.gameObject);
+        // 플레이어를 삭제하면 라운드를 재시작할 수 없으므로, StageManager가
+        // 페이드와 위치 초기화, 적 재스폰을 처리하도록 요청한다.
+        if (StageManager.Instance != null)
+            StageManager.Instance.RestartCurrentRound();
+        else
+            Debug.LogError("[PlayerController] StageManager를 찾을 수 없어 라운드를 재시작할 수 없습니다.");
+    }
+
+    public void RestoreAfterRoundRestart()
+    {
+        currentState = PlayerState.Fighting; // 페이드가 끝날 때까지 이동은 계속 막는다.
+
+        if (stats != null)
+        {
+            stats.currentHP = stats.GetFinalMaxHP();
+            stats.uiManager?.RefreshStatsUI();
+        }
     }
 
     void LogState(string message)

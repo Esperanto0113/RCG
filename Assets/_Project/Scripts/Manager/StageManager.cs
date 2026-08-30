@@ -66,6 +66,14 @@ public class StageManager : MonoBehaviour
         StartCoroutine(StageRoutine());
     }
 
+    // 플레이어가 쓰러지면 스테이지 번호는 유지한 채 현재 라운드만 처음부터 시작한다.
+    public void RestartCurrentRound()
+    {
+        if (changingStage) return;
+
+        StartCoroutine(RestartRoundRoutine());
+    }
+
     IEnumerator StageRoutine()
     {
         changingStage = true;
@@ -90,6 +98,43 @@ public class StageManager : MonoBehaviour
             playerController.SetMoveEnabled(true);
 
         changingStage = false;
+    }
+
+    IEnumerator RestartRoundRoutine()
+    {
+        changingStage = true;
+
+        // 사망한 플레이어와 진행 중이던 전투를 화면이 어두워지기 전에 완전히 멈춘다.
+        if (playerController != null)
+            playerController.SetMoveEnabled(false);
+
+        yield return StartCoroutine(Fade(0, 1));
+
+        ClearRoundEnemies();
+        ResetPlayerPosition();
+
+        if (playerController != null)
+            playerController.RestoreAfterRoundRestart();
+
+        if (enemySpawner != null)
+        {
+            enemySpawner.spawnCount = 5 + (currentStage - 1) * 2;
+            enemySpawner.SpawnEnemy();
+        }
+
+        yield return StartCoroutine(Fade(1, 0));
+
+        if (playerController != null)
+            playerController.SetMoveEnabled(true);
+
+        changingStage = false;
+    }
+
+    void ClearRoundEnemies()
+    {
+        // EnemySpawner가 관리하지 않는 적까지 포함해 이번 라운드의 적을 모두 정리한다.
+        foreach (GameObject enemy in GameObject.FindGameObjectsWithTag("Enemy"))
+            Destroy(enemy);
     }
 
     void ResetPlayerPosition()

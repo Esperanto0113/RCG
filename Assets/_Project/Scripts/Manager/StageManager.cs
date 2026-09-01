@@ -55,7 +55,7 @@ public class StageManager : MonoBehaviour
             return;
         }
 
-        enemySpawner.spawnCount = 5;
+        enemySpawner.spawnCount = 10;
         enemySpawner.SpawnEnemy();
     }
 
@@ -89,7 +89,7 @@ public class StageManager : MonoBehaviour
 
         currentStage++;
 
-        enemySpawner.spawnCount = 5 + (currentStage - 1) * 2;
+        enemySpawner.spawnCount = 10;
         enemySpawner.SpawnEnemy();
 
         yield return StartCoroutine(Fade(1, 0));
@@ -118,7 +118,7 @@ public class StageManager : MonoBehaviour
 
         if (enemySpawner != null)
         {
-            enemySpawner.spawnCount = 5 + (currentStage - 1) * 2;
+            enemySpawner.spawnCount = 10;
             enemySpawner.SpawnEnemy();
         }
 

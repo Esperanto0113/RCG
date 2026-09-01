@@ -129,9 +129,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   enemyName: Daelang
   enemyLevel: 1
-  maxHP: 500
+  maxHP: 350
   currentHP: 0
-  attackPower: 110
+  attackPower: 77
   defenseRate: 0
   rewardGold: 3
   rewardExp: 100

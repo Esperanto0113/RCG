@@ -14,7 +14,7 @@ public class EnemySpawner : MonoBehaviour
     [Tooltip("스테이지가 1 오를 때마다 적 공격력에 적용할 복리 성장률입니다.")]
     [Min(1f)] public float attackGrowthPerStage = 1.10f;
     [Tooltip("스테이지가 1 오를 때마다 적 보상에 적용할 복리 성장률입니다.")]
-    [Min(1f)] public float rewardGrowthPerStage = 1.12f;
+    [Min(1f)] public float rewardGrowthPerStage = 1.06f;
 
     private int aliveEnemyCount;
 

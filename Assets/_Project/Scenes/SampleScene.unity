@@ -1867,7 +1867,7 @@ Transform:
   m_GameObject: {fileID: 424585553}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.33, y: 0, z: 0}
+  m_LocalPosition: {x: -3, y: 0.877, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3036,10 +3036,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   EnemyPrefab: {fileID: 2713142485572305440, guid: a42b4f2e36ae9453bab07f606542b783, type: 3}
-  spawnCount: 5
+  spawnCount: 10
   healthGrowthPerStage: 1.15
   attackGrowthPerStage: 1.1
-  rewardGrowthPerStage: 1.12
+  rewardGrowthPerStage: 1.06
   spawnStartPoint: {fileID: 424585554}
   spacing: 1.2
 --- !u!4 &680972716
@@ -3051,7 +3051,7 @@ Transform:
   m_GameObject: {fileID: 680972714}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7, y: 0, z: 2}
+  m_LocalPosition: {x: -1, y: 0, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9364,7 +9364,7 @@ MonoBehaviour:
   uiManager: {fileID: 126819364}
   moveSpeed: 1
   moveDirection: 1
-  battleStartDistance: 4
+  battleStartDistance: 1.5
   enemyScanInterval: 0.1
   currentState: 0
   logStateChanges: 0
@@ -9412,6 +9412,7 @@ MonoBehaviour:
   level: 1
   currentExp: 0
   maxExp: 100
+  expRequirementGrowth: 1.15
   freeStatPoint: 0
   gold: 0
   baseAttackPower: 100
@@ -10313,10 +10314,10 @@ MonoBehaviour:
   legacyBackground: {fileID: 1923051027}
   tileNamePrefix: Stage1_BackgroundTile_
   originX: 2.88
-  centerY: 2.8
+  centerY: 3.2
   z: 5
   tileWidth: 30
-  tileHeight: 7.5
+  tileHeight: 8.5
   keepTileRadius: 2
   hideLegacyBackground: 1
 --- !u!1 &2310000000

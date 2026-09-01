@@ -14,11 +14,11 @@ public class PlayerController : MonoBehaviour
     public UIManager uiManager;
 
     [Header("이동")]
-    public float moveSpeed = 2f;
+    public float moveSpeed = 1f;
     public int moveDirection = 1;
 
     [Header("전투")]
-    public float battleStartDistance = 2f;
+    public float battleStartDistance = 1.5f;
     public float enemyScanInterval = 0.1f;
 
     [Header("상태")]

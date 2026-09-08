@@ -6,6 +6,8 @@ using UnityEngine.UI;
 // 역할: 플레이어 정보창을 카드형 UI로 만들고, PlayerStats 값을 읽어 표시합니다.
 public class PlayerInfoWindowUI : MonoBehaviour
 {
+    const string DefaultPortraitResourcePath = "Characters/Cleaner/east";
+
     public PlayerStats player;
     public Texture portraitTexture;
 
@@ -60,7 +62,7 @@ public class PlayerInfoWindowUI : MonoBehaviour
 
         Sprite portraitFrameSprite = accentPanelSprite != null ? accentPanelSprite : insetPanelSprite;
         RectTransform portraitFrame = CreatePanel("PortraitFrame", portraitPanel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 42f), new Vector2(260f, 400f), portraitFrameSprite);
-        portraitImage = CreateRawImage("Portrait", portraitFrame, ResolvePortraitTexture(), Vector2.zero, new Vector2(236f, 376f));
+        portraitImage = CreateRawImage("Portrait", portraitFrame, ResolvePortraitTexture(), Vector2.zero, new Vector2(236f, 236f));
         CreateText("JobTitle", portraitPanel, "초보 청소부", 28f, new Vector2(0f, -250f), new Vector2(260f, 44f), TextAlignmentOptions.Center);
 
         RectTransform statsPanel = CreatePanel("StatsPanel", root, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-8f, 0f), new Vector2(640f, 640f), panelSprite);
@@ -86,7 +88,6 @@ public class PlayerInfoWindowUI : MonoBehaviour
     {
         // 새 카드형 UI와 기존 스크롤 UI가 겹치지 않도록 기존 표시물만 숨긴다.
         SetLegacyObjectActive("Player_Scroll View", false);
-        SetLegacyObjectActive("Player_image", false);
     }
 
     void SetLegacyObjectActive(string objectName, bool active)
@@ -100,9 +101,8 @@ public class PlayerInfoWindowUI : MonoBehaviour
     {
         if (portraitTexture != null) return portraitTexture;
 
-        Transform legacyPortrait = transform.Find("Player_image");
-        RawImage legacyRawImage = legacyPortrait != null ? legacyPortrait.GetComponent<RawImage>() : null;
-        return legacyRawImage != null ? legacyRawImage.texture : null;
+        Sprite cleanerPortrait = Resources.Load<Sprite>(DefaultPortraitResourcePath);
+        return cleanerPortrait != null ? cleanerPortrait.texture : null;
     }
 
     void Refresh()

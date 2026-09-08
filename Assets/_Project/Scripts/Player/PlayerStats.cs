@@ -11,6 +11,10 @@ public class PlayerStats : MonoBehaviour
     public float currentExp = 0f;
     public float maxExp = 100f;
 
+    [Header("경험치 성장")]
+    [Tooltip("레벨업할 때마다 다음 레벨에 필요한 경험치에 적용할 복리 성장률입니다.")]
+    [Min(1f)] public float expRequirementGrowth = 1.15f;
+
     /* ================= 자유 포인트 ================= */
 
     public int freeStatPoint = 0;
@@ -175,7 +179,8 @@ public class PlayerStats : MonoBehaviour
         level++;
         freeStatPoint += 10;
 
-        maxExp = Mathf.Floor(maxExp * 1.1f);
+        // 적 경험치 보상 성장률보다 높게 잡아, 투자 없이 자동 진행이 가속되지 않게 한다.
+        maxExp = Mathf.Floor(maxExp * expRequirementGrowth);
         maxHP = Mathf.Floor(maxHP * 1.1f);
         currentHP = GetFinalMaxHP();
 

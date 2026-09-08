@@ -23,6 +23,16 @@ public class PlayerStats : MonoBehaviour
 
     public float gold = 0f;
 
+    [Header("골드 획득량")]
+    [Tooltip("적 처치 및 스테이지 클리어로 받는 골드에 적용되는 비율입니다.")]
+    [Min(0f)] public float goldGainPercent = 100f;
+    public int goldGainLevel = 0;
+
+    [Header("경험치 획득량")]
+    [Tooltip("적 처치 및 스테이지 클리어로 받는 경험치에 적용되는 비율입니다.")]
+    [Min(0f)] public float expGainPercent = 100f;
+    public int expGainLevel = 0;
+
     /* ================= 공격력 ================= */
 
     public float baseAttackPower = 100f;
@@ -109,6 +119,22 @@ public class PlayerStats : MonoBehaviour
     public float GetFinalArmorIgnoreRate()
         => armorIgnoreRate + GetEquipmentBonus().armorIgnoreRate;
 
+    public float GetGoldGainMultiplier()
+        => goldGainPercent / 100f;
+
+    public float GetExpGainMultiplier()
+        => expGainPercent / 100f;
+
+    // 모든 골드 보상은 이 메서드를 거쳐 골드 획득량 강화가 빠지지 않게 한다.
+    public float AddGold(float baseAmount)
+    {
+        // 소수점 골드를 누적해 낮은 보상에서도 골드 획득량 강화가 정확히 적용되게 한다.
+        float earnedGold = Mathf.Max(0f, baseAmount) * GetGoldGainMultiplier();
+        gold += earnedGold;
+        uiManager?.RefreshStatsUI();
+        return earnedGold;
+    }
+
     public void SetEquipmentBonus(EquipmentStatBonus bonus)
     {
         // 장비로 최대 체력이 바뀌어도 현재 HP 비율은 유지한다.
@@ -162,16 +188,20 @@ public class PlayerStats : MonoBehaviour
 
     /* ================= 경험치 ================= */
 
-    public void AddExp(float amount)
+    public float AddExp(float baseAmount)
     {
         // 경험치가 여러 레벨 분량으로 들어와도 while로 한 번에 처리합니다.
-        currentExp += amount;
+        float earnedExp = Mathf.Max(0f, baseAmount) * GetExpGainMultiplier();
+        currentExp += earnedExp;
 
         while (currentExp >= maxExp)
         {
             currentExp -= maxExp;
             LevelUp();
         }
+
+        uiManager?.RefreshStatsUI();
+        return earnedExp;
     }
 
     void LevelUp()
@@ -245,4 +275,10 @@ public class PlayerStats : MonoBehaviour
 
     public bool UpgradeArmorIgnore(float cost)
         => TryGoldUpgrade(ref armorIgnoreRate, ref goldArmorIgnoreLevel, cost, 1f);
+
+    public bool UpgradeGoldGain(float cost)
+        => TryGoldUpgrade(ref goldGainPercent, ref goldGainLevel, cost, 10f);
+
+    public bool UpgradeExpGain(float cost)
+        => TryGoldUpgrade(ref expGainPercent, ref expGainLevel, cost, 10f);
 }

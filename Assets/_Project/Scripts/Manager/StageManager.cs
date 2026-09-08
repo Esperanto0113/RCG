@@ -10,6 +10,18 @@ public class StageManager : MonoBehaviour
     [Header("Stage")]
     public int currentStage = 1;
 
+    [Header("스테이지 클리어 골드")]
+    [Tooltip("첫 스테이지를 클리어했을 때 지급하는 보너스 골드입니다.")]
+    [Min(0f)] public float baseStageClearGold = 100f;
+    [Tooltip("스테이지가 1 오를 때마다 클리어 보너스에 적용할 성장률입니다.")]
+    [Min(1f)] public float stageClearGoldGrowth = 1.15f;
+
+    [Header("스테이지 클리어 경험치")]
+    [Tooltip("첫 스테이지를 클리어했을 때 지급하는 보너스 경험치입니다.")]
+    [Min(0f)] public float baseStageClearExp = 300f;
+    [Tooltip("스테이지가 1 오를 때마다 클리어 경험치에 적용할 성장률입니다.")]
+    [Min(1f)] public float stageClearExpGrowth = 1.15f;
+
     [Header("Enemy")]
     public EnemySpawner enemySpawner;
 
@@ -86,6 +98,9 @@ public class StageManager : MonoBehaviour
     {
         changingStage = true;
 
+        GiveStageClearGold();
+        GiveStageClearExp();
+
         // The final enemy's death calls ExitBattle first. Stop movement before
         // fading so FixedUpdate cannot move the player during the transition.
         if (playerController != null)
@@ -107,6 +122,34 @@ public class StageManager : MonoBehaviour
             playerController.SetMoveEnabled(true);
 
         changingStage = false;
+    }
+
+    void GiveStageClearGold()
+    {
+        PlayerStats stats = playerController != null
+            ? playerController.GetComponent<PlayerStats>()
+            : FindAnyObjectByType<PlayerStats>();
+
+        if (stats == null) return;
+
+        int stageOffset = Mathf.Max(0, currentStage - 1);
+        float baseReward = Mathf.Ceil(baseStageClearGold * Mathf.Pow(stageClearGoldGrowth, stageOffset));
+        float earnedGold = stats.AddGold(baseReward);
+        Debug.Log($"[스테이지 클리어] Stage {currentStage} 보너스 골드: {earnedGold}");
+    }
+
+    void GiveStageClearExp()
+    {
+        PlayerStats stats = playerController != null
+            ? playerController.GetComponent<PlayerStats>()
+            : FindAnyObjectByType<PlayerStats>();
+
+        if (stats == null) return;
+
+        int stageOffset = Mathf.Max(0, currentStage - 1);
+        float baseReward = Mathf.Ceil(baseStageClearExp * Mathf.Pow(stageClearExpGrowth, stageOffset));
+        float earnedExp = stats.AddExp(baseReward);
+        Debug.Log($"[스테이지 클리어] Stage {currentStage} 보너스 경험치: {earnedExp}");
     }
 
     void FindOrCreateStageText()

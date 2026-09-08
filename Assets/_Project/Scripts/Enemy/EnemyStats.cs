@@ -73,14 +73,13 @@ public class EnemyStats : MonoBehaviour
 
             if (stats != null)
             {
-                stats.gold += rewardGold;
-                stats.AddExp(rewardExp);
-                stats.uiManager?.RefreshStatsUI();
+                float earnedGold = stats.AddGold(rewardGold);
+                float earnedExp = stats.AddExp(rewardExp);
+
+                LogLifecycle($"[보상] 골드:{earnedGold} EXP:{earnedExp}");
             }
 
             GiveEquipmentReward(player);
-
-            LogLifecycle($"[보상] 골드:{rewardGold} EXP:{rewardExp}");
 
             if (controller != null)
             {

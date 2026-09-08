@@ -95,13 +95,15 @@ public class UpgradeWindowUI : MonoBehaviour
         CreateUpgradeCard(levelContent, "체력 회복", "levelRegen", "포인트 1", new Vector2(0f, -138f), new Vector2(900f, 124f), () => player?.AddHPRegen());
 
         goldContent = CreateRect("GoldContent", root);
-        SetRect(goldContent, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -66f), new Vector2(940f, 448f));
-        CreateUpgradeCard(goldContent, "공격력", "goldAttack", "", new Vector2(-228f, 138f), new Vector2(438f, 124f), UpgradeGoldAttack);
-        CreateUpgradeCard(goldContent, "공격속도", "goldSpeed", "", new Vector2(228f, 138f), new Vector2(438f, 124f), UpgradeGoldSpeed);
-        CreateUpgradeCard(goldContent, "체력 회복", "goldRegen", "", new Vector2(-228f, 0f), new Vector2(438f, 124f), UpgradeGoldRegen);
-        CreateUpgradeCard(goldContent, "치명타 확률", "goldCritChance", "", new Vector2(228f, 0f), new Vector2(438f, 124f), UpgradeGoldCritChance);
-        CreateUpgradeCard(goldContent, "치명타", "goldCritDamage", "", new Vector2(-228f, -138f), new Vector2(438f, 124f), UpgradeGoldCritDamage);
-        CreateUpgradeCard(goldContent, "관통", "goldArmorIgnore", "", new Vector2(228f, -138f), new Vector2(438f, 124f), UpgradeGoldArmorIgnore);
+        SetRect(goldContent, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -66f), new Vector2(940f, 560f));
+        CreateUpgradeCard(goldContent, "공격력", "goldAttack", "", new Vector2(-228f, 162f), new Vector2(438f, 108f), UpgradeGoldAttack);
+        CreateUpgradeCard(goldContent, "공격속도", "goldSpeed", "", new Vector2(228f, 162f), new Vector2(438f, 108f), UpgradeGoldSpeed);
+        CreateUpgradeCard(goldContent, "체력 회복", "goldRegen", "", new Vector2(-228f, 54f), new Vector2(438f, 108f), UpgradeGoldRegen);
+        CreateUpgradeCard(goldContent, "치명타 확률", "goldCritChance", "", new Vector2(228f, 54f), new Vector2(438f, 108f), UpgradeGoldCritChance);
+        CreateUpgradeCard(goldContent, "치명타", "goldCritDamage", "", new Vector2(-228f, -54f), new Vector2(438f, 108f), UpgradeGoldCritDamage);
+        CreateUpgradeCard(goldContent, "관통", "goldArmorIgnore", "", new Vector2(228f, -54f), new Vector2(438f, 108f), UpgradeGoldArmorIgnore);
+        CreateUpgradeCard(goldContent, "골드 획득량", "goldGain", "", new Vector2(-228f, -162f), new Vector2(438f, 108f), UpgradeGoldGain);
+        CreateUpgradeCard(goldContent, "경험치 획득량", "expGain", "", new Vector2(228f, -162f), new Vector2(438f, 108f), UpgradeExpGain);
     }
 
     public void ShowLevelUpgrade()
@@ -165,6 +167,8 @@ public class UpgradeWindowUI : MonoBehaviour
         SetValue("goldCritChance", $"{player.GetFinalCriticalChance():F1}%");
         SetValue("goldCritDamage", $"{player.GetFinalCriticalDamage():F0}%");
         SetValue("goldArmorIgnore", $"{player.GetFinalArmorIgnoreRate():F1}%");
+        SetValue("goldGain", $"{player.goldGainPercent:F0}%");
+        SetValue("expGain", $"{player.expGainPercent:F0}%");
 
         float goldAttackCost = GetGoldCost(player.goldAttackPowerLevel);
         float goldSpeedCost = GetGoldCost(player.goldAttackSpeedLevel);
@@ -172,6 +176,8 @@ public class UpgradeWindowUI : MonoBehaviour
         float goldCritChanceCost = GetGoldCost(player.goldCriticalChanceLevel);
         float goldCritDamageCost = GetGoldCost(player.goldCriticalDamageLevel);
         float goldArmorIgnoreCost = GetGoldCost(player.goldArmorIgnoreLevel);
+        float goldGainCost = GetGoldCost(player.goldGainLevel);
+        float expGainCost = GetGoldCost(player.expGainLevel);
 
         SetCost("goldAttack", goldAttackCost);
         SetCost("goldSpeed", goldSpeedCost);
@@ -179,6 +185,8 @@ public class UpgradeWindowUI : MonoBehaviour
         SetCost("goldCritChance", goldCritChanceCost);
         SetCost("goldCritDamage", goldCritDamageCost);
         SetCost("goldArmorIgnore", goldArmorIgnoreCost);
+        SetCost("goldGain", goldGainCost);
+        SetCost("expGain", expGainCost);
 
         bool hasPoint = player.freeStatPoint > 0;
         SetButtonInteractable("levelAttack", hasPoint);
@@ -191,6 +199,8 @@ public class UpgradeWindowUI : MonoBehaviour
         SetGoldButtonInteractable("goldCritChance", goldCritChanceCost);
         SetGoldButtonInteractable("goldCritDamage", goldCritDamageCost);
         SetGoldButtonInteractable("goldArmorIgnore", goldArmorIgnoreCost);
+        SetGoldButtonInteractable("goldGain", goldGainCost);
+        SetGoldButtonInteractable("expGain", expGainCost);
 
         if (resourceText != null)
         {
@@ -246,6 +256,18 @@ public class UpgradeWindowUI : MonoBehaviour
             player.UpgradeArmorIgnore(GetGoldCost(player.goldArmorIgnoreLevel));
     }
 
+    void UpgradeGoldGain()
+    {
+        if (player != null)
+            player.UpgradeGoldGain(GetGoldCost(player.goldGainLevel));
+    }
+
+    void UpgradeExpGain()
+    {
+        if (player != null)
+            player.UpgradeExpGain(GetGoldCost(player.expGainLevel));
+    }
+
     float GetGoldCost(int level)
     {
         float baseCost = uiManager != null ? uiManager.baseCost : 1f;
@@ -281,9 +303,38 @@ public class UpgradeWindowUI : MonoBehaviour
     {
         if (actionButtons.TryGetValue(key, out Button button))
         {
-            if (button.interactable != interactable)
-                button.interactable = interactable;
+            button.interactable = interactable;
+            ApplyUpgradeButtonAppearance(button, interactable);
         }
+    }
+
+    // 강화 가능 여부를 색과 스프라이트 모두로 표시한다.
+    // SpriteSwap은 누르고 있는 동안 pressedSprite를 표시해 클릭 피드백도 제공한다.
+    void ApplyUpgradeButtonAppearance(Button button, bool canUpgrade)
+    {
+        if (button == null) return;
+
+        Image image = button.targetGraphic as Image;
+        if (image != null)
+        {
+            image.sprite = canUpgrade ? normalButtonSprite : primaryButtonSprite;
+            image.color = canUpgrade
+                ? new Color(1f, 0.97f, 0.88f, 1f)
+                : new Color(0.50f, 0.50f, 0.50f, 0.9f);
+        }
+
+        SpriteState state = button.spriteState;
+        state.highlightedSprite = canUpgrade ? normalButtonSprite : primaryButtonSprite;
+        state.pressedSprite = canUpgrade ? normalButtonPressedSprite : primaryButtonPressedSprite;
+        state.selectedSprite = canUpgrade ? normalButtonSprite : primaryButtonSprite;
+        state.disabledSprite = primaryButtonSprite;
+        button.spriteState = state;
+
+        TMP_Text buttonText = button.GetComponentInChildren<TMP_Text>();
+        if (buttonText != null)
+            buttonText.color = canUpgrade
+                ? new Color(0.20f, 0.10f, 0.03f, 1f)
+                : new Color(0.22f, 0.22f, 0.22f, 0.82f);
     }
 
     void CreateUpgradeCard(RectTransform parent, string label, string key, string cost, Vector2 anchoredPosition, Vector2 size, Action onClick)

@@ -29,7 +29,6 @@ public class KenneySelectedUIApplier : EditorWindow
 
     const string IconGear = UIAssetRoot + "/Icons/gear.png";
     const string IconPlus = UIAssetRoot + "/Icons/plus.png";
-    const string PlayerPortraitTransparent = "Assets/_Project/Art/Characters/Player/CleanerPortrait_Transparent.png";
 
     readonly string[] beigeLongButtons =
     {
@@ -88,7 +87,6 @@ public class KenneySelectedUIApplier : EditorWindow
         ApplyMainWindowPanel(panelBeigeLight);
         ApplyPanel("MenuBar", panelBrown);
         DisableContainerGraphic("Player_Info");
-        ApplyPlayerPortrait();
         DisableContainerGraphic("UPgrade");
         ApplyPanel("Item_Info", panelBeigeLight);
         ApplyTopHudPanel(panelBeigeLight);
@@ -278,23 +276,6 @@ public class KenneySelectedUIApplier : EditorWindow
         Undo.RecordObject(image, $"Disable container graphic {objectName}");
         image.enabled = false;
         image.raycastTarget = false;
-    }
-
-    void ApplyPlayerPortrait()
-    {
-        GameObject target = FindSceneObject("Player_image");
-        if (target == null) return;
-
-        RawImage rawImage = target.GetComponent<RawImage>();
-        if (rawImage == null) return;
-
-        Texture2D portrait = AssetDatabase.LoadAssetAtPath<Texture2D>(PlayerPortraitTransparent);
-
-        Undo.RecordObject(rawImage, "Apply player portrait");
-        rawImage.texture = portrait;
-        rawImage.material = null;
-        rawImage.enabled = portrait != null;
-        rawImage.raycastTarget = false;
     }
 
     void ApplyUpgradeLayout()

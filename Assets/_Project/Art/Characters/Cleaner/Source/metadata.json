@@ -1,0 +1,71 @@
+{
+  "group_id": "27f7adc5-a0bc-4053-bf92-84b60f45fb24",
+  "states": [
+    {
+      "character": {
+        "id": "edb4b43d-0f5b-48c6-b26f-e943d990aa51",
+        "name": "\uc624\ub978\ucabd\uc744 \ubc14\ub77c\ubcf4\uba70 \ub300\uae30\ud558\ub294 \uc0c1\ud0dc \uc774\ub54c",
+        "prompt": "\uac00\ub09c\ud55c \uc5ec\uc790 \uccad\uc18c\ubd80",
+        "size": {
+          "width": 48,
+          "height": 48
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-08-27T07:23:19.042878+00:00"
+      },
+      "folder": "edb4b43d",
+      "frames": {
+        "rotations": {
+          "south": "edb4b43d/rotations/south.png",
+          "south-east": "edb4b43d/rotations/south-east.png",
+          "east": "edb4b43d/rotations/east.png",
+          "north-east": "edb4b43d/rotations/north-east.png",
+          "north": "edb4b43d/rotations/north.png",
+          "north-west": "edb4b43d/rotations/north-west.png",
+          "west": "edb4b43d/rotations/west.png",
+          "south-west": "edb4b43d/rotations/south-west.png"
+        },
+        "animations": {
+          "Walking": {
+            "east": [
+              "edb4b43d/animations/Walking/east/frame_000.png",
+              "edb4b43d/animations/Walking/east/frame_001.png",
+              "edb4b43d/animations/Walking/east/frame_002.png",
+              "edb4b43d/animations/Walking/east/frame_003.png"
+            ]
+          },
+          "animation": {
+            "east": [
+              "edb4b43d/animations/animation/east/frame_000.png",
+              "edb4b43d/animations/animation/east/frame_001.png",
+              "edb4b43d/animations/animation/east/frame_002.png",
+              "edb4b43d/animations/animation/east/frame_003.png",
+              "edb4b43d/animations/animation/east/frame_004.png",
+              "edb4b43d/animations/animation/east/frame_005.png",
+              "edb4b43d/animations/animation/east/frame_006.png",
+              "edb4b43d/animations/animation/east/frame_007.png",
+              "edb4b43d/animations/animation/east/frame_008.png"
+            ]
+          },
+          "animation-e1e33c50": {
+            "east": [
+              "edb4b43d/animations/animation-e1e33c50/east/frame_000.png",
+              "edb4b43d/animations/animation-e1e33c50/east/frame_001.png",
+              "edb4b43d/animations/animation-e1e33c50/east/frame_002.png",
+              "edb4b43d/animations/animation-e1e33c50/east/frame_003.png",
+              "edb4b43d/animations/animation-e1e33c50/east/frame_004.png",
+              "edb4b43d/animations/animation-e1e33c50/east/frame_005.png",
+              "edb4b43d/animations/animation-e1e33c50/east/frame_006.png",
+              "edb4b43d/animations/animation-e1e33c50/east/frame_007.png",
+              "edb4b43d/animations/animation-e1e33c50/east/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-09-08T00:32:47.137947"
+}

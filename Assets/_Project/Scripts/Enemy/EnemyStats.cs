@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 // 역할: 적의 체력/방어/보상 정보를 들고, 피격과 사망 처리를 담당합니다.
 public class EnemyStats : MonoBehaviour
@@ -31,6 +32,8 @@ public class EnemyStats : MonoBehaviour
     // ===== 내부 상태 =====
     bool isDead = false;   // ★ 사망 중복 방지 플래그
 
+    public bool IsDead => isDead;
+
     void Awake()
     {
         currentHP = maxHP;
@@ -61,10 +64,27 @@ public class EnemyStats : MonoBehaviour
     {
         if (isDead) return;
         isDead = true;
+        currentHP = 0f;
+
+        // 모습은 잠시 남기되, 사망 판정과 반격 중단은 즉시 처리합니다.
+        GetComponent<EnemyController>()?.StopAttack();
 
         LogLifecycle($"[Enemy] {enemyName} 사망");
 
         GameObject player = GameObject.FindGameObjectWithTag("Player");
+        CleanerSpriteAnimator attackAnimator = player != null
+            ? player.GetComponent<CleanerSpriteAnimator>()
+            : null;
+
+        StartCoroutine(FinishDeathAfterAttack(player, attackAnimator));
+    }
+
+    IEnumerator FinishDeathAfterAttack(GameObject player, CleanerSpriteAnimator attackAnimator)
+    {
+        // 고정 지연 대신 실제 공격 완료를 기다려 공격 속도가 바뀌어도 맞춥니다.
+        // 플레이어/애니메이터가 없어지거나 비활성화되면 기다림을 끝냅니다.
+        while (attackAnimator != null && attackAnimator.isActiveAndEnabled && attackAnimator.IsAttacking)
+            yield return null;
 
         if (player != null)
         {

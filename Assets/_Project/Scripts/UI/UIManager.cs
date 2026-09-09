@@ -16,8 +16,6 @@ public class UIManager : MonoBehaviour
     [Header("게이지")]
     public Image hpBarFill;
     public Image expBarFill;
-    public Image cleanProgressBarFill;
-    [Range(0f, 1f)] public float cleanProgressNormalized = 0f;
 
     [Header("전투")]
     public TMP_Text attackText;
@@ -35,7 +33,7 @@ public class UIManager : MonoBehaviour
     public float costGrowth = 1.1f;
 
     [Header("갱신")]
-    [Tooltip("HP, 경험치, 청소 진행 게이지처럼 자주 바뀌는 값의 표시 갱신 간격입니다.")]
+    [Tooltip("HP, 경험치처럼 자주 바뀌는 값의 표시 갱신 간격입니다.")]
     public float liveRefreshInterval = 0.1f;
 
     float nextLiveRefreshTime;
@@ -94,14 +92,6 @@ public class UIManager : MonoBehaviour
         // 게이지 이미지는 fillAmount만 바꿔 현재 상태를 표시한다.
         SetFill(hpBarFill, player.currentHP, player.GetFinalMaxHP());
         SetFill(expBarFill, player.currentExp, player.maxExp);
-        SetFill(cleanProgressBarFill, cleanProgressNormalized);
-    }
-
-    public void SetCleanProgress(float normalized)
-    {
-        // 외부 청소 진행 시스템이 생기면 여기로 진행률을 넘기면 됩니다.
-        cleanProgressNormalized = Mathf.Clamp01(normalized);
-        SetFill(cleanProgressBarFill, cleanProgressNormalized);
     }
 
     void SetFill(Image image, float value, float max)

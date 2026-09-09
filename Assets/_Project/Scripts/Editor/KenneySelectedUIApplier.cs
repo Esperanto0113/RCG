@@ -25,7 +25,6 @@ public class KenneySelectedUIApplier : EditorWindow
     const string BarBack = UIAssetRoot + "/Bars/barBack_horizontalMid.png";
     const string BarRed = UIAssetRoot + "/Bars/barRed_horizontalMid.png";
     const string BarBlue = UIAssetRoot + "/Bars/barBlue_horizontalBlue.png";
-    const string BarGreen = UIAssetRoot + "/Bars/barGreen_horizontalMid.png";
 
     const string IconGear = UIAssetRoot + "/Icons/gear.png";
     const string IconPlus = UIAssetRoot + "/Icons/plus.png";
@@ -68,7 +67,6 @@ public class KenneySelectedUIApplier : EditorWindow
         Sprite barBack = LoadSprite(BarBack);
         Sprite barRed = LoadSprite(BarRed);
         Sprite barBlue = LoadSprite(BarBlue);
-        Sprite barGreen = LoadSprite(BarGreen);
         Sprite plus = LoadSprite(IconPlus);
         Sprite gear = LoadSprite(IconGear);
 
@@ -92,7 +90,7 @@ public class KenneySelectedUIApplier : EditorWindow
         ApplyTopHudPanel(panelBeigeLight);
         ApplyInsetPanels(panelInsetBeige);
         ApplyUpgradeLayout();
-        EnsureProgressBars(barBack, barRed, barBlue, barGreen);
+        EnsureProgressBars(barBack, barRed, barBlue);
         EnsureSettingsButton(squareBlue, squareBluePressed, gear);
 
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
@@ -119,7 +117,6 @@ public class KenneySelectedUIApplier : EditorWindow
             BarBack,
             BarRed,
             BarBlue,
-            BarGreen,
             IconGear,
             IconPlus
         };
@@ -346,9 +343,9 @@ public class KenneySelectedUIApplier : EditorWindow
         }
     }
 
-    void EnsureProgressBars(Sprite backSprite, Sprite hpSprite, Sprite expSprite, Sprite cleanSprite)
+    void EnsureProgressBars(Sprite backSprite, Sprite hpSprite, Sprite expSprite)
     {
-        // HP/EXP/청소 진행 게이지가 없으면 만들고, UIManager와 연결합니다.
+        // HP/EXP 게이지가 없으면 만들고, UIManager와 연결합니다.
         GameObject canvas = FindSceneObject("Canvas");
         UIManager uiManager = canvas != null ? canvas.GetComponent<UIManager>() : null;
         if (canvas == null || uiManager == null) return;
@@ -365,17 +362,15 @@ public class KenneySelectedUIApplier : EditorWindow
             rootRect.anchorMax = new Vector2(0.5f, 0f);
             rootRect.pivot = Vector2.zero;
             rootRect.anchoredPosition = new Vector2(-190f, 589f);
-            rootRect.sizeDelta = new Vector2(380f, 42f);
+            rootRect.sizeDelta = new Vector2(380f, 30f);
         }
 
-        Image hpFill = EnsureBar(root.transform, "HP_Bar", backSprite, hpSprite, new Vector2(12f, 29f));
-        Image expFill = EnsureBar(root.transform, "EXP_Bar", backSprite, expSprite, new Vector2(12f, 17f));
-        Image cleanFill = EnsureBar(root.transform, "CleanProgress_Bar", backSprite, cleanSprite, new Vector2(12f, 5f));
+        Image hpFill = EnsureBar(root.transform, "HP_Bar", backSprite, hpSprite, new Vector2(12f, 17f));
+        Image expFill = EnsureBar(root.transform, "EXP_Bar", backSprite, expSprite, new Vector2(12f, 5f));
 
         Undo.RecordObject(uiManager, "Connect progress bar fills");
         uiManager.hpBarFill = hpFill;
         uiManager.expBarFill = expFill;
-        uiManager.cleanProgressBarFill = cleanFill;
         EditorUtility.SetDirty(uiManager);
     }
 

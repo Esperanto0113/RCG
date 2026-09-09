@@ -101,10 +101,12 @@ public class StageManager : MonoBehaviour
         GiveStageClearGold();
         GiveStageClearExp();
 
-        // The final enemy's death calls ExitBattle first. Stop movement before
-        // fading so FixedUpdate cannot move the player during the transition.
+        // 마지막 타격의 모션이 끝날 때까지 이동과 페이드를 모두 기다립니다.
         if (playerController != null)
             playerController.SetMoveEnabled(false);
+
+        while (playerController != null && playerController.IsMotionInProgress)
+            yield return null;
 
         yield return StartCoroutine(Fade(0, 1));
 

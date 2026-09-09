@@ -27,12 +27,16 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     bool initialized;
     bool loadErrorLogged;
     bool wantsToMove;
+    bool isWalking;
     bool isAttacking;
     bool isDefeated;
     bool defeatPlaybackComplete;
     int frameIndex;
     float frameTimer;
     float attackFrameDuration;
+
+    public bool IsWalking => isWalking;
+    public bool IsAttacking => isAttacking;
 
     void Awake()
     {
@@ -54,7 +58,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         {
             UpdateAttackAnimation();
         }
-        else if (wantsToMove)
+        else if (isWalking)
         {
             UpdateWalkingAnimation();
         }
@@ -66,25 +70,33 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     public void SetMoving(bool moving)
     {
-        bool changed = wantsToMove != moving;
-        wantsToMove = moving;
-
-        if (!EnsureInitialized() || isDefeated || isAttacking || !changed)
+        if (!EnsureInitialized() || isDefeated || isAttacking)
         {
             return;
         }
 
+        wantsToMove = moving;
+        if (isWalking == moving) return;
+
+        isWalking = moving;
         ResetFrameClock();
-        spriteRenderer.sprite = wantsToMove ? walkingFrames[0] : idleSprite;
+        spriteRenderer.sprite = isWalking ? walkingFrames[0] : idleSprite;
+    }
+
+    // 새 걷기 주기는 시작하지 않고 현재 주기의 마지막 프레임까지 재생합니다.
+    public void FinishWalkingCycle()
+    {
+        wantsToMove = false;
     }
 
     public void PlayBasicAttack(float attackCycleDuration)
     {
-        if (!EnsureInitialized() || isDefeated)
+        if (!EnsureInitialized() || isDefeated || isWalking || isAttacking)
         {
             return;
         }
 
+        wantsToMove = false;
         isAttacking = true;
         ResetFrameClock();
         attackFrameDuration = Mathf.Max(attackCycleDuration / attackFrames.Length, 1f / 120f);
@@ -100,6 +112,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         }
 
         wantsToMove = false;
+        isWalking = false;
         isAttacking = false;
         isDefeated = true;
         defeatPlaybackComplete = false;
@@ -115,6 +128,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         defeatPlaybackComplete = false;
         isAttacking = false;
         wantsToMove = false;
+        isWalking = false;
         ResetFrameClock();
 
         if (EnsureInitialized())
@@ -131,7 +145,19 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         while (frameTimer >= frameDuration)
         {
             frameTimer -= frameDuration;
-            frameIndex = (frameIndex + 1) % walkingFrames.Length;
+            frameIndex++;
+            if (frameIndex >= walkingFrames.Length)
+            {
+                if (!wantsToMove)
+                {
+                    isWalking = false;
+                    ResetFrameClock();
+                    spriteRenderer.sprite = idleSprite;
+                    return;
+                }
+
+                frameIndex = 0;
+            }
             spriteRenderer.sprite = walkingFrames[frameIndex];
         }
     }
@@ -149,7 +175,8 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
             {
                 isAttacking = false;
                 ResetFrameClock();
-                spriteRenderer.sprite = wantsToMove ? walkingFrames[0] : idleSprite;
+                // 이동 재개는 컨트롤러가 물리 상태와 함께 결정합니다.
+                spriteRenderer.sprite = idleSprite;
                 return;
             }
 

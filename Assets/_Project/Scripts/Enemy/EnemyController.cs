@@ -16,7 +16,7 @@ public class EnemyController : MonoBehaviour
     public void StartAttack(PlayerStats player) // 공격 시작
     {
         // 기존 공격 루프가 있으면 정리하고 새 대상에게 공격을 시작합니다.
-        if (stats == null || player == null) return;
+        if (stats == null || stats.IsDead || player == null) return;
 
         StopAttack();
         attackCoroutine = StartCoroutine(AttackLoop(player));
@@ -26,7 +26,7 @@ public class EnemyController : MonoBehaviour
     {
         while (player != null && player.currentHP > 0)
         {
-            if (stats == null) yield break;
+            if (stats == null || stats.IsDead) yield break;
 
             if (stats.logCombatDetails)
                 Debug.Log($"[Enemy ATTACK] {stats.enemyName} ATK:{stats.attackPower}");

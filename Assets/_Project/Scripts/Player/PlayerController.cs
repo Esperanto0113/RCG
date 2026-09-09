@@ -6,9 +6,12 @@ public class PlayerController : MonoBehaviour
 {
     public enum PlayerState
     {
-        Moving,
-        Fighting,
-        Dead
+        Moving = 0,
+        Fighting = 1,
+        Dead = 2,
+        Stopping = 3,
+        Recovering = 4,
+        Paused = 5
     }
 
     public UIManager uiManager;
@@ -37,6 +40,13 @@ public class PlayerController : MonoBehaviour
     Coroutine attackCoroutine;
     Coroutine deathCoroutine;
     float nextEnemyScanTime;
+    bool movementEnabled = true;
+
+    public bool IsMotionInProgress => cleanerAnimator != null &&
+        (cleanerAnimator.IsWalking || cleanerAnimator.IsAttacking);
+
+    bool HasLivingEnemy => currentEnemy != null && currentEnemyStats != null &&
+        currentEnemyStats.currentHP > 0f;
 
     void Awake() // 초기화
     {
@@ -49,30 +59,39 @@ public class PlayerController : MonoBehaviour
         }
 
         rb.constraints = RigidbodyConstraints.FreezeRotation;
+        movementEnabled = currentState != PlayerState.Paused && currentState != PlayerState.Dead;
         cleanerAnimator.SetMoving(currentState == PlayerState.Moving);
         LogState("[PlayerController] 초기화 완료");
     }
 
     void FixedUpdate() // 물리 업데이트(이동 정지 죽음(정지))
     {
-        // 상태에 따라 자동 이동하거나 전투 중 정지합니다.
-        if (currentState == PlayerState.Dead)
+        if (currentState != PlayerState.Moving)
         {
             StopMove();
-            cleanerAnimator?.SetMoving(false);
+
+            // 물리 이동을 멈춘 다음 걷기 모션이 끝났을 때만 전투를 시작합니다.
+            if (currentState == PlayerState.Stopping && !IsMotionInProgress)
+                BeginBattle();
+            else if (currentState == PlayerState.Recovering && !IsMotionInProgress)
+                ResumeAfterMotion();
+
             return;
         }
 
-        if (currentState == PlayerState.Moving)
-        {
-            AutoMove();
-            cleanerAnimator?.SetMoving(true);
-            CheckEnemyDistance();
-        }
-        else
+        if (!movementEnabled || (cleanerAnimator != null && cleanerAnimator.IsAttacking))
         {
             StopMove();
-            cleanerAnimator?.SetMoving(false);
+            currentState = movementEnabled ? PlayerState.Recovering : PlayerState.Paused;
+            return;
+        }
+
+        // 먼저 적을 감지해야 전투 시작 프레임에 이동 속도가 남지 않습니다.
+        CheckEnemyDistance();
+        if (currentState == PlayerState.Moving)
+        {
+            cleanerAnimator?.SetMoving(moveSpeed != 0f && moveDirection != 0);
+            AutoMove();
         }
     }
 
@@ -114,6 +133,8 @@ public class PlayerController : MonoBehaviour
         foreach (GameObject enemy in enemies) // 저장된 각각의 적을 검사
         {
             if (enemy == null) continue;
+            EnemyStats enemyStats = enemy.GetComponent<EnemyStats>();
+            if (enemyStats == null || enemyStats.currentHP <= 0f) continue;
 
             float distanceSqr = (transform.position - enemy.transform.position).sqrMagnitude; // 거리 계산
             if (distanceSqr < closestDistanceSqr) // 적 갱신 후 저장
@@ -135,34 +156,54 @@ public class PlayerController : MonoBehaviour
     void EnterBattle(GameObject enemy) // 전투 시작
     {
         // 전투 대상 컴포넌트를 캐싱해 공격 루프에서 반복 GetComponent를 피합니다.
-        if (enemy == null || currentState == PlayerState.Dead) return;
+        if (enemy == null || currentState != PlayerState.Moving || !movementEnabled) return;
 
-        currentState = PlayerState.Fighting; // 플레이어 전투 상태로 변경
+        currentState = PlayerState.Stopping;
         currentEnemy = enemy; // 전투 대상 저장
         currentEnemyStats = enemy.GetComponent<EnemyStats>();
         currentEnemyController = enemy.GetComponent<EnemyController>();
-        cleanerAnimator?.SetMoving(false);
+        StopMove();
+        cleanerAnimator?.FinishWalkingCycle();
+    }
 
+    void BeginBattle()
+    {
+        if (!movementEnabled || !HasLivingEnemy)
+        {
+            ExitBattle();
+            return;
+        }
+
+        StopMove();
+        currentState = PlayerState.Fighting;
+        cleanerAnimator?.SetMoving(false);
         LogState("[전투 시작]");
 
+        StopAttackRoutine();
         attackCoroutine = StartCoroutine(AttackRoutine()); // 공격 루프 실행
-
-        currentEnemyController?.StartAttack(stats); // 적 공격 시작
     }
 
 
     IEnumerator AttackRoutine() // 공격 루프
     {
-        while (currentState == PlayerState.Fighting) // 전투 중이면 계속 실행
+        bool enemyAttackStarted = false;
+        while (currentState == PlayerState.Fighting && movementEnabled)
         {
-            if (currentEnemy == null || currentEnemyStats == null) // 적이 죽으면 null이기에 전투 종료
+            if (!HasLivingEnemy)
             {
                 ExitBattle();
-                yield break;
+                break;
+            }
+
+            if (IsMotionInProgress)
+            {
+                yield return null;
+                continue;
             }
 
             float attackSpeed = stats.GetFinalAttackSpeed(); // 공속 계산(초당 몇번 공격하는지)
             float attackInterval = 1f / Mathf.Max(attackSpeed, 0.01f); // 1번 공격하는데 얼마나 걸리는지
+            float nextAttackTime = Time.time + attackInterval;
 
             cleanerAnimator?.PlayBasicAttack(attackInterval);
 
@@ -172,28 +213,70 @@ public class PlayerController : MonoBehaviour
 
             currentEnemyStats.TakeDamage(damage, stats.GetFinalArmorIgnoreRate()); // 데미지 적용 시스템에게 전달
 
-            yield return new WaitForSeconds(attackInterval); // 공격 딜레이
+            // 치명타로 즉시 전투가 끝났다면 죽은 적의 공격 루프를 시작하지 않습니다.
+            if (!enemyAttackStarted && currentState == PlayerState.Fighting && HasLivingEnemy)
+            {
+                enemyAttackStarted = true;
+                currentEnemyController?.StartAttack(stats);
+            }
+
+            // 공격 간격과 실제 마지막 프레임 재생이 모두 끝나야 다음 공격을 허용합니다.
+            do
+            {
+                yield return null;
+            }
+            while (currentState == PlayerState.Fighting && movementEnabled &&
+                (Time.time < nextAttackTime || IsMotionInProgress));
         }
+
+        attackCoroutine = null;
     }
 
     public void ExitBattle() // 전투 종료
     {
         if (currentState == PlayerState.Dead) return;
 
-        if (attackCoroutine != null) // 공격 루프 중단
-            StopCoroutine(attackCoroutine);
-
         currentEnemyController?.StopAttack(); // 적 공격 중단
 
         currentEnemy = null;
         currentEnemyStats = null;
         currentEnemyController = null;
-        currentState = PlayerState.Moving;
-        cleanerAnimator?.SetMoving(true);
+        // 전투가 외부에서 종료되더라도 남은 공격 모션은 제자리에서 마무리합니다.
+        currentState = movementEnabled ? PlayerState.Recovering : PlayerState.Paused;
+        StopMove();
+        cleanerAnimator?.FinishWalkingCycle();
 
         LogState("[전투 종료]");
 
         uiManager?.RefreshStatsUI();
+    }
+
+    void ResumeAfterMotion()
+    {
+        if (!movementEnabled)
+        {
+            currentState = PlayerState.Paused;
+            return;
+        }
+
+        if (HasLivingEnemy)
+        {
+            currentState = PlayerState.Stopping;
+            cleanerAnimator?.FinishWalkingCycle();
+            return;
+        }
+
+        currentState = PlayerState.Moving;
+        cleanerAnimator?.SetMoving(moveSpeed != 0f && moveDirection != 0);
+        AutoMove();
+    }
+
+    void StopAttackRoutine()
+    {
+        if (attackCoroutine == null) return;
+
+        StopCoroutine(attackCoroutine);
+        attackCoroutine = null;
     }
 
 
@@ -201,15 +284,12 @@ public class PlayerController : MonoBehaviour
     {
         if (currentState == PlayerState.Dead) return;
 
-        if (attackCoroutine != null)
-        {
-            StopCoroutine(attackCoroutine);
-            attackCoroutine = null;
-        }
+        StopAttackRoutine();
 
         currentEnemyController?.StopAttack();
 
         currentState = PlayerState.Dead;
+        movementEnabled = false;
         currentEnemy = null;
         currentEnemyStats = null;
         currentEnemyController = null;
@@ -246,7 +326,8 @@ public class PlayerController : MonoBehaviour
 
     public void RestoreAfterRoundRestart()
     {
-        currentState = PlayerState.Fighting; // 페이드가 끝날 때까지 이동은 계속 막는다.
+        currentState = PlayerState.Paused; // 페이드가 끝날 때까지 이동은 계속 막는다.
+        movementEnabled = false;
         deathCoroutine = null;
         cleanerAnimator?.ResetAfterDefeat();
         cleanerAnimator?.SetMoving(false);
@@ -272,19 +353,22 @@ public class PlayerController : MonoBehaviour
 
     public void SetMoveEnabled(bool enable)
     {
-        if (enable)
-        {
-            if (currentState == PlayerState.Dead) return;
+        if (currentState == PlayerState.Dead) return;
 
-            currentState = PlayerState.Moving;
-            cleanerAnimator?.SetMoving(true);
-        }
-        else
-        {
-            if (currentState != PlayerState.Dead)
-                currentState = PlayerState.Fighting; // 이동만 막는 용도
+        movementEnabled = enable;
+        StopMove();
 
+        if (!enable)
+        {
+            currentState = PlayerState.Paused;
+            StopAttackRoutine();
+            currentEnemyController?.StopAttack();
             cleanerAnimator?.SetMoving(false);
+        }
+        else if (currentState != PlayerState.Fighting && currentState != PlayerState.Stopping)
+        {
+            // 스테이지 페이드가 끝나도 아직 공격 중이면 먼저 모션을 마무리합니다.
+            currentState = PlayerState.Recovering;
         }
     }
 }

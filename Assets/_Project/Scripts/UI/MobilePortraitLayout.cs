@@ -168,11 +168,10 @@ public class MobilePortraitLayout : MonoBehaviour
                 // Main_Info_Background와 겹치지 않도록 그 상단 바로 위에 붙인다.
                 new Vector2(safeMin.x, safeMin.y), new Vector2(safeMax.x, safeMin.y),
                 new Vector2(0.5f, 0f), new Vector2(0f, mainInfoBackgroundHeight + 8f),
-                new Vector2(-horizontalMargin * 2f, 112f));
+                new Vector2(-horizontalMargin * 2f, 76f));
 
             ApplyProgressBar(FindRect(progressBars, "HP_Bar"), -4f, "HP");
             ApplyProgressBar(FindRect(progressBars, "EXP_Bar"), -40f, "EXP");
-            ApplyProgressBar(FindRect(progressBars, "CleanProgress_Bar"), -76f, "청소");
         }
 
         if (settingsButton != null)

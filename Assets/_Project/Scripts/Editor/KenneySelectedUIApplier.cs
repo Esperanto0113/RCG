@@ -460,6 +460,8 @@ public class KenneySelectedUIApplier : EditorWindow
 
         GameObject canvas = FindSceneObject("Canvas");
         if (canvas == null) return;
+        // Scenes with a content menu expose settings there instead of on the HUD.
+        if (canvas.GetComponentInChildren<ContentMenuUI>(true) != null) return;
 
         GameObject buttonObject = new GameObject("SettingsButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
         Undo.RegisterCreatedObjectUndo(buttonObject, "Create settings button");

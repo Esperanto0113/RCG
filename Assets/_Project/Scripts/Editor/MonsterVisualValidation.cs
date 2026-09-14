@@ -32,7 +32,17 @@ public static class MonsterVisualValidation
                 animator.Configure(kind);
                 Require(body.sprite != null, kind + " sprite loads");
                 Require(body.sprite.texture.alphaIsTransparency, kind + " alpha import");
-                Require(body.bounds.size.y > 0.5f && body.bounds.size.y < 2f, kind + " world size");
+                float bottom = float.MaxValue, top = float.MinValue;
+                foreach (Vector2 vertex in body.sprite.vertices)
+                {
+                    float y = body.transform.TransformPoint(vertex).y;
+                    bottom = Mathf.Min(bottom, y);
+                    top = Mathf.Max(top, y);
+                }
+                Require(Mathf.Abs(top - bottom - 0.92f * ((int)kind + 1)) < 0.001f,
+                    kind + " visible height matches 1x / 2x / 3x");
+                Require(Mathf.Abs(bottom - (enemy.transform.position.y - 0.5f)) < 0.001f,
+                    kind + " feet remain grounded after scaling");
             }
             enemy.AddComponent<EliteMonster>().ApplyTo(stats);
             Require(animator.Kind == EnemySpriteAnimator.MonsterKind.Elite, "Elite selects grime");

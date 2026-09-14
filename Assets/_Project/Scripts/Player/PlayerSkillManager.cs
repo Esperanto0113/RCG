@@ -287,7 +287,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
         foreach (var obj in GameObject.FindGameObjectsWithTag("Enemy"))
         {
             var enemy = obj.GetComponent<EnemyStats>();
-            if (enemy == primary || !Eligible(enemy, data, direction)) continue;
+            if (enemy == primary || !Eligible(enemy, data, direction) || !primary.SharesSpawnGroup(enemy)) continue;
             if (data.behavior == SkillBehavior.Chain && (enemy.transform.position.x - primary.transform.position.x) * forward < 0) continue;
             candidates.Add(enemy);
         }

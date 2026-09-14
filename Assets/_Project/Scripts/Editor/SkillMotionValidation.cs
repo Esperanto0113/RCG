@@ -273,11 +273,12 @@ public static class SkillMotionValidation
                     (enemies[i].GetComponent<EliteMonster>() != null) == elite, $"Correct monster at {stageNumber}/{i + 1}");
                 if (elite) elites++;
                 if (boss) bosses++;
+                Require(enemies[i].SpawnGroupIndex == i / 20, "Each enemy retains its authored group index");
                 if (i > 0)
                 {
-                    float gap = i % 20 == 0 ? 4f : 0.85f;
+                    float gap = i % 20 == 0 ? 12f : 0.65f;
                     Require(Mathf.Abs(enemies[i].transform.position.x - enemies[i - 1].transform.position.x - gap) < 0.001f,
-                        "Compact groups separated by four-unit gaps");
+                        "Compact groups separated by twelve-unit gaps");
                 }
             }
             Require(elites == (stageNumber % 10 == 0 ? 0 : 1) && bosses == (stageNumber % 10 == 0 ? 1 : 0),

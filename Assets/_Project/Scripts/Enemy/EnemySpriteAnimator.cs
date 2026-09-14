@@ -10,7 +10,8 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
     const float DeathDuration = 0.72f;
     const float GroundY = -0.5f;
     static readonly string[] Paths = { "dust", "grime", "boss" };
-    static readonly float[] Heights = { 0.92f, 1.18f, 1.65f };
+    const float BasicHeight = 0.92f;
+    static readonly float[] Heights = { BasicHeight, BasicHeight * 2f, BasicHeight * 3f };
     static Sprite moteSprite;
     SpriteRenderer body;
     SpriteRenderer[] motes;

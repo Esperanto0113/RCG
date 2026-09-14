@@ -2969,8 +2969,8 @@ MonoBehaviour:
   attackGrowthPerStage: 1.1
   rewardGrowthPerStage: 1.06
   spawnStartPoint: {fileID: 424585554}
-  spacing: 0.85
-  groupGap: 4
+  spacing: 0.65
+  groupGap: 12
 --- !u!4 &680972716
 Transform:
   m_ObjectHideFlags: 0

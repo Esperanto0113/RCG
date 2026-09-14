@@ -25,6 +25,7 @@ public static class StarterSkillsValidation
             string dataBefore = JsonUtility.ToJson(catalog.skills[0]);
             CheckSaveFiles();
             CheckCastLogs();
+            CheckGroupBoundaries();
             NewPlayer();
             Require(manager.GetEquipped(0)?.skillId == "sweep_basic", "Initial loadout preserves existing sweep");
             Require(!manager.Equip("missing", 0) && !manager.Equip("wipe_focus", 5), "Unknown IDs and sixth slots rejected");
@@ -147,6 +148,45 @@ public static class StarterSkillsValidation
             return checks;
         }
         finally { Cleanup(); }
+    }
+
+    static void CheckGroupBoundaries()
+    {
+        foreach (string id in new[] { "sweep_basic", "sweep_chain", "spray_detergent" })
+        foreach (int remaining in new[] { 1, 2 })
+        {
+            Fresh(id);
+            var owner = new GameObject("Group test spawner"); objects.Add(owner);
+            var spawner = owner.AddComponent<EnemySpawner>();
+            var primary = Enemy(1, id == "sweep_chain" ? 50 : 1000);
+            primary.AssignSpawnGroup(spawner, 0);
+            if (remaining == 2)
+                Enemy(1.5f, id == "sweep_chain" ? 50 : 1000).AssignSpawnGroup(spawner, 0);
+            // Deliberately within the seven-unit skill range: isolation must not depend on distance.
+            var next = Enemy(2); next.AssignSpawnGroup(spawner, 1);
+            var nextSecond = Enemy(3); nextSecond.AssignSpawnGroup(spawner, 1);
+            Require(CastToRecovery(primary, 1) && manager.LastHitCount == remaining,
+                id + " hits only " + remaining + " remaining enemies in the current group");
+            Require(next.currentHP == 1000 && nextSecond.currentHP == 1000 &&
+                next.GetComponent<EnemySkillEffects>() == null && nextSecond.GetComponent<EnemySkillEffects>() == null,
+                id + " cannot damage or debuff the next group even within range");
+            manager.ResetCombat();
+            Require(CastToRecovery(next, 1) && manager.LastHitCount > 0,
+                "The next group becomes eligible when it is the primary target");
+        }
+        foreach (int remaining in new[] { 1, 2 })
+        {
+            Fresh("sweep_basic");
+            var owner = new GameObject("Legacy group spawner"); objects.Add(owner);
+            var spawner = owner.AddComponent<EnemySpawner>();
+            var primary = Enemy(1); primary.AssignSpawnGroup(spawner, 0);
+            if (remaining == 2) Enemy(1.5f).AssignSpawnGroup(spawner, 0);
+            var next = Enemy(2); next.AssignSpawnGroup(spawner, 1);
+            var legacy = new TripleStrikeSkill { showEffect = false };
+            Require(legacy.TryAttack(player, primary, 1) == remaining && next.currentHP == 1000,
+                "Legacy three-target skill also respects group boundaries");
+        }
+        Cleanup();
     }
 
     static void CheckCastLogs()

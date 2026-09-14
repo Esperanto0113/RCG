@@ -27,9 +27,9 @@ public class EnemySpawner : MonoBehaviour
 
     [Header("배치 설정")]
     public Transform spawnStartPoint;
-    [Min(0.1f)] public float spacing = 0.85f;
+    [Min(0.1f)] public float spacing = 0.65f;
     [Tooltip("앞 묶음의 마지막 몹과 다음 묶음의 첫 몹 사이 중심 간 거리입니다.")]
-    [Min(0.1f)] public float groupGap = 4f;
+    [Min(0.1f)] public float groupGap = 12f;
 
     public void SpawnEnemy()
     {
@@ -55,7 +55,7 @@ public class EnemySpawner : MonoBehaviour
             if (enemyStats != null)
             {
                 ApplyStageScaling(enemyStats);
-                enemyStats.spawner = this;
+                enemyStats.AssignSpawnGroup(this, i / EnemiesPerWave);
 
                 // 스테이지의 100번째 적만 엘리트 또는 보스로 교체합니다.
                 if (i == spawnCount - 1)

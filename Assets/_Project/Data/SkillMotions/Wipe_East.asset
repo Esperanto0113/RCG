@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a24e6a21b3ff5897aaaf62a493af56a9, type: 3}
+  m_Name: Wipe_East
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: 21300000, guid: 4ac8a5bb7b7a5bd5943ffa79465a728c, type: 3}
+  - {fileID: 21300000, guid: d8f4f2929bf25182a8eecc06db31b09e, type: 3}
+  - {fileID: 21300000, guid: f497d0d6331f5ab084658b392d89f8ca, type: 3}
+  - {fileID: 21300000, guid: 773cb25d03525b4885ef0d1683aca77b, type: 3}
+  - {fileID: 21300000, guid: aad6d7187e8b59808cde058c5d6c33a0, type: 3}
+  - {fileID: 21300000, guid: ceed8256156e518d87499f58df44d022, type: 3}
+  - {fileID: 21300000, guid: 00cdb49a6dd9572fab8ca573c1f2e333, type: 3}
+  - {fileID: 21300000, guid: 1b2c107785e159858f89f9c8cac68138, type: 3}
+  frameDurations:
+  - 0.12
+  - 0.11
+  - 0.1
+  - 0.09
+  - 0.1
+  - 0.09
+  - 0.1
+  - 0.14

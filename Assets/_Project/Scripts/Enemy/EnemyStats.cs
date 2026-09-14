@@ -30,6 +30,18 @@ public class EnemyStats : MonoBehaviour
     public bool logCombatDetails = false;
 
     public EnemySpawner spawner;
+    public int SpawnGroupIndex { get; private set; } = -1;
+
+    public void AssignSpawnGroup(EnemySpawner owner, int groupIndex)
+    {
+        spawner = owner;
+        SpawnGroupIndex = groupIndex;
+    }
+
+    // 배치 간격이나 스킬 사거리와 관계없이 같은 묶음만 함께 타격합니다.
+    // 수동 배치된 적들(null 스포너, -1)은 기존처럼 서로 같은 묶음으로 취급합니다.
+    public bool SharesSpawnGroup(EnemyStats other) => other != null &&
+        spawner == other.spawner && SpawnGroupIndex == other.SpawnGroupIndex;
     // ===== 내부 상태 =====
     bool isDead = false;   // ★ 사망 중복 방지 플래그
 

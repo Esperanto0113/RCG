@@ -48,7 +48,7 @@ public sealed class TripleStrikeSkill
         foreach (GameObject enemy in GameObject.FindGameObjectsWithTag("Enemy"))
         {
             EnemyStats candidate = enemy.GetComponent<EnemyStats>();
-            if (candidate != primaryTarget && IsEligible(candidate, origin, forward))
+            if (candidate != primaryTarget && IsEligible(candidate, origin, forward) && primaryTarget.SharesSpawnGroup(candidate))
                 candidates.Add(candidate);
         }
         candidates.Sort((left, right) =>

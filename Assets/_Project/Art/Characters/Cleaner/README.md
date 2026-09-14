@@ -1,5 +1,7 @@
 # Cleaner 도트 캐릭터 연결
 
+현재 시작 스킬 6개는 각각 전용 타임라인을 사용합니다. 기존 PNG를 재사용한 프레임 순서·자세·타격 시점 변경과 미리보기 방법은 `Docs/Design/SIX_SKILL_MOTIONS.md`를 참고하세요. 아래 분류 공용 모션 표는 원본 3종에 대한 설명입니다.
+
 원본 경로: `/Users/tung/Desktop/도트자료/Cleaner/edb4b43d-0f5b-48c6-b26f-e943d990aa51`
 
 - 기본 자세: `rotations/east.png` (48x48)

@@ -24,6 +24,8 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     Sprite[] attackFrames;
     Sprite[] defeatFrames;
     SkillMotionData activeSkillMotion;
+    System.Action<int> skillImpact;
+    int skillDirection = 1;
 
     bool initialized;
     bool loadErrorLogged;
@@ -123,7 +125,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         spriteRenderer.sprite = attackFrames[0];
     }
 
-    public bool TryPlaySkill(SkillMotionData motion)
+    public bool TryPlaySkill(SkillMotionData motion, int direction = 1, System.Action<int> onImpact = null)
     {
         if (!isActiveAndEnabled || !EnsureInitialized() || isDefeated || IsPlayingSkill ||
             motion == null || !motion.IsValid) return false;
@@ -133,8 +135,10 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         if (!isAttacking) AttackSequence++;
         wantsToMove = isWalking = isAttacking = false;
         activeSkillMotion = motion;
+        skillDirection = direction < 0 ? -1 : 1;
+        skillImpact = onImpact;
         ResetFrameClock();
-        spriteRenderer.sprite = motion.frames[0];
+        ShowSkillFrame();
         return true;
     }
 
@@ -142,6 +146,8 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     {
         if (!IsPlayingSkill) return;
         activeSkillMotion = null;
+        skillImpact = null;
+        ResetSkillPose();
         ResetFrameClock();
         if (spriteRenderer != null) spriteRenderer.sprite = idleSprite;
     }
@@ -149,6 +155,8 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     void UpdateSkillAnimation(float deltaTime)
     {
         if (!IsPlayingSkill) return;
+        var controller = GetComponent<PlayerController>();
+        if (controller != null && controller.currentState == PlayerController.PlayerState.Paused) return;
         frameTimer += deltaTime;
         while (frameTimer >= activeSkillMotion.frameDurations[frameIndex])
         {
@@ -160,12 +168,40 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
                 CancelSkill();
                 return;
             }
-            spriteRenderer.sprite = activeSkillMotion.frames[frameIndex];
+            ShowSkillFrame();
+            if (!IsPlayingSkill) return;
         }
+    }
+
+    void ShowSkillFrame()
+    {
+        var motion = activeSkillMotion;
+        spriteRenderer.sprite = motion.frames[frameIndex];
+        spriteRenderer.flipX = skillDirection < 0;
+        Vector2 offset = motion.offsets != null && motion.offsets.Length > 0 ? motion.offsets[frameIndex] : Vector2.zero;
+        spriteRenderer.transform.localPosition = new Vector3(offset.x * skillDirection, offset.y, 0);
+        float angle = motion.rotations != null && motion.rotations.Length > 0 ? motion.rotations[frameIndex] : 0;
+        spriteRenderer.transform.localRotation = Quaternion.Euler(0, 0, angle * skillDirection);
+        if (motion.impactFrames != null && motion.impactFrames.Length > 0)
+        {
+            for (int i = 0; i < motion.impactFrames.Length; i++)
+                if (motion.impactFrames[i] == frameIndex) skillImpact?.Invoke(i);
+        }
+        else if (frameIndex == 0) skillImpact?.Invoke(0);
+    }
+
+    void ResetSkillPose()
+    {
+        if (spriteRenderer == null) return;
+        spriteRenderer.transform.localPosition = Vector3.zero;
+        spriteRenderer.transform.localRotation = Quaternion.identity;
+        spriteRenderer.flipX = false;
     }
 
     void OnDisable()
     {
+        skillImpact = null;
+        ResetSkillPose();
         activeSkillMotion = null;
         isAttacking = isWalking = wantsToMove = false;
         ResetFrameClock();
@@ -174,6 +210,8 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     // 패배 모션을 시작하고 전체 재생 시간을 반환합니다. 마지막 프레임은 복구 전까지 유지합니다.
     public float PlayDefeat()
     {
+        skillImpact = null;
+        ResetSkillPose();
         if (!EnsureInitialized())
         {
             return 0f;
@@ -193,6 +231,8 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     public void ResetAfterDefeat()
     {
+        skillImpact = null;
+        ResetSkillPose();
         isDefeated = false;
         defeatPlaybackComplete = false;
         isAttacking = false;

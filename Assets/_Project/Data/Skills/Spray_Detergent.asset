@@ -18,7 +18,7 @@ MonoBehaviour:
   icon: {fileID: 0}
   category: 2
   behavior: 4
-  motion: {fileID: 11400000, guid: b0ae8c82cd0e5eed8625b49eb69e2315, type: 2}
+  motion: {fileID: 11400000, guid: ef146026aa184d33913eaf1200000005, type: 2}
   displayOrder: 0
   cooldown: 8
   range: 7

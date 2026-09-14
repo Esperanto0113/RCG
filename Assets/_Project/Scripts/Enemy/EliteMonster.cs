@@ -8,7 +8,6 @@ public class EliteMonster : MonoBehaviour
     [Min(1f)] public float statMultiplier = 3f;
 
     [Header("엘리트 외형")]
-    public Color color = Color.blue;
     public string namePrefix = "Elite ";
 
     public void ApplyTo(EnemyStats stats)
@@ -17,7 +16,7 @@ public class EliteMonster : MonoBehaviour
 
         ApplyStatMultiplier(stats, statMultiplier);
         stats.enemyName = namePrefix + stats.enemyName;
-        ApplyColor(color);
+        GetComponent<EnemySpriteAnimator>()?.Configure(EnemySpriteAnimator.MonsterKind.Elite);
     }
 
     public static void ApplyStatMultiplier(EnemyStats stats, float multiplier)
@@ -30,15 +29,4 @@ public class EliteMonster : MonoBehaviour
         stats.rewardExp = Mathf.Ceil(stats.rewardExp * multiplier);
     }
 
-    protected void ApplyColor(Color targetColor)
-    {
-        foreach (Renderer targetRenderer in GetComponentsInChildren<Renderer>())
-        {
-            MaterialPropertyBlock propertyBlock = new MaterialPropertyBlock();
-            targetRenderer.GetPropertyBlock(propertyBlock);
-            propertyBlock.SetColor("_Color", targetColor);
-            propertyBlock.SetColor("_BaseColor", targetColor);
-            targetRenderer.SetPropertyBlock(propertyBlock);
-        }
-    }
 }

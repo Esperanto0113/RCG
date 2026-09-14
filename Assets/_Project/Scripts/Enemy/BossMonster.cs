@@ -8,7 +8,6 @@ public class BossMonster : MonoBehaviour
     [Min(1f)] public float eliteStatMultiplier = 3f;
 
     [Header("보스 외형")]
-    public Color color = new Color(0.55f, 0.15f, 0.8f, 1f);
     public string namePrefix = "Boss ";
 
     public void ApplyTo(EnemyStats stats)
@@ -19,20 +18,9 @@ public class BossMonster : MonoBehaviour
         EliteMonster.ApplyStatMultiplier(stats, EliteMonsterMultiplier * eliteStatMultiplier);
         stats.enemyName = namePrefix + stats.enemyName;
         stats.isBoss = true;
-        ApplyColor(color);
+        GetComponent<EnemySpriteAnimator>()?.Configure(EnemySpriteAnimator.MonsterKind.Boss);
     }
 
     const float EliteMonsterMultiplier = 3f;
 
-    void ApplyColor(Color targetColor)
-    {
-        foreach (Renderer targetRenderer in GetComponentsInChildren<Renderer>())
-        {
-            MaterialPropertyBlock propertyBlock = new MaterialPropertyBlock();
-            targetRenderer.GetPropertyBlock(propertyBlock);
-            propertyBlock.SetColor("_Color", targetColor);
-            propertyBlock.SetColor("_BaseColor", targetColor);
-            targetRenderer.SetPropertyBlock(propertyBlock);
-        }
-    }
 }

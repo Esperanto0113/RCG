@@ -135,6 +135,7 @@ public static class CombatSkillValidation
         yield return Until(() => controller.tripleStrike.LastHitCount == 3);
         controller.tripleStrike.enabled = false;
         Require(a.currentHP == 9850, "Skill replaces one basic attack, no extra basic hit");
+        yield return Until(() => player.currentHP < player.maxHP);
         Require(player.currentHP == player.maxHP - 5, "Only living main target retaliates");
         yield return Until(() => b == null && c == null);
         Require(controller.CurrentTarget == a && controller.currentState == PlayerController.PlayerState.Fighting,
@@ -210,7 +211,7 @@ public static class CombatSkillValidation
         yield return Until(() => stage.currentStage == 2 && controller.currentState != PlayerController.PlayerState.Paused);
         Require(a == null && b == null && c == null, "All three final enemies finalized");
         Require(player.gold == 109 && player.currentExp == 315, "Three kills plus exactly one stage reward");
-        Require(GetField<int>(spawner, "aliveEnemyCount") == 10, "Next round has ten living enemies");
+        Require(spawner.AliveEnemyCount == 100, "Next stage begins with all one hundred enemies");
         yield return new WaitForSeconds(0.2f);
         Require(stage.currentStage == 2 && player.gold == 109, "No duplicate stage transition or reward");
 
@@ -223,6 +224,7 @@ public static class CombatSkillValidation
         yield return new WaitForSeconds(0.2f);
         Require(controller.currentState == PlayerController.PlayerState.Dead && controller.tripleStrike.RemainingCooldown == cooldown,
             "Death stops attacks and freezes skill cooldown");
+        yield return Until(() => delayedReward == null);
         Require(player.level == 2 && player.currentHP <= 0, "Delayed kill XP levels up without resurrecting a defeated player");
         yield return Until(() => controller.currentState != PlayerController.PlayerState.Dead &&
             controller.currentState != PlayerController.PlayerState.Paused);
@@ -264,6 +266,20 @@ public static class CombatSkillValidation
         controller.SetMoveEnabled(true);
         yield return new WaitForSeconds(0.2f);
         Require(skillManager.GetCooldown("sweep_basic") < remaining, "Data-driven skill clock resumes");
+        var sceneSpawner = Object.FindAnyObjectByType<EnemySpawner>();
+        Require(sceneSpawner.AliveEnemyCount == 100 && GameObject.FindGameObjectsWithTag("Enemy").Length == 100,
+            "Actual scene contains all five groups at once");
+        var follow = Object.FindAnyObjectByType<CameraFollow>();
+        Require(follow != null && !follow.limitX, "Camera follows the full continuous stage");
+        controller.SetMoveEnabled(false);
+        var body = controller.GetComponent<Rigidbody>();
+        Vector3 farPosition = body.position;
+        farPosition.x = sceneSpawner.spawnStartPoint.position.x + sceneSpawner.GetSpawnOffset(99);
+        body.position = farPosition;
+        Physics.SyncTransforms();
+        yield return new WaitForSeconds(0.8f);
+        Require(follow.transform.position.x > 70 && Mathf.Abs(body.position.y - farPosition.y) < 0.001f,
+            "Camera and player remain valid at the final group beyond the old boundary");
     }
 
     static void NewPlayer(bool automatic)

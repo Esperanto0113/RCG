@@ -30,12 +30,17 @@ public sealed class PlayerSkillManager : MonoBehaviour
     PlayerStats player;
     CleanerSpriteAnimator cleanerAnimator;
     bool initialized;
+    float focusDamage;
     int nextSlot;
     string SavePath => Path.Combine(Application.persistentDataPath, "skill_loadout.json");
     bool CanPersist => persistLoadout && !Application.isBatchMode;
 
     void Start() => EnsureInitialized();
-    void OnDisable() => ClearEffects();
+    void OnDisable()
+    {
+        if (cleanerAnimator != null) cleanerAnimator.CancelSkill();
+        ClearEffects();
+    }
 
     public bool EnsureInitialized()
     {
@@ -182,9 +187,11 @@ public sealed class PlayerSkillManager : MonoBehaviour
             SkillData data = GetEquipped(slot);
             if (data == null || GetCooldown(data.skillId) > 0 || !Eligible(primary, data, direction)) continue;
             if (data.behavior == SkillBehavior.Shield && ShieldAmount > 0) continue;
-            // 피해를 적용하기 전에 모션을 시작해야 즉사한 적도 이 모션의 완료를 기다립니다.
-            if (!cleanerAnimator.TryPlaySkill(data.motion)) return false;
-            Cast(data, primary, direction);
+            // 타격 프레임에만 효과를 적용합니다. 취소된 모션은 남은 타격을 실행하지 않습니다.
+            LastHitCount = LastDamageTicks = 0;
+            focusDamage = 0;
+            if (!cleanerAnimator.TryPlaySkill(data.motion, direction,
+                impact => { if (isActiveAndEnabled && player.currentHP > 0) Cast(data, primary, direction, impact); })) return false;
             cooldowns[data.skillId] = data.cooldown;
             LastCastId = data.skillId;
             CastCount++;
@@ -195,17 +202,33 @@ public sealed class PlayerSkillManager : MonoBehaviour
         return false;
     }
 
-    void Cast(SkillData data, EnemyStats primary, int direction)
+    void Cast(SkillData data, EnemyStats primary, int direction, int impact)
     {
-        LastHitCount = LastDamageTicks = 0;
         affectedTargets.Clear();
-        SelectTargets(data, primary, direction);
+        if (data.behavior == SkillBehavior.Focus)
+        {
+            if (!Eligible(primary, data, direction)) return;
+            if (impact > 0 && LastDamageTicks == 0) return;
+            if (impact == 0)
+                focusDamage = player.RollAttackDamage() * data.damageMultiplier *
+                    (primary.GetComponent<EnemySkillEffects>()?.ConsumeWetMultiplier() ?? 1f) / data.hitCount;
+            primary.TakeDamage(focusDamage, player.GetFinalArmorIgnoreRate());
+            LastDamageTicks++;
+            LastHitCount = 1;
+            affectedTargets.Add(primary);
+            if (showEffects) SkillCastEffect.Show(transform, affectedTargets, data.behavior, direction);
+            return;
+        }
+        if (impact != 0) return;
         if (data.behavior == SkillBehavior.Shield)
         {
             ShieldAmount = player.GetFinalMaxHP() * data.shieldMaxHPPercent / 100f;
             ShieldRemaining = data.effectDuration;
+            if (showEffects) SkillCastEffect.Show(transform, affectedTargets, data.behavior, direction);
             return;
         }
+        if (!Eligible(primary, data, direction)) return;
+        SelectTargets(data, primary, direction);
         if (data.behavior == SkillBehavior.Detergent)
         {
             foreach (var enemy in targets)
@@ -243,9 +266,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
             }
         }
         if (showEffects && affectedTargets.Count > 0)
-            TripleStrikeEffect.Show(transform.position, affectedTargets, data.category == SkillCategory.Spray
-                ? new Color(0.3f, 1f, 0.5f, 0.9f) : data.category == SkillCategory.Wipe
-                ? new Color(1f, 0.65f, 0.2f, 0.9f) : new Color(0.2f, 1f, 1f, 0.9f));
+            SkillCastEffect.Show(transform, affectedTargets, data.behavior, direction);
     }
 
     EnemySkillEffects Effects(EnemyStats enemy)

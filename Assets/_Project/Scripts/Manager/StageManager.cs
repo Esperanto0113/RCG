@@ -5,10 +5,12 @@ using TMPro;
 
 public class StageManager : MonoBehaviour
 {
+    public const int WavesPerStage = 5;
     public static StageManager Instance;
 
     [Header("Stage")]
     public int currentStage = 1;
+    public bool IsTransitioning => changingStage;
 
     [Header("스테이지 클리어 골드")]
     [Tooltip("첫 스테이지를 클리어했을 때 지급하는 보너스 골드입니다.")]
@@ -75,7 +77,6 @@ public class StageManager : MonoBehaviour
             return;
         }
 
-        enemySpawner.spawnCount = 10;
         enemySpawner.SpawnEnemy();
     }
 
@@ -115,7 +116,6 @@ public class StageManager : MonoBehaviour
         currentStage++;
         RefreshStageText();
 
-        enemySpawner.spawnCount = 10;
         enemySpawner.SpawnEnemy();
 
         yield return StartCoroutine(Fade(1, 0));
@@ -240,7 +240,6 @@ public class StageManager : MonoBehaviour
 
         if (enemySpawner != null)
         {
-            enemySpawner.spawnCount = 10;
             enemySpawner.SpawnEnemy();
         }
 

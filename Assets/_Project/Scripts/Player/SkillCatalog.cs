@@ -25,6 +25,8 @@ public sealed class SkillCatalog : ScriptableObject
                 !Enum.IsDefined(typeof(SkillCategory), skill.category) ||
                 !Enum.IsDefined(typeof(SkillBehavior), skill.behavior) || skill.displayOrder < 0 ||
                 skill.motion == null || !skill.motion.IsValid ||
+                (skill.behavior == SkillBehavior.Focus &&
+                    (skill.motion.impactFrames == null || skill.motion.impactFrames.Length != skill.hitCount)) ||
                 !Finite(skill.cooldown) || skill.cooldown < 0.1f || !Finite(skill.range) || skill.range <= 0 ||
                 !Finite(skill.laneRadius) || skill.laneRadius < 0 ||
                 !Finite(skill.damageMultiplier) || skill.damageMultiplier < 0 ||

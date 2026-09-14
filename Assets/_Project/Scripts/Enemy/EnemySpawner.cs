@@ -2,14 +2,16 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
+    public const int EnemiesPerWave = 20;
+    public const int EnemiesPerStage = EnemiesPerWave * StageManager.WavesPerStage;
     [Header("적 스폰 설정")]
     public GameObject EnemyPrefab;
 
     [HideInInspector]
-    public int spawnCount = 10;
+    public int spawnCount = EnemiesPerStage;
 
     [Header("특수 몬스터 설정")]
-    [Tooltip("이 간격의 스테이지에서는 엘리트 대신 보스가 마지막에 등장합니다.")]
+    [Tooltip("이 간격의 스테이지에서는 마지막 웨이브의 마지막 엘리트를 보스로 교체합니다.")]
     [Min(1)] public int bossStageInterval = 10;
 
     [Header("스테이지 성장률")]
@@ -21,26 +23,30 @@ public class EnemySpawner : MonoBehaviour
     [Min(1f)] public float rewardGrowthPerStage = 1.06f;
 
     private int aliveEnemyCount;
+    public int AliveEnemyCount => aliveEnemyCount;
 
     [Header("배치 설정")]
     public Transform spawnStartPoint;
-    public float spacing = 2.5f;
-
-    void Start()
-    {
-        
-    }
+    [Min(0.1f)] public float spacing = 0.85f;
+    [Tooltip("앞 묶음의 마지막 몹과 다음 묶음의 첫 몹 사이 중심 간 거리입니다.")]
+    [Min(0.1f)] public float groupGap = 4f;
 
     public void SpawnEnemy()
     {
-        if (EnemyPrefab == null || spawnStartPoint == null) return;
+        if (EnemyPrefab == null || spawnStartPoint == null || EnemyPrefab.GetComponent<EnemyStats>() == null)
+        {
+            Debug.LogError("[EnemySpawner] 적 프리팹/EnemyStats/시작 위치를 확인하세요.", this);
+            return;
+        }
 
+        spawnCount = EnemiesPerStage;
         aliveEnemyCount = spawnCount;
+        int stage = StageManager.Instance != null ? StageManager.Instance.currentStage : 1;
 
         for (int i = 0; i < spawnCount; i++)
         {
             Vector3 spawnPos =
-                spawnStartPoint.position + new Vector3(i * spacing, 0, 0);
+                spawnStartPoint.position + Vector3.right * GetSpawnOffset(i);
 
             GameObject enemy =
                 Instantiate(EnemyPrefab, spawnPos, Quaternion.identity);
@@ -51,16 +57,22 @@ public class EnemySpawner : MonoBehaviour
                 ApplyStageScaling(enemyStats);
                 enemyStats.spawner = this;
 
-                // 매 스테이지의 마지막 적은 엘리트이며, 10단계마다 보스로 교체한다.
+                // 스테이지의 100번째 적만 엘리트 또는 보스로 교체합니다.
                 if (i == spawnCount - 1)
                     ConfigureLastMonster(enemy, enemyStats);
             }
         }
 
-        int stage = StageManager.Instance != null ? StageManager.Instance.currentStage : 1;
         string lastMonsterType = IsBossStage(stage) ? "보스" : "엘리트";
-        Debug.Log($"Stage {stage} 시작! 일반 적 {Mathf.Max(0, spawnCount - 1)}마리 + {lastMonsterType} 1마리 생성");
-        Debug.Log("SpawnEnemy 끝");
+        Debug.Log($"Stage {stage}: 20마리씩 5묶음 연속 배치, 일반 99마리 + {lastMonsterType} 1마리");
+    }
+
+    public float GetSpawnOffset(int index)
+    {
+        int group = index / EnemiesPerWave;
+        int withinGroup = index % EnemiesPerWave;
+        float stride = (EnemiesPerWave - 1) * spacing + groupGap;
+        return group * stride + withinGroup * spacing;
     }
 
     void ConfigureLastMonster(GameObject enemy, EnemyStats enemyStats)

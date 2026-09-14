@@ -50,44 +50,44 @@ public static class StarterSkillsValidation
             offLane.transform.position += Vector3.forward * 2;
             var inactive = Enemy(0.5f); inactive.gameObject.SetActive(false);
             b.gameObject.AddComponent<BoxCollider>(); b.gameObject.AddComponent<SphereCollider>();
-            Require(manager.TryCast(a, 1) && manager.LastHitCount == 3, "Cleave hits exactly three unique enemies");
+            Require(CastToRecovery(a, 1) && manager.LastHitCount == 3, "Cleave hits exactly three unique enemies");
             Require(a.currentHP == 850 && b.currentHP == 850 && c.currentHP == 850, "Cleave deals 150 percent to each");
             Require(fourth.currentHP == 1000 && behind.currentHP == 1000 && distant.currentHP == 1000 && offLane.currentHP == 1000 && inactive.currentHP == 1000,
                 "Cleave excludes fourth, rear, distant, off-lane, and inactive enemies");
             manager.Unequip(0); manager.Equip("sweep_basic", 0);
-            Require(!manager.TryCast(a, 1) && manager.GetCooldown("sweep_basic") == 5, "Re-equip cannot reset cooldown");
+            Require(!CastToRecovery(a, 1) && manager.GetCooldown("sweep_basic") == 5, "Re-equip cannot reset cooldown");
             manager.Unequip(0); manager.Tick(2); manager.Equip("sweep_basic", 0);
             Require(manager.GetCooldown("sweep_basic") == 3, "Unequipped cooldown continues ticking");
             manager.Tick(3);
             CompleteMotion();
-            Require(manager.TryCast(a, 1), "Cooldown expires normally");
+            Require(CastToRecovery(a, 1), "Cooldown expires normally");
 
             Fresh("sweep_chain");
             a = Enemy(1, 50); b = Enemy(2, 60); c = Enemy(3); fourth = Enemy(4);
-            Require(manager.TryCast(a, 1) && a.IsDead && b.IsDead && Mathf.Abs(c.currentHP - 910) < 0.01f && fourth.currentHP == 1000,
+            Require(CastToRecovery(a, 1) && a.IsDead && b.IsDead && Mathf.Abs(c.currentHP - 910) < 0.01f && fourth.currentHP == 1000,
                 "Chain carries only 200 minus 50 minus 60 power to third enemy");
             Fresh("sweep_chain");
             a = Enemy(1, 250); b = Enemy(2);
-            manager.TryCast(a, 1);
+            CastToRecovery(a, 1);
             Require(a.currentHP == 50 && b.currentHP == 1000 && manager.LastHitCount == 1, "Chain stops at a surviving target");
             Fresh("sweep_chain");
             a = Enemy(1, 50); a.defenseRate = 50; b = Enemy(2);
-            manager.TryCast(a, 1);
+            CastToRecovery(a, 1);
             Require(a.IsDead && b.currentHP == 900, "Chain converts mitigated overkill back to remaining raw power");
 
             Fresh("wipe_focus");
             a = Enemy(1); b = Enemy(2);
-            manager.TryCast(a, 1);
+            CastToRecovery(a, 1);
             Require(a.currentHP == 700 && b.currentHP == 1000 && manager.LastDamageTicks == 3 && manager.LastHitCount == 1,
                 "Focus applies three hits / 300 percent only to current enemy");
             Fresh("wipe_focus");
             a = Enemy(1, 50); b = Enemy(2);
-            manager.TryCast(a, 1);
+            CastToRecovery(a, 1);
             Require(a.IsDead && manager.LastDamageTicks == 1 && b.currentHP == 1000, "Focus stops after death without jumping targets");
 
             Fresh("wipe_armor_strip");
             a = Enemy(1); a.defenseRate = 50;
-            manager.TryCast(a, 1);
+            CastToRecovery(a, 1);
             Require(Mathf.Abs(a.currentHP - 883) < 0.01f, "Strip reduces 50 percent defense to 35 before 180 percent damage");
             Require(a.defenseRate == 50 && a.CalculateDamage(100, 0) == 65, "Armor debuff affects attacks without mutating base defense");
             a.GetComponent<EnemySkillEffects>().ApplyArmorReduction(30, 6);
@@ -97,15 +97,15 @@ public static class StarterSkillsValidation
 
             Fresh("spray_detergent");
             a = Enemy(1); b = Enemy(2); c = Enemy(3); fourth = Enemy(4);
-            manager.TryCast(a, 1);
+            CastToRecovery(a, 1);
             Require(a.currentHP == 1000 && manager.LastHitCount == 3 && fourth.GetComponent<EnemySkillEffects>() == null,
                 "Detergent applies to three enemies without damage or fourth-target effect");
             a.TakeDamage(100, 0);
             Require(a.currentHP == 900 && a.GetComponent<EnemySkillEffects>().WetRemaining == 6, "Basic attack does not consume wet status");
             manager.Equip("wipe_focus", 1);
-            Require(!manager.TryCast(a, 1), "Detergent motion blocks another equipped skill");
+            Require(!CastToRecovery(a, 1), "Detergent motion blocks another equipped skill");
             CompleteMotion();
-            manager.TryCast(a, 1);
+            CastToRecovery(a, 1);
             Require(a.currentHP == 525 && a.GetComponent<EnemySkillEffects>().WetRemaining == 0,
                 "One wet bonus buffs the whole focus cast (375 damage) then is consumed");
             a.TakeDamage(100, 0);
@@ -114,35 +114,35 @@ public static class StarterSkillsValidation
             Require(b.GetComponent<EnemySkillEffects>().WetRemaining == 0, "Unused wet status expires");
             Fresh("spray_detergent");
             a = Enemy(1); b = Enemy(2); c = Enemy(3);
-            manager.TryCast(a, 1); manager.Equip("sweep_basic", 1); CompleteMotion(); manager.TryCast(a, 1);
+            CastToRecovery(a, 1); manager.Equip("sweep_basic", 1); CompleteMotion(); CastToRecovery(a, 1);
             Require(a.currentHP == 812.5f && b.currentHP == 812.5f && c.currentHP == 812.5f,
                 "Each wet enemy receives one 25 percent cleave bonus");
 
             Fresh("spray_coating");
             a = Enemy(1);
-            Require(manager.TryCast(a, 1) && manager.ShieldAmount == 250 && a.currentHP == 1000, "Coating grants 25 percent max HP shield and no damage");
-            Require(!manager.TryCast(a, 1) && manager.ShieldAmount == 250, "Coating cannot stack by repeated cast");
+            Require(CastToRecovery(a, 1) && manager.ShieldAmount == 250 && a.currentHP == 1000, "Coating grants 25 percent max HP shield and no damage");
+            Require(!CastToRecovery(a, 1) && manager.ShieldAmount == 250, "Coating cannot stack by repeated cast");
             player.TakeDamage(105);
             Require(player.currentHP == 1000 && manager.ShieldAmount == 150, "Shield absorbs damage after player defense");
             player.TakeDamage(205);
             Require(player.currentHP == 950 && manager.ShieldAmount == 0, "Shield break passes only overflow damage to HP");
-            manager.ResetCombat(); manager.TryCast(a, 1); manager.Tick(6);
+            manager.ResetCombat(); CastToRecovery(a, 1); manager.Tick(6);
             Require(manager.ShieldAmount == 0, "Unused shield expires");
-            manager.ResetCombat(); manager.TryCast(a, 1); manager.ResetCombat();
+            manager.ResetCombat(); CastToRecovery(a, 1); manager.ResetCombat();
             Require(manager.ShieldAmount == 0 && manager.GetCooldown("spray_coating") == 0, "Round reset clears shield and cooldown");
 
             Fresh("spray_detergent"); a = Enemy(1);
-            manager.TryCast(a, 1); manager.ClearEffects();
+            CastToRecovery(a, 1); manager.ClearEffects();
             Require(a.GetComponent<EnemySkillEffects>().WetRemaining == 0, "Caster death/disable cleanup removes timed enemy effects");
             manager.ResetCombat();
             manager.RestoreLoadout(new SkillLoadoutData());
-            Require(!manager.TryCast(a, 1), "No equipped skills means basic-attack fallback, not legacy auto skill");
+            Require(!CastToRecovery(a, 1), "No equipped skills means basic-attack fallback, not legacy auto skill");
             manager.Equip("sweep_basic", 0);
-            Require(!manager.TryCast(a, -1) && manager.GetCooldown("sweep_basic") == 0, "No valid target consumes no cooldown");
+            Require(!CastToRecovery(a, -1) && manager.GetCooldown("sweep_basic") == 0, "No valid target consumes no cooldown");
             a.transform.position = Vector3.left;
-            Require(manager.TryCast(a, -1), "Left-facing casts are supported");
+            Require(CastToRecovery(a, -1), "Left-facing casts are supported");
             manager.ResetCombat(); player.currentHP = 0;
-            Require(!manager.TryCast(a, -1), "Dead player cannot cast");
+            Require(!CastToRecovery(a, -1), "Dead player cannot cast");
             Require(JsonUtility.ToJson(catalog.skills[0]) == dataBefore, "Gameplay never changes authored skill asset");
             return checks;
         }
@@ -164,10 +164,10 @@ public static class StarterSkillsValidation
                 Fresh(data.skillId);
                 var enemy = Enemy(1);
                 messages.Clear();
-                Require(manager.TryCast(enemy, 1) && messages.Count == 1 &&
+                Require(CastToRecovery(enemy, 1) && messages.Count == 1 &&
                     messages[0] == "[스킬 사용] " + data.skillName + " (1번 슬롯)",
                     "One successful cast log with skill name: " + data.skillId);
-                Require(!manager.TryCast(enemy, 1) && messages.Count == 1,
+                Require(!CastToRecovery(enemy, 1) && messages.Count == 1,
                     "Cooldown rejection produces no extra cast log: " + data.skillId);
             }
         }
@@ -187,6 +187,18 @@ public static class StarterSkillsValidation
 
     // 이 동기식 효과 검사는 시계만 명시적으로 진행합니다. 실제 프레임 간 잠금은
     // SkillMotionValidation의 Play Mode 코루틴에서 별도로 검증합니다.
+    static bool CastToRecovery(EnemyStats target, int direction)
+    {
+        bool cast = manager.TryCast(target, direction);
+        if (cast)
+        {
+            var animator = manager.GetComponent<CleanerSpriteAnimator>();
+            typeof(CleanerSpriteAnimator).GetMethod("UpdateSkillAnimation", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(animator, new object[] { animator.SkillTimeRemaining - 0.001f });
+        }
+        return cast;
+    }
+
     static void CompleteMotion()
     {
         var animator = manager.GetComponent<CleanerSpriteAnimator>();

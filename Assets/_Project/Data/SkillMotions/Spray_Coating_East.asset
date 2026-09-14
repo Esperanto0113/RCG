@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a24e6a21b3ff5897aaaf62a493af56a9, type: 3}
+  m_Name: Spray_Coating_East
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: 21300000, guid: b40b7945975c5158b25e2d20ea906984, type: 3}
+  - {fileID: 21300000, guid: de65ff09a05557c385c4060648d85b28, type: 3}
+  - {fileID: 21300000, guid: 3e0655fec7b0562dbd02f747db1df59f, type: 3}
+  - {fileID: 21300000, guid: 751efcb90c445316b41433ec4eb15d5a, type: 3}
+  - {fileID: 21300000, guid: 0ad984113c795e339e1ebc2e4ec98b69, type: 3}
+  - {fileID: 21300000, guid: 1bdc6d956194529aa1d710f7844668c7, type: 3}
+  - {fileID: 21300000, guid: 0ad984113c795e339e1ebc2e4ec98b69, type: 3}
+  - {fileID: 21300000, guid: 1bdc6d956194529aa1d710f7844668c7, type: 3}
+  - {fileID: 21300000, guid: e6219b1e551d5180a4594b3f064b3bad, type: 3}
+  - {fileID: 21300000, guid: 1bc5e657b50254a9aff6f6e1f595fbbd, type: 3}
+  frameDurations:
+  - 0.12
+  - 0.1
+  - 0.12
+  - 0.12
+  - 0.1
+  - 0.12
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.16
+  offsets:
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: -0.02, y: 0.02}
+  - {x: -0.04, y: 0.04}
+  - {x: -0.02, y: 0.04}
+  - {x: 0, y: 0.02}
+  - {x: -0.02, y: 0.04}
+  - {x: 0, y: 0.02}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  rotations:
+  - 0
+  - 0
+  - 4
+  - 7
+  - 5
+  - 2
+  - 4
+  - 2
+  - 0
+  - 0
+  impactFrames:
+  - 4

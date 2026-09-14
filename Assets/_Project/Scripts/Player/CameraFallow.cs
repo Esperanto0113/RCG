@@ -7,6 +7,7 @@ public class CameraFollow : MonoBehaviour
     public float smooth = 5f;
 
     [Header("카메라 X 제한")]
+    public bool limitX = true;
     public float maxX = 11.3f;
 
     Vector3 offset;
@@ -23,7 +24,7 @@ public class CameraFollow : MonoBehaviour
         float targetX = target.position.x + offset.x;
 
         // 마지노선 적용
-        targetX = Mathf.Min(targetX, maxX);
+        if (limitX) targetX = Mathf.Min(targetX, maxX);
 
         Vector3 targetPos = new Vector3(
             targetX,

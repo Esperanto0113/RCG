@@ -1508,6 +1508,7 @@ MonoBehaviour:
   target: {fileID: 2093823069}
   smooth: 4
   maxX: 11.3
+  limitX: 0
 --- !u!1 &406020149
 GameObject:
   m_ObjectHideFlags: 0
@@ -2962,13 +2963,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   EnemyPrefab: {fileID: 2713142485572305440, guid: a42b4f2e36ae9453bab07f606542b783, type: 3}
-  spawnCount: 10
+  spawnCount: 100
   bossStageInterval: 10
   healthGrowthPerStage: 1.15
   attackGrowthPerStage: 1.1
   rewardGrowthPerStage: 1.06
   spawnStartPoint: {fileID: 424585554}
-  spacing: 1.2
+  spacing: 0.85
+  groupGap: 4
 --- !u!4 &680972716
 Transform:
   m_ObjectHideFlags: 0

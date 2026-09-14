@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 
 // 역할: 적의 체력/방어/보상 정보를 들고, 피격과 사망 처리를 담당합니다.
+[RequireComponent(typeof(EnemySpriteAnimator))]
 public class EnemyStats : MonoBehaviour
 {
     [Header("기본 정보")]
@@ -36,6 +37,8 @@ public class EnemyStats : MonoBehaviour
 
     void Awake()
     {
+        // 기존 씬/프리팹에도 런타임 시각 컴포넌트를 보장합니다.
+        if (GetComponent<EnemySpriteAnimator>() == null) gameObject.AddComponent<EnemySpriteAnimator>();
         currentHP = maxHP;
         LogLifecycle($"[Enemy] {enemyName} 생성");
     }
@@ -48,6 +51,7 @@ public class EnemyStats : MonoBehaviour
         float finalDamage = CalculateDamage(attackPower, armorIgnoreRate);
 
         currentHP -= finalDamage;
+        GetComponent<EnemySpriteAnimator>()?.PlayHit();
 
         LogCombat($"[Enemy HIT] {enemyName} -{finalDamage} HP:{currentHP}/{maxHP}");
 
@@ -73,6 +77,7 @@ public class EnemyStats : MonoBehaviour
 
         // 모습은 잠시 남기되, 사망 판정과 반격 중단은 즉시 처리합니다.
         GetComponent<EnemyController>()?.StopAttack();
+        GetComponent<EnemySpriteAnimator>()?.PlayDeath();
 
         LogLifecycle($"[Enemy] {enemyName} 사망");
 
@@ -94,6 +99,10 @@ public class EnemyStats : MonoBehaviour
         // 플레이어/애니메이터가 없어지거나 비활성화되면 기다림을 끝냅니다.
         while (attackAnimator != null && attackAnimator.isActiveAndEnabled && attackAnimator.IsAttacking &&
             attackAnimator.AttackSequence == attackSequence)
+            yield return null;
+
+        EnemySpriteAnimator deathAnimator = GetComponent<EnemySpriteAnimator>();
+        while (deathAnimator != null && deathAnimator.isActiveAndEnabled && !deathAnimator.DeathComplete)
             yield return null;
 
         if (player != null)

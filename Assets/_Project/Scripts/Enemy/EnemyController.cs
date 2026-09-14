@@ -6,7 +6,8 @@ public class EnemyController : MonoBehaviour
 {
     EnemyStats stats;
     Coroutine attackCoroutine;
-    readonly WaitForSeconds attackWait = new WaitForSeconds(1f);
+    readonly WaitForSeconds attackWait = new WaitForSeconds(1f - EnemySpriteAnimator.AttackImpactTime);
+    readonly WaitForSeconds windupWait = new WaitForSeconds(EnemySpriteAnimator.AttackImpactTime);
 
     void Awake() // 초기화
     {
@@ -31,6 +32,9 @@ public class EnemyController : MonoBehaviour
             if (stats.logCombatDetails)
                 Debug.Log($"[Enemy ATTACK] {stats.enemyName} ATK:{stats.attackPower}");
 
+            GetComponent<EnemySpriteAnimator>()?.PlayAttack(player.transform.position);
+            yield return windupWait;
+            if (stats == null || stats.IsDead || player == null || player.currentHP <= 0) yield break;
             player.TakeDamage(stats.attackPower);
             yield return attackWait;
         }
@@ -38,10 +42,13 @@ public class EnemyController : MonoBehaviour
 
     public void StopAttack() // 공격 정지
     {
+        GetComponent<EnemySpriteAnimator>()?.CancelAttack();
         if (attackCoroutine != null)
         {
             StopCoroutine(attackCoroutine);
             attackCoroutine = null;
         }
     }
+
+    void OnDisable() => StopAttack();
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Cleaner의 east 정지, 걷기, 기본 공격, 패배 PNG 프레임을 플레이어 상태에 맞춰 재생합니다.
+// 우선도: 패배 > 스킬 > 기본 공격 > 걷기 > 대기. 공격 완료 상태에는 스킬도 포함합니다.
 [DisallowMultipleComponent]
 public sealed class CleanerSpriteAnimator : MonoBehaviour
 {
@@ -23,6 +23,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     Sprite[] walkingFrames;
     Sprite[] attackFrames;
     Sprite[] defeatFrames;
+    SkillMotionData activeSkillMotion;
 
     bool initialized;
     bool loadErrorLogged;
@@ -36,7 +37,21 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     float attackFrameDuration;
 
     public bool IsWalking => isWalking;
-    public bool IsAttacking => isAttacking;
+    public bool IsPlayingSkill => activeSkillMotion != null;
+    public bool IsAttacking => isAttacking || IsPlayingSkill;
+    public SkillMotionData ActiveSkillMotion => activeSkillMotion;
+    public float SkillTimeRemaining
+    {
+        get
+        {
+            if (!IsPlayingSkill) return 0f;
+            float remaining = -frameTimer;
+            for (int i = frameIndex; i < activeSkillMotion.frameDurations.Length; i++)
+                remaining += activeSkillMotion.frameDurations[i];
+            return Mathf.Max(0f, remaining);
+        }
+    }
+    public int AttackSequence { get; private set; }
 
     void Awake()
     {
@@ -54,6 +69,10 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         {
             UpdateDefeatAnimation();
         }
+        else if (IsPlayingSkill)
+        {
+            UpdateSkillAnimation(Time.deltaTime);
+        }
         else if (isAttacking)
         {
             UpdateAttackAnimation();
@@ -70,7 +89,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     public void SetMoving(bool moving)
     {
-        if (!EnsureInitialized() || isDefeated || isAttacking)
+        if (!EnsureInitialized() || isDefeated || IsAttacking)
         {
             return;
         }
@@ -91,16 +110,65 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     public void PlayBasicAttack(float attackCycleDuration)
     {
-        if (!EnsureInitialized() || isDefeated || isWalking || isAttacking)
+        if (!isActiveAndEnabled || !EnsureInitialized() || isDefeated || isWalking || IsAttacking)
         {
             return;
         }
 
         wantsToMove = false;
         isAttacking = true;
+        AttackSequence++;
         ResetFrameClock();
         attackFrameDuration = Mathf.Max(attackCycleDuration / attackFrames.Length, 1f / 120f);
         spriteRenderer.sprite = attackFrames[0];
+    }
+
+    public bool TryPlaySkill(SkillMotionData motion)
+    {
+        if (!isActiveAndEnabled || !EnsureInitialized() || isDefeated || IsPlayingSkill ||
+            motion == null || !motion.IsValid) return false;
+
+        // 기본 공격을 스킬로 대체할 때 같은 행동 번호를 유지합니다.
+        // 그 기본 공격에 죽은 적도 우선 재생된 스킬이 끝날 때까지 남아 있습니다.
+        if (!isAttacking) AttackSequence++;
+        wantsToMove = isWalking = isAttacking = false;
+        activeSkillMotion = motion;
+        ResetFrameClock();
+        spriteRenderer.sprite = motion.frames[0];
+        return true;
+    }
+
+    public void CancelSkill()
+    {
+        if (!IsPlayingSkill) return;
+        activeSkillMotion = null;
+        ResetFrameClock();
+        if (spriteRenderer != null) spriteRenderer.sprite = idleSprite;
+    }
+
+    void UpdateSkillAnimation(float deltaTime)
+    {
+        if (!IsPlayingSkill) return;
+        frameTimer += deltaTime;
+        while (frameTimer >= activeSkillMotion.frameDurations[frameIndex])
+        {
+            frameTimer -= activeSkillMotion.frameDurations[frameIndex];
+            frameIndex++;
+            if (frameIndex >= activeSkillMotion.frames.Length)
+            {
+                // 마지막 프레임의 유지 시간까지 끝난 뒤 행동 잠금을 해제합니다.
+                CancelSkill();
+                return;
+            }
+            spriteRenderer.sprite = activeSkillMotion.frames[frameIndex];
+        }
+    }
+
+    void OnDisable()
+    {
+        activeSkillMotion = null;
+        isAttacking = isWalking = wantsToMove = false;
+        ResetFrameClock();
     }
 
     // 패배 모션을 시작하고 전체 재생 시간을 반환합니다. 마지막 프레임은 복구 전까지 유지합니다.
@@ -114,6 +182,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         wantsToMove = false;
         isWalking = false;
         isAttacking = false;
+        activeSkillMotion = null;
         isDefeated = true;
         defeatPlaybackComplete = false;
         ResetFrameClock();
@@ -127,6 +196,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         isDefeated = false;
         defeatPlaybackComplete = false;
         isAttacking = false;
+        activeSkillMotion = null;
         wantsToMove = false;
         isWalking = false;
         ResetFrameClock();

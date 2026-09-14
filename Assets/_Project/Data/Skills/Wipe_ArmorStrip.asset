@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
+  m_Name: Wipe_ArmorStrip
+  m_EditorClassIdentifier:
+  skillId: wipe_armor_strip
+  skillName: 찌든 때 벗기기
+  description: 6초 동안 적 방어력을 30% 낮추고 공격력 180%로 타격. 방어 감소는 중첩되지 않습니다.
+  icon: {fileID: 0}
+  category: 1
+  behavior: 3
+  motion: {fileID: 11400000, guid: bf16af820e5954188e7e2e9ab6674113, type: 2}
+  displayOrder: 1
+  cooldown: 8
+  range: 7
+  laneRadius: 1.5
+  damageMultiplier: 1.8
+  targetCount: 1
+  hitCount: 1
+  effectDuration: 6
+  armorReductionPercent: 30
+  wetDamageBonusPercent: 0
+  shieldMaxHPPercent: 0

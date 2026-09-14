@@ -104,13 +104,14 @@ public class EnemySpawner : MonoBehaviour
 
     public void EnemyDead()
     {
+        if (aliveEnemyCount <= 0) return;
         aliveEnemyCount--;
 
         Debug.Log($"남은 적 : {aliveEnemyCount}");
 
-        if (aliveEnemyCount <= 0)
+        if (aliveEnemyCount == 0)
         {
-            StageManager.Instance.StageClear();
+            StageManager.Instance?.StageClear();
         }
     }
 }

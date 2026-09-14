@@ -45,10 +45,7 @@ public class EnemyStats : MonoBehaviour
         // 플레이어의 방어 무시율을 반영해 최종 피해를 계산합니다.
         if (isDead) return;   // ★ 이미 죽었으면 추가 처리 금지
 
-        float ignoreRatio = Mathf.Clamp01(armorIgnoreRate / 100f);
-        float effectiveDefense = Mathf.Max(0f, defenseRate * (1f - ignoreRatio));
-
-        float finalDamage = Mathf.Max(attackPower * (1f - effectiveDefense / 100f), 1f);
+        float finalDamage = CalculateDamage(attackPower, armorIgnoreRate);
 
         currentHP -= finalDamage;
 
@@ -58,6 +55,14 @@ public class EnemyStats : MonoBehaviour
         {
             OnDeath();
         }
+    }
+
+    public float CalculateDamage(float attack, float armorIgnoreRate)
+    {
+        float reduction = GetComponent<EnemySkillEffects>()?.ArmorReductionPercent ?? 0f;
+        float effectiveDefense = Mathf.Max(0f, defenseRate) * (1f - reduction / 100f)
+            * (1f - Mathf.Clamp01(armorIgnoreRate / 100f));
+        return Mathf.Max(attack * (1f - effectiveDefense / 100f), 1f);
     }
 
     void OnDeath()
@@ -76,20 +81,24 @@ public class EnemyStats : MonoBehaviour
             ? player.GetComponent<CleanerSpriteAnimator>()
             : null;
 
-        StartCoroutine(FinishDeathAfterAttack(player, attackAnimator));
+        int attackSequence = attackAnimator != null ? attackAnimator.AttackSequence : 0;
+        StartCoroutine(FinishDeathAfterAttack(player, attackAnimator, attackSequence));
     }
 
-    IEnumerator FinishDeathAfterAttack(GameObject player, CleanerSpriteAnimator attackAnimator)
+    IEnumerator FinishDeathAfterAttack(GameObject player, CleanerSpriteAnimator attackAnimator, int attackSequence)
     {
-        // 고정 지연 대신 실제 공격 완료를 기다려 공격 속도가 바뀌어도 맞춥니다.
+        // 다수 타격 전체가 적용된 뒤 보상/스테이지 전환을 처리합니다.
+        yield return null;
+        // IsAttacking에는 스킬도 포함됩니다. 해당 행동의 마지막 프레임까지 기다립니다.
+        // 행동 번호로 구분해 다음 스킬이 바로 시작되어도 이전 적의 제거가 계속 밀리지 않습니다.
         // 플레이어/애니메이터가 없어지거나 비활성화되면 기다림을 끝냅니다.
-        while (attackAnimator != null && attackAnimator.isActiveAndEnabled && attackAnimator.IsAttacking)
+        while (attackAnimator != null && attackAnimator.isActiveAndEnabled && attackAnimator.IsAttacking &&
+            attackAnimator.AttackSequence == attackSequence)
             yield return null;
 
         if (player != null)
         {
             PlayerStats stats = player.GetComponent<PlayerStats>();
-            PlayerController controller = player.GetComponent<PlayerController>();
 
             if (stats != null)
             {
@@ -101,10 +110,8 @@ public class EnemyStats : MonoBehaviour
 
             GiveEquipmentReward(player);
 
-            if (controller != null)
-            {
-                controller.ExitBattle();
-            }
+            // 전투 유지/대상 교체는 PlayerController가 판단합니다.
+            // 후방 적의 사망으로 살아 있는 주 대상과의 전투를 끝내지 않습니다.
         }
 
         // 플레이어가 없어도 적은 정상적으로 처리

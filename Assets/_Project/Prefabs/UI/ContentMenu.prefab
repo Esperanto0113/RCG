@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 22400000}
   - component: {fileID: 11400000}
   - component: {fileID: 11400001}
+  - component: {fileID: 11400002}
   m_Layer: 5
   m_Name: ContentMenu
   m_TagString: Untagged
@@ -58,10 +59,10 @@ MonoBehaviour:
     onOpen:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 11400001}
-          m_TargetAssemblyTypeName: ContentPopupUI, Assembly-CSharp
+        - m_Target: {fileID: 11400002}
+          m_TargetAssemblyTypeName: SkillWindowUI, Assembly-CSharp
           m_MethodName: Open
-          m_Mode: 5
+          m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -141,3 +142,16 @@ MonoBehaviour:
   pressedButtonSprite: {fileID: 21300000, guid: a5dd1a12bf3f94d2095fd2d2efef26da, type: 3}
   widthFraction: 0.9
   heightFraction: 0.9
+--- !u!114 &11400002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d8a1a909b3471d9ff2bc7b21983b81, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SkillWindowUI
+  catalog: {fileID: 11400000, guid: 91b006275be64b2d8f8ac70190bd3b00, type: 2}

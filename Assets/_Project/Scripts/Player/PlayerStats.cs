@@ -178,8 +178,11 @@ public class PlayerStats : MonoBehaviour
 
     public void TakeDamage(float enemyAttack)
     {
+        if (currentHP <= 0f) return;
         // 방어력을 적용하되 최소 1 피해는 들어오게 합니다.
         float damage = Mathf.Max(enemyAttack - GetFinalDefense(), 1f);
+        var skills = GetComponent<PlayerSkillManager>();
+        if (skills != null) damage = skills.AbsorbDamage(damage);
         currentHP -= damage;
 
         if (currentHP <= 0f)
@@ -206,13 +209,16 @@ public class PlayerStats : MonoBehaviour
 
     void LevelUp()
     {
+        // 다수 타격 후 늦게 들어온 처치 경험치가 패배 중인 플레이어를 되살리지 않게 합니다.
+        bool wasAlive = currentHP > 0f;
         level++;
         freeStatPoint += 10;
 
         // 적 경험치 보상 성장률보다 높게 잡아, 투자 없이 자동 진행이 가속되지 않게 한다.
         maxExp = Mathf.Floor(maxExp * expRequirementGrowth);
         maxHP = Mathf.Floor(maxHP * 1.1f);
-        currentHP = GetFinalMaxHP();
+        if (wasAlive)
+            currentHP = GetFinalMaxHP();
 
         uiManager?.RefreshStatsUI();
     }

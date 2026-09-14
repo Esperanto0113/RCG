@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a24e6a21b3ff5897aaaf62a493af56a9, type: 3}
+  m_Name: Sweep_East
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: 21300000, guid: 49e3e9a397c55b25a0e95cef860b4369, type: 3}
+  - {fileID: 21300000, guid: ccff43a1f81c50878d3a130d4688a17d, type: 3}
+  - {fileID: 21300000, guid: cc5bd82dcb205656a19dbe2493d55e6c, type: 3}
+  - {fileID: 21300000, guid: 001af666a4a35eb0a8f395529413be04, type: 3}
+  - {fileID: 21300000, guid: b155cb4c8cea5bec9171781e4299e8f9, type: 3}
+  - {fileID: 21300000, guid: 3b7e64f6d0f75482b09d8ccc3e76ca40, type: 3}
+  - {fileID: 21300000, guid: ac3ce7070f335d03b1bcca06e23b74d6, type: 3}
+  - {fileID: 21300000, guid: fb58a31c9bbe533d800c32d476aae298, type: 3}
+  frameDurations:
+  - 0.12
+  - 0.09
+  - 0.1
+  - 0.06
+  - 0.09
+  - 0.09
+  - 0.1
+  - 0.14

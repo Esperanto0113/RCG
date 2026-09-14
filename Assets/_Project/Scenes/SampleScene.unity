@@ -9150,6 +9150,7 @@ GameObject:
   - component: {fileID: 2150000001}
   - component: {fileID: 2150000003}
   - component: {fileID: 2150000004}
+  - component: {fileID: 2150000005}
   m_Layer: 0
   m_Name: Dongwhi
   m_TagString: Player
@@ -9194,6 +9195,21 @@ Transform:
   - {fileID: 1385695304}
   m_Father: {fileID: 768476148}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2150000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093823065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a03, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSkillManager
+  catalog: {fileID: 11400000, guid: 91b006275be64b2d8f8ac70190bd3b00, type: 2}
+  persistLoadout: 1
+  showEffects: 1
 --- !u!114 &2093823070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9211,6 +9227,13 @@ MonoBehaviour:
   moveDirection: 1
   battleStartDistance: 1.5
   enemyScanInterval: 0.1
+  tripleStrike:
+    enabled: 1
+    cooldown: 5
+    range: 7
+    laneRadius: 1.5
+    damageMultiplier: 1.5
+    showEffect: 1
   currentState: 0
   logStateChanges: 0
   logCombatDetails: 0

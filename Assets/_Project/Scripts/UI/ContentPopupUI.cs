@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 #endif
 
-// Shared placeholder window for menu content, without adding gameplay behavior.
+// Shared window shell for menu content, without adding gameplay behavior.
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RectTransform))]
 [DefaultExecutionOrder(210)]
@@ -26,6 +26,7 @@ public class ContentPopupUI : MonoBehaviour
     RectTransform overlay;
     RectTransform panel;
     TMP_Text titleLabel;
+    RectTransform placeholder;
     Button closeButton;
     Canvas parentCanvas;
     GameObject previousSelection;
@@ -42,10 +43,22 @@ public class ContentPopupUI : MonoBehaviour
 
         GetComponent<ContentMenuUI>()?.Close();
         titleLabel.text = title;
+        ShowContent(null);
         overlay.gameObject.SetActive(true);
         ApplyLayout();
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject(closeButton.gameObject);
+    }
+
+    // Custom pages must be direct children of ContentRoot. Generic windows retain their placeholder.
+    public void ShowContent(RectTransform page)
+    {
+        if (ContentRoot == null || (page != null && page.parent != ContentRoot)) return;
+        for (int i = 0; i < ContentRoot.childCount; i++)
+        {
+            Transform child = ContentRoot.GetChild(i);
+            child.gameObject.SetActive(child == (page != null ? page : placeholder));
+        }
     }
 
     public void Close()
@@ -166,9 +179,10 @@ public class ContentPopupUI : MonoBehaviour
 
         ContentRoot = CreateRect("Content", panel);
         Stretch(ContentRoot, new Vector2(32f, 32f), new Vector2(-32f, -134f));
-        TMP_Text placeholder = CreateText("Placeholder", ContentRoot, "준비 중", 28f);
-        Stretch(placeholder.rectTransform, Vector2.zero, Vector2.zero);
-        placeholder.color = new Color(0.84f, 0.9f, 0.96f, 0.8f);
+        TMP_Text placeholderLabel = CreateText("Placeholder", ContentRoot, "준비 중", 28f);
+        placeholder = placeholderLabel.rectTransform;
+        Stretch(placeholder, Vector2.zero, Vector2.zero);
+        placeholderLabel.color = new Color(0.84f, 0.9f, 0.96f, 0.8f);
 
         overlay.gameObject.SetActive(false);
         return true;

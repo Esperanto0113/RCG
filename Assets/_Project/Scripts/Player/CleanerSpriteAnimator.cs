@@ -24,6 +24,8 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     Sprite[] attackFrames;
     Sprite[] defeatFrames;
     SkillMotionData activeSkillMotion;
+    SkillSpriteEffect activeSkillEffect;
+    float skillElapsedTime;
 
     bool initialized;
     bool loadErrorLogged;
@@ -40,6 +42,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     public bool IsPlayingSkill => activeSkillMotion != null;
     public bool IsAttacking => isAttacking || IsPlayingSkill;
     public SkillMotionData ActiveSkillMotion => activeSkillMotion;
+    public SkillSpriteEffect ActiveSkillEffect => activeSkillEffect;
     public float SkillTimeRemaining
     {
         get
@@ -123,7 +126,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         spriteRenderer.sprite = attackFrames[0];
     }
 
-    public bool TryPlaySkill(SkillMotionData motion)
+    public bool TryPlaySkill(SkillMotionData motion, SkillEffectData effect = null, Transform effectTarget = null, int direction = 1)
     {
         if (!isActiveAndEnabled || !EnsureInitialized() || isDefeated || IsPlayingSkill ||
             motion == null || !motion.IsValid) return false;
@@ -133,22 +136,33 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         if (!isAttacking) AttackSequence++;
         wantsToMove = isWalking = isAttacking = false;
         activeSkillMotion = motion;
+        skillElapsedTime = 0f;
         ResetFrameClock();
         spriteRenderer.sprite = motion.frames[0];
+        activeSkillEffect = SkillSpriteEffect.Play(effect, transform, effectTarget, direction);
         return true;
     }
 
     public void CancelSkill()
     {
+        ClearSkillEffect();
         if (!IsPlayingSkill) return;
         activeSkillMotion = null;
+        skillElapsedTime = 0f;
         ResetFrameClock();
         if (spriteRenderer != null) spriteRenderer.sprite = idleSprite;
+    }
+
+    public void ClearSkillEffect()
+    {
+        if (activeSkillEffect != null) activeSkillEffect.Stop();
+        activeSkillEffect = null;
     }
 
     void UpdateSkillAnimation(float deltaTime)
     {
         if (!IsPlayingSkill) return;
+        skillElapsedTime += deltaTime;
         frameTimer += deltaTime;
         while (frameTimer >= activeSkillMotion.frameDurations[frameIndex])
         {
@@ -162,10 +176,12 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
             }
             spriteRenderer.sprite = activeSkillMotion.frames[frameIndex];
         }
+        if (activeSkillEffect != null) activeSkillEffect.Sample(skillElapsedTime);
     }
 
     void OnDisable()
     {
+        ClearSkillEffect();
         activeSkillMotion = null;
         isAttacking = isWalking = wantsToMove = false;
         ResetFrameClock();
@@ -174,6 +190,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     // 패배 모션을 시작하고 전체 재생 시간을 반환합니다. 마지막 프레임은 복구 전까지 유지합니다.
     public float PlayDefeat()
     {
+        ClearSkillEffect();
         if (!EnsureInitialized())
         {
             return 0f;
@@ -193,6 +210,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     public void ResetAfterDefeat()
     {
+        ClearSkillEffect();
         isDefeated = false;
         defeatPlaybackComplete = false;
         isAttacking = false;

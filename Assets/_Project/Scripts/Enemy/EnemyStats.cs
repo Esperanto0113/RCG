@@ -103,7 +103,7 @@ public class EnemyStats : MonoBehaviour
             if (stats != null)
             {
                 float earnedGold = stats.AddGold(rewardGold);
-                float earnedExp = stats.AddExp(rewardExp);
+                float earnedExp = stats.AddExp(rewardExp, isBoss || GetComponent<EliteMonster>() != null);
 
                 LogLifecycle($"[보상] 골드:{earnedGold} EXP:{earnedExp}");
             }

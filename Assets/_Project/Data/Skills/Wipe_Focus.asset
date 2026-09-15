@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: Wipe_Focus
   m_EditorClassIdentifier:
   skillId: wipe_focus
-  skillName: 집중 닦기
-  description: 같은 적에게 3회 타격해 총 공격력 300% 피해. 불림 보너스는 세 타격에 함께 적용됩니다.
+  skillName: 열심히 닦기
+  description: 한 대상을 3번 닦아 총 공격력 300% 피해. 불림을 소모합니다.
   icon: {fileID: 0}
   category: 1
   behavior: 2
   motion: {fileID: 11400000, guid: bf16af820e5954188e7e2e9ab6674113, type: 2}
+  visualEffect: {fileID: 11400000, guid: 114e45856e7d5a2ba13d4f5b1358ab6e, type: 2}
   displayOrder: 0
   cooldown: 5
   range: 7
@@ -30,3 +31,4 @@ MonoBehaviour:
   armorReductionPercent: 0
   wetDamageBonusPercent: 0
   shieldMaxHPPercent: 0
+  attackReductionPercent: 0

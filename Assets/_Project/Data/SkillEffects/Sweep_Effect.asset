@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d450a78f5025c5da0947be6a2536e1b, type: 3}
+  m_Name: Sweep_Effect
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: 21300000, guid: dcf4413feda35a0ebe3b09ee5b02fc15, type: 3}
+  - {fileID: 21300000, guid: 0a50c9f0c31b5edaafdbef4d20546616, type: 3}
+  - {fileID: 21300000, guid: d499026496be5756a402daf0698b1787, type: 3}
+  - {fileID: 21300000, guid: c58093382d565571a330738c5e6d51a4, type: 3}
+  - {fileID: 21300000, guid: f51a0330f51054029481dd83ad69ca1d, type: 3}
+  - {fileID: 21300000, guid: e144dfea90665f1b885ad828add248ff, type: 3}
+  - {fileID: 21300000, guid: d07cc181b72952fdafea02c9f2a28211, type: 3}
+  - {fileID: 21300000, guid: 3ead51794c0b5825a015ba2422db17bc, type: 3}
+  - {fileID: 21300000, guid: 763d027ae6dd527ca1b5e26d7aa20857, type: 3}
+  - {fileID: 21300000, guid: 2cc5a4ec95765f73919b0db4a1c39e74, type: 3}
+  frameDurations:
+  - 0.31
+  - 0.03
+  - 0.03
+  - 0.06
+  - 0.05
+  - 0.05
+  - 0.06
+  - 0.06
+  - 0.05
+  - 0.09
+  anchor: 0
+  positionOffset: {x: 0.35, y: 0.12, z: -0.15}
+  scale: 1
+  sortingOrder: 100

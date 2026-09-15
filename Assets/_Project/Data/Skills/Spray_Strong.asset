@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
+  m_Name: Spray_Strong
+  m_EditorClassIdentifier:
+  skillId: spray_strong
+  skillName: 더 열심히 뿌리기
+  description: 한 대상을 7초간 불립니다. 다음 쓸기·닦기 피해 +40%, 적중 시 소모.
+  icon: {fileID: 0}
+  category: 2
+  behavior: 4
+  motion: {fileID: 11400000, guid: b0ae8c82cd0e5eed8625b49eb69e2315, type: 2}
+  visualEffect: {fileID: 11400000, guid: 1316c17c522d51bfa10b74eb477acd5b, type: 2}
+  displayOrder: 1
+  cooldown: 10
+  range: 7
+  laneRadius: 1.5
+  damageMultiplier: 0
+  targetCount: 1
+  hitCount: 1
+  effectDuration: 7
+  armorReductionPercent: 0
+  wetDamageBonusPercent: 40
+  shieldMaxHPPercent: 0
+  attackReductionPercent: 0

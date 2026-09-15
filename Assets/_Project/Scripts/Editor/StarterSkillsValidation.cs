@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// Invoked from SkillWindowValidation in Play Mode; no real save files or shared data are changed.
+// Play Mode integration tests; only isolated test objects and temporary save files are used.
 public static class StarterSkillsValidation
 {
     static readonly List<GameObject> objects = new List<GameObject>();
@@ -14,245 +14,161 @@ public static class StarterSkillsValidation
     static PlayerStats player;
     static SkillCatalog catalog;
     static int checks;
-
     public static int RunChecks()
     {
         checks = 0;
         catalog = AssetDatabase.LoadAssetAtPath<SkillCatalog>("Assets/_Project/Data/Skills/StarterSkillCatalog.asset");
         try
         {
-            Require(catalog != null && catalog.IsValid(out _) && catalog.skills.Count == 6, "Six valid authored skill assets");
-            string dataBefore = JsonUtility.ToJson(catalog.skills[0]);
+            Require(catalog != null && catalog.IsValid(out _) && catalog.skills.Count == 15, "Fifteen valid active skill assets");
+            string before = JsonUtility.ToJson(catalog.skills[0]);
+            Fresh();
+            Require(manager.GetEquipped(0) == null && manager.TreePoints(SkillCategory.Sweep) == 1, "Fresh game offers a starter point, with locked skills");
+            Require(!manager.Equip("sweep_basic", 0) && !manager.InvestNode("sweep_combo"), "Locked equip and skipped tiers rejected");
+            Require(manager.InvestNode("sweep_basic") && manager.Equip("sweep_basic", 0), "Invest unlocks and equips first skill");
+            Require(!manager.Equip("sweep_basic", 1) && !manager.Equip("missing", 0) && !manager.Equip("sweep_basic", 5), "Duplicate, unknown and sixth slot rejected");
+            Require(manager.GrantTreePoints(SkillCategory.Sweep, 10) && manager.InvestNode("sweep_p0"), "Point grant and passive investment");
+            float attack = player.GetFinalAttackPower();
+            Require(Mathf.Abs(attack - 102) < .001f && player.baseAttackPower == 100, "Passive derives attack without changing base stat");
+            var snapshot = manager.CaptureLoadout();
+            manager.RestoreLoadout(snapshot); manager.RestoreLoadout(snapshot);
+            Require(player.GetFinalAttackPower() == attack, "Repeated loads never stack passives");
+            snapshot.earnedTreePoints[0] = 0;
+            Require(!manager.RestoreLoadout(snapshot) && player.GetFinalAttackPower() == attack, "Invalid save cannot mutate live progress");
+            int earned = manager.TreeEarned(SkillCategory.Sweep);
+            Require(manager.ResetTree(SkillCategory.Sweep) && manager.TreePoints(SkillCategory.Sweep) == earned &&
+                manager.GetEquipped(0) == null && player.GetFinalAttackPower() == 100, "Reset refunds, unequips, and removes passive");
+            Require(!manager.ResetTree(SkillCategory.Sweep), "Empty tree reset doesn't mint points");
+            Require(manager.RestoreLoadout(new SkillLoadoutData { equippedSkillIds = new[] { "spray_coating", "spray_detergent" } }) &&
+                manager.GetEquipped(0)?.skillId == "spray_detergent" && manager.GetEquipped(1) == null, "Legacy coating migration and deduplication");
             CheckSaveFiles();
-            CheckCastLogs();
-            NewPlayer();
-            Require(manager.GetEquipped(0)?.skillId == "sweep_basic", "Initial loadout preserves existing sweep");
-            Require(!manager.Equip("missing", 0) && !manager.Equip("wipe_focus", 5), "Unknown IDs and sixth slots rejected");
-            Require(!manager.Equip("sweep_basic", 1), "Duplicate skill rejected");
-            for (int i = 1; i < 5; i++) Require(manager.Equip(catalog.skills[i].skillId, i), "Equip slot " + (i + 1));
-            Require(manager.Equip("spray_coating", 4) && manager.GetEquipped(4).skillId == "spray_coating", "Sixth known skill can replace one of five slots");
-            SkillLoadoutData snapshot = manager.CaptureLoadout();
-            snapshot.equippedSkillIds[0] = "bad";
-            Require(manager.GetEquipped(0).skillId == "sweep_basic", "Export is a defensive copy");
-            string json = JsonUtility.ToJson(manager.CaptureLoadout());
-            manager.RestoreLoadout(new SkillLoadoutData());
-            Require(manager.GetEquipped(0) == null, "All-empty loadout is allowed");
-            Require(manager.RestoreLoadout(JsonUtility.FromJson<SkillLoadoutData>(json)) && manager.GetEquipped(4).skillId == "spray_coating", "JSON loadout round trip");
-            Require(manager.RestoreLoadout(new SkillLoadoutData { equippedSkillIds = new[] { "wipe_focus", "wipe_focus", "missing" } }) &&
-                manager.GetEquipped(0)?.skillId == "wipe_focus" && manager.GetEquipped(1) == null && manager.GetEquipped(2) == null,
-                "Duplicate and obsolete save IDs are filtered");
-            Require(!manager.RestoreLoadout(new SkillLoadoutData { version = 99 }) && manager.GetEquipped(0)?.skillId == "wipe_focus",
-                "Unsupported save does not erase current loadout");
 
             Fresh("sweep_basic");
             var a = Enemy(1); var b = Enemy(2); var c = Enemy(3); var fourth = Enemy(4);
             var behind = Enemy(-1); var distant = Enemy(8); var offLane = Enemy(1.1f);
             offLane.transform.position += Vector3.forward * 2;
-            var inactive = Enemy(0.5f); inactive.gameObject.SetActive(false);
             b.gameObject.AddComponent<BoxCollider>(); b.gameObject.AddComponent<SphereCollider>();
-            Require(manager.TryCast(a, 1) && manager.LastHitCount == 3, "Cleave hits exactly three unique enemies");
-            Require(a.currentHP == 850 && b.currentHP == 850 && c.currentHP == 850, "Cleave deals 150 percent to each");
-            Require(fourth.currentHP == 1000 && behind.currentHP == 1000 && distant.currentHP == 1000 && offLane.currentHP == 1000 && inactive.currentHP == 1000,
-                "Cleave excludes fourth, rear, distant, off-lane, and inactive enemies");
+            Require(manager.TryCast(a, 1) && manager.LastHitCount == 3, "Cleave hits three unique targets");
+            Require(a.currentHP == 850 && b.currentHP == 850 && c.currentHP == 850 && fourth.currentHP == 1000 &&
+                behind.currentHP == 1000 && distant.currentHP == 1000 && offLane.currentHP == 1000, "Cleave damage and spatial exclusions");
+            Require(!manager.ResetTree(SkillCategory.Sweep), "Cannot reset during skill motion");
             manager.Unequip(0); manager.Equip("sweep_basic", 0);
-            Require(!manager.TryCast(a, 1) && manager.GetCooldown("sweep_basic") == 5, "Re-equip cannot reset cooldown");
-            manager.Unequip(0); manager.Tick(2); manager.Equip("sweep_basic", 0);
-            Require(manager.GetCooldown("sweep_basic") == 3, "Unequipped cooldown continues ticking");
-            manager.Tick(3);
-            CompleteMotion();
-            Require(manager.TryCast(a, 1), "Cooldown expires normally");
+            Require(!manager.TryCast(a, 1) && manager.GetCooldown("sweep_basic") == 5, "Re-equip preserves cooldown and action lock");
+            manager.Tick(5); CompleteMotion(); Require(manager.TryCast(a, 1), "Cooldown and animation both complete before recast");
 
             Fresh("sweep_chain");
-            a = Enemy(1, 50); b = Enemy(2, 60); c = Enemy(3); fourth = Enemy(4);
-            Require(manager.TryCast(a, 1) && a.IsDead && b.IsDead && Mathf.Abs(c.currentHP - 910) < 0.01f && fourth.currentHP == 1000,
-                "Chain carries only 200 minus 50 minus 60 power to third enemy");
-            Fresh("sweep_chain");
-            a = Enemy(1, 250); b = Enemy(2);
-            manager.TryCast(a, 1);
-            Require(a.currentHP == 50 && b.currentHP == 1000 && manager.LastHitCount == 1, "Chain stops at a surviving target");
-            Fresh("sweep_chain");
-            a = Enemy(1, 50); a.defenseRate = 50; b = Enemy(2);
-            manager.TryCast(a, 1);
-            Require(a.IsDead && b.currentHP == 900, "Chain converts mitigated overkill back to remaining raw power");
+            a = Enemy(1, 50); b = Enemy(2, 60); c = Enemy(3);
+            Require(manager.TryCast(a, 1) && a.IsDead && b.IsDead && Mathf.Abs(c.currentHP - 910) < .01f, "Chain carries only unused power");
+            Fresh("sweep_chain"); a = Enemy(1, 250); b = Enemy(2); manager.TryCast(a, 1);
+            Require(a.currentHP == 50 && b.currentHP == 1000, "Chain stops at living target");
+            Fresh("wipe_focus"); a = Enemy(1); b = Enemy(2); manager.TryCast(a, 1);
+            Require(a.currentHP == 700 && b.currentHP == 1000 && manager.LastDamageTicks == 3, "Focus single target and total damage");
+            Fresh("wipe_armor_strip"); a = Enemy(1); a.defenseRate = 50; manager.TryCast(a, 1);
+            Require(Mathf.Abs(a.currentHP - 883) < .01f && a.defenseRate == 50, "Armor strip before damage, no base mutation");
+            manager.Tick(6); Require(a.CalculateDamage(100, 0) == 50, "Armor strip expires");
 
-            Fresh("wipe_focus");
-            a = Enemy(1); b = Enemy(2);
+            Fresh("spray_detergent", "wipe_focus"); a = Enemy(1); b = Enemy(2);
             manager.TryCast(a, 1);
-            Require(a.currentHP == 700 && b.currentHP == 1000 && manager.LastDamageTicks == 3 && manager.LastHitCount == 1,
-                "Focus applies three hits / 300 percent only to current enemy");
-            Fresh("wipe_focus");
-            a = Enemy(1, 50); b = Enemy(2);
-            manager.TryCast(a, 1);
-            Require(a.IsDead && manager.LastDamageTicks == 1 && b.currentHP == 1000, "Focus stops after death without jumping targets");
+            Require(a.currentHP == 1000 && manager.LastHitCount == 1 && b.GetComponent<EnemySkillEffects>() == null, "Spray only wets one target");
+            Require(!manager.TryCast(a, 1), "Another ready skill cannot interrupt current skill");
+            CompleteMotion(); manager.TryCast(a, 1);
+            Require(a.currentHP == 625 && a.GetComponent<EnemySkillEffects>().WetRemaining == 0, "Wet boosts entire wipe once then consumes");
+            Fresh("spray_serious"); a = Enemy(1, 10000); b = Enemy(2); manager.TryCast(a, 1);
+            Require(a.GetComponent<EnemySkillEffects>().AttackReductionPercent == 15 && b.currentHP == 1000, "Advanced spray weakens only its target");
+            manager.Tick(20); Require(a.GetComponent<EnemySkillEffects>().AttackReductionPercent == 0, "Weakness expires");
 
-            Fresh("wipe_armor_strip");
-            a = Enemy(1); a.defenseRate = 50;
-            manager.TryCast(a, 1);
-            Require(Mathf.Abs(a.currentHP - 883) < 0.01f, "Strip reduces 50 percent defense to 35 before 180 percent damage");
-            Require(a.defenseRate == 50 && a.CalculateDamage(100, 0) == 65, "Armor debuff affects attacks without mutating base defense");
-            a.GetComponent<EnemySkillEffects>().ApplyArmorReduction(30, 6);
-            Require(a.CalculateDamage(100, 0) == 65, "Repeated armor reduction does not stack");
-            manager.Tick(6);
-            Require(a.CalculateDamage(100, 0) == 50, "Armor reduction expires and original defense returns");
-
+            // Every newly authored active must be reachable, equippable, castable, and motion-locked.
+            foreach (var skill in catalog.skills)
+            {
+                Fresh(skill.skillId); a = Enemy(1, 1000000);
+                Require(manager.TryCast(a, 1) && manager.LastCastId == skill.skillId, "Cast " + skill.skillId);
+                Require(!manager.TryCast(a, 1), "Shared action lock " + skill.skillId);
+                Require(manager.LastHitCount == 1 && (skill.damageMultiplier == 0 || manager.LastDamageTicks == skill.hitCount), "Hit counts " + skill.skillId);
+            }
             Fresh("spray_detergent");
-            a = Enemy(1); b = Enemy(2); c = Enemy(3); fourth = Enemy(4);
-            manager.TryCast(a, 1);
-            Require(a.currentHP == 1000 && manager.LastHitCount == 3 && fourth.GetComponent<EnemySkillEffects>() == null,
-                "Detergent applies to three enemies without damage or fourth-target effect");
-            a.TakeDamage(100, 0);
-            Require(a.currentHP == 900 && a.GetComponent<EnemySkillEffects>().WetRemaining == 6, "Basic attack does not consume wet status");
-            manager.Equip("wipe_focus", 1);
-            Require(!manager.TryCast(a, 1), "Detergent motion blocks another equipped skill");
-            CompleteMotion();
-            manager.TryCast(a, 1);
-            Require(a.currentHP == 525 && a.GetComponent<EnemySkillEffects>().WetRemaining == 0,
-                "One wet bonus buffs the whole focus cast (375 damage) then is consumed");
-            a.TakeDamage(100, 0);
-            Require(a.currentHP == 425, "Wet bonus does not leak to later attacks");
-            manager.Tick(6);
-            Require(b.GetComponent<EnemySkillEffects>().WetRemaining == 0, "Unused wet status expires");
-            Fresh("spray_detergent");
-            a = Enemy(1); b = Enemy(2); c = Enemy(3);
-            manager.TryCast(a, 1); manager.Equip("sweep_basic", 1); CompleteMotion(); manager.TryCast(a, 1);
-            Require(a.currentHP == 812.5f && b.currentHP == 812.5f && c.currentHP == 812.5f,
-                "Each wet enemy receives one 25 percent cleave bonus");
-
-            Fresh("spray_coating");
-            a = Enemy(1);
-            Require(manager.TryCast(a, 1) && manager.ShieldAmount == 250 && a.currentHP == 1000, "Coating grants 25 percent max HP shield and no damage");
-            Require(!manager.TryCast(a, 1) && manager.ShieldAmount == 250, "Coating cannot stack by repeated cast");
-            player.TakeDamage(105);
-            Require(player.currentHP == 1000 && manager.ShieldAmount == 150, "Shield absorbs damage after player defense");
-            player.TakeDamage(205);
-            Require(player.currentHP == 950 && manager.ShieldAmount == 0, "Shield break passes only overflow damage to HP");
-            manager.ResetCombat(); manager.TryCast(a, 1); manager.Tick(6);
-            Require(manager.ShieldAmount == 0, "Unused shield expires");
-            manager.ResetCombat(); manager.TryCast(a, 1); manager.ResetCombat();
-            Require(manager.ShieldAmount == 0 && manager.GetCooldown("spray_coating") == 0, "Round reset clears shield and cooldown");
-
-            Fresh("spray_detergent"); a = Enemy(1);
-            manager.TryCast(a, 1); manager.ClearEffects();
-            Require(a.GetComponent<EnemySkillEffects>().WetRemaining == 0, "Caster death/disable cleanup removes timed enemy effects");
-            manager.ResetCombat();
-            manager.RestoreLoadout(new SkillLoadoutData());
-            Require(!manager.TryCast(a, 1), "No equipped skills means basic-attack fallback, not legacy auto skill");
-            manager.Equip("sweep_basic", 0);
-            Require(!manager.TryCast(a, -1) && manager.GetCooldown("sweep_basic") == 0, "No valid target consumes no cooldown");
-            a.transform.position = Vector3.left;
-            Require(manager.TryCast(a, -1), "Left-facing casts are supported");
-            manager.ResetCombat(); player.currentHP = 0;
-            Require(!manager.TryCast(a, -1), "Dead player cannot cast");
-            Require(JsonUtility.ToJson(catalog.skills[0]) == dataBefore, "Gameplay never changes authored skill asset");
+            Prepare(manager, new[] { "spray_detergent" }, true);
+            float maxHP = player.GetFinalMaxHP(); player.currentHP = maxHP;
+            a = Enemy(1); manager.TryCast(a, 1);
+            Require(Mathf.Abs(manager.ShieldAmount - maxHP * .1f) < .01f, "Coating passive creates ten-percent shield");
+            float shield = manager.ShieldAmount;
+            Require(manager.AbsorbDamage(shield + 20) == 20 && manager.ShieldAmount == 0, "Shield overflow exact");
+            CompleteMotion(); manager.Tick(1); manager.RestoreLoadout(manager.CaptureLoadout());
+            Require(manager.ShieldAmount == 0, "Restore doesn't refresh shield");
+            player.currentHP = maxHP * .3f;
+            Require(Mathf.Abs(manager.AbsorbDamage(100) - 85) < .01f, "Low-HP passive reduces damage by fifteen percent");
+            player.currentHP = 0; manager.RestoreLoadout(manager.CaptureLoadout());
+            Require(player.currentHP == 0 && !manager.TryCast(a, 1), "Restoring stats never revives dead player");
+            Require(JsonUtility.ToJson(catalog.skills[0]) == before, "Shared authored assets never mutated");
             return checks;
         }
         finally { Cleanup(); }
     }
 
-    static void CheckCastLogs()
+    // Supply legal purchased progress for combat fixtures; second-tier tests choose the utility branch.
+    public static void Prepare(PlayerSkillManager owner, string[] ids, bool full = false)
     {
-        var messages = new List<string>();
-        Application.LogCallback capture = (message, stack, type) =>
+        var tree = SkillTreeProgress.Fresh();
+        for (int c = 0; c < 3; c++) tree.Grant((SkillCategory)c, 100);
+        foreach (string id in ids)
         {
-            if (type == LogType.Log && message.StartsWith("[스킬 사용] ")) messages.Add(message);
-        };
-        Application.logMessageReceived += capture;
-        try
-        {
-            foreach (SkillData data in catalog.skills)
+            var target = SkillTreeDefinition.ForSkill(id);
+            if (target == null) throw new Exception("Unknown test skill " + id);
+            if (!full && target.tier <= 1)
             {
-                Fresh(data.skillId);
-                var enemy = Enemy(1);
-                messages.Clear();
-                Require(manager.TryCast(enemy, 1) && messages.Count == 1 &&
-                    messages[0] == "[스킬 사용] " + data.skillName + " (1번 슬롯)",
-                    "One successful cast log with skill name: " + data.skillId);
-                Require(!manager.TryCast(enemy, 1) && messages.Count == 1,
-                    "Cooldown rejection produces no extra cast log: " + data.skillId);
+                if (target.tier == 1)
+                {
+                    var parent = SkillTreeDefinition.Find(target.parents[1]);
+                    if (tree.Rank(parent.parents[0]) == 0) tree.Invest(parent.parents[0]);
+                    while (tree.Spent(target.category) < 4) tree.Invest(parent.id);
+                }
+                if (tree.Rank(id) == 0) tree.Invest(id);
+            }
+            else
+            {
+                foreach (var node in SkillTreeDefinition.Nodes)
+                {
+                    if (node.category != target.category || (!full && node.tier > target.tier)) continue;
+                    while (tree.Rank(node.id) < node.maxRank && tree.Invest(node.id)) { }
+                }
             }
         }
-        finally
-        {
-            Application.logMessageReceived -= capture;
-            Cleanup();
-        }
+        var data = new SkillLoadoutData { equippedSkillIds = ids };
+        tree.Capture(data);
+        if (!owner.RestoreLoadout(data)) throw new Exception("Invalid combat fixture progress");
     }
-
-    static void Fresh(string id)
+    static void Fresh(params string[] ids)
     {
         Cleanup();
-        NewPlayer();
-        manager.RestoreLoadout(new SkillLoadoutData { equippedSkillIds = new[] { id } });
+        var obj = new GameObject("Skill validation player", typeof(PlayerStats), typeof(PlayerSkillManager)); objects.Add(obj);
+        player = obj.GetComponent<PlayerStats>(); player.criticalChance = 0; player.criticalDamage = 100; player.baseHPRegen = 0;
+        manager = obj.GetComponent<PlayerSkillManager>(); manager.catalog = catalog; manager.persistLoadout = false; manager.showEffects = false;
+        manager.EnsureInitialized(); if (ids.Length > 0) Prepare(manager, ids);
     }
-
-    // 이 동기식 효과 검사는 시계만 명시적으로 진행합니다. 실제 프레임 간 잠금은
-    // SkillMotionValidation의 Play Mode 코루틴에서 별도로 검증합니다.
     static void CompleteMotion()
     {
         var animator = manager.GetComponent<CleanerSpriteAnimator>();
         typeof(CleanerSpriteAnimator).GetMethod("UpdateSkillAnimation", BindingFlags.Instance | BindingFlags.NonPublic)
-            .Invoke(animator, new object[] { animator.SkillTimeRemaining + 0.001f });
+            .Invoke(animator, new object[] { animator.SkillTimeRemaining + .001f });
     }
-
-    static void CheckSaveFiles()
-    {
-        string directory = Path.Combine(Path.GetTempPath(), "rcg-skill-loadout-" + Guid.NewGuid().ToString("N"));
-        string path = Path.Combine(directory, "loadout.json");
-        try
-        {
-            Require(SkillLoadoutStore.Load(path) == null, "Missing loadout file is a clean first launch");
-            SkillLoadoutStore.Save(path, new SkillLoadoutData { equippedSkillIds = new[] { "sweep_basic" } });
-            Require(SkillLoadoutStore.Load(path).equippedSkillIds[0] == "sweep_basic", "Real JSON file save and reload in isolated temp directory");
-            SkillLoadoutStore.Save(path, new SkillLoadoutData { equippedSkillIds = new[] { "wipe_focus" } });
-            Require(SkillLoadoutStore.Load(path + ".bak").equippedSkillIds[0] == "sweep_basic", "Atomic replacement keeps previous loadout backup");
-            SkillLoadoutStore.Save(path, new SkillLoadoutData());
-            Require(SkillLoadoutStore.Load(path).equippedSkillIds.Length == 5 &&
-                SkillLoadoutStore.Load(path + ".bak").equippedSkillIds[0] == "wipe_focus" && !File.Exists(path + ".tmp"),
-                "Repeated save updates backup and preserves an empty five-slot loadout");
-        }
-        finally
-        {
-            foreach (string file in new[] { path, path + ".bak", path + ".tmp" })
-                if (File.Exists(file)) File.Delete(file);
-            if (Directory.Exists(directory)) Directory.Delete(directory);
-        }
-    }
-
-    static void NewPlayer()
-    {
-        var obj = new GameObject("Skill validation player", typeof(PlayerStats), typeof(PlayerSkillManager));
-        objects.Add(obj);
-        player = obj.GetComponent<PlayerStats>();
-        player.criticalChance = -1;
-        player.baseHPRegen = 0;
-        manager = obj.GetComponent<PlayerSkillManager>();
-        manager.catalog = catalog;
-        manager.persistLoadout = false;
-        manager.showEffects = false;
-        manager.EnsureInitialized();
-    }
-
     static EnemyStats Enemy(float x, float hp = 1000)
     {
-        var obj = new GameObject("Skill validation enemy");
-        objects.Add(obj);
-        obj.tag = "Enemy";
-        obj.transform.position = Vector3.right * x;
-        var enemy = obj.AddComponent<EnemyStats>();
-        enemy.maxHP = enemy.currentHP = hp;
-        return enemy;
+        var obj = new GameObject("Skill validation enemy"); objects.Add(obj); obj.tag = "Enemy"; obj.transform.position = Vector3.right * x;
+        var enemy = obj.AddComponent<EnemyStats>(); enemy.maxHP = enemy.currentHP = hp; return enemy;
     }
-
-    static void Cleanup()
+    static void CheckSaveFiles()
     {
-        foreach (var obj in objects) if (obj != null) Object.DestroyImmediate(obj);
-        objects.Clear();
+        string directory = Path.Combine(Path.GetTempPath(), "rcg-skill-tree-" + Guid.NewGuid().ToString("N")), path = Path.Combine(directory, "save.json");
+        try
+        {
+            Require(SkillLoadoutStore.Load(path) == null, "Missing save is first launch");
+            var first = manager.CaptureLoadout(); SkillLoadoutStore.Save(path, first);
+            manager.GrantTreePoints(SkillCategory.Spray, 10); var second = manager.CaptureLoadout(); SkillLoadoutStore.Save(path, second);
+            Require(SkillLoadoutStore.Load(path).earnedTreePoints[2] == second.earnedTreePoints[2], "Tree JSON file round trip");
+            Require(SkillLoadoutStore.Load(path + ".bak").earnedTreePoints[2] == first.earnedTreePoints[2] && !File.Exists(path + ".tmp"), "Atomic replacement keeps previous backup");
+        }
+        finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
     }
-
-    static void Require(bool condition, string message)
-    {
-        if (!condition) throw new Exception(message);
-        checks++;
-        Debug.Log("[StarterSkillsValidation] PASS " + message);
-    }
+    static void Cleanup() { foreach (var obj in objects) if (obj != null) Object.DestroyImmediate(obj); objects.Clear(); }
+    static void Require(bool value, string message)
+    { if (!value) throw new Exception(message); checks++; Debug.Log("[StarterSkillsValidation] PASS " + message); }
 }

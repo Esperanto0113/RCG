@@ -31,7 +31,8 @@ public class EnemyController : MonoBehaviour
             if (stats.logCombatDetails)
                 Debug.Log($"[Enemy ATTACK] {stats.enemyName} ATK:{stats.attackPower}");
 
-            player.TakeDamage(stats.attackPower);
+            float weakness = stats.GetComponent<EnemySkillEffects>()?.AttackReductionPercent ?? 0f;
+            player.TakeDamage(stats.attackPower * (1f - weakness / 100f));
             yield return attackWait;
         }
     }

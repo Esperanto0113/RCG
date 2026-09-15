@@ -20,6 +20,18 @@ public sealed class PlayerSkillManager : MonoBehaviour
     public float ShieldAmount { get; private set; }
     public bool IsCasting => cleanerAnimator != null && cleanerAnimator.IsPlayingSkill;
     public float CastTimeRemaining => cleanerAnimator != null ? cleanerAnimator.SkillTimeRemaining : 0f;
+    public string LastProgressError { get; private set; }
+    public bool DevelopmentPointsAvailable => Application.isEditor || Debug.isDebugBuild;
+    public bool CanResetTree
+    {
+        get
+        {
+            if (cleanerAnimator != null && cleanerAnimator.IsAttacking) return false;
+            var controller = GetComponent<PlayerController>();
+            return controller == null || (controller.currentState != PlayerController.PlayerState.Fighting &&
+                controller.currentState != PlayerController.PlayerState.Stopping);
+        }
+    }
 
     readonly string[] equipped = new string[SlotCount];
     readonly Dictionary<string, float> cooldowns = new Dictionary<string, float>();
@@ -31,6 +43,10 @@ public sealed class PlayerSkillManager : MonoBehaviour
     CleanerSpriteAnimator cleanerAnimator;
     bool initialized;
     int nextSlot;
+    SkillTreeProgress tree = SkillTreeProgress.Fresh();
+    bool saveBlocked;
+    float coatingCooldown;
+    EnemyStats lastWipeTarget;
     string SavePath => Path.Combine(Application.persistentDataPath, "skill_loadout.json");
     bool CanPersist => persistLoadout && !Application.isBatchMode;
 
@@ -47,12 +63,51 @@ public sealed class PlayerSkillManager : MonoBehaviour
         if (cleanerAnimator == null) cleanerAnimator = gameObject.AddComponent<CleanerSpriteAnimator>();
         initialized = true;
         foreach (SkillData data in catalog.skills) cooldowns[data.skillId] = 0;
-        // Keep the existing three-target trial as the only initial equipped skill.
-        SkillData first = catalog.At(SkillCategory.Sweep, 0);
-        if (first != null) equipped[0] = first.skillId;
         if (CanPersist) Load();
+        ApplyTreeBonuses();
         return true;
     }
+
+    public int NodeRank(string id) => EnsureInitialized() ? tree.Rank(id) : 0;
+    public int TreePoints(SkillCategory category) => EnsureInitialized() ? tree.Available(category) : 0;
+    public int TreeEarned(SkillCategory category) => EnsureInitialized() ? tree.Earned(category) : 0;
+    public int TreeSpent(SkillCategory category) => EnsureInitialized() ? tree.Spent(category) : 0;
+    public bool IsUnlocked(string id) => EnsureInitialized() && SkillTreeDefinition.ForSkill(id) != null && tree.Rank(id) > 0;
+    public string InvestmentBlock(string id) => !EnsureInitialized() ? "스킬 데이터를 불러오지 못했습니다." :
+        saveBlocked ? LastProgressError : tree.InvestmentBlock(id);
+
+    public bool InvestNode(string id)
+    {
+        if (InvestmentBlock(id) != null) return false;
+        var previous = CaptureLoadout();
+        if (!tree.Invest(id)) return false;
+        return Changed(previous);
+    }
+
+    // Achievement tracking is intentionally deferred. Its future reward handler can call this API.
+    public bool GrantTreePoints(SkillCategory category, int amount)
+    {
+        if (!EnsureInitialized() || saveBlocked) return false;
+        var previous = CaptureLoadout();
+        return tree.Grant(category, amount) && Changed(previous);
+    }
+
+    public bool GrantDevelopmentPoints(SkillCategory category)
+        => DevelopmentPointsAvailable && GrantTreePoints(category, 10);
+
+    public bool ResetTree(SkillCategory category)
+    {
+        if (!EnsureInitialized() || !CanResetTree || saveBlocked) return false;
+        var previous = CaptureLoadout();
+        if (!tree.Reset(category)) return false;
+        for (int i = 0; i < SlotCount; i++) if (catalog.Find(equipped[i])?.category == category) equipped[i] = null;
+        if (!Changed(previous)) return false;
+        if (category == SkillCategory.Spray) ShieldAmount = ShieldRemaining = 0;
+        if (category == SkillCategory.Wipe) lastWipeTarget = null;
+        return true;
+    }
+
+    void ApplyTreeBonuses() { if (player != null) player.SetSkillTreeBonuses(tree); }
 
     public SkillData GetEquipped(int slot) => EnsureInitialized() && slot >= 0 && slot < SlotCount
         ? catalog.Find(equipped[slot]) : null;
@@ -67,67 +122,98 @@ public sealed class PlayerSkillManager : MonoBehaviour
 
     public bool Equip(string id, int slot)
     {
-        if (!EnsureInitialized() || slot < 0 || slot >= SlotCount || catalog.Find(id) == null) return false;
+        if (!EnsureInitialized() || saveBlocked || slot < 0 || slot >= SlotCount || catalog.Find(id) == null || !IsUnlocked(id)) return false;
         int existing = EquippedIndex(id);
         if (existing >= 0) return existing == slot; // Reject duplicate/move; explicit unequip is available.
+        var previous = CaptureLoadout();
         equipped[slot] = id;
-        Changed();
-        return true;
+        return Changed(previous);
     }
 
     public bool Unequip(int slot)
     {
-        if (!EnsureInitialized() || slot < 0 || slot >= SlotCount || string.IsNullOrEmpty(equipped[slot])) return false;
+        if (!EnsureInitialized() || saveBlocked || slot < 0 || slot >= SlotCount || string.IsNullOrEmpty(equipped[slot])) return false;
+        var previous = CaptureLoadout();
         equipped[slot] = null;
-        Changed();
-        return true;
+        return Changed(previous);
     }
 
-    void Changed()
+    bool Changed(SkillLoadoutData previous)
     {
-        if (CanPersist) Save();
+        try
+        {
+            if (CanPersist) SkillLoadoutStore.Save(SavePath, CaptureLoadout());
+            LastProgressError = null;
+        }
+        catch (Exception error)
+        {
+            RestoreInternal(previous);
+            LastProgressError = "저장 실패: 변경을 취소했습니다. " + error.Message;
+            Debug.LogWarning("[Skills] " + LastProgressError);
+            SkillsChanged?.Invoke();
+            return false;
+        }
+        ApplyTreeBonuses();
         SkillsChanged?.Invoke();
+        return true;
     }
 
     public SkillLoadoutData CaptureLoadout()
     {
         EnsureInitialized();
-        return new SkillLoadoutData { equippedSkillIds = (string[])equipped.Clone() };
+        var data = new SkillLoadoutData { equippedSkillIds = (string[])equipped.Clone() };
+        tree.Capture(data);
+        return data;
     }
 
     public bool RestoreLoadout(SkillLoadoutData data)
     {
-        if (!EnsureInitialized() || data == null || data.version != 1 || data.equippedSkillIds == null) return false;
+        if (!EnsureInitialized() || !RestoreInternal(data)) return false;
+        ApplyTreeBonuses();
+        SkillsChanged?.Invoke();
+        return true;
+    }
+
+    bool RestoreInternal(SkillLoadoutData data)
+    {
+        if (data == null || data.equippedSkillIds == null) return false;
+        SkillTreeProgress restored;
+        if (data.version == 1) restored = SkillTreeProgress.MigrateLegacy(data.equippedSkillIds);
+        else if (!SkillTreeProgress.TryRestore(data, out restored)) return false;
+        tree = restored;
         Array.Clear(equipped, 0, equipped.Length);
         var seen = new HashSet<string>();
         for (int i = 0; i < Mathf.Min(SlotCount, data.equippedSkillIds.Length); i++)
         {
             string id = data.equippedSkillIds[i];
-            if (catalog.Find(id) != null && seen.Add(id)) equipped[i] = id;
+            if (data.version == 1 && id == "spray_coating") id = "spray_detergent";
+            if (catalog.Find(id) != null && tree.Rank(id) > 0 && seen.Add(id)) equipped[i] = id;
         }
         // Restoring or rearranging does NOT clear cooldowns or timed effects.
-        SkillsChanged?.Invoke();
         return true;
     }
 
     void Load()
     {
-        try
+        if (!File.Exists(SavePath) && !File.Exists(SavePath + ".bak")) return;
+        foreach (string path in new[] { SavePath, SavePath + ".bak" })
         {
-            SkillLoadoutData data = SkillLoadoutStore.Load(SavePath);
-            if (data != null && !RestoreLoadout(data))
-                Debug.LogWarning("[Skills] 장착 저장 형식이 달라 기본 장착을 사용합니다.");
+            try
+            {
+                var data = SkillLoadoutStore.Load(path);
+                if (data == null) continue;
+                if (data.version > 2) break; // Don't overwrite a save from a newer game version.
+                if (!RestoreInternal(data)) continue;
+                if (data.version == 1 && !File.Exists(SavePath + ".v1.bak")) File.Copy(path, SavePath + ".v1.bak");
+                if (path != SavePath && File.Exists(SavePath))
+                    File.Copy(SavePath, SavePath + ".invalid-" + DateTime.UtcNow.Ticks);
+                return;
+            }
+            catch (Exception error) { Debug.LogWarning("[Skills] 저장 읽기 실패: " + error.Message); }
         }
-        catch (Exception error) { Debug.LogWarning("[Skills] 장착 정보를 읽지 못했습니다: " + error.Message); }
-    }
-
-    void Save()
-    {
-        try
-        {
-            SkillLoadoutStore.Save(SavePath, CaptureLoadout());
-        }
-        catch (Exception error) { Debug.LogWarning("[Skills] 장착 정보 저장 실패: " + error.Message); }
+        saveBlocked = true;
+        LastProgressError = "기존 저장을 읽을 수 없어 보호 중입니다. 원본과 .bak 파일을 확인하세요.";
+        Debug.LogWarning("[Skills] " + LastProgressError);
     }
 
     public void Tick(float deltaTime)
@@ -136,6 +222,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
         foreach (SkillData data in catalog.skills)
             cooldowns[data.skillId] = Mathf.Max(0, GetCooldown(data.skillId) - deltaTime);
         ShieldRemaining = Mathf.Max(0, ShieldRemaining - deltaTime);
+        coatingCooldown = Mathf.Max(0, coatingCooldown - deltaTime);
         if (ShieldRemaining <= 0) ShieldAmount = 0;
         for (int i = timedEffects.Count - 1; i >= 0; i--)
         {
@@ -148,6 +235,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
 
     public void ClearEffects()
     {
+        if (cleanerAnimator != null) cleanerAnimator.ClearSkillEffect();
         ShieldAmount = ShieldRemaining = 0;
         foreach (var effect in timedEffects) if (effect != null) effect.Clear();
         timedEffects.Clear();
@@ -158,6 +246,8 @@ public sealed class PlayerSkillManager : MonoBehaviour
         ClearEffects();
         if (!EnsureInitialized()) return;
         cleanerAnimator.CancelSkill();
+        coatingCooldown = 0;
+        lastWipeTarget = null;
         foreach (var data in catalog.skills) cooldowns[data.skillId] = 0;
         nextSlot = 0;
         LastCastId = null;
@@ -166,7 +256,10 @@ public sealed class PlayerSkillManager : MonoBehaviour
 
     public float AbsorbDamage(float damage)
     {
-        if (!isActiveAndEnabled || ShieldRemaining <= 0) return damage;
+        if (!isActiveAndEnabled) return damage;
+        if (player != null && player.currentHP <= player.GetFinalMaxHP() * .3f)
+            damage *= 1f - Mathf.Clamp(player.TreeBonus(SkillPassive.LowHPReduction), 0, 30) / 100f;
+        if (ShieldRemaining <= 0) return damage;
         float absorbed = Mathf.Min(Mathf.Max(0, damage), ShieldAmount);
         ShieldAmount -= absorbed;
         if (ShieldAmount <= 0) ShieldRemaining = 0;
@@ -180,12 +273,14 @@ public sealed class PlayerSkillManager : MonoBehaviour
         {
             int slot = (nextSlot + offset) % SlotCount;
             SkillData data = GetEquipped(slot);
-            if (data == null || GetCooldown(data.skillId) > 0 || !Eligible(primary, data, direction)) continue;
+            if (data == null || !IsUnlocked(data.skillId) || GetCooldown(data.skillId) > 0 || !Eligible(primary, data, direction)) continue;
             if (data.behavior == SkillBehavior.Shield && ShieldAmount > 0) continue;
             // 피해를 적용하기 전에 모션을 시작해야 즉사한 적도 이 모션의 완료를 기다립니다.
-            if (!cleanerAnimator.TryPlaySkill(data.motion)) return false;
+            Transform effectTarget = data.behavior == SkillBehavior.Shield ? transform : primary.transform;
+            if (!cleanerAnimator.TryPlaySkill(data.motion, showEffects ? data.visualEffect : null, effectTarget, direction)) return false;
+            cooldowns[data.skillId] = data.cooldown * (data.category == SkillCategory.Spray ?
+                1f - Mathf.Clamp(player.TreeBonus(SkillPassive.SprayCooldown), 0, 25) / 100f : 1f);
             Cast(data, primary, direction);
-            cooldowns[data.skillId] = data.cooldown;
             LastCastId = data.skillId;
             CastCount++;
             nextSlot = (slot + 1) % SlotCount;
@@ -210,30 +305,61 @@ public sealed class PlayerSkillManager : MonoBehaviour
         {
             foreach (var enemy in targets)
             {
-                Effects(enemy).ApplyWet(data.wetDamageBonusPercent, data.effectDuration);
+                float duration = data.effectDuration * (1f + player.TreeBonus(SkillPassive.WetDuration) / 100f);
+                var effects = Effects(enemy);
+                if (data.damageMultiplier > 0)
+                {
+                    float rawSpray = player.RollAttackDamage() * data.damageMultiplier / data.hitCount;
+                    for (int hit = 0; hit < data.hitCount && Living(enemy); hit++)
+                    { enemy.TakeDamage(rawSpray, player.GetFinalArmorIgnoreRate()); LastDamageTicks++; }
+                }
+                if (Living(enemy))
+                {
+                    effects.ApplyWet(data.wetDamageBonusPercent + player.TreeBonus(SkillPassive.WetBonus), duration);
+                    if (data.attackReductionPercent > 0) effects.ApplyAttackReduction(data.attackReductionPercent, duration);
+                }
                 affectedTargets.Add(enemy);
             }
             LastHitCount = affectedTargets.Count;
+            float coating = player.TreeBonus(SkillPassive.SprayShield);
+            if (coating > 0 && coatingCooldown <= 0)
+            {
+                ShieldAmount = Mathf.Max(ShieldAmount, player.GetFinalMaxHP() * coating / 100f);
+                ShieldRemaining = Mathf.Max(ShieldRemaining, 3f);
+                coatingCooldown = 8f;
+            }
         }
         else
         {
             float raw = player.RollAttackDamage() * data.damageMultiplier;
+            raw *= 1f + player.TreeBonus(data.category == SkillCategory.Sweep ? SkillPassive.SweepDamage : SkillPassive.WipeDamage) / 100f;
+            if (data.category == SkillCategory.Sweep && targets.Count >= 2)
+                raw *= 1f + player.TreeBonus(SkillPassive.MultiTargetDamage) / 100f;
+            bool killed = false;
             foreach (var enemy in targets)
             {
                 if (!Living(enemy)) continue;
                 if (data.behavior == SkillBehavior.ArmorStrip)
                     Effects(enemy).ApplyArmorReduction(data.armorReductionPercent, data.effectDuration);
                 float wet = enemy.GetComponent<EnemySkillEffects>()?.ConsumeWetMultiplier() ?? 1f;
-                int hits = data.behavior == SkillBehavior.Focus ? data.hitCount : 1;
+                int hits = data.hitCount;
+                float targetRaw = raw;
+                if (data.category == SkillCategory.Wipe)
+                {
+                    float bonus = (enemy.isBoss || enemy.GetComponent<EliteMonster>() != null) ? player.TreeBonus(SkillPassive.EliteDamage) : 0;
+                    if (lastWipeTarget == enemy) bonus += player.TreeBonus(SkillPassive.SameTargetDamage);
+                    targetRaw *= 1f + bonus / 100f;
+                }
                 float healthBefore = enemy.currentHP;
-                float expected = enemy.CalculateDamage(raw * wet / hits, player.GetFinalArmorIgnoreRate());
+                float expected = enemy.CalculateDamage(targetRaw * wet / hits, player.GetFinalArmorIgnoreRate());
                 for (int i = 0; i < hits && Living(enemy); i++)
                 {
-                    enemy.TakeDamage(raw * wet / hits, player.GetFinalArmorIgnoreRate());
+                    enemy.TakeDamage(targetRaw * wet / hits, player.GetFinalArmorIgnoreRate());
                     LastDamageTicks++;
                 }
                 affectedTargets.Add(enemy);
                 LastHitCount++;
+                killed |= enemy.IsDead;
                 if (data.behavior == SkillBehavior.Chain)
                 {
                     if (!enemy.IsDead || expected <= healthBefore) break;
@@ -241,11 +367,10 @@ public sealed class PlayerSkillManager : MonoBehaviour
                     raw *= Mathf.Clamp01(1f - healthBefore / expected);
                 }
             }
+            if (data.category == SkillCategory.Wipe) lastWipeTarget = primary;
+            if (data.category == SkillCategory.Sweep && killed)
+                cooldowns[data.skillId] = Mathf.Max(0, GetCooldown(data.skillId) - player.TreeBonus(SkillPassive.SweepKillCooldown));
         }
-        if (showEffects && affectedTargets.Count > 0)
-            TripleStrikeEffect.Show(transform.position, affectedTargets, data.category == SkillCategory.Spray
-                ? new Color(0.3f, 1f, 0.5f, 0.9f) : data.category == SkillCategory.Wipe
-                ? new Color(1f, 0.65f, 0.2f, 0.9f) : new Color(0.2f, 1f, 1f, 0.9f));
     }
 
     EnemySkillEffects Effects(EnemyStats enemy)

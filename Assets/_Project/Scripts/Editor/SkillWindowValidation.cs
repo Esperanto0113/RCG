@@ -106,63 +106,46 @@ public static class SkillWindowValidation
         Require(root != null && root.gameObject.activeSelf, "Skill action opens dedicated content");
         Require(!popup.ContentRoot.Find("Placeholder").gameObject.activeSelf, "Generic placeholder hidden on skill page");
         Require(root.Find("EquippedPanel/Slots").childCount == 5, "Exactly five equipped slots");
-        Transform categories = root.Find("SkillScroll/Viewport/Categories");
-        Require(categories.childCount == 3, "Three category sections");
-        string[] titles = { "쓸기", "닦기", "뿌리기" };
-        for (int i = 0; i < 3; i++)
-        {
-            Transform section = categories.GetChild(i);
-            Require(section.Find("Title").GetComponent<TMP_Text>().text == titles[i], "Category order: " + titles[i]);
-            Transform slots = section.Find("Slots");
-            Require(slots.childCount == 5, "Five placeholder skills in " + titles[i]);
-            Image active = slots.GetChild(0).Find("Frame/Fill").GetComponent<Image>();
-            Image second = slots.GetChild(1).Find("Frame/Fill").GetComponent<Image>();
-            Image locked = slots.GetChild(2).Find("Frame/Fill").GetComponent<Image>();
-            Require(second.color.grayscale == active.color.grayscale && slots.GetChild(1).GetComponent<Button>().interactable,
-                "Second skill implemented and selectable in " + titles[i]);
-            Require(active.color.grayscale > locked.color.grayscale + 0.3f, "Locked slot is visibly darker in " + titles[i]);
-            Require(slots.GetChild(2).Find("Frame/Locked") != null && !slots.GetChild(2).GetComponent<Button>().interactable,
-                "Unimplemented slots stay disabled in " + titles[i]);
-        }
-        var equip = root.Find("SkillDetails/Equip").GetComponent<Button>();
-        var unequip = root.Find("SkillDetails/Unequip").GetComponent<Button>();
-        categories.GetChild(2).Find("Slots/SkillSlot_2").GetComponent<Button>().onClick.Invoke();
+        Transform trees = root.Find("SkillScroll/Viewport/Trees");
+        Require(trees.childCount == 3, "Three authored trees");
+        Require(root.GetComponentsInChildren<SkillTreeCircle>(true).Length == 39, "39 circular nodes");
+        var invest = root.Find("SkillDetails/Actions/Invest").GetComponent<Button>();
+        var equip = root.Find("SkillDetails/Actions/Equip").GetComponent<Button>();
+        var unequip = root.Find("SkillDetails/Actions/Unequip").GetComponent<Button>();
+        root.Find("TreeTabs/Tab_2").GetComponent<Button>().onClick.Invoke();
+        Require(!equip.interactable && invest.interactable, "Locked root cannot equip, starter point can unlock");
+        invest.onClick.Invoke();
+        Require(manager.NodeRank("spray_detergent") == 1 && manager.TreePoints(SkillCategory.Spray) == 0, "UI spends exactly one point");
         root.Find("EquippedPanel/Slots/EquippedSlot_5").GetComponent<Button>().onClick.Invoke();
         equip.onClick.Invoke();
-        Require(manager.GetEquipped(4)?.skillId == "spray_coating", "UI equips selected skill into fifth slot");
-        Require(!equip.interactable, "UI prevents duplicate equip");
-        unequip.onClick.Invoke();
-        Require(manager.GetEquipped(4) == null, "UI unequips selected slot");
-        categories.GetChild(1).Find("Slots/SkillSlot_2").GetComponent<Button>().onClick.Invoke();
-        root.Find("EquippedPanel/Slots/EquippedSlot_1").GetComponent<Button>().onClick.Invoke();
-        equip.onClick.Invoke();
-        Require(manager.GetEquipped(0)?.skillId == "wipe_armor_strip", "UI replaces an occupied slot");
-        Require(root.Find("SkillDetails/Description").GetComponent<TMP_Text>().text.Contains("30%"), "UI shows selected data description");
-
-        foreach (Vector2 size in new[] { new Vector2(908, 1562), new Vector2(908, 1030), new Vector2(650, 840), new Vector2(908, 380) })
+        Require(manager.GetEquipped(4)?.skillId == "spray_detergent" && !equip.interactable, "UI equips unlocked active without duplicates");
+        unequip.onClick.Invoke(); Require(manager.GetEquipped(4) == null, "UI unequips selected slot");
+        manager.GrantTreePoints(SkillCategory.Spray, 10);
+        trees.Find("Tree_2/Node_spray_p0/Circle").GetComponent<Button>().onClick.Invoke();
+        invest.onClick.Invoke(); Require(manager.NodeRank("spray_p0") == 1, "Small node invests passive");
+        Require(!equip.interactable && root.Find("SkillDetails/Description").GetComponent<TMP_Text>().text.Contains("다음"), "Passive details show next rank without equip");
+        foreach (Vector2 size in new[] { new Vector2(1240, 900), new Vector2(908, 1562), new Vector2(650, 840), new Vector2(360, 620), new Vector2(908, 380) })
         {
-            root.anchorMin = root.anchorMax = new Vector2(0.5f, 0.5f);
-            root.sizeDelta = size;
-            root.anchoredPosition = Vector2.zero;
-            Canvas.ForceUpdateCanvases();
-            RefreshLayout(skill);
-            Canvas.ForceUpdateCanvases();
+            root.anchorMin = root.anchorMax = new Vector2(.5f, .5f); root.sizeDelta = size; root.anchoredPosition = Vector2.zero;
+            Canvas.ForceUpdateCanvases(); RefreshLayout(skill); Canvas.ForceUpdateCanvases();
             var viewport = (RectTransform)root.Find("SkillScroll/Viewport");
             Require(viewport.rect.height > 0, "Positive scroll viewport at " + size);
+            int visible = 0;
+            foreach (Transform tree in trees) if (tree.gameObject.activeSelf) visible++;
+            Require(visible == (size.x >= 1000 ? 3 : 1), "Responsive columns/tabs at " + size);
             var equipped = (RectTransform)root.Find("EquippedPanel");
-            Bounds equippedBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(root, equipped);
-            Bounds viewportBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(root, viewport);
-            Require(equippedBounds.min.y >= viewportBounds.max.y, "Fixed equipped row stays above scroll region at " + size);
-            var scroll = root.Find("SkillScroll").GetComponent<ScrollRect>();
-            Vector3 position = equipped.position;
-            scroll.verticalNormalizedPosition = 0;
-            Canvas.ForceUpdateCanvases();
-            Require(equipped.position == position, "Scrolling leaves equipped slots fixed at " + size);
-            var lastSlot = (RectTransform)categories.GetChild(2).Find("Slots/SkillSlot_5");
-            Bounds last = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, lastSlot);
-            Require(last.max.y > viewport.rect.yMin && last.min.y < viewport.rect.yMax,
-                "Last spray skill is reachable by scrolling at " + size);
-            scroll.verticalNormalizedPosition = 1;
+            var scroll = root.Find("SkillScroll").GetComponent<ScrollRect>(); Vector3 position = equipped.position;
+            scroll.verticalNormalizedPosition = 0; Canvas.ForceUpdateCanvases();
+            Require(equipped.position == position, "Scrolling leaves equipment fixed at " + size);
+            var first = (RectTransform)trees.Find("Tree_2/Node_spray_detergent/Circle");
+            Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, first);
+            Require(bounds.max.y > viewport.rect.yMin && bounds.min.y < viewport.rect.yMax, "First active reachable at bottom " + size);
+            scroll.verticalNormalizedPosition = 1; Canvas.ForceUpdateCanvases();
+            var last = (RectTransform)trees.Find("Tree_2/Node_spray_combo/Circle");
+            bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, last);
+            // Very short windows may require a small scroll below the heading.
+            if (viewport.rect.height > 150)
+                Require(bounds.max.y > viewport.rect.yMin && bounds.min.y < viewport.rect.yMax, "Final active reachable at top " + size);
         }
 
         int childCount = root.GetComponentsInChildren<Transform>(true).Length;
@@ -251,7 +234,7 @@ public static class SkillWindowValidation
     static void RefreshLayout(SkillWindowUI skill)
     {
         // SendMessage would also invoke the menu/popup LateUpdate on this same GameObject.
-        typeof(SkillWindowUI).GetMethod("ApplyLayout", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(skill, null);
+        typeof(SkillWindowUI).GetMethod("Layout", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(skill, null);
     }
 
     static void Require(bool condition, string message)

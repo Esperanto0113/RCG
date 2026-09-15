@@ -74,6 +74,20 @@ public class PlayerStats : MonoBehaviour
     /* ================= 장비 보너스 ================= */
 
     public EquipmentStatBonus equipmentBonus = new EquipmentStatBonus();
+    readonly float[] treeBonuses = new float[System.Enum.GetValues(typeof(SkillPassive)).Length];
+
+    public float TreeBonus(SkillPassive effect) => treeBonuses[(int)effect];
+
+    public void SetSkillTreeBonuses(SkillTreeProgress progress)
+    {
+        float ratio = Mathf.Clamp01(currentHP / Mathf.Max(1, GetFinalMaxHP()));
+        foreach (SkillPassive effect in System.Enum.GetValues(typeof(SkillPassive)))
+            treeBonuses[(int)effect] = progress != null ? progress.Bonus(effect) : 0;
+        currentHP = GetFinalMaxHP() * ratio;
+        uiManager?.RefreshStatsUI();
+    }
+
+    public float GetMoveSpeedMultiplier() => 1f + TreeBonus(SkillPassive.MoveSpeed) / 100f;
 
     void Awake()
     {
@@ -96,34 +110,34 @@ public class PlayerStats : MonoBehaviour
     }
 
     public float GetFinalAttackPower()
-        => baseAttackPower + levelAttackPower + goldAttackPower + GetEquipmentBonus().attackPower;
+        => (baseAttackPower + levelAttackPower + goldAttackPower + GetEquipmentBonus().attackPower) * (1f + TreeBonus(SkillPassive.Attack) / 100f);
 
     public float GetFinalAttackSpeed()
         => baseAttackSpeed + levelAttackSpeed + goldAttackSpeed + GetEquipmentBonus().attackSpeed;
 
     public float GetFinalHPRegen()
-        => baseHPRegen + levelHPRegen + goldHPRegen + GetEquipmentBonus().hpRegen;
+        => (baseHPRegen + levelHPRegen + goldHPRegen + GetEquipmentBonus().hpRegen) * (1f + TreeBonus(SkillPassive.HPRegen) / 100f);
 
     public float GetFinalMaxHP()
-        => maxHP + GetEquipmentBonus().maxHP;
+        => (maxHP + GetEquipmentBonus().maxHP) * (1f + TreeBonus(SkillPassive.MaxHP) / 100f);
 
     public float GetFinalDefense()
-        => defense + GetEquipmentBonus().defense;
+        => (defense + GetEquipmentBonus().defense) * (1f + TreeBonus(SkillPassive.Defense) / 100f);
 
     public float GetFinalCriticalChance()
-        => criticalChance + GetEquipmentBonus().criticalChance;
+        => Mathf.Clamp(criticalChance + GetEquipmentBonus().criticalChance + TreeBonus(SkillPassive.CriticalChance), 0, 100);
 
     public float GetFinalCriticalDamage()
-        => criticalDamage + GetEquipmentBonus().criticalDamage;
+        => criticalDamage + GetEquipmentBonus().criticalDamage + TreeBonus(SkillPassive.CriticalDamage);
 
     public float GetFinalArmorIgnoreRate()
-        => armorIgnoreRate + GetEquipmentBonus().armorIgnoreRate;
+        => Mathf.Clamp(armorIgnoreRate + GetEquipmentBonus().armorIgnoreRate + TreeBonus(SkillPassive.ArmorIgnore), 0, 100);
 
     public float GetGoldGainMultiplier()
-        => goldGainPercent / 100f;
+        => (goldGainPercent + TreeBonus(SkillPassive.Gold)) / 100f;
 
     public float GetExpGainMultiplier()
-        => expGainPercent / 100f;
+        => (expGainPercent + TreeBonus(SkillPassive.Experience)) / 100f;
 
     // 모든 골드 보상은 이 메서드를 거쳐 골드 획득량 강화가 빠지지 않게 한다.
     public float AddGold(float baseAmount)
@@ -168,7 +182,7 @@ public class PlayerStats : MonoBehaviour
         // 기본 공격력에 치명타 확률/피해량을 반영해 이번 공격 데미지를 뽑습니다.
         float damage = GetFinalAttackPower();
 
-        if (Random.Range(0f, 100f) <= GetFinalCriticalChance())
+        if (Random.Range(0f, 100f) < GetFinalCriticalChance())
             damage *= GetFinalCriticalDamage() / 100f;
 
         return damage;
@@ -191,10 +205,11 @@ public class PlayerStats : MonoBehaviour
 
     /* ================= 경험치 ================= */
 
-    public float AddExp(float baseAmount)
+    public float AddExp(float baseAmount, bool eliteOrBoss = false)
     {
         // 경험치가 여러 레벨 분량으로 들어와도 while로 한 번에 처리합니다.
-        float earnedExp = Mathf.Max(0f, baseAmount) * GetExpGainMultiplier();
+        float earnedExp = Mathf.Max(0f, baseAmount) * (GetExpGainMultiplier() +
+            (eliteOrBoss ? TreeBonus(SkillPassive.EliteExperience) / 100f : 0));
         currentExp += earnedExp;
 
         while (currentExp >= maxExp)

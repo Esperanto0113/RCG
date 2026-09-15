@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: Wipe_ArmorStrip
   m_EditorClassIdentifier:
   skillId: wipe_armor_strip
-  skillName: 찌든 때 벗기기
-  description: 6초 동안 적 방어력을 30% 낮추고 공격력 180%로 타격. 방어 감소는 중첩되지 않습니다.
+  skillName: 더 열심히 닦기
+  description: 한 대상의 방어력을 6초간 30% 낮추고 공격력 180% 피해. 불림을 소모합니다.
   icon: {fileID: 0}
   category: 1
   behavior: 3
-  motion: {fileID: 11400000, guid: ef146026aa184d33913eaf1200000004, type: 2}
+  motion: {fileID: 11400000, guid: bf16af820e5954188e7e2e9ab6674113, type: 2}
+  visualEffect: {fileID: 11400000, guid: 114e45856e7d5a2ba13d4f5b1358ab6e, type: 2}
   displayOrder: 1
   cooldown: 8
   range: 7
@@ -30,3 +31,4 @@ MonoBehaviour:
   armorReductionPercent: 30
   wetDamageBonusPercent: 0
   shieldMaxHPPercent: 0
+  attackReductionPercent: 0

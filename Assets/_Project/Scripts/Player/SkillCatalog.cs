@@ -25,16 +25,17 @@ public sealed class SkillCatalog : ScriptableObject
                 !Enum.IsDefined(typeof(SkillCategory), skill.category) ||
                 !Enum.IsDefined(typeof(SkillBehavior), skill.behavior) || skill.displayOrder < 0 ||
                 skill.motion == null || !skill.motion.IsValid ||
-                (skill.behavior == SkillBehavior.Focus &&
-                    (skill.motion.impactFrames == null || skill.motion.impactFrames.Length != skill.hitCount)) ||
+                skill.visualEffect == null || !skill.visualEffect.IsValid ||
+                Mathf.Abs(skill.visualEffect.Duration - skill.motion.Duration) > 0.001f ||
                 !Finite(skill.cooldown) || skill.cooldown < 0.1f || !Finite(skill.range) || skill.range <= 0 ||
                 !Finite(skill.laneRadius) || skill.laneRadius < 0 ||
                 !Finite(skill.damageMultiplier) || skill.damageMultiplier < 0 ||
                 skill.targetCount < 1 || skill.targetCount > 10 || skill.hitCount < 1 || skill.hitCount > 10 ||
                 !Finite(skill.effectDuration) || skill.effectDuration < 0 ||
-                !Percent(skill.armorReductionPercent) || !Percent(skill.wetDamageBonusPercent) || !Percent(skill.shieldMaxHPPercent))
+                !Percent(skill.armorReductionPercent) || !Percent(skill.wetDamageBonusPercent) || !Percent(skill.shieldMaxHPPercent) ||
+                !Percent(skill.attackReductionPercent))
             {
-                error = "스킬 ID/분류 위치 중복, 잘못된 수치 또는 모션 누락: " + (skill != null ? skill.name : "null");
+                error = "스킬 ID/분류 위치 중복, 잘못된 수치 또는 모션/이펙트 연결·시간 오류: " + (skill != null ? skill.name : "null");
                 return false;
             }
         }

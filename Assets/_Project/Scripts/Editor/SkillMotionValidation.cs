@@ -328,7 +328,7 @@ public static class SkillMotionValidation
         player.baseHPRegen = 0; player.criticalChance = -1;
         manager = obj.AddComponent<PlayerSkillManager>();
         manager.catalog = catalog; manager.persistLoadout = false; manager.showEffects = false;
-        manager.EnsureInitialized(); manager.RestoreLoadout(new SkillLoadoutData { equippedSkillIds = loadout });
+        manager.EnsureInitialized(); StarterSkillsValidation.Prepare(manager, loadout);
         controller = obj.AddComponent<PlayerController>(); controller.enabled = automatic;
         animator = obj.GetComponent<CleanerSpriteAnimator>(); animator.SetMoving(false);
     }

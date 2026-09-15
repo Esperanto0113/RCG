@@ -1,6 +1,5 @@
 using UnityEngine;
 
-public enum SkillCategory { Sweep, Wipe, Spray }
 public enum SkillBehavior { Cleave, Chain, Focus, ArmorStrip, Detergent, Shield }
 
 // Shared authored values only. Never store cooldowns, ownership, or equipped slots in this asset.
@@ -14,6 +13,7 @@ public sealed class SkillData : ScriptableObject
     public SkillCategory category;
     public SkillBehavior behavior;
     public SkillMotionData motion;
+    public SkillEffectData visualEffect;
     [Min(0)] public int displayOrder;
     [Min(0.1f)] public float cooldown = 5f;
     [Min(0.1f)] public float range = 7f;
@@ -26,4 +26,5 @@ public sealed class SkillData : ScriptableObject
     [Range(0f, 100f)] public float armorReductionPercent;
     [Range(0f, 100f)] public float wetDamageBonusPercent;
     [Range(0f, 100f)] public float shieldMaxHPPercent;
+    [Range(0f, 100f)] public float attackReductionPercent;
 }

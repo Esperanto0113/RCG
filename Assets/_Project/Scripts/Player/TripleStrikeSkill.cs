@@ -12,7 +12,6 @@ public sealed class TripleStrikeSkill
     [Tooltip("플레이어 진행선에서 벗어날 수 있는 Y/Z 거리입니다.")]
     [Min(0f)] public float laneRadius = 1.5f;
     [Min(0.01f)] public float damageMultiplier = 1.5f;
-    public bool showEffect = true;
 
     [NonSerialized] float remainingCooldown;
     readonly List<EnemyStats> targets = new List<EnemyStats>(3);
@@ -64,8 +63,6 @@ public sealed class TripleStrikeSkill
         float damage = player.RollAttackDamage() * Mathf.Max(0.01f, damageMultiplier);
         float armorIgnore = player.GetFinalArmorIgnoreRate();
         remainingCooldown = Mathf.Max(0.1f, cooldown);
-        if (showEffect)
-            TripleStrikeEffect.Show(origin, targets);
 
         LastHitCount = 0;
         foreach (EnemyStats target in targets)

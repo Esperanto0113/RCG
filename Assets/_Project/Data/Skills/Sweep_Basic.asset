@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: Sweep_Basic
   m_EditorClassIdentifier:
   skillId: sweep_basic
-  skillName: 가로 쓸기
-  description: 전방 최대 3명에게 각각 공격력 150% 피해. 불림을 소모해 피해가 증가합니다.
+  skillName: 열심히 쓸기
+  description: 전방 최대 3명에게 각각 공격력 150% 피해. 불림을 소모합니다.
   icon: {fileID: 0}
   category: 0
   behavior: 0
-  motion: {fileID: 11400000, guid: ef146026aa184d33913eaf1200000001, type: 2}
+  motion: {fileID: 11400000, guid: e0d91000cb895a0cb8ce4c4754a21b27, type: 2}
+  visualEffect: {fileID: 11400000, guid: eb9958515b1b5e3a9caf7599df1be60c, type: 2}
   displayOrder: 0
   cooldown: 5
   range: 7
@@ -30,3 +31,4 @@ MonoBehaviour:
   armorReductionPercent: 0
   wetDamageBonusPercent: 0
   shieldMaxHPPercent: 0
+  attackReductionPercent: 0

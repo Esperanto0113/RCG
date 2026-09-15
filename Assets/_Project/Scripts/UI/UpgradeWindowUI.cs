@@ -167,8 +167,8 @@ public class UpgradeWindowUI : MonoBehaviour
         SetValue("goldCritChance", $"{player.GetFinalCriticalChance():F1}%");
         SetValue("goldCritDamage", $"{player.GetFinalCriticalDamage():F0}%");
         SetValue("goldArmorIgnore", $"{player.GetFinalArmorIgnoreRate():F1}%");
-        SetValue("goldGain", $"{player.goldGainPercent:F0}%");
-        SetValue("expGain", $"{player.expGainPercent:F0}%");
+        SetValue("goldGain", $"{player.GetGoldGainMultiplier() * 100:F0}%");
+        SetValue("expGain", $"{player.GetExpGainMultiplier() * 100:F0}%");
 
         float goldAttackCost = GetGoldCost(player.goldAttackPowerLevel);
         float goldSpeedCost = GetGoldCost(player.goldAttackSpeedLevel);

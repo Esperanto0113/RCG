@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d450a78f5025c5da0947be6a2536e1b, type: 3}
+  m_Name: Wipe_Effect
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: 21300000, guid: ed6dcd5cc95b5b35bf6498d86f91aca0, type: 3}
+  - {fileID: 21300000, guid: 5a7acc1af0195fd18f74d316db0f17c9, type: 3}
+  - {fileID: 21300000, guid: 85b6f04f8b8b5951b09d1daac0c4630d, type: 3}
+  - {fileID: 21300000, guid: fb392638bcaf56bfa0e7d5088014fe43, type: 3}
+  - {fileID: 21300000, guid: 4ffa344c16615ddda3a8ca22808ac831, type: 3}
+  - {fileID: 21300000, guid: 1125f8247afa502ca1404e760070f1b3, type: 3}
+  - {fileID: 21300000, guid: d77c1a445b225d85af68a18f028fc0f0, type: 3}
+  - {fileID: 21300000, guid: bc44eca07ab05f06b95a8b54963ecb45, type: 3}
+  - {fileID: 21300000, guid: 809aad1e6b2553b8994a27bb4d62dd93, type: 3}
+  - {fileID: 21300000, guid: 1106ad49b8e059929342d6d5093f9ec8, type: 3}
+  frameDurations:
+  - 0.17
+  - 0.03
+  - 0.03
+  - 0.1
+  - 0.09
+  - 0.1
+  - 0.09
+  - 0.05
+  - 0.05
+  - 0.14
+  anchor: 1
+  positionOffset: {x: -0.2, y: 0.05, z: -0.15}
+  scale: 1
+  sortingOrder: 100

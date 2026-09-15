@@ -87,6 +87,20 @@ public class StageManager : MonoBehaviour
         StartCoroutine(StageRoutine());
     }
 
+    // Use the restart path so teleporting never grants a clear reward.
+    public bool DevelopmentJumpToStage(int stage)
+    {
+        if (!(Application.isEditor || Debug.isDebugBuild) || changingStage || stage < 1 ||
+            enemySpawner == null || playerController == null ||
+            playerController.currentState == PlayerController.PlayerState.Dead) return false;
+        // Reject stages whose exponential scaling would overflow float combat values.
+        if (stage > 500) return false;
+        currentStage = stage;
+        RefreshStageText();
+        StartCoroutine(RestartRoundRoutine());
+        return true;
+    }
+
     // 플레이어가 쓰러지면 스테이지 번호는 유지한 채 현재 라운드만 처음부터 시작한다.
     public void RestartCurrentRound()
     {

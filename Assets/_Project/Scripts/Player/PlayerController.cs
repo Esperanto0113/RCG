@@ -118,7 +118,7 @@ public class PlayerController : MonoBehaviour
     void AutoMove()
     {
         rb.linearVelocity = new Vector3(
-            moveDirection * moveSpeed,
+            moveDirection * moveSpeed * (stats != null ? stats.GetMoveSpeedMultiplier() : 1f),
             rb.linearVelocity.y,
             0f
         );

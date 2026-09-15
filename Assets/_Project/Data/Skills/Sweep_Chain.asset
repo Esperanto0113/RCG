@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: Sweep_Chain
   m_EditorClassIdentifier:
   skillId: sweep_chain
-  skillName: 연쇄 쓸기
-  description: 공격력 200%로 타격. 처치 후 남은 위력만 뒤의 적에게 이어집니다. 최대 3명.
+  skillName: 더 열심히 쓸기
+  description: 첫 적에게 공격력 200% 피해. 처치하면 남은 힘이 뒤의 적에게 이어집니다. 최대 3명.
   icon: {fileID: 0}
   category: 0
   behavior: 1
-  motion: {fileID: 11400000, guid: ef146026aa184d33913eaf1200000002, type: 2}
+  motion: {fileID: 11400000, guid: e0d91000cb895a0cb8ce4c4754a21b27, type: 2}
+  visualEffect: {fileID: 11400000, guid: eb9958515b1b5e3a9caf7599df1be60c, type: 2}
   displayOrder: 1
   cooldown: 7
   range: 7
@@ -30,3 +31,4 @@ MonoBehaviour:
   armorReductionPercent: 0
   wetDamageBonusPercent: 0
   shieldMaxHPPercent: 0
+  attackReductionPercent: 0

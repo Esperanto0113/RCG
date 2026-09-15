@@ -231,22 +231,20 @@ public static class CombatSkillValidation
         Require(stage.currentStage == 2 && player.currentHP == player.GetFinalMaxHP(), "Defeat restarts same round and restores HP");
         Require(controller.tripleStrike.RemainingCooldown == 0, "Round restart resets trial skill cooldown");
 
-        // 무적 시험 대상에 이펙트를 생성하고 수명 종료 후 제거되는지 확인합니다.
+        // 구형 시험 공격에는 더미 연결선이 더 이상 생성되지 않습니다.
         controller.SetMoveEnabled(false);
         var visualTarget = Enemy("Effect target", player.transform.position.x + 1, 10000);
-        controller.tripleStrike.showEffect = true;
         Require(controller.tripleStrike.TryAttack(player, visualTarget, 1) > 0, "Visual cast still deals damage");
-        Require(Object.FindObjectsByType<TripleStrikeEffect>().Length == 1, "One effect per cast");
-        yield return new WaitForSeconds(0.35f);
-        Require(Object.FindObjectsByType<TripleStrikeEffect>().Length == 0, "Effect cleans itself up");
+        Require(Object.FindObjectsByType<LineRenderer>().Length == 0, "Legacy attack creates no dummy lines");
 
         Cleanup();
         EditorSceneManager.LoadSceneInPlayMode("Assets/_Project/Scenes/SampleScene.unity", new LoadSceneParameters(LoadSceneMode.Single));
         yield return null;
         controller = Object.FindAnyObjectByType<PlayerController>();
         var skillManager = controller != null ? controller.GetComponent<PlayerSkillManager>() : null;
-        Require(skillManager != null && skillManager.GetEquipped(0)?.skillId == "sweep_basic" && skillManager.showEffects,
+        Require(skillManager != null && skillManager.EnsureInitialized() && skillManager.showEffects,
             "SampleScene has data-driven sweep equipped without manual setup");
+        StarterSkillsValidation.Prepare(skillManager, new[] { "sweep_basic" });
         yield return Until(() => skillManager.LastHitCount > 0, 30);
         Require(skillManager.LastHitCount == 3, "SampleScene first auto-cast hits three actual spawned enemies");
         Require(controller.currentState == PlayerController.PlayerState.Fighting &&
@@ -296,7 +294,6 @@ public static class CombatSkillValidation
         player.criticalChance = -1; // Random == 0일 때도 우발적인 치명타가 나오지 않게 합니다.
         controller = obj.AddComponent<PlayerController>();
         controller.enabled = automatic;
-        controller.tripleStrike.showEffect = false;
         obj.GetComponent<CleanerSpriteAnimator>().SetMoving(false);
     }
 

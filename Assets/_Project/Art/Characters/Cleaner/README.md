@@ -1,15 +1,19 @@
 # Cleaner 도트 캐릭터 연결
 
-현재 시작 스킬 6개는 각각 전용 타임라인을 사용합니다. 기존 PNG를 재사용한 프레임 순서·자세·타격 시점 변경과 미리보기 방법은 `Docs/Design/SIX_SKILL_MOTIONS.md`를 참고하세요. 아래 분류 공용 모션 표는 원본 3종에 대한 설명입니다.
+원본 동작 경로: `/Users/tung/Desktop/도트자료/Cleaner/edb4b43d-0f5b-48c6-b26f-e943d990aa51`
+현재 적용 이미지: `output/cleaner-base/skill-matched-v2/ready` (2026-09-15 적용).
 
-원본 경로: `/Users/tung/Desktop/도트자료/Cleaner/edb4b43d-0f5b-48c6-b26f-e943d990aa51`
-
-- 기본 자세: `rotations/east.png` (48x48)
-- 이동: `animations/Walking/east/frame_000.png` ~ `frame_003.png` (48x48, 8 FPS 반복)
-- 기본 공격: `animations/basicAttack/east/frame_000.png` ~ `frame_008.png` (68x68, 공격 주기에 맞춘 1회 재생)
+- 기본 자세: `Resources/Characters/Cleaner/east.png` (68x68, 기존 쓸기 스킬 첫 자세와 동일)
+- 이동: `Resources/Characters/Cleaner/walking/frame_000.png` ~ `frame_003.png` (68x68, 8 FPS 반복)
+- 기본 공격: `Resources/Characters/Cleaner/basicAttack/frame_000.png` ~ `frame_008.png` (68x68, 공격 주기에 맞춘 1회 재생)
 - 스킬: `Resources/Characters/Cleaner/skills/{sweep,wipe,spray}/frame_000.png` ~ `frame_007.png` (68x68, 각 8프레임)
-- 패배: `animations/Lose/east/frame_000.png` ~ `frame_008.png` (68x68, 10 FPS 1회 재생 후 마지막 프레임 유지)
-- 임포트: PPU 48, Point 필터, 무압축, 밉맵 없음, 중앙 피벗, Full Rect
+- 패배: `Resources/Characters/Cleaner/lose/frame_000.png` ~ `frame_008.png` (68x68, 10 FPS 1회 재생 후 마지막 프레임 유지)
+- 임포트: PPU 48, Point 필터, 무압축, 밉맵 없음, 공통 커스텀 피벗, Full Rect
+
+기본 모션은 원본 프레임 순서와 동작을 참고해 스킬 그림체로 다시 그린 v2입니다. 공격 궤적은 프레임 인덱스 5~7, 패배 먼지는 2~5에 원본에서 분리한 이펙트를 포함합니다. 기본 PNG 22장과 대기 PNG를 교체했고, 기존 GUID와 리소스 경로는 유지했습니다. 씬, 재생 코드, 스킬 PNG 및 타이밍 데이터는 이 이미지 교체 작업에서 수정하지 않았습니다.
+적용 전 PNG 및 메타 파일은 `output/cleaner-base/skill-matched-v2/integration-backup/Cleaner`에 보관했습니다. 데스크탑 원본은 변경하지 않았습니다.
+
+`CleanerSpriteStyleValidation.Run`을 Unity 배치 모드로 실행하면 47개 기본/스킬 스프라이트의 임포트, 씬/초상화 참조, 145개 프레임 전환 검사를 수행합니다. 이 검사는 플레이 데이터 없이 빈 임시 씬에서 동작하며 원본 씬은 저장하지 않습니다. 2026-09-15 적용 시 검증 통과; 로그는 `output/validation/cleaner-style-v2/unity.log`에 보관했습니다.
 
 스킬 모션은 `output/cleaner-skills/poor-cleaner-v2/ready`의 최종 투명 PNG를 사용합니다. 닦기는 걸레로 보이지 않는 벽을 위아래로 문지르는 v2 모션이며 벽·이펙트는 포함하지 않습니다.
 `Assets/_Project/Data/SkillMotions/*.asset`이 프레임과 프레임별 시간을 보관하고, 각 `SkillData.motion`에서 해당 모션을 참조합니다.
@@ -20,7 +24,7 @@
 | Wipe_East | 집중 닦기, 찌든 때 벗기기 | 0.85초 |
 | Spray_East | 세제 분사, 보호 코팅 | 0.82초 |
 
-스킬만 커스텀 피벗 `(27/68, 33/68)`을 사용합니다. 원본 대기의 발 위치와 일치하도록 중심 원점을 보정한 값입니다. 배포용 이미지 묶음의 발 피벗 `(27/68, 10/68)`을 그대로 사용하면 기존 중앙 피벗 캐릭터보다 위로 이동하므로 이 프로젝트에서는 사용하지 않습니다.
+대기, 걷기, 기본 공격, 패배, 스킬 모두 커스텀 피벗 `(27/68, 33/68)`을 사용합니다. 기존 월드상의 발 높이를 유지하면서 68px 셀의 모션을 같은 원점으로 전환하기 위한 값입니다. 배포용 이미지 묶음의 발 피벗 `(27/68, 10/68)`을 그대로 사용하면 캐릭터가 위로 이동하므로 이 프로젝트에서는 사용하지 않습니다.
 
 재생 우선도는 패배 → 스킬 → 기본 공격 → 걷기 → 대기입니다. 스킬을 먼저 선택하며, 모션이 진행되는 동안 다른 스킬·평타·이동은 시작하지 않습니다. 마지막 프레임의 유지 시간까지 끝나야 잠금을 해제합니다. 스킬의 행동 간격은 이 재생 시간이고, 기본 공격 속도로 늘리거나 줄이지 않습니다. 각 스킬 자체의 기존 재사용 대기시간은 별도로 유지합니다.
 

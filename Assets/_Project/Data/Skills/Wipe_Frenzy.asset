@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
+  m_Name: Wipe_Frenzy
+  m_EditorClassIdentifier:
+  skillId: wipe_frenzy
+  skillName: 마구 닦기
+  description: 한 대상을 5번 닦아 총 공격력 500% 피해. 불림을 소모합니다.
+  icon: {fileID: 0}
+  category: 1
+  behavior: 2
+  motion: {fileID: 11400000, guid: bf16af820e5954188e7e2e9ab6674113, type: 2}
+  visualEffect: {fileID: 11400000, guid: 114e45856e7d5a2ba13d4f5b1358ab6e, type: 2}
+  displayOrder: 2
+  cooldown: 9
+  range: 7
+  laneRadius: 1.5
+  damageMultiplier: 5
+  targetCount: 1
+  hitCount: 5
+  effectDuration: 0
+  armorReductionPercent: 0
+  wetDamageBonusPercent: 0
+  shieldMaxHPPercent: 0
+  attackReductionPercent: 0

@@ -31,11 +31,10 @@ public sealed class CleanerSpriteAssetPostprocessor : AssetPostprocessor
 
         TextureImporterSettings settings = new TextureImporterSettings();
         importer.ReadTextureSettings(settings);
-        bool skillFrame = normalizedPath.StartsWith(CleanerResourceRoot + "skills/", StringComparison.Ordinal);
-        settings.spriteAlignment = (int)(skillFrame ? SpriteAlignment.Custom : SpriteAlignment.Center);
-        // 스킬 발 기준 y=58을 기존 48px 대기의 y=47과 같은 높이에 맞춥니다.
-        // 소스의 발 피벗을 그대로 쓰면 스킬 때 캐릭터가 위로 튀므로 기존 중심 원점을 유지합니다.
-        settings.spritePivot = skillFrame ? new Vector2(27f / 68f, 33f / 68f) : new Vector2(0.5f, 0.5f);
+        settings.spriteAlignment = (int)SpriteAlignment.Custom;
+        // 기본 모션도 스킬과 같은 68px 셀 및 원점을 사용합니다.
+        // 배포용 발 피벗(27, 10)이 아닌 기존 월드 위치 보정 피벗을 유지합니다.
+        settings.spritePivot = new Vector2(27f / 68f, 33f / 68f);
         settings.spriteMeshType = SpriteMeshType.FullRect;
         importer.SetTextureSettings(settings);
     }

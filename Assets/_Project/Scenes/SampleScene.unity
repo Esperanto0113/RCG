@@ -9235,7 +9235,6 @@ MonoBehaviour:
     range: 7
     laneRadius: 1.5
     damageMultiplier: 1.5
-    showEffect: 1
   currentState: 0
   logStateChanges: 0
   logCombatDetails: 0

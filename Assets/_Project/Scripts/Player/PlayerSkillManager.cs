@@ -22,6 +22,8 @@ public sealed class PlayerSkillManager : MonoBehaviour
     public float CastTimeRemaining => cleanerAnimator != null ? cleanerAnimator.SkillTimeRemaining : 0f;
     public string LastProgressError { get; private set; }
     public bool DevelopmentPointsAvailable => Application.isEditor || Debug.isDebugBuild;
+    public bool DevelopmentNoCooldown { get; set; }
+    bool IgnoreCooldown => DevelopmentPointsAvailable && DevelopmentNoCooldown;
     public bool CanResetTree
     {
         get
@@ -273,7 +275,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
         {
             int slot = (nextSlot + offset) % SlotCount;
             SkillData data = GetEquipped(slot);
-            if (data == null || !IsUnlocked(data.skillId) || GetCooldown(data.skillId) > 0 || !Eligible(primary, data, direction)) continue;
+            if (data == null || !IsUnlocked(data.skillId) || (!IgnoreCooldown && GetCooldown(data.skillId) > 0) || !Eligible(primary, data, direction)) continue;
             if (data.behavior == SkillBehavior.Shield && ShieldAmount > 0) continue;
             // 피해를 적용하기 전에 모션을 시작해야 즉사한 적도 이 모션의 완료를 기다립니다.
             Transform effectTarget = data.behavior == SkillBehavior.Shield ? transform : primary.transform;
@@ -371,6 +373,32 @@ public sealed class PlayerSkillManager : MonoBehaviour
             if (data.category == SkillCategory.Sweep && killed)
                 cooldowns[data.skillId] = Mathf.Max(0, GetCooldown(data.skillId) - player.TreeBonus(SkillPassive.SweepKillCooldown));
         }
+    }
+
+    public bool DevelopmentCast(string id)
+    {
+        if (!DevelopmentPointsAvailable || !isActiveAndEnabled || !EnsureInitialized() ||
+            player.currentHP <= 0 || IsCasting ||
+            (StageManager.Instance != null && StageManager.Instance.IsTransitioning)) return false;
+        SkillData data = catalog.Find(id);
+        if (data == null || (!IgnoreCooldown && GetCooldown(id) > 0)) return false;
+        EnemyStats primary = null;
+        float nearest = float.PositiveInfinity;
+        foreach (var enemy in FindObjectsByType<EnemyStats>())
+        {
+            if (!Living(enemy)) continue;
+            float distance = (enemy.transform.position - transform.position).sqrMagnitude;
+            if (distance < nearest) { nearest = distance; primary = enemy; }
+        }
+        if (primary == null && data.behavior != SkillBehavior.Shield) return false;
+        int direction = primary != null && primary.transform.position.x < transform.position.x ? -1 : 1;
+        Transform target = data.behavior == SkillBehavior.Shield ? transform : primary.transform;
+        if (!cleanerAnimator.TryPlaySkill(data.motion, showEffects ? data.visualEffect : null, target, direction)) return false;
+        cooldowns[id] = IgnoreCooldown ? 0 : data.cooldown;
+        Cast(data, primary, direction);
+        LastCastId = id;
+        CastCount++;
+        return true;
     }
 
     EnemySkillEffects Effects(EnemyStats enemy)

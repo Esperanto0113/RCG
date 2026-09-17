@@ -3,7 +3,8 @@
 원본 동작 경로: `/Users/tung/Desktop/도트자료/Cleaner/edb4b43d-0f5b-48c6-b26f-e943d990aa51`
 현재 걷기 이미지: `output/cleaner-base/skill-matched-v3/ready` (2026-09-16 적용).
 현재 기본 공격 이미지: `output/cleaner-base/basic-attack-style-v4/ready` (2026-09-16 적용).
-현재 스킬·대기 색 보정본: `output/cleaner-skills/color-unified-v3/ready` (2026-09-16 적용).
+현재 스킬·대기 미세 조정본: `output/cleaner-skills/face-polish-v4/ready` (2026-09-17 적용, 색상은 color-unified-v3 유지).
+쓸기·대기는 `output/cleaner-skills/sweep-brightness-v5/ready`의 중간톤 밝기 보정본을 적용합니다 (2026-09-17).
 패배 이미지는 `output/cleaner-base/skill-matched-v2/ready`를 유지합니다.
 
 - 기본 자세: `Resources/Characters/Cleaner/east.png` (68x68, 기존 쓸기 스킬 첫 자세와 동일)
@@ -27,13 +28,24 @@ v3 적용 전 PNG와 메타는 `output/cleaner-base/skill-matched-v3/integration
 
 2026-09-16 기본 공격 v4도 47개 임포트와 145개 모션 전환 검사를 통과했습니다. 격리된 Play Mode에서 기본 공격 9프레임을 걷기·스킬과 같은 5배 픽셀 배율로 렌더링했습니다. 각 공격 프레임이 서로 다르게 표시되고 기준 이미지가 고정되는지 검사했으며, 흰 궤적의 픽셀과 자세별 외곽 범위도 유지됨을 확인했습니다. PNG 9장과 이 문서 외 프로젝트 파일 6,153개의 해시가 적용 전후 동일합니다. 알려진 Unity 검색 인덱서 예외는 재현됐지만 스프라이트 검사는 모두 통과했습니다. 로그와 결과는 `output/validation/cleaner-attack-v4/result.json`, 비교 영상은 `output/cleaner-base/basic-attack-style-v4/ready`에 있습니다.
 
-스킬의 모션 원화는 `output/cleaner-skills/poor-cleaner-v2/ready`이며, 현재 색상은 `output/cleaner-skills/color-unified-v3/ready`를 사용합니다. 닦기는 걸레로 보이지 않는 벽을 위아래로 문지르는 v2 모션이며 벽·이펙트는 포함하지 않습니다.
+스킬의 모션 원화는 `output/cleaner-skills/poor-cleaner-v2/ready`이며, 색상은 `output/cleaner-skills/color-unified-v3/ready`를 기준으로 합니다. 눈·앞머리는 `output/cleaner-skills/face-polish-v4/ready`의 미세 조정본을 유지하며, 쓸기·대기에만 `output/cleaner-skills/sweep-brightness-v5/ready`의 중간톤 밝기 보정을 추가했습니다. 닦기는 걸레로 보이지 않는 벽을 위아래로 문지르는 v2 모션이며 벽·이펙트는 포함하지 않습니다.
 
 스킬 색 통일 v3에서는 같은 팔레트 안에서도 쓸기·닦기·분사의 머리카락 명암색 비중이 달랐던 점을 보정했습니다. 승인된 걷기·기본 공격을 참고해 머리카락의 과하게 어두운 갈색을 공통 중간색 범위로 옮기고, 의상의 어두운 회녹색을 올리브 그림자색으로 통일했습니다. 피부·두건·앞치마의 기존 공통색과 밝은 명암색은 유지합니다. 스킬별 고정 RGB 보정표를 8프레임 전체에 동일하게 사용하며 프레임마다 자동 노출을 바꾸지 않습니다.
 
 이 보정은 스킬 PNG 24장과 대기 `east.png`, 이 문서만 변경합니다. 알파·검은 외곽선·좌표·도트 크기·프레임 순서·재생 시간은 원본과 동일합니다. 대기는 쓸기 0번 프레임과 같은 색과 픽셀을 유지합니다. 걷기·기본 공격·패배·별도 스킬 이펙트·씬·코드·타이밍 데이터·메타/GUID는 수정하지 않습니다. 내장 `image_gen` 결과는 색 참고용으로만 쓰고 게임 이미지는 원본 픽셀의 정확한 RGB 치환으로 보정했습니다. 적용 전 백업, 보정표, 프롬프트, 전후 비교는 `output/cleaner-skills/color-unified-v3`에 있습니다.
 
 2026-09-16 스킬 색 통일 v3는 47개 스프라이트 임포트와 145개 모션 전환 검사를 통과했습니다. 격리된 Unity Play Mode에서 스킬 24프레임을 5배 배율로 렌더링하고 원본 PNG를 최근접 확대해 합성한 결과와 비교해 RGB 오차가 0임을 확인했습니다. 수정 대상 외 프로젝트 파일 6,137개의 해시는 그대로입니다. 알려진 에디터 검색 인덱서 예외와 검증 결과는 `output/validation/cleaner-skill-color-v3/result.json`에 보관했습니다.
+
+2026-09-17 얼굴 미세 조정 v4는 스킬 20장에 장당 1~7픽셀만 변경하고, 이미 자연스러운 닦기 4장은 그대로 유지합니다. 대기 1장에도 같은 수정을 적용해 총 21장, 79픽셀을 변경했습니다. 머리카락에 묻히던 쓸기 눈, 스킬별 눈의 밝은 부분과 눈동자 경계, 분사의 내부 앞머리 띠만 정리했습니다. 생성한 원화는 세부 표현 참고용이며 게임 PNG는 원래 픽셀 좌표에서 수정했습니다.
+
+머리 위치 변화는 기존 동작의 기울임에 따른 것이므로 이동시키지 않습니다. 알파와 외부 실루엣, 몸·손·도구·발 위치, 전체 색 팔레트, 걷기·기본 공격·패배·이펙트·재생 코드·속도·메타/GUID는 유지합니다. 패배는 이번에 비교만 했으며 변경하지 않았습니다. 각 픽셀의 수정 좌표·이전 RGB·이후 RGB와 적용 전 백업은 `output/cleaner-skills/face-polish-v4`에 있습니다.
+
+v4도 47개 임포트와 145개 재생·전환 검사를 통과했습니다. 격리된 Unity Play Mode의 스킬 24프레임 렌더링과 PNG 최근접 확대 결과의 RGB 오차는 0입니다. 보호 대상 6,137개 파일과 수정하지 않은 닦기 4프레임은 그대로이며, 알려진 에디터 검색 인덱서 예외는 검증 결과와 함께 `output/validation/cleaner-face-polish-v4/result.json`에 기록했습니다.
+
+쓸기 밝기 v5는 쓸기 8프레임과 대기 1장의 머리카락·의상 중간톤만 소폭 밝힙니다. 갈색에는 채널별 약 6~12, 올리브색에는 약 6~12의 RGB 값을 더한 7개 보정색을 사용합니다. 모든 프레임에 같은 보정표를 적용하며 피부·두건·앞치마의 밝은 색, 눈 세부 표현, 검은 외곽선, 알파·실루엣·모션·속도는 유지합니다. 닦기·분사·걷기·기본 공격·패배·별도 이펙트·코드·씬·메타는 변경하지 않습니다. 적용 직전 백업과 정확한 RGB 보정표, 전후 비교는 `output/cleaner-skills/sweep-brightness-v5`에 있습니다.
+
+v5는 Unity의 47개 임포트와 145개 재생·전환 검사를 통과했습니다. 격리된 Play Mode 렌더링과 실제 PNG 간 RGB 오차는 0이며 보호 파일 6,153개는 그대로입니다. 알려진 에디터 검색 인덱서 예외를 포함한 결과는 `output/validation/cleaner-sweep-brightness-v5/result.json`에 있습니다.
+
 `Assets/_Project/Data/SkillMotions/*.asset`이 프레임과 프레임별 시간을 보관하고, 각 `SkillData.motion`에서 해당 모션을 참조합니다.
 
 | 모션 | 적용 스킬 | 전체 재생 시간 |

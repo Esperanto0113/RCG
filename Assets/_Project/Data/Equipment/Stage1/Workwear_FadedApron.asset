@@ -15,7 +15,7 @@ MonoBehaviour:
   equipmentId: workwear_faded_apron
   equipmentName: 색 바랜 앞치마
   description: 오래 써서 부드럽고 주머니가 있어서 은근히 편한 작업복.
-  icon: {fileID: 21300000, guid: 6ca699ba93c894a619ed6897a4c8e9b2, type: 3}
+  icon: {fileID: 21300000, guid: dcd6e22552755bfd8886fae4a7144cbd, type: 3}
   slot: 3
   grade: 0
   minStage: 1

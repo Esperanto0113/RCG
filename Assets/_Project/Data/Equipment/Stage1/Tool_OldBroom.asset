@@ -15,7 +15,7 @@ MonoBehaviour:
   equipmentId: tool_old_broom
   equipmentName: 낡은 빗자루
   description: 손잡이는 삐걱거리지만 먼지는 꽤 잘 모아주는 첫 빗자루.
-  icon: {fileID: 21300000, guid: 08263fcd97cd84c6b9a1d2ebacfd47d2, type: 3}
+  icon: {fileID: 21300000, guid: 7817ffa2d14b50ae90fe10ad918f4def, type: 3}
   slot: 0
   grade: 0
   minStage: 1

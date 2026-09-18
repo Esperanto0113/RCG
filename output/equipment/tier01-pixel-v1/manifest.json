@@ -1,0 +1,120 @@
+{
+  "tier": 1,
+  "background": "#707780",
+  "tool": "built-in image_gen",
+  "liveEquipmentReferencesUseThisSet": true,
+  "items": [
+    {
+      "id": "tool_old_broom",
+      "name": "낡은 빗자루",
+      "equipmentTier": 1,
+      "dataAsset": "Assets/_Project/Data/Equipment/Stage1/Tool_OldBroom.asset",
+      "existingRarity": 0,
+      "existingMinStage": 1,
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier01PixelV1/tool_old_broom_tier01_128.png",
+      "guid": "7817ffa2d14b50ae90fe10ad918f4def",
+      "spriteFileId": 21300000,
+      "logicalSize": [
+        64,
+        64
+      ],
+      "textureSize": [
+        128,
+        128
+      ],
+      "bounds": [
+        10,
+        8,
+        54,
+        56
+      ],
+      "sha256": "efa73d64c6de286ec41329b8cafb0596a6c5fd50b7de681d8f182729012f8698"
+    },
+    {
+      "id": "detergent_cheap_lemon",
+      "name": "레몬향 싸구려 세제",
+      "equipmentTier": 1,
+      "dataAsset": "Assets/_Project/Data/Equipment/Stage1/Detergent_CheapLemon.asset",
+      "existingRarity": 0,
+      "existingMinStage": 1,
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier01PixelV1/detergent_cheap_lemon_tier01_128.png",
+      "guid": "8bcf4509ad9155279f2d53613dde0edd",
+      "spriteFileId": 21300000,
+      "logicalSize": [
+        64,
+        64
+      ],
+      "textureSize": [
+        128,
+        128
+      ],
+      "bounds": [
+        18,
+        8,
+        46,
+        56
+      ],
+      "sha256": "aa663fb7b75f11ca78513a9af65ff5c6222a5365607e0661e4480a4cdfb83c03"
+    },
+    {
+      "id": "gloves_thin_rubber",
+      "name": "얇은 노란 고무장갑",
+      "equipmentTier": 1,
+      "dataAsset": "Assets/_Project/Data/Equipment/Stage1/Gloves_ThinRubber.asset",
+      "existingRarity": 0,
+      "existingMinStage": 1,
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier01PixelV1/gloves_thin_rubber_tier01_128.png",
+      "guid": "665d024537a758e599c699a674d6b071",
+      "spriteFileId": 21300000,
+      "logicalSize": [
+        64,
+        64
+      ],
+      "textureSize": [
+        128,
+        128
+      ],
+      "bounds": [
+        9,
+        8,
+        55,
+        56
+      ],
+      "sha256": "71a7306000767a55b4655d9a8adc3fec7ae852deaa73002efce824e6d42a261e"
+    },
+    {
+      "id": "workwear_faded_apron",
+      "name": "색 바랜 앞치마",
+      "equipmentTier": 1,
+      "dataAsset": "Assets/_Project/Data/Equipment/Stage1/Workwear_FadedApron.asset",
+      "existingRarity": 0,
+      "existingMinStage": 1,
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier01PixelV1/workwear_faded_apron_tier01_128.png",
+      "guid": "dcd6e22552755bfd8886fae4a7144cbd",
+      "spriteFileId": 21300000,
+      "logicalSize": [
+        64,
+        64
+      ],
+      "textureSize": [
+        128,
+        128
+      ],
+      "bounds": [
+        12,
+        8,
+        52,
+        56
+      ],
+      "sha256": "fa9d96911f521ad0011fbfc37ae52f8881713da629ce6cfea99807cbf472f06c"
+    }
+  ],
+  "checks": {
+    "itemCount": 4,
+    "minimumPaddingPixels": 8,
+    "sharedForegroundPaletteColors": 48,
+    "integerUpscaleVerified": true,
+    "importSettingsVerified": true,
+    "packagingDidNotModifyEquipmentData": true
+  }
+}

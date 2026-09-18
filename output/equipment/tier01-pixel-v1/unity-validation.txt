@@ -1,0 +1,1 @@
+PASS: 60 checks passed; real EquipmentWindowUI rendered in isolated Play Mode.

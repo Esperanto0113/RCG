@@ -15,7 +15,7 @@ MonoBehaviour:
   equipmentId: gloves_thin_rubber
   equipmentName: 얇은 노란 고무장갑
   description: 손끝이 살짝 헐렁하지만 작업할 때 마음이 조금 놓인다.
-  icon: {fileID: 21300000, guid: a2b886b5c980c48fba78819990eade7e, type: 3}
+  icon: {fileID: 21300000, guid: 665d024537a758e599c699a674d6b071, type: 3}
   slot: 2
   grade: 0
   minStage: 1

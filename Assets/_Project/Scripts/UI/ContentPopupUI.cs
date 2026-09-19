@@ -12,11 +12,10 @@ using UnityEngine.InputSystem;
 [DefaultExecutionOrder(210)]
 public class ContentPopupUI : MonoBehaviour
 {
-    [Header("UI 에셋")]
-    [SerializeField] Sprite panelSprite;
-    [SerializeField] Sprite closeIcon;
-    [SerializeField] Sprite buttonSprite;
-    [SerializeField] Sprite pressedButtonSprite;
+    Sprite panelSprite;
+    Sprite closeIcon;
+    Sprite buttonSprite;
+    Sprite pressedButtonSprite;
 
     [Header("안전 영역 대비 팝업 크기")]
     [SerializeField, Range(0.5f, 0.96f)] float widthFraction = 0.9f;
@@ -100,6 +99,10 @@ public class ContentPopupUI : MonoBehaviour
         parentCanvas = GetComponentInParent<Canvas>();
         if (parentCanvas == null) return false;
 
+        panelSprite = PixelWorkshopTheme.Sprite("frame-paper");
+        buttonSprite = PixelWorkshopTheme.Sprite("frame-paper");
+        pressedButtonSprite = PixelWorkshopTheme.Sprite("frame-green");
+        closeIcon = PixelWorkshopTheme.Sprite("close");
         overlay = CreateRect("ContentPopupOverlay", root);
         Stretch(overlay, Vector2.zero, Vector2.zero);
         Image shade = overlay.gameObject.AddComponent<Image>();
@@ -117,27 +120,29 @@ public class ContentPopupUI : MonoBehaviour
         Image background = panel.gameObject.AddComponent<Image>();
         background.sprite = panelSprite;
         background.type = panelSprite != null ? Image.Type.Sliced : Image.Type.Simple;
-        background.color = new Color(0.72f, 0.88f, 1f);
+        background.color = Color.white;
+        background.pixelsPerUnitMultiplier = 2f / 3f;
         background.raycastTarget = true;
 
-        titleLabel = CreateText("Title", panel, "", 36f);
-        titleLabel.fontStyle = FontStyles.Bold;
+        titleLabel = CreateText("Title", panel, "", 48f);
+        titleLabel.fontStyle = FontStyles.Normal;
         titleLabel.alignment = TextAlignmentOptions.MidlineLeft;
         titleLabel.rectTransform.anchorMin = new Vector2(0f, 1f);
         titleLabel.rectTransform.anchorMax = Vector2.one;
         titleLabel.rectTransform.pivot = new Vector2(0f, 1f);
         titleLabel.rectTransform.anchoredPosition = new Vector2(32f, -16f);
-        titleLabel.rectTransform.sizeDelta = new Vector2(-144f, 80f);
+        titleLabel.rectTransform.sizeDelta = new Vector2(-196f, 132f);
 
         RectTransform closeRect = CreateRect("CloseButton", panel);
         closeRect.anchorMin = closeRect.anchorMax = Vector2.one;
         closeRect.pivot = Vector2.one;
         closeRect.anchoredPosition = new Vector2(-16f, -16f);
-        closeRect.sizeDelta = new Vector2(80f, 80f);
+        closeRect.sizeDelta = new Vector2(132f, 132f);
         Image closeBackground = closeRect.gameObject.AddComponent<Image>();
         closeBackground.sprite = buttonSprite;
         closeBackground.type = buttonSprite != null ? Image.Type.Sliced : Image.Type.Simple;
-        closeBackground.color = new Color(0.68f, 0.88f, 1f);
+        closeBackground.color = Color.white;
+        closeBackground.pixelsPerUnitMultiplier = 2f / 3f;
         closeButton = closeRect.gameObject.AddComponent<Button>();
         closeButton.targetGraphic = closeBackground;
         closeButton.onClick.AddListener(Close);
@@ -162,7 +167,7 @@ public class ContentPopupUI : MonoBehaviour
 
         RectTransform iconRect = CreateRect("CloseIcon", closeRect);
         iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 0.5f);
-        iconRect.sizeDelta = new Vector2(32f, 32f);
+        iconRect.sizeDelta = new Vector2(64f, 64f);
         Image icon = iconRect.gameObject.AddComponent<Image>();
         icon.sprite = closeIcon;
         icon.preserveAspect = true;
@@ -171,18 +176,18 @@ public class ContentPopupUI : MonoBehaviour
         RectTransform divider = CreateRect("HeaderDivider", panel);
         divider.anchorMin = new Vector2(0f, 1f);
         divider.anchorMax = Vector2.one;
-        divider.anchoredPosition = new Vector2(0f, -110f);
-        divider.sizeDelta = new Vector2(-48f, 2f);
+        divider.anchoredPosition = new Vector2(0f, -158f);
+        divider.sizeDelta = new Vector2(-48f, 6f);
         Image line = divider.gameObject.AddComponent<Image>();
-        line.color = new Color(1f, 1f, 1f, 0.18f);
+        line.color = PixelWorkshopTheme.Shade;
         line.raycastTarget = false;
 
         ContentRoot = CreateRect("Content", panel);
-        Stretch(ContentRoot, new Vector2(32f, 32f), new Vector2(-32f, -134f));
-        TMP_Text placeholderLabel = CreateText("Placeholder", ContentRoot, "준비 중", 28f);
+        Stretch(ContentRoot, new Vector2(32f, 32f), new Vector2(-32f, -178f));
+        TMP_Text placeholderLabel = CreateText("Placeholder", ContentRoot, "준비 중", 48f);
         placeholder = placeholderLabel.rectTransform;
         Stretch(placeholder, Vector2.zero, Vector2.zero);
-        placeholderLabel.color = new Color(0.84f, 0.9f, 0.96f, 0.8f);
+        placeholderLabel.color = PixelWorkshopTheme.Muted;
 
         overlay.gameObject.SetActive(false);
         return true;
@@ -192,8 +197,9 @@ public class ContentPopupUI : MonoBehaviour
     {
         if (Screen.width <= 0 || Screen.height <= 0) return;
         Camera camera = parentCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : parentCanvas.worldCamera;
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(root, Screen.safeArea.min, camera, out Vector2 min);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(root, Screen.safeArea.max, camera, out Vector2 max);
+        Rect safe = Screen.safeArea;
+        Vector2 min = root.rect.min + Vector2.Scale(root.rect.size, new Vector2(safe.xMin / Screen.width, safe.yMin / Screen.height));
+        Vector2 max = root.rect.min + Vector2.Scale(root.rect.size, new Vector2(safe.xMax / Screen.width, safe.yMax / Screen.height));
         min = Vector2.Max(min, root.rect.min);
         max = Vector2.Max(min, Vector2.Min(max, root.rect.max));
 
@@ -219,7 +225,7 @@ public class ContentPopupUI : MonoBehaviour
         KoreanFontApplier.Apply(text);
         text.text = value;
         text.fontSize = size;
-        text.color = Color.white;
+        text.color = PixelWorkshopTheme.Ink;
         text.alignment = TextAlignmentOptions.Center;
         text.textWrappingMode = TextWrappingModes.Normal;
         text.overflowMode = TextOverflowModes.Ellipsis;

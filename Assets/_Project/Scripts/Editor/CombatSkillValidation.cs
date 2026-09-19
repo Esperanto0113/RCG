@@ -189,9 +189,6 @@ public static class CombatSkillValidation
         // 마지막 세 적 동시 처치: 실제 StageManager/Spawner로 보상과 다음 라운드를 검증합니다.
         Cleanup();
         NewPlayer(true);
-        var canvas = Make("Canvas").AddComponent<Canvas>();
-        var hud = Make("UpsideMenuBar");
-        hud.transform.SetParent(canvas.transform, false);
         var stage = Make("StageManager").AddComponent<StageManager>();
         stage.enabled = false; // Start의 자동 스폰 대신 아래 세 마리만 넣습니다.
         stage.fadeSpeed = 100;

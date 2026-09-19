@@ -51,26 +51,6 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ContentMenuUI
   contents:
-  - id: skills
-    displayName: 스킬
-    icon: {fileID: 21300000, guid: 246b3035c68e741beb912cfcbc4ba668, type: 3}
-    visible: 1
-    unlocked: 1
-    onOpen:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 11400002}
-          m_TargetAssemblyTypeName: SkillWindowUI, Assembly-CSharp
-          m_MethodName: Open
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 스킬
-            m_BoolArgument: 0
-          m_CallState: 2
   - id: dungeon
     displayName: 던전
     icon: {fileID: 21300000, guid: 78008c246e3ff49f392a63b46f16e92f, type: 3}
@@ -111,14 +91,6 @@ MonoBehaviour:
             m_StringArgument: 설정
             m_BoolArgument: 0
           m_CallState: 2
-  menuIcon: {fileID: 21300000, guid: 571317bc5a984d6797619857b1ec1a5f, type: 3}
-  closeIcon: {fileID: 21300000, guid: a630474ff3f054b85b003c3f3ea0264c, type: 3}
-  buttonSprite: {fileID: 21300000, guid: 670584ac3ff574381a43b0a0fed1d840, type: 3}
-  pressedButtonSprite: {fileID: 21300000, guid: a5dd1a12bf3f94d2095fd2d2efef26da, type: 3}
-  panelSprite: {fileID: 21300000, guid: 1755df5e322bd4b488cb8b4a71d2713b, type: 3}
-  topHud: {fileID: 0}
-  progressBars: {fileID: 0}
-  bottomPanel: {fileID: 0}
   buttonSize: 80
   drawerWidth: 284
   maxDrawerHeight: 680
@@ -136,10 +108,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed86993357ab4f4698c6c9f1d808016c, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ContentPopupUI
-  panelSprite: {fileID: 21300000, guid: 1755df5e322bd4b488cb8b4a71d2713b, type: 3}
-  closeIcon: {fileID: 21300000, guid: a630474ff3f054b85b003c3f3ea0264c, type: 3}
-  buttonSprite: {fileID: 21300000, guid: 670584ac3ff574381a43b0a0fed1d840, type: 3}
-  pressedButtonSprite: {fileID: 21300000, guid: a5dd1a12bf3f94d2095fd2d2efef26da, type: 3}
   widthFraction: 0.9
   heightFraction: 0.9
 --- !u!114 &11400002

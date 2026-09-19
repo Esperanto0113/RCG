@@ -1,0 +1,70 @@
+{
+  "kind": "deterministic native design render; not browser or Unity validation",
+  "phone_size": [
+    360,
+    640
+  ],
+  "playfield_ratio": 0.675,
+  "tabs": [
+    "상태",
+    "강화",
+    "장비",
+    "스킬"
+  ],
+  "menu": [
+    "던전",
+    "설정"
+  ],
+  "button_bounds": {
+    "menu": [
+      304,
+      12,
+      44,
+      48
+    ],
+    "combat_slot": [
+      68,
+      372,
+      52,
+      48
+    ],
+    "upgrade": [
+      12,
+      510,
+      108,
+      52
+    ],
+    "bottom_tab": [
+      8,
+      584,
+      82,
+      52
+    ],
+    "equipment": [
+      12,
+      470,
+      78,
+      70
+    ],
+    "skill_card": [
+      12,
+      470,
+      108,
+      74
+    ]
+  },
+  "ui_palette": [
+    "#18251e",
+    "#5b6853",
+    "#979b78",
+    "#e5dcb5",
+    "#fff1c5",
+    "#76925b",
+    "#b8cf8b",
+    "#a25230",
+    "#eaa363",
+    "#485745"
+  ],
+  "unity_applied": false,
+  "font_source": "https://github.com/neodgm/neodgm/releases/tag/v1.601"
+}

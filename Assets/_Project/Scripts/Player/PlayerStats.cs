@@ -3,7 +3,12 @@ using UnityEngine;
 // 역할: 플레이어의 모든 성장 수치와 최종 스탯 계산을 담당하는 중심 데이터입니다.
 public class PlayerStats : MonoBehaviour
 {
-    public UIManager uiManager;
+    [Header("골드 강화 비용")]
+    [Min(0f)] public float baseGoldUpgradeCost = 1f;
+    [Min(1f)] public float goldUpgradeCostGrowth = 1.1f;
+
+    public float GetGoldUpgradeCost(int upgradeLevel) =>
+        Mathf.Floor(baseGoldUpgradeCost * Mathf.Pow(goldUpgradeCostGrowth, upgradeLevel));
 
     /* ================= 레벨 ================= */
 
@@ -84,7 +89,6 @@ public class PlayerStats : MonoBehaviour
         foreach (SkillPassive effect in System.Enum.GetValues(typeof(SkillPassive)))
             treeBonuses[(int)effect] = progress != null ? progress.Bonus(effect) : 0;
         currentHP = GetFinalMaxHP() * ratio;
-        uiManager?.RefreshStatsUI();
     }
 
     public float GetMoveSpeedMultiplier() => 1f + TreeBonus(SkillPassive.MoveSpeed) / 100f;
@@ -145,7 +149,7 @@ public class PlayerStats : MonoBehaviour
         // 소수점 골드를 누적해 낮은 보상에서도 골드 획득량 강화가 정확히 적용되게 한다.
         float earnedGold = Mathf.Max(0f, baseAmount) * GetGoldGainMultiplier();
         gold += earnedGold;
-        uiManager?.RefreshStatsUI();
+
         return earnedGold;
     }
 
@@ -159,8 +163,6 @@ public class PlayerStats : MonoBehaviour
 
         float newMaxHP = GetFinalMaxHP();
         currentHP = Mathf.Clamp(newMaxHP * hpRatio, 0f, newMaxHP);
-
-        uiManager?.RefreshStatsUI();
     }
 
     /* ================= 체력 재생 ================= */
@@ -218,7 +220,6 @@ public class PlayerStats : MonoBehaviour
             LevelUp();
         }
 
-        uiManager?.RefreshStatsUI();
         return earnedExp;
     }
 
@@ -234,8 +235,6 @@ public class PlayerStats : MonoBehaviour
         maxHP = Mathf.Floor(maxHP * 1.1f);
         if (wasAlive)
             currentHP = GetFinalMaxHP();
-
-        uiManager?.RefreshStatsUI();
     }
 
     /* ================= 자유 스탯 강화 ================= */
@@ -245,7 +244,6 @@ public class PlayerStats : MonoBehaviour
         if (freeStatPoint <= 0) return;
         freeStatPoint--;
         levelAttackPower += 1f;
-        uiManager?.RefreshStatsUI();
     }
 
     public void AddAttackSpeed()
@@ -253,7 +251,6 @@ public class PlayerStats : MonoBehaviour
         if (freeStatPoint <= 0) return;
         freeStatPoint--;
         levelAttackSpeed += 0.01f;
-        uiManager?.RefreshStatsUI();
     }
 
     public void AddHPRegen()
@@ -261,7 +258,6 @@ public class PlayerStats : MonoBehaviour
         if (freeStatPoint <= 0) return;
         freeStatPoint--;
         levelHPRegen += 0.1f;
-        uiManager?.RefreshStatsUI();
     }
 
     /* ================= 골드 강화 ================= */
@@ -275,7 +271,6 @@ public class PlayerStats : MonoBehaviour
         stat += add;
         level++;
 
-        uiManager?.RefreshStatsUI();
         return true;
     }
 

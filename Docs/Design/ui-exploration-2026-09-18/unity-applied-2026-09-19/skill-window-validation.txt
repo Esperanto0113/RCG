@@ -1,0 +1,47 @@
+[SkillWindowValidation] PASS Real menu prefab loads
+[SkillWindowValidation] PASS Skill entry lives only in the bottom navigation
+[SkillWindowValidation] PASS Skill tab destination opens popup
+[SkillWindowValidation] PASS Skill action opens dedicated content
+[SkillWindowValidation] PASS Generic placeholder hidden on skill page
+[SkillWindowValidation] PASS Exactly five equipped slots
+[SkillWindowValidation] PASS Three authored trees
+[SkillWindowValidation] PASS 39 circular nodes
+[SkillWindowValidation] PASS Locked root cannot equip, starter point can unlock
+[SkillWindowValidation] PASS UI spends exactly one point
+[SkillWindowValidation] PASS UI equips unlocked active without duplicates
+[SkillWindowValidation] PASS UI unequips selected slot
+[SkillWindowValidation] PASS Small node invests passive
+[SkillWindowValidation] PASS Passive details show next rank without equip
+[SkillWindowValidation] PASS Positive scroll viewport at (1240.00, 900.00)
+[SkillWindowValidation] PASS Responsive columns/tabs at (1240.00, 900.00)
+[SkillWindowValidation] PASS Scrolling leaves equipment fixed at (1240.00, 900.00)
+[SkillWindowValidation] PASS First active reachable at bottom (1240.00, 900.00)
+[SkillWindowValidation] PASS Positive scroll viewport at (908.00, 1562.00)
+[SkillWindowValidation] PASS Responsive columns/tabs at (908.00, 1562.00)
+[SkillWindowValidation] PASS Scrolling leaves equipment fixed at (908.00, 1562.00)
+[SkillWindowValidation] PASS First active reachable at bottom (908.00, 1562.00)
+[SkillWindowValidation] PASS Final active reachable at top (908.00, 1562.00)
+[SkillWindowValidation] PASS Positive scroll viewport at (650.00, 840.00)
+[SkillWindowValidation] PASS Responsive columns/tabs at (650.00, 840.00)
+[SkillWindowValidation] PASS Scrolling leaves equipment fixed at (650.00, 840.00)
+[SkillWindowValidation] PASS First active reachable at bottom (650.00, 840.00)
+[SkillWindowValidation] PASS Positive scroll viewport at (360.00, 620.00)
+[SkillWindowValidation] PASS Responsive columns/tabs at (360.00, 620.00)
+[SkillWindowValidation] PASS Scrolling leaves equipment fixed at (360.00, 620.00)
+[SkillWindowValidation] PASS First active reachable at bottom (360.00, 620.00)
+[SkillWindowValidation] PASS Final active reachable at top (360.00, 620.00)
+[SkillWindowValidation] PASS Positive scroll viewport at (908.00, 380.00)
+[SkillWindowValidation] PASS Responsive columns/tabs at (908.00, 380.00)
+[SkillWindowValidation] PASS Scrolling leaves equipment fixed at (908.00, 380.00)
+[SkillWindowValidation] PASS First active reachable at bottom (908.00, 380.00)
+[SkillWindowValidation] PASS Dungeon restores placeholder, no skill content leakage
+[SkillWindowValidation] PASS Settings does not show skill page
+[SkillWindowValidation] PASS Repeated opens do not duplicate UI
+[SkillWindowValidation] PASS Existing close button still works
+[SkillWindowValidation] PASS Preview render keeps the skill page visible
+[SkillWindowValidation] Rendered Logs/SkillWindowPreview.png
+[SkillWindowValidation] PASS No clipped text: 
+[SkillWindowValidation] PASS SampleScene inherits the skill page from ContentMenu prefab
+[SkillWindowValidation] PASS SampleScene opens the skill page without manual setup
+[SkillWindowValidation] PASS Existing combat controller remains in the scene
+[SkillWindowValidation] SUCCESS 126 checks passed

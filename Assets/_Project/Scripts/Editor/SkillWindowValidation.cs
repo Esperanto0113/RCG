@@ -99,9 +99,10 @@ public static class SkillWindowValidation
         GameObject menu = Object.Instantiate(prefab, canvas.transform);
         var popup = menu.GetComponent<ContentPopupUI>();
         var skill = menu.GetComponent<SkillWindowUI>();
-        var entry = menu.transform.Find("MenuRoot/ContentDrawer/Viewport/Content/Content_skills").GetComponent<Button>();
-        entry.onClick.Invoke();
-        Require(popup.IsOpen, "Serialized skill menu action opens popup");
+        Require(menu.transform.Find("MenuRoot/ContentDrawer/Viewport/Content/Content_skills") == null,
+            "Skill entry lives only in the bottom navigation");
+        skill.Open();
+        Require(popup.IsOpen, "Skill tab destination opens popup");
         RectTransform root = popup.ContentRoot.Find("SkillWindow") as RectTransform;
         Require(root != null && root.gameObject.activeSelf, "Skill action opens dedicated content");
         Require(!popup.ContentRoot.Find("Placeholder").gameObject.activeSelf, "Generic placeholder hidden on skill page");
@@ -126,13 +127,15 @@ public static class SkillWindowValidation
         Require(!equip.interactable && root.Find("SkillDetails/Description").GetComponent<TMP_Text>().text.Contains("다음"), "Passive details show next rank without equip");
         foreach (Vector2 size in new[] { new Vector2(1240, 900), new Vector2(908, 1562), new Vector2(650, 840), new Vector2(360, 620), new Vector2(908, 380) })
         {
-            root.anchorMin = root.anchorMax = new Vector2(.5f, .5f); root.sizeDelta = size; root.anchoredPosition = Vector2.zero;
+            var contentRect = popup.ContentRoot;
+            contentRect.anchorMin = contentRect.anchorMax = new Vector2(.5f, .5f);
+            contentRect.sizeDelta = size; contentRect.anchoredPosition = Vector2.zero;
             Canvas.ForceUpdateCanvases(); RefreshLayout(skill); Canvas.ForceUpdateCanvases();
             var viewport = (RectTransform)root.Find("SkillScroll/Viewport");
             Require(viewport.rect.height > 0, "Positive scroll viewport at " + size);
             int visible = 0;
             foreach (Transform tree in trees) if (tree.gameObject.activeSelf) visible++;
-            Require(visible == (size.x >= 1000 ? 3 : 1), "Responsive columns/tabs at " + size);
+            Require(visible == (root.rect.width >= 1000 ? 3 : 1), "Responsive columns/tabs at " + size);
             var equipped = (RectTransform)root.Find("EquippedPanel");
             var scroll = root.Find("SkillScroll").GetComponent<ScrollRect>(); Vector3 position = equipped.position;
             scroll.verticalNormalizedPosition = 0; Canvas.ForceUpdateCanvases();
@@ -162,9 +165,10 @@ public static class SkillWindowValidation
         skill.Open();
 
         // Render the actual generated UI, without modifying the prefab or gameplay scene.
-        root.anchorMin = Vector2.zero;
-        root.anchorMax = Vector2.one;
-        root.offsetMin = root.offsetMax = Vector2.zero;
+        popup.ContentRoot.anchorMin = Vector2.zero;
+        popup.ContentRoot.anchorMax = Vector2.one;
+        popup.ContentRoot.offsetMin = new Vector2(32, 32);
+        popup.ContentRoot.offsetMax = new Vector2(-32, -178);
         var panel = (RectTransform)popup.ContentRoot.parent;
         panel.sizeDelta = new Vector2(972, 1728);
         panel.anchoredPosition = Vector2.zero;

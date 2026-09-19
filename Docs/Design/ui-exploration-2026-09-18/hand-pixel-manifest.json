@@ -1,0 +1,50 @@
+{
+  "revision": 2,
+  "design": "hand-authored pixel workshop",
+  "grid_px": 2,
+  "phone": [
+    360,
+    640
+  ],
+  "playfield_height": 432,
+  "playfield_ratio": 0.675,
+  "panel_height": 144,
+  "nav_height": 64,
+  "palette": {
+    "ink": "#18251e",
+    "edge": "#5b6853",
+    "shade": "#979b78",
+    "paper": "#e5dcb5",
+    "light": "#fff1c5",
+    "green": "#76925b",
+    "mint": "#b8cf8b",
+    "orange": "#a25230",
+    "peach": "#eaa363",
+    "dark": "#485745"
+  },
+  "icons": [
+    "status",
+    "upgrade",
+    "equipment",
+    "skill",
+    "menu",
+    "sweep",
+    "wipe",
+    "spray",
+    "dungeon",
+    "settings",
+    "coin",
+    "lock",
+    "check",
+    "close"
+  ],
+  "font": {
+    "name": "NeoDunggeunmo",
+    "version": "1.601",
+    "source": "https://github.com/neodgm/neodgm",
+    "license": "SIL OFL 1.1",
+    "use": "prototype only; not installed in Unity"
+  },
+  "unity_applied": false,
+  "artifact": "rcg-hand-pixel.html"
+}

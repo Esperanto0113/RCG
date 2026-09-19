@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
-using TMPro;
 
 public class StageManager : MonoBehaviour
 {
@@ -30,9 +29,6 @@ public class StageManager : MonoBehaviour
     [Header("Fade")]
     public Image fadeImage;
     public float fadeSpeed = 2f;
-
-    [Header("UI")]
-    [SerializeField] TMP_Text stageText;
 
     [Header("Player")]
     public Rigidbody playerRb;
@@ -64,12 +60,10 @@ public class StageManager : MonoBehaviour
         if (fadeImage != null)
             fadeImage.raycastTarget = false;
 
-        FindOrCreateStageText();
     }
 
     void Start()
     {
-        RefreshStageText();
 
         if (enemySpawner == null)
         {
@@ -96,7 +90,6 @@ public class StageManager : MonoBehaviour
         // Reject stages whose exponential scaling would overflow float combat values.
         if (stage > 500) return false;
         currentStage = stage;
-        RefreshStageText();
         StartCoroutine(RestartRoundRoutine());
         return true;
     }
@@ -128,7 +121,6 @@ public class StageManager : MonoBehaviour
         ResetPlayerPosition();
 
         currentStage++;
-        RefreshStageText();
 
         enemySpawner.SpawnEnemy();
 
@@ -166,74 +158,6 @@ public class StageManager : MonoBehaviour
         float baseReward = Mathf.Ceil(baseStageClearExp * Mathf.Pow(stageClearExpGrowth, stageOffset));
         float earnedExp = stats.AddExp(baseReward);
         Debug.Log($"[스테이지 클리어] Stage {currentStage} 보너스 경험치: {earnedExp}");
-    }
-
-    void FindOrCreateStageText()
-    {
-        if (stageText != null) return;
-
-        Canvas canvas = FindAnyObjectByType<Canvas>();
-        Transform topHud = canvas != null ? canvas.transform.Find("UpsideMenuBar") : null;
-        if (topHud == null)
-        {
-            Debug.LogWarning("[StageManager] UpsideMenuBar를 찾을 수 없어 스테이지 UI를 만들 수 없습니다.");
-            return;
-        }
-
-        Transform existing = topHud.Find("StageText");
-        if (existing != null)
-        {
-            stageText = existing.GetComponent<TMP_Text>();
-        }
-        else
-        {
-            GameObject labelObject = new GameObject("StageText", typeof(RectTransform), typeof(TextMeshProUGUI));
-            labelObject.transform.SetParent(topHud, false);
-
-            RectTransform rect = labelObject.GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(0.5f, 0.5f);
-            rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = Vector2.zero;
-            rect.sizeDelta = new Vector2(360f, 80f);
-
-            stageText = labelObject.GetComponent<TextMeshProUGUI>();
-        }
-
-        ApplyStageTextStyle(topHud);
-    }
-
-    void ApplyStageTextStyle(Transform topHud)
-    {
-        if (stageText == null) return;
-
-        // 기존 상단 골드 텍스트를 기준으로 글꼴과 색상을 맞춘다.
-        TMP_Text referenceText = topHud.Find("Gold/Player_Gold")?.GetComponent<TMP_Text>();
-        if (referenceText != null)
-        {
-            stageText.font = referenceText.font;
-            stageText.fontSharedMaterial = referenceText.fontSharedMaterial;
-            stageText.color = referenceText.color;
-            stageText.fontStyle = referenceText.fontStyle;
-        }
-        else
-        {
-            stageText.color = new Color(0.12f, 0.10f, 0.08f, 1f);
-            KoreanFontApplier.Apply(stageText);
-        }
-
-        stageText.fontSize = 40f;
-        stageText.alignment = TextAlignmentOptions.Center;
-        stageText.raycastTarget = false;
-    }
-
-    void RefreshStageText()
-    {
-        if (stageText == null)
-            FindOrCreateStageText();
-
-        if (stageText != null)
-            stageText.text = $"Stage {currentStage:000}";
     }
 
     IEnumerator RestartRoundRoutine()

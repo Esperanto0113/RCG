@@ -139,7 +139,7 @@ public class EquipmentManager : MonoBehaviour
         player.gold -= cost;
         equipment.enhanceLevel++;
         RefreshEquipmentStats();
-        player.uiManager?.RefreshStatsUI();
+
         NotifyEquipmentChanged();
         return true;
     }

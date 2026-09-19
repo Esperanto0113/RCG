@@ -849,10 +849,6 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::MobilePortraitLayout
   referenceResolution: {x: 1080, y: 1920}
-  horizontalMargin: 24
-  bottomNavigationHeight: 150
-  windowHeight: 720
-  windowGap: 12
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

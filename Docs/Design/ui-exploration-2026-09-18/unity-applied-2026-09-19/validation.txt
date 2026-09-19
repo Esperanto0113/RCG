@@ -1,0 +1,147 @@
+[StarterSkillsValidation] PASS Fifteen valid active skill assets
+[StarterSkillsValidation] PASS Fresh game offers a starter point, with locked skills
+[StarterSkillsValidation] PASS Locked equip and skipped tiers rejected
+[StarterSkillsValidation] PASS Invest unlocks and equips first skill
+[StarterSkillsValidation] PASS Duplicate, unknown and sixth slot rejected
+[StarterSkillsValidation] PASS Point grant and passive investment
+[StarterSkillsValidation] PASS Passive derives attack without changing base stat
+[StarterSkillsValidation] PASS Repeated loads never stack passives
+[StarterSkillsValidation] PASS Invalid save cannot mutate live progress
+[StarterSkillsValidation] PASS Reset refunds, unequips, and removes passive
+[StarterSkillsValidation] PASS Empty tree reset doesn't mint points
+[StarterSkillsValidation] PASS Legacy coating migration and deduplication
+[StarterSkillsValidation] PASS Missing save is first launch
+[StarterSkillsValidation] PASS Tree JSON file round trip
+[StarterSkillsValidation] PASS Atomic replacement keeps previous backup
+[StarterSkillsValidation] PASS Cleave hits three unique targets
+[StarterSkillsValidation] PASS Cleave damage and spatial exclusions
+[StarterSkillsValidation] PASS Cannot reset during skill motion
+[StarterSkillsValidation] PASS Re-equip preserves cooldown and action lock
+[StarterSkillsValidation] PASS Cooldown and animation both complete before recast
+[StarterSkillsValidation] PASS Chain carries only unused power
+[StarterSkillsValidation] PASS Chain stops at living target
+[StarterSkillsValidation] PASS Focus single target and total damage
+[StarterSkillsValidation] PASS Armor strip before damage, no base mutation
+[StarterSkillsValidation] PASS Armor strip expires
+[StarterSkillsValidation] PASS Spray only wets one target
+[StarterSkillsValidation] PASS Another ready skill cannot interrupt current skill
+[StarterSkillsValidation] PASS Wet boosts entire wipe once then consumes
+[StarterSkillsValidation] PASS Advanced spray weakens only its target
+[StarterSkillsValidation] PASS Weakness expires
+[StarterSkillsValidation] PASS Cast sweep_basic
+[StarterSkillsValidation] PASS Shared action lock sweep_basic
+[StarterSkillsValidation] PASS Hit counts sweep_basic
+[StarterSkillsValidation] PASS Cast sweep_chain
+[StarterSkillsValidation] PASS Shared action lock sweep_chain
+[StarterSkillsValidation] PASS Hit counts sweep_chain
+[StarterSkillsValidation] PASS Cast sweep_frenzy
+[StarterSkillsValidation] PASS Shared action lock sweep_frenzy
+[StarterSkillsValidation] PASS Hit counts sweep_frenzy
+[StarterSkillsValidation] PASS Cast sweep_serious
+[StarterSkillsValidation] PASS Shared action lock sweep_serious
+[StarterSkillsValidation] PASS Hit counts sweep_serious
+[StarterSkillsValidation] PASS Cast sweep_combo
+[StarterSkillsValidation] PASS Shared action lock sweep_combo
+[StarterSkillsValidation] PASS Hit counts sweep_combo
+[StarterSkillsValidation] PASS Cast wipe_focus
+[StarterSkillsValidation] PASS Shared action lock wipe_focus
+[StarterSkillsValidation] PASS Hit counts wipe_focus
+[StarterSkillsValidation] PASS Cast wipe_armor_strip
+[StarterSkillsValidation] PASS Shared action lock wipe_armor_strip
+[StarterSkillsValidation] PASS Hit counts wipe_armor_strip
+[StarterSkillsValidation] PASS Cast wipe_frenzy
+[StarterSkillsValidation] PASS Shared action lock wipe_frenzy
+[StarterSkillsValidation] PASS Hit counts wipe_frenzy
+[StarterSkillsValidation] PASS Cast wipe_serious
+[StarterSkillsValidation] PASS Shared action lock wipe_serious
+[StarterSkillsValidation] PASS Hit counts wipe_serious
+[StarterSkillsValidation] PASS Cast wipe_combo
+[StarterSkillsValidation] PASS Shared action lock wipe_combo
+[StarterSkillsValidation] PASS Hit counts wipe_combo
+[StarterSkillsValidation] PASS Cast spray_detergent
+[StarterSkillsValidation] PASS Shared action lock spray_detergent
+[StarterSkillsValidation] PASS Hit counts spray_detergent
+[StarterSkillsValidation] PASS Cast spray_strong
+[StarterSkillsValidation] PASS Shared action lock spray_strong
+[StarterSkillsValidation] PASS Hit counts spray_strong
+[StarterSkillsValidation] PASS Cast spray_frenzy
+[StarterSkillsValidation] PASS Shared action lock spray_frenzy
+[StarterSkillsValidation] PASS Hit counts spray_frenzy
+[StarterSkillsValidation] PASS Cast spray_serious
+[StarterSkillsValidation] PASS Shared action lock spray_serious
+[StarterSkillsValidation] PASS Hit counts spray_serious
+[StarterSkillsValidation] PASS Cast spray_combo
+[StarterSkillsValidation] PASS Shared action lock spray_combo
+[StarterSkillsValidation] PASS Hit counts spray_combo
+[StarterSkillsValidation] PASS Coating passive creates ten-percent shield
+[StarterSkillsValidation] PASS Shield overflow exact
+[StarterSkillsValidation] PASS Restore doesn't refresh shield
+[StarterSkillsValidation] PASS Low-HP passive reduces damage by fifteen percent
+[StarterSkillsValidation] PASS Restoring stats never revives dead player
+[StarterSkillsValidation] PASS Shared authored assets never mutated
+[PixelWorkshopValidation] Screen 640x480, panel (360.00, 144.00)
+[PixelWorkshopValidation] PASS Exactly four bottom tabs
+[PixelWorkshopValidation] PASS Legacy menus are hidden
+[PixelWorkshopValidation] PASS 67.5% play region
+[PixelWorkshopValidation] PASS Tab_status interactable
+[PixelWorkshopValidation] PASS Tab selects 0
+[PixelWorkshopValidation] PASS Only selected panel is active
+[PixelWorkshopValidation] PASS Tab_upgrade interactable
+[PixelWorkshopValidation] PASS Tab selects 1
+[PixelWorkshopValidation] PASS Only selected panel is active
+[PixelWorkshopValidation] PASS Tab_equipment interactable
+[PixelWorkshopValidation] PASS Tab selects 2
+[PixelWorkshopValidation] PASS Only selected panel is active
+[PixelWorkshopValidation] PASS Tab_skill interactable
+[PixelWorkshopValidation] PASS Tab selects 3
+[PixelWorkshopValidation] PASS Only selected panel is active
+[PixelWorkshopValidation] PASS Skill entry removed from additional menu
+[PixelWorkshopValidation] PASS Content_dungeon interactable
+[PixelWorkshopValidation] PASS dungeon action preserved
+[PixelWorkshopValidation] PASS Content_settings interactable
+[PixelWorkshopValidation] PASS settings action preserved
+[PixelWorkshopValidation] PASS levelAttackButton interactable
+[PixelWorkshopValidation] PASS levelSpeedButton interactable
+[PixelWorkshopValidation] PASS levelRegenButton interactable
+[PixelWorkshopValidation] PASS Point upgrades spend points and change real stats
+[PixelWorkshopValidation] PASS No-point upgrade disabled
+[PixelWorkshopValidation] PASS GoldMode interactable
+[PixelWorkshopValidation] PASS goldAttackButton interactable
+[PixelWorkshopValidation] PASS goldSpeedButton interactable
+[PixelWorkshopValidation] PASS goldRegenButton interactable
+[PixelWorkshopValidation] PASS goldCritChanceButton interactable
+[PixelWorkshopValidation] PASS goldCritDamageButton interactable
+[PixelWorkshopValidation] PASS goldArmorIgnoreButton interactable
+[PixelWorkshopValidation] PASS goldGainButton interactable
+[PixelWorkshopValidation] PASS expGainButton interactable
+[PixelWorkshopValidation] PASS All eight gold upgrades remain connected
+[PixelWorkshopValidation] PASS Existing starter inventory available
+[PixelWorkshopValidation] PASS Empty gear slot retains a recognizable icon
+[PixelWorkshopValidation] PASS Empty gear slot retains a recognizable icon
+[PixelWorkshopValidation] PASS Empty gear slot retains a recognizable icon
+[PixelWorkshopValidation] PASS Empty gear slot retains a recognizable icon
+[PixelWorkshopValidation] PASS Inventory_0 interactable
+[PixelWorkshopValidation] PASS EquipAction interactable
+[PixelWorkshopValidation] PASS Inventory equips through real manager
+[PixelWorkshopValidation] PASS EnhanceAction interactable
+[PixelWorkshopValidation] PASS Equipment enhancement spends gold
+[PixelWorkshopValidation] PASS EquipAction interactable
+[PixelWorkshopValidation] PASS Equipped item can be removed
+[PixelWorkshopValidation] PASS OpenSkillTree interactable
+[PixelWorkshopValidation] PASS All 39 skill nodes retained
+[PixelWorkshopValidation] PASS Tab_2 interactable
+[PixelWorkshopValidation] PASS Invest interactable
+[PixelWorkshopValidation] PASS EquippedSlot_5 interactable
+[PixelWorkshopValidation] PASS Equip interactable
+[PixelWorkshopValidation] PASS Bottom skill tab unlocks and equips into fifth slot
+[PixelWorkshopValidation] PASS Unequip interactable
+[PixelWorkshopValidation] PASS Skill unequip remains available
+[PixelWorkshopValidation] PASS Korean pixel font and nearest filtering
+[PixelWorkshopValidation] PASS Frames use nine-slice borders
+[PixelWorkshopValidation] PASS Runtime capture status
+[PixelWorkshopValidation] PASS Runtime capture upgrade
+[PixelWorkshopValidation] PASS Runtime capture equipment
+[PixelWorkshopValidation] PASS Runtime capture skills
+[PixelWorkshopValidation] PASS Runtime capture menu
+[PixelWorkshopValidation] PASS Runtime capture skill-tree
+[PixelWorkshopValidation] PASS 145 checks passed; six runtime captures saved

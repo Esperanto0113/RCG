@@ -1,0 +1,451 @@
+{
+  "tool": "built-in image_gen",
+  "artworkOnly": true,
+  "highestTier": 10,
+  "tiers": [
+    {
+      "tier": 6,
+      "label": "주황",
+      "background": "#C46B37",
+      "theme": "High-performance powered cleaning gear. Engineered upgrades and protective construction, still clearly practical cleaning equipment."
+    },
+    {
+      "tier": 7,
+      "label": "빨강",
+      "background": "#AD4656",
+      "theme": "Heavy industrial cleaning gear, mechanically stronger and more protective than tier 6. Bold readable components, not military weapons."
+    },
+    {
+      "tier": 8,
+      "label": "백금",
+      "background": "#ADBCCB",
+      "theme": "Prestigious platinum precision cleaning equipment. Cobalt-blue structural bodies, bright platinum highlights and cyan fittings stand out against a pale platinum background. No rainbow effects yet."
+    },
+    {
+      "tier": 9,
+      "label": "흑요석",
+      "background": "#342F3E",
+      "theme": "Near-ultimate obsidian purification equipment, dramatic ivory and copper structural shells with deep ruby accents and obsidian-black working parts. Strong separation from dark background; no rainbow yet."
+    },
+    {
+      "tier": 10,
+      "label": "무지개",
+      "background": "rainbow",
+      "sourceBackground": "#707780",
+      "theme": "The unique highest tier: prismatic rainbow purification equipment. Elegant ivory and gold main structures, bright rainbow accents, highly readable at 64px. No effects spilling outside the item silhouette."
+    }
+  ],
+  "items": [
+    {
+      "id": "tool_motor_brush",
+      "name": "전동 회전 브러시",
+      "slot": "CleaningTool",
+      "artTier": 6,
+      "background": "#C46B37",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier06PixelV1/tool_motor_brush_tier06_128.png",
+      "guid": "d082fbf19cf25bf2b7e9504b3e3ae1d5",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "c02d8c5b1b67325595f5b26c9048a25cdd3c7ce147e48c2ae9c7d81ab496d4bd",
+      "source": "source/tool_motor_brush_tier06_source.png",
+      "bounds": [
+        8,
+        8,
+        56,
+        56
+      ]
+    },
+    {
+      "id": "detergent_foam_power",
+      "name": "강력 거품 세제",
+      "slot": "Detergent",
+      "artTier": 6,
+      "background": "#C46B37",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier06PixelV1/detergent_foam_power_tier06_128.png",
+      "guid": "8a0d627b911f5ea6a2d4002026fcc79e",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "6f816965bf0508f09b5c31209bc8c692cb910f3c909f96df094d5fdb9f90d7b6",
+      "source": "source/detergent_foam_power_tier06_source.png",
+      "bounds": [
+        17,
+        8,
+        46,
+        56
+      ]
+    },
+    {
+      "id": "gloves_shock_guard",
+      "name": "충격 흡수 장갑",
+      "slot": "Gloves",
+      "artTier": 6,
+      "background": "#C46B37",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier06PixelV1/gloves_shock_guard_tier06_128.png",
+      "guid": "0048e3fd011952dc8c24d1344cc38989",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "5947bbfdf56ce6122be003e123239f2264460c2e436f3bd6b4b11743b2270e11",
+      "source": "source/gloves_shock_guard_tier06_source.png",
+      "bounds": [
+        8,
+        9,
+        56,
+        55
+      ]
+    },
+    {
+      "id": "workwear_utility_coverall",
+      "name": "고성능 작업복",
+      "slot": "Workwear",
+      "artTier": 6,
+      "background": "#C46B37",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier06PixelV1/workwear_utility_coverall_tier06_128.png",
+      "guid": "31d9914ceeff5e5388c91bf1245230a9",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "10c6a0a2fb9b67f7bdbf3761ec7a0ded319ad067fdc65ae081784436f2dc09f0",
+      "source": "source/workwear_utility_coverall_tier06_source.png",
+      "bounds": [
+        17,
+        8,
+        46,
+        56
+      ]
+    },
+    {
+      "id": "tool_twin_rotor",
+      "name": "산업용 듀얼 브러시",
+      "slot": "CleaningTool",
+      "artTier": 7,
+      "background": "#AD4656",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier07PixelV1/tool_twin_rotor_tier07_128.png",
+      "guid": "ff2cbad25a4f5ff1893c4acf1367baa2",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "84a45978773ca9b6bf9ebb10f7d5fab26a29d40b5c95bb9521082ea2cb5d55b2",
+      "source": "source/tool_twin_rotor_tier07_source.png",
+      "bounds": [
+        8,
+        8,
+        56,
+        56
+      ]
+    },
+    {
+      "id": "detergent_industrial_purifier",
+      "name": "산업용 정화 세제",
+      "slot": "Detergent",
+      "artTier": 7,
+      "background": "#AD4656",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier07PixelV1/detergent_industrial_purifier_tier07_128.png",
+      "guid": "c39e0816ed7f55d4a3482e3ecf103b3b",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "21ee5b0d62b7d003eaf8fae659e01f3a45bbc99d8e664002856ef43dc356795b",
+      "source": "source/detergent_industrial_purifier_tier07_source.png",
+      "bounds": [
+        12,
+        8,
+        52,
+        56
+      ]
+    },
+    {
+      "id": "gloves_heavy_duty",
+      "name": "중작업 보호 장갑",
+      "slot": "Gloves",
+      "artTier": 7,
+      "background": "#AD4656",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier07PixelV1/gloves_heavy_duty_tier07_128.png",
+      "guid": "6bf954da52bd57809322b13237dcd0cc",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "7fc0c64c6717bca6ee563c41afd2f884dfd2418a6274409e18dd285630a10819",
+      "source": "source/gloves_heavy_duty_tier07_source.png",
+      "bounds": [
+        9,
+        8,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "workwear_sealed_suit",
+      "name": "밀폐형 보호 작업복",
+      "slot": "Workwear",
+      "artTier": 7,
+      "background": "#AD4656",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier07PixelV1/workwear_sealed_suit_tier07_128.png",
+      "guid": "58655f5e8c6158939902a55ac1183314",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "16199470c27d2dc2b3b874fd527bbc37d737bf0fb70b8441978c232fdd6ba790",
+      "source": "source/workwear_sealed_suit_tier07_source.png",
+      "bounds": [
+        18,
+        8,
+        46,
+        56
+      ]
+    },
+    {
+      "id": "tool_platinum_brush",
+      "name": "백금 정밀 브러시",
+      "slot": "CleaningTool",
+      "artTier": 8,
+      "background": "#ADBCCB",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier08PixelV1/tool_platinum_brush_tier08_128.png",
+      "guid": "51d8679956665a83b04aba41d36ee40e",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "8c490217039c6db00ee99bb270e1186ece8e717c1eddef52a0af3cce832b4908",
+      "source": "source/tool_platinum_brush_tier08_source.png",
+      "bounds": [
+        8,
+        8,
+        56,
+        56
+      ]
+    },
+    {
+      "id": "detergent_platinum_formula",
+      "name": "백금 정화제",
+      "slot": "Detergent",
+      "artTier": 8,
+      "background": "#ADBCCB",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier08PixelV1/detergent_platinum_formula_tier08_128.png",
+      "guid": "31f634a58c1b519cb3576ebe3eb95cde",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "0768762bceeeafb2cb3cbefe70e1b8b1d0ee6e08aac8be45f1f498540f8b987c",
+      "source": "source/detergent_platinum_formula_tier08_source.png",
+      "bounds": [
+        20,
+        8,
+        44,
+        56
+      ]
+    },
+    {
+      "id": "gloves_platinum_guard",
+      "name": "백금 보호 장갑",
+      "slot": "Gloves",
+      "artTier": 8,
+      "background": "#ADBCCB",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier08PixelV1/gloves_platinum_guard_tier08_128.png",
+      "guid": "e8d2c9778dcd5203bd8adf00c51289ea",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "bba3c43458f19a2ef93e587bf462f5fd6b14b7e2ba4f1847b0c2492b7a3250f3",
+      "source": "source/gloves_platinum_guard_tier08_source.png",
+      "bounds": [
+        9,
+        8,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "workwear_platinum_suit",
+      "name": "백금 작업 슈트",
+      "slot": "Workwear",
+      "artTier": 8,
+      "background": "#ADBCCB",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier08PixelV1/workwear_platinum_suit_tier08_128.png",
+      "guid": "8bcb926b3d38583e8b41ae11702f67bf",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "9c8db001752bb3f6b2d301c8a643faf3f0bd83f0202f3959b092285b15cba8c2",
+      "source": "source/workwear_platinum_suit_tier08_source.png",
+      "bounds": [
+        17,
+        8,
+        46,
+        56
+      ]
+    },
+    {
+      "id": "tool_obsidian_sweeper",
+      "name": "흑요석 정화 브러시",
+      "slot": "CleaningTool",
+      "artTier": 9,
+      "background": "#342F3E",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier09PixelV1/tool_obsidian_sweeper_tier09_128.png",
+      "guid": "8562e964ad4950eea21a9e595218baa1",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "36ad33cac0abbce8a2b198cefadd640fa3ddee61bb19867a636ab8c40c551888",
+      "source": "source/tool_obsidian_sweeper_tier09_source.png",
+      "bounds": [
+        8,
+        8,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "detergent_obsidian_elixir",
+      "name": "흑요석 정화액",
+      "slot": "Detergent",
+      "artTier": 9,
+      "background": "#342F3E",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier09PixelV1/detergent_obsidian_elixir_tier09_128.png",
+      "guid": "41a3eaa5b2295e978c5332aef9981559",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "761eb834e57d549f709fd6a8180100151f06c0c6d76f48c3467f809a55a4fa89",
+      "source": "source/detergent_obsidian_elixir_tier09_source.png",
+      "bounds": [
+        15,
+        8,
+        48,
+        56
+      ]
+    },
+    {
+      "id": "gloves_obsidian_guard",
+      "name": "흑요석 수호 장갑",
+      "slot": "Gloves",
+      "artTier": 9,
+      "background": "#342F3E",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier09PixelV1/gloves_obsidian_guard_tier09_128.png",
+      "guid": "2987eef9f5b35eadb60ab063a1a55cb5",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "acb531aee0a275559e5f9332dfddb115522d111a99630705abd50c48f01dc79c",
+      "source": "source/gloves_obsidian_guard_tier09_source.png",
+      "bounds": [
+        10,
+        8,
+        54,
+        56
+      ]
+    },
+    {
+      "id": "workwear_obsidian_guard",
+      "name": "흑요석 수호 작업복",
+      "slot": "Workwear",
+      "artTier": 9,
+      "background": "#342F3E",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier09PixelV1/workwear_obsidian_guard_tier09_128.png",
+      "guid": "c33ec2f094d555e184d508f8bb52c979",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "0f141a0d2f18d3d9f394627e07d97381c5cf548e3950fd03ab37ed5d06d07e2d",
+      "source": "source/workwear_obsidian_guard_tier09_source.png",
+      "bounds": [
+        14,
+        8,
+        49,
+        56
+      ]
+    },
+    {
+      "id": "tool_prismatic_broom",
+      "name": "무지개 정화 빗자루",
+      "slot": "CleaningTool",
+      "artTier": 10,
+      "background": "rainbow",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier10PixelV1/tool_prismatic_broom_tier10_128.png",
+      "guid": "ea4da470d996534ca7bce5e5d2e14657",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "c99748d3103ad58e82bcee0aeb020edd476c9a79573285d2114a1e171ebc8c57",
+      "source": "source/tool_prismatic_broom_tier10_source.png",
+      "bounds": [
+        8,
+        8,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "detergent_prismatic_formula",
+      "name": "무지개 만능 정화제",
+      "slot": "Detergent",
+      "artTier": 10,
+      "background": "rainbow",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier10PixelV1/detergent_prismatic_formula_tier10_128.png",
+      "guid": "60cafc081d5251958c8fccdb3d468e12",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "97ff4c870325df9be0977e86623affb12f8b5df6ebe3acbde5958e403903121d",
+      "source": "source/detergent_prismatic_formula_tier10_source.png",
+      "bounds": [
+        16,
+        8,
+        48,
+        56
+      ]
+    },
+    {
+      "id": "gloves_prismatic_guard",
+      "name": "무지개 수호 장갑",
+      "slot": "Gloves",
+      "artTier": 10,
+      "background": "rainbow",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier10PixelV1/gloves_prismatic_guard_tier10_128.png",
+      "guid": "d2760138d3135cde8a189a453491828a",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "afa54882e9ab4ac20c8c3d62034f6d796112105aee3b9e25ee88dfffca39c455",
+      "source": "source/gloves_prismatic_guard_tier10_source.png",
+      "bounds": [
+        9,
+        8,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "workwear_prismatic_master",
+      "name": "무지개 청소왕 작업복",
+      "slot": "Workwear",
+      "artTier": 10,
+      "background": "rainbow",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier10PixelV1/workwear_prismatic_master_tier10_128.png",
+      "guid": "f209b50772125e349c8d241bf8cbef8c",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "57744ede1c39313d9fa46dc317150a1e3ebc443b6673cb4d218cbf27d1e42d1c",
+      "source": "source/workwear_prismatic_master_tier10_source.png",
+      "bounds": [
+        15,
+        8,
+        49,
+        56
+      ]
+    }
+  ],
+  "checks": {
+    "newItems": 20,
+    "existingItemsRetained": 20,
+    "binaryTransparency": true,
+    "minimumPadding": 8,
+    "integerUpscale": true,
+    "exactTierBackgrounds": true,
+    "rainbowBands": 7,
+    "sharedForegroundPaletteColors": 96,
+    "protectedFilesUnchanged": 63
+  }
+}

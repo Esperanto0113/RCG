@@ -1,0 +1,186 @@
+{
+  "tool": "built-in image_gen",
+  "scope": "Artwork only; no equipment balance or drop changes.",
+  "reservedHighestTier": {
+    "tier": 10,
+    "label": "무지개",
+    "background": "rainbow"
+  },
+  "existingTier": {
+    "tier": 1,
+    "label": "회색",
+    "background": "#707780"
+  },
+  "tiers": [
+    {
+      "tier": 2,
+      "label": "초록",
+      "background": "#4F805A",
+      "theme": "Well-maintained everyday household tools, simple and sturdy, clearly a small improvement over worn starter gear."
+    },
+    {
+      "tier": 3,
+      "label": "파랑",
+      "background": "#416B9E",
+      "theme": "Durable utility cleaning equipment with wider working surfaces, reinforced grips and waterproof material. A clear mid-low progression step."
+    },
+    {
+      "tier": 4,
+      "label": "보라",
+      "background": "#7754A0",
+      "theme": "Professional modular cleaning equipment with engineered components and practical protective construction. No magic, crystals, auras or rainbow elements."
+    },
+    {
+      "tier": 5,
+      "label": "금색",
+      "background": "#B28A3F",
+      "theme": "Premium professional cleaning equipment at the MIDDLE of a ten-tier progression, sophisticated but not ultimate or magical. Reserve rainbow effects entirely for tier 10."
+    }
+  ],
+  "items": [
+    {
+      "tier": 2,
+      "id": "tool_sturdy_broom",
+      "name": "튼튼한 빗자루",
+      "slot": "CleaningTool",
+      "background": "#4F805A",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-362af673-fb43-4281-9969-2d40f1598f52.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 2 out of 10. Design intent: Well-maintained everyday household tools, simple and sturdy, clearly a small improvement over worn starter gear.\nBackground: completely flat solid #4F805A, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: A single sturdy household broom. Long straight varnished brown wooden handle diagonal upper left to lower right, blue plastic socket, dense neatly trimmed golden straw fan at lower right, two blue binding bands. Better maintained than an old broom but still humble. No metal blade."
+    },
+    {
+      "tier": 2,
+      "id": "detergent_multipurpose",
+      "name": "산뜻한 다목적 세제",
+      "slot": "Detergent",
+      "background": "#4F805A",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-9686eb4a-1fe7-4d2d-88b5-43a1541f4230.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 2 out of 10. Design intent: Well-maintained everyday household tools, simple and sturdy, clearly a small improvement over worn starter gear.\nBackground: completely flat solid #4F805A, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: A single modest ivory plastic multipurpose detergent bottle, squat upright rounded rectangular silhouette, coral red screw cap and coral oval label with one white droplet symbol. Simple clean household packaging, no pump or spray trigger, no text."
+    },
+    {
+      "tier": 2,
+      "id": "gloves_thick_rubber",
+      "name": "두꺼운 고무장갑",
+      "slot": "Gloves",
+      "background": "#4F805A",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-006423d4-a5e3-464c-bb4a-562760e9818e.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 2 out of 10. Design intent: Well-maintained everyday household tools, simple and sturdy, clearly a small improvement over worn starter gear.\nBackground: completely flat solid #4F805A, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: A pair of thick orange rubber cleaning gloves overlapping slightly, readable five fingers on the front glove, pale cream folded cuffs and slightly reinforced fingertips. Clearly household rubber gloves, not armor. Warm orange and pale ivory colors."
+    },
+    {
+      "tier": 2,
+      "id": "workwear_cotton_apron",
+      "name": "새 면 앞치마",
+      "slot": "Workwear",
+      "background": "#4F805A",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-f2ee8a60-29d2-4f0a-ae8c-735253df2f88.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 2 out of 10. Design intent: Well-maintained everyday household tools, simple and sturdy, clearly a small improvement over worn starter gear.\nBackground: completely flat solid #4F805A, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: One clean ivory cotton work apron facing front, empty neck loop, short waist ties, two separate navy-blue front pockets and simple blue hem stitching. No rips or patches, no mannequin or person, not a dress. Simple practical upgrade from a worn apron."
+    },
+    {
+      "tier": 3,
+      "id": "tool_wide_floor_brush",
+      "name": "넓은 바닥솔",
+      "slot": "CleaningTool",
+      "background": "#416B9E",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-8bb4abc4-bcd8-40fb-9d16-b1f47e33dd48.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 3 out of 10. Design intent: Durable utility cleaning equipment with wider working surfaces, reinforced grips and waterproof material. A clear mid-low progression step.\nBackground: completely flat solid #416B9E, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: A single wide rectangular push broom/floor scrub brush with a long silver aluminum handle diagonally upper left toward lower right. Coral red rectangular head at lower right, dense charcoal bristles on its bottom edge, black grip at upper-left end. Side/three-quarter view shows broad cleaning surface. Absolutely a brush, not a hammer or weapon."
+    },
+    {
+      "tier": 3,
+      "id": "detergent_stain_concentrate",
+      "name": "고농축 얼룩 세제",
+      "slot": "Detergent",
+      "background": "#416B9E",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-c95896ee-6254-42dc-8049-2ca7ac0e9cfb.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 3 out of 10. Design intent: Durable utility cleaning equipment with wider working surfaces, reinforced grips and waterproof material. A clear mid-low progression step.\nBackground: completely flat solid #416B9E, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: A single squat orange plastic concentrated stain-remover jug with an integrated open handle on the upper right, white screw cap on upper left and cream rectangular label showing one dark brown droplet. Sturdy ribbed lower corners and a broad stable base. No text, not gasoline, no hazard symbols."
+    },
+    {
+      "tier": 3,
+      "id": "gloves_grip_rubber",
+      "name": "미끄럼 방지 장갑",
+      "slot": "Gloves",
+      "background": "#416B9E",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-b1d94fab-bd1d-4937-893e-19cfdf4eee9a.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 3 out of 10. Design intent: Durable utility cleaning equipment with wider working surfaces, reinforced grips and waterproof material. A clear mid-low progression step.\nBackground: completely flat solid #416B9E, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: One pair of durable yellow-and-charcoal household work gloves, overlapping, front glove clearly five fingers, charcoal rubberized fingertips and dark grip pads on yellow palms, ivory cuffs with a small dark tightening strap. Cleaning safety gloves, not medieval gauntlets."
+    },
+    {
+      "tier": 3,
+      "id": "workwear_waterproof_apron",
+      "name": "방수 작업 앞치마",
+      "slot": "Workwear",
+      "background": "#416B9E",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-f24c71b0-16bd-48b2-a40d-1a417c755b37.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 3 out of 10. Design intent: Durable utility cleaning equipment with wider working surfaces, reinforced grips and waterproof material. A clear mid-low progression step.\nBackground: completely flat solid #416B9E, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: One waterproof coral-red/burgundy work apron, front view, ivory neck strap and side waist straps, a charcoal lower hem and two large reinforced front pockets. Smooth rubberized fabric indicated by just two flat highlight clusters, not glossy realism. No wearer, no mannequin, no loose tools."
+    },
+    {
+      "tier": 4,
+      "id": "tool_modular_floor_brush",
+      "name": "교체형 정밀 바닥솔",
+      "slot": "CleaningTool",
+      "background": "#7754A0",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-39c01721-76e1-4983-bff2-d3f957aafe3c.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 4 out of 10. Design intent: Professional modular cleaning equipment with engineered components and practical protective construction. No magic, crystals, auras or rainbow elements.\nBackground: completely flat solid #7754A0, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: A single professional modular floor brush, long slim pearl-white metal handle diagonal upper left toward lower right, black rubber hand grip and a cyan locking collar, visibly pivoting replaceable wide white rectangular brush head lower right with charcoal bristles and two small cyan end caps. Strong clean readable silhouette, no motor, not a weapon."
+    },
+    {
+      "tier": 4,
+      "id": "detergent_professional_degreaser",
+      "name": "전문 탈지 세제",
+      "slot": "Detergent",
+      "background": "#7754A0",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-8efe2964-e4b5-4d53-b534-8334c23402c3.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 4 out of 10. Design intent: Professional modular cleaning equipment with engineered components and practical protective construction. No magic, crystals, auras or rainbow elements.\nBackground: completely flat solid #7754A0, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: One upright cyan/teal professional degreaser bottle with a white trigger spray head pointing left, a structured rectangular body, dark navy lower grip ribs, white label with three dark droplets. Household cleaning product, not a gun, no text, no hazard labels."
+    },
+    {
+      "tier": 4,
+      "id": "gloves_chemical_guard",
+      "name": "내화학 보호 장갑",
+      "slot": "Gloves",
+      "background": "#7754A0",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-6a52167c-7927-4fc1-83e7-f5605ccc1062.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 4 out of 10. Design intent: Professional modular cleaning equipment with engineered components and practical protective construction. No magic, crystals, auras or rainbow elements.\nBackground: completely flat solid #7754A0, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: One pair of long-cuff pale ivory and cyan chemical-resistant cleaning gloves, overlapping, one foreground five-finger glove clearly readable. Pale ivory fingers and palm, cyan protective panels and elongated structured cuffs, small dark gray fastening tabs. Flexible rubber protection, no metallic armor."
+    },
+    {
+      "tier": 4,
+      "id": "workwear_reinforced_vest",
+      "name": "강화 작업 조끼",
+      "slot": "Workwear",
+      "background": "#7754A0",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-8e117945-b2eb-4dc6-97e5-c564db6f5d98.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 4 out of 10. Design intent: Professional modular cleaning equipment with engineered components and practical protective construction. No magic, crystals, auras or rainbow elements.\nBackground: completely flat solid #7754A0, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: One sleeveless dark navy professional cleaning work vest, empty front view, broad ivory reflective shoulder straps, cyan side panels, front central silver zipper, two substantial light-gray waist tool pockets and one small chest pocket. Practical flexible fabric, no weapons or inserted tools, no person, not armor."
+    },
+    {
+      "tier": 5,
+      "id": "tool_expert_wide_brush",
+      "name": "전문가 광폭 브러시",
+      "slot": "CleaningTool",
+      "background": "#B28A3F",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-c0337a45-bfe1-4862-b9c8-f9c833047fab.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 5 out of 10. Design intent: Premium professional cleaning equipment at the MIDDLE of a ten-tier progression, sophisticated but not ultimate or magical. Reserve rainbow effects entirely for tier 10.\nBackground: completely flat solid #B28A3F, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: One premium professional extra-wide cleaning push brush. Long pearl-white telescopic shaft diagonally upper left toward lower right, black textured hand grip, two small copper locking rings, a wide deep burgundy-red rectangular head lower right with rounded end guards and two distinct rows of charcoal bristles, a visible silver swivel joint. Readable functional cleaning tool, no fantasy blade or jewels."
+    },
+    {
+      "tier": 5,
+      "id": "detergent_premium_concentrate",
+      "name": "프리미엄 농축 세제",
+      "slot": "Detergent",
+      "background": "#B28A3F",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-197148c5-d83b-43f1-a59d-de9ee777f2b0.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 5 out of 10. Design intent: Premium professional cleaning equipment at the MIDDLE of a ten-tier progression, sophisticated but not ultimate or magical. Reserve rainbow effects entirely for tier 10.\nBackground: completely flat solid #B28A3F, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: One premium deep dark-teal concentrated cleaning liquid jug with a stout angular body, integrated open upper-right carry handle, ivory measured-pour screw cap at upper left, ivory vertical label with one cyan droplet, subtle copper label rim and a ribbed reinforced base. Clean professional packaging, no lettering, no glow or rainbow."
+    },
+    {
+      "tier": 5,
+      "id": "gloves_expert_protection",
+      "name": "전문가 보호 장갑",
+      "slot": "Gloves",
+      "background": "#B28A3F",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-1ec5e81d-a1c7-4a30-ba7b-9656d6bd076c.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 5 out of 10. Design intent: Premium professional cleaning equipment at the MIDDLE of a ten-tier progression, sophisticated but not ultimate or magical. Reserve rainbow effects entirely for tier 10.\nBackground: completely flat solid #B28A3F, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: A pair of premium professional cleaning safety gloves overlapping. Charcoal gray finger and palm material with ivory segmented protective pads, ivory cuff bands, small copper fastening tabs and dark-teal wrist reinforcement. Five fingers clearly readable on front glove. Flexible padded work gloves, not bulky metal armor or fantasy gauntlets."
+    },
+    {
+      "tier": 5,
+      "id": "workwear_expert_coverall",
+      "name": "전문가 작업복",
+      "slot": "Workwear",
+      "background": "#B28A3F",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-f311444b-8ab3-4a1b-88ec-e7ec56912577.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE inventory equipment icon for a Korean cleaner growth RPG, matching an established 64x64 pixel-art set.\nAuthentic compact 64x64 logical pixel art enlarged by nearest-neighbor to a square high-resolution PNG. Crisp square pixel clusters, consistent one-logical-pixel dark warm-brown outlines, restrained 3-tone shading per material, light from upper left, simple readable forms. No antialiasing, blur, gradient, painterly texture, dithering, tiny subpixel detail, cast shadow, text, numbers, logos, borders, card mockups, or extra objects.\nObject optically centered, completely visible, fits a central 48x48 logical-pixel area with at least 8 logical pixels empty margin all around. Keep internal detail legible at 64px. Match a warm, friendly pixel-art cleaning game, not realistic product photography.\nTier 5 out of 10. Design intent: Premium professional cleaning equipment at the MIDDLE of a ten-tier progression, sophisticated but not ultimate or magical. Reserve rainbow effects entirely for tier 10.\nBackground: completely flat solid #B28A3F, filling the whole image edge-to-edge. No shading or texture on background. Keep the object's colors distinctly different from this background.\nSubject: One complete empty short-sleeved professional cleaning coverall seen front-on: ivory fabric torso and two legs, charcoal center zipper, dark-teal shoulder inserts and front utility pockets, reinforced charcoal knees, a slim copper belt buckle. Compact sturdy work suit, not a spacesuit or combat armor. No body, head, hands, feet, mannequin or tools. Entire garment fits inside square icon."
+    }
+  ]
+}

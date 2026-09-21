@@ -1,0 +1,248 @@
+{
+  "tool": "built-in image_gen",
+  "scope": "Artwork only. Preserve all tiers 1-5 and gameplay data.",
+  "rainbowColors": [
+    "#CE6876",
+    "#D28D54",
+    "#C4B15C",
+    "#69A982",
+    "#5C9CC7",
+    "#7B7CBD",
+    "#AE7DBB"
+  ],
+  "tiers": [
+    {
+      "tier": 6,
+      "label": "주황",
+      "background": "#C46B37",
+      "theme": "High-performance powered cleaning gear. Engineered upgrades and protective construction, still clearly practical cleaning equipment."
+    },
+    {
+      "tier": 7,
+      "label": "빨강",
+      "background": "#AD4656",
+      "theme": "Heavy industrial cleaning gear, mechanically stronger and more protective than tier 6. Bold readable components, not military weapons."
+    },
+    {
+      "tier": 8,
+      "label": "백금",
+      "background": "#ADBCCB",
+      "theme": "Prestigious platinum precision cleaning equipment. Cobalt-blue structural bodies, bright platinum highlights and cyan fittings stand out against a pale platinum background. No rainbow effects yet."
+    },
+    {
+      "tier": 9,
+      "label": "흑요석",
+      "background": "#342F3E",
+      "theme": "Near-ultimate obsidian purification equipment, dramatic ivory and copper structural shells with deep ruby accents and obsidian-black working parts. Strong separation from dark background; no rainbow yet."
+    },
+    {
+      "tier": 10,
+      "label": "무지개",
+      "background": "rainbow",
+      "sourceBackground": "#707780",
+      "theme": "The unique highest tier: prismatic rainbow purification equipment. Elegant ivory and gold main structures, bright rainbow accents, highly readable at 64px. No effects spilling outside the item silhouette."
+    }
+  ],
+  "items": [
+    {
+      "tier": 6,
+      "id": "tool_motor_brush",
+      "name": "전동 회전 브러시",
+      "slot": "CleaningTool",
+      "background": "#C46B37",
+      "sourceBackground": "#C46B37",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-88fae7e8-b4aa-48c0-9aed-5db2123d4e07.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 6 of 10. Design intent: High-performance powered cleaning gear. Engineered upgrades and protective construction, still clearly practical cleaning equipment.\nBackground: flat solid #C46B37 edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One powered rotary floor-cleaning brush, long pearl-white shaft diagonal upper left to lower right, dark navy rubber hand grip, compact turquoise motor housing near lower end, round navy and cyan scrub head lower right with a clearly visible dense charcoal bristle rim. One connected tool only, no cord, no floating accessories, no blade."
+    },
+    {
+      "tier": 6,
+      "id": "detergent_foam_power",
+      "name": "강력 거품 세제",
+      "slot": "Detergent",
+      "background": "#C46B37",
+      "sourceBackground": "#C46B37",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-deb44e47-94d9-4f01-9ab1-02b02b0295c8.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 6 of 10. Design intent: High-performance powered cleaning gear. Engineered upgrades and protective construction, still clearly practical cleaning equipment.\nBackground: flat solid #C46B37 edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One sturdy dark navy foam-cleaning bottle with a wide cyan hand-pump dispenser, angular shoulders, an ivory rectangular label bearing three pale-blue bubble circles, ribbed lower grip, silver collar. No separate bubbles floating outside the bottle, no text."
+    },
+    {
+      "tier": 6,
+      "id": "gloves_shock_guard",
+      "name": "충격 흡수 장갑",
+      "slot": "Gloves",
+      "background": "#C46B37",
+      "sourceBackground": "#C46B37",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-4c595c2e-d6e1-4b1c-b33a-550f9fcde0ec.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 6 of 10. Design intent: High-performance powered cleaning gear. Engineered upgrades and protective construction, still clearly practical cleaning equipment.\nBackground: flat solid #C46B37 edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One overlapping pair of turquoise and ivory padded cleaning work gloves. Five clearly readable fingers on the foremost glove. Chunky ivory pads at fingertips and palm heel, cyan flexible fabric, navy wrist straps and thick pale cuffs. Work protection, not metal gauntlets."
+    },
+    {
+      "tier": 6,
+      "id": "workwear_utility_coverall",
+      "name": "고성능 작업복",
+      "slot": "Workwear",
+      "background": "#C46B37",
+      "sourceBackground": "#C46B37",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-ab0c97e0-cdf6-4952-a325-a9d0f027dfca.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 6 of 10. Design intent: High-performance powered cleaning gear. Engineered upgrades and protective construction, still clearly practical cleaning equipment.\nBackground: flat solid #C46B37 edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One empty full-body dark navy work coverall, front view, turquoise shoulders and cargo pockets, broad ivory reflective shoulder strips, reinforced light-gray knee panels, silver central zipper and short sleeves. No person, head, hands, feet or mannequin. A compact practical work suit, not armor."
+    },
+    {
+      "tier": 7,
+      "id": "tool_twin_rotor",
+      "name": "산업용 듀얼 브러시",
+      "slot": "CleaningTool",
+      "background": "#AD4656",
+      "sourceBackground": "#AD4656",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-2413c444-3136-4e25-906d-1144bd596dd8.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 7 of 10. Design intent: Heavy industrial cleaning gear, mechanically stronger and more protective than tier 6. Bold readable components, not military weapons.\nBackground: flat solid #AD4656 edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One industrial twin-rotor floor-cleaning tool. Long dark teal shaft diagonal upper left toward lower right, ivory ergonomic grip, silver couplings, substantial ivory transverse head lower right with two visible round charcoal scrub pads side-by-side, teal protective end guards. The two scrub pads are attached to one head. No extra tools, no gun, no cutting blades."
+    },
+    {
+      "tier": 7,
+      "id": "detergent_industrial_purifier",
+      "name": "산업용 정화 세제",
+      "slot": "Detergent",
+      "background": "#AD4656",
+      "sourceBackground": "#AD4656",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-29e31992-440c-40fd-8d17-9ba6e37bba72.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 7 of 10. Design intent: Heavy industrial cleaning gear, mechanically stronger and more protective than tier 6. Bold readable components, not military weapons.\nBackground: flat solid #AD4656 edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One heavy-duty ivory industrial cleaning concentrate canister, integrated open carry handle at upper right, teal measured-pour screw cap upper left, broad teal wraparound label with a simple ivory droplet inside an ivory shield outline, ribbed dark teal base and reinforced corners. No lettering, no hazard symbols."
+    },
+    {
+      "tier": 7,
+      "id": "gloves_heavy_duty",
+      "name": "중작업 보호 장갑",
+      "slot": "Gloves",
+      "background": "#AD4656",
+      "sourceBackground": "#AD4656",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-5d241245-cf0c-4adc-b5d3-a35668626e6f.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 7 of 10. Design intent: Heavy industrial cleaning gear, mechanically stronger and more protective than tier 6. Bold readable components, not military weapons.\nBackground: flat solid #AD4656 edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One pair of heavy-duty dark teal cleaning gloves overlapping slightly. Front glove shows five fingers, thick ivory protective knuckle and finger pads, larger reinforced palm panels, long silver-gray cuffs with teal locking straps. Flexible protective gloves, not medieval armor, no weapons."
+    },
+    {
+      "tier": 7,
+      "id": "workwear_sealed_suit",
+      "name": "밀폐형 보호 작업복",
+      "slot": "Workwear",
+      "background": "#AD4656",
+      "sourceBackground": "#AD4656",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-a8fb4375-041e-4954-b153-dbc04e152c1b.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 7 of 10. Design intent: Heavy industrial cleaning gear, mechanically stronger and more protective than tier 6. Bold readable components, not military weapons.\nBackground: flat solid #AD4656 edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One empty teal industrial protective coverall with an integrated hood and dark empty face opening, ivory front zipper placket, wide ivory shoulder bands, substantial ivory knee panels and sealed cuffs. Entire empty garment shown front-on including both legs, no face or wearer, no separate mask or accessories. Readable clean safety-workwear silhouette."
+    },
+    {
+      "tier": 8,
+      "id": "tool_platinum_brush",
+      "name": "백금 정밀 브러시",
+      "slot": "CleaningTool",
+      "background": "#ADBCCB",
+      "sourceBackground": "#ADBCCB",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-30dbb920-57ee-4926-bfea-88101f4f4ba4.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 8 of 10. Design intent: Prestigious platinum precision cleaning equipment. Cobalt-blue structural bodies, bright platinum highlights and cyan fittings stand out against a pale platinum background. No rainbow effects yet.\nBackground: flat solid #ADBCCB edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One premium precision cleaning brush with a long deep cobalt shaft diagonal upper left to lower right, bright platinum-white grip and three platinum reinforcement bands, angular deep-blue wide rectangular head lower right, vivid cyan end caps, crisp white metal top plates and charcoal short bristles. A precise cleaning instrument, not a weapon. Avoid body colors close to the pale blue-gray backdrop."
+    },
+    {
+      "tier": 8,
+      "id": "detergent_platinum_formula",
+      "name": "백금 정화제",
+      "slot": "Detergent",
+      "background": "#ADBCCB",
+      "sourceBackground": "#ADBCCB",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-ed4c8e3c-44dc-41df-b6d8-c09d165e80ed.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 8 of 10. Design intent: Prestigious platinum precision cleaning equipment. Cobalt-blue structural bodies, bright platinum highlights and cyan fittings stand out against a pale platinum background. No rainbow effects yet.\nBackground: flat solid #ADBCCB edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One elegant faceted cobalt-blue cleaning formula bottle, symmetrical tall angular body, bright platinum-white screw cap and shoulder collar, wide white label bearing a cyan droplet within a dark blue diamond, bright cyan liquid window at its lower center. Fine premium packaging expressed in big pixel blocks, no text or external effects."
+    },
+    {
+      "tier": 8,
+      "id": "gloves_platinum_guard",
+      "name": "백금 보호 장갑",
+      "slot": "Gloves",
+      "background": "#ADBCCB",
+      "sourceBackground": "#ADBCCB",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-e7cdf227-2a4a-49d3-90e1-032d9eee61b6.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 8 of 10. Design intent: Prestigious platinum precision cleaning equipment. Cobalt-blue structural bodies, bright platinum highlights and cyan fittings stand out against a pale platinum background. No rainbow effects yet.\nBackground: flat solid #ADBCCB edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: A pair of cobalt-blue and bright platinum-white professional cleaning gloves, overlapping. Clearly five fingers on front glove. Blue flexible palms and joints, bright white segmented finger and knuckle panels, vivid cyan wrist buckles, long cobalt cuffs edged in white. Strong dark warm-brown outline, no wearer, no unrelated armor."
+    },
+    {
+      "tier": 8,
+      "id": "workwear_platinum_suit",
+      "name": "백금 작업 슈트",
+      "slot": "Workwear",
+      "background": "#ADBCCB",
+      "sourceBackground": "#ADBCCB",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-6cdadffa-c98f-44fb-a96a-ac71aa434aed.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 8 of 10. Design intent: Prestigious platinum precision cleaning equipment. Cobalt-blue structural bodies, bright platinum highlights and cyan fittings stand out against a pale platinum background. No rainbow effects yet.\nBackground: flat solid #ADBCCB edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One empty full-body precision-cleaning work suit, front view: deep cobalt fabric body, bright platinum-white chest and shoulder panels, strong cyan pocket flaps and wrist cuffs, white knee protection, white slim zipper. Both legs and short sleeves entirely visible. No person, helmet, mask or floating accessories; preserve work-clothing silhouette."
+    },
+    {
+      "tier": 9,
+      "id": "tool_obsidian_sweeper",
+      "name": "흑요석 정화 브러시",
+      "slot": "CleaningTool",
+      "background": "#342F3E",
+      "sourceBackground": "#342F3E",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-2c1bdad5-4ccd-4acb-ae1e-5f2d8a760c36.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 9 of 10. Design intent: Near-ultimate obsidian purification equipment, dramatic ivory and copper structural shells with deep ruby accents and obsidian-black working parts. Strong separation from dark background; no rainbow yet.\nBackground: flat solid #342F3E edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One near-ultimate obsidian cleaning brush. Long ivory shaft diagonal upper left toward lower right, deep ruby handle wrapping, polished copper reinforcing rings, broad fan-shaped lower-right brush head with ivory outer shell, copper binding and dense jet-black obsidian-like bristles. Deep ruby inset on the head. Clearly a magical high-grade broom with bristles, not a sword or axe. No floating particles or glow."
+    },
+    {
+      "tier": 9,
+      "id": "detergent_obsidian_elixir",
+      "name": "흑요석 정화액",
+      "slot": "Detergent",
+      "background": "#342F3E",
+      "sourceBackground": "#342F3E",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-b10787b4-d20e-499a-8019-23c73d87ce6c.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 9 of 10. Design intent: Near-ultimate obsidian purification equipment, dramatic ivory and copper structural shells with deep ruby accents and obsidian-black working parts. Strong separation from dark background; no rainbow yet.\nBackground: flat solid #342F3E edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One broad faceted ruby-red cleaning elixir bottle held inside an ivory protective outer cage, copper screw cap and collar, front ivory label displaying one solid deep-red droplet, compact reinforced copper base. Symmetrical bottle with no handle, no lettering, no halo, strong warm dark outline. High-grade cleaning formula, not a perfume advertisement."
+    },
+    {
+      "tier": 9,
+      "id": "gloves_obsidian_guard",
+      "name": "흑요석 수호 장갑",
+      "slot": "Gloves",
+      "background": "#342F3E",
+      "sourceBackground": "#342F3E",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-b21a30c0-15e3-458a-acab-256f3b4a0418.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 9 of 10. Design intent: Near-ultimate obsidian purification equipment, dramatic ivory and copper structural shells with deep ruby accents and obsidian-black working parts. Strong separation from dark background; no rainbow yet.\nBackground: flat solid #342F3E edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One overlapping pair of ivory protective cleaning gloves with deep ruby flexible finger joints and palms, polished copper knuckle pads and copper cuff buckles, tiny jet-black obsidian inset at each cuff. Five fingers readable on foremost glove, long substantial ivory cuffs. No wearer or floating gems, no background-colored charcoal fabric."
+    },
+    {
+      "tier": 9,
+      "id": "workwear_obsidian_guard",
+      "name": "흑요석 수호 작업복",
+      "slot": "Workwear",
+      "background": "#342F3E",
+      "sourceBackground": "#342F3E",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-4f8e70f0-b44c-4696-aaa1-a715866de6f1.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 9 of 10. Design intent: Near-ultimate obsidian purification equipment, dramatic ivory and copper structural shells with deep ruby accents and obsidian-black working parts. Strong separation from dark background; no rainbow yet.\nBackground: flat solid #342F3E edge to edge, absolutely no texture or gradient.  Keep object colors strongly distinct from this backdrop.\nSubject: One empty ivory high-grade cleaning coverall, front-on with full torso and two legs. Deep ruby shoulder and chest inserts, copper central fastening, ivory reinforced pockets edged in copper, jet-black knee pads and ruby cuffs. Compact protective work garment, no wearer, no separate helmet, no cape or extra objects. Strong warm-brown outline separates bright suit from the dark backdrop."
+    },
+    {
+      "tier": 10,
+      "id": "tool_prismatic_broom",
+      "name": "무지개 정화 빗자루",
+      "slot": "CleaningTool",
+      "background": "rainbow",
+      "sourceBackground": "#707780",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-a036b9e8-45a0-4ed1-83e5-3aa88e3c5b44.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 10 of 10. Design intent: The unique highest tier: prismatic rainbow purification equipment. Elegant ivory and gold main structures, bright rainbow accents, highly readable at 64px. No effects spilling outside the item silhouette.\nBackground: flat solid #707780 edge to edge, absolutely no texture or gradient. This neutral gray is only a temporary extraction background; the final inventory background will be seven-color rainbow bands composited later. Do not draw rainbow colors outside the item. Keep object colors strongly distinct from this backdrop.\nSubject: One ultimate prismatic cleaning broom. Long ivory shaft diagonal upper left to lower right, small gold collars, a ruby and cyan small inset along the shaft, large graceful fan-shaped bristle head lower right. Ivory-and-gold collar holds seven clearly separated saturated rainbow bristle bands: red, orange, yellow, green, blue, indigo, violet. The bristles must still read as a broom, not wings or a flame. Thick readable dark outline, no stars, particles, glow or separate objects."
+    },
+    {
+      "tier": 10,
+      "id": "detergent_prismatic_formula",
+      "name": "무지개 만능 정화제",
+      "slot": "Detergent",
+      "background": "rainbow",
+      "sourceBackground": "#707780",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-f2b5052b-23e2-45d4-b0cb-697bfc2e614f.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 10 of 10. Design intent: The unique highest tier: prismatic rainbow purification equipment. Elegant ivory and gold main structures, bright rainbow accents, highly readable at 64px. No effects spilling outside the item silhouette.\nBackground: flat solid #707780 edge to edge, absolutely no texture or gradient. This neutral gray is only a temporary extraction background; the final inventory background will be seven-color rainbow bands composited later. Do not draw rainbow colors outside the item. Keep object colors strongly distinct from this backdrop.\nSubject: One ultimate prismatic cleaning formula bottle. Compact crystal-shaped angular body, bright ivory outer ribs and golden cap, a large central turquoise droplet symbol on an ivory medallion, vivid ruby, amber, emerald, cyan and violet liquid facets arranged inside the single bottle. Broad gold reinforced base. Not a potion with floating sparkles, no lettering, no glow, clean strong silhouette."
+    },
+    {
+      "tier": 10,
+      "id": "gloves_prismatic_guard",
+      "name": "무지개 수호 장갑",
+      "slot": "Gloves",
+      "background": "rainbow",
+      "sourceBackground": "#707780",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-d6b5c2af-a6c6-4642-8327-ce9a2aa02c24.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 10 of 10. Design intent: The unique highest tier: prismatic rainbow purification equipment. Elegant ivory and gold main structures, bright rainbow accents, highly readable at 64px. No effects spilling outside the item silhouette.\nBackground: flat solid #707780 edge to edge, absolutely no texture or gradient. This neutral gray is only a temporary extraction background; the final inventory background will be seven-color rainbow bands composited later. Do not draw rainbow colors outside the item. Keep object colors strongly distinct from this backdrop.\nSubject: One pair of ultimate ivory protective cleaning gloves, overlapping. Front glove five fingers clearly readable. Deep navy flexible joints, broad ivory finger and palm pads, polished gold knuckle rails and cuff rims, large ruby, emerald, cyan and violet accent plates on cuffs and backs. Rainbow colors are contained inside the gloves, no floating gems, no magical particles, no hands inside."
+    },
+    {
+      "tier": 10,
+      "id": "workwear_prismatic_master",
+      "name": "무지개 청소왕 작업복",
+      "slot": "Workwear",
+      "background": "rainbow",
+      "sourceBackground": "#707780",
+      "source": "/Users/tung/.codex/generated_images/019f3a07-9bbd-7e22-ac48-883e76c70c69/exec-7a1272c8-d308-43a3-8267-2a9f83719081.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE equipment icon for a Korean cleaner growth RPG, matching existing tiers 1-5.\nAuthentic compact 64x64 logical pixel art enlarged by integer nearest-neighbor. Crisp square pixel clusters, consistent dark warm-brown outline, restrained 3-tone shading per material, upper-left lighting, simple readable silhouette and bold details. No antialiasing, blur, gradients, painterly texture, fine dithering, subpixel detail, cast shadows, lettering, numbers, logos, borders or UI frame.\nOptically centered single equipment item (gloves are one pair), fully visible within a central 48x48 logical-pixel square, at least 8 logical pixels empty margin all around. Use the square generously. Friendly colorful game art, not photography. Preserve cleaning identity even for fantastical highest tiers.\nTier 10 of 10. Design intent: The unique highest tier: prismatic rainbow purification equipment. Elegant ivory and gold main structures, bright rainbow accents, highly readable at 64px. No effects spilling outside the item silhouette.\nBackground: flat solid #707780 edge to edge, absolutely no texture or gradient. This neutral gray is only a temporary extraction background; the final inventory background will be seven-color rainbow bands composited later. Do not draw rainbow colors outside the item. Keep object colors strongly distinct from this backdrop.\nSubject: One ultimate empty ivory cleaner's coverall with a short-sleeve collar, entire torso and two legs front-on. Broad gold collar and gold waist buckle, dark navy inner joints, boldly colored ruby, amber, emerald, cyan and violet panels on chest pockets, shoulders, knee guards and cuffs. Functional work pockets remain recognizable. Elegant top-rank workwear, not a human, no helmet, cape, mannequin, feet or separate accessories. No glow or floating particles."
+    }
+  ]
+}

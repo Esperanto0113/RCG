@@ -1,0 +1,372 @@
+{
+  "tool": "built-in image_gen",
+  "artworkOnly": true,
+  "highestTier": {
+    "tier": 10,
+    "label": "무지개",
+    "background": "rainbow"
+  },
+  "tiers": [
+    {
+      "tier": 1,
+      "label": "회색",
+      "background": "#707780"
+    },
+    {
+      "tier": 2,
+      "label": "초록",
+      "background": "#4F805A",
+      "theme": "Well-maintained everyday household tools, simple and sturdy, clearly a small improvement over worn starter gear."
+    },
+    {
+      "tier": 3,
+      "label": "파랑",
+      "background": "#416B9E",
+      "theme": "Durable utility cleaning equipment with wider working surfaces, reinforced grips and waterproof material. A clear mid-low progression step."
+    },
+    {
+      "tier": 4,
+      "label": "보라",
+      "background": "#7754A0",
+      "theme": "Professional modular cleaning equipment with engineered components and practical protective construction. No magic, crystals, auras or rainbow elements."
+    },
+    {
+      "tier": 5,
+      "label": "금색",
+      "background": "#B28A3F",
+      "theme": "Premium professional cleaning equipment at the MIDDLE of a ten-tier progression, sophisticated but not ultimate or magical. Reserve rainbow effects entirely for tier 10."
+    }
+  ],
+  "items": [
+    {
+      "id": "tool_sturdy_broom",
+      "name": "튼튼한 빗자루",
+      "slot": "CleaningTool",
+      "artTier": 2,
+      "background": "#4F805A",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier02PixelV1/tool_sturdy_broom_tier02_128.png",
+      "guid": "a8af35fbb49451e3aeda5a1561c1ec4f",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "14e5b7ffa47b7fda62850c18ff19fe32c1937859333bd424907ab975a0cef69b",
+      "source": "source/tool_sturdy_broom_tier02_source.png",
+      "bounds": [
+        10,
+        8,
+        54,
+        56
+      ]
+    },
+    {
+      "id": "detergent_multipurpose",
+      "name": "산뜻한 다목적 세제",
+      "slot": "Detergent",
+      "artTier": 2,
+      "background": "#4F805A",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier02PixelV1/detergent_multipurpose_tier02_128.png",
+      "guid": "050812f08c895788b9990201b4a7440c",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "40c4e77c274fce2e85d02483c325e7ca12deb32b640fabb7944a33fd2eb8dd09",
+      "source": "source/detergent_multipurpose_tier02_source.png",
+      "bounds": [
+        16,
+        8,
+        47,
+        56
+      ]
+    },
+    {
+      "id": "gloves_thick_rubber",
+      "name": "두꺼운 고무장갑",
+      "slot": "Gloves",
+      "artTier": 2,
+      "background": "#4F805A",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier02PixelV1/gloves_thick_rubber_tier02_128.png",
+      "guid": "9c674c8ef34356b49a3a48908616fa46",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "ee17770851edabffdd7aa2019f75a7886dbb07ebb69f1c8ce29a2e23abec7588",
+      "source": "source/gloves_thick_rubber_tier02_source.png",
+      "bounds": [
+        9,
+        8,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "workwear_cotton_apron",
+      "name": "새 면 앞치마",
+      "slot": "Workwear",
+      "artTier": 2,
+      "background": "#4F805A",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier02PixelV1/workwear_cotton_apron_tier02_128.png",
+      "guid": "2cb6d3629e815fc2805b224c63a5df84",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "044cdabdc5170b97bea0ba361a76ed6beabf88226f08a3a173f7cf42abf43f8c",
+      "source": "source/workwear_cotton_apron_tier02_source.png",
+      "bounds": [
+        11,
+        8,
+        52,
+        56
+      ]
+    },
+    {
+      "id": "tool_wide_floor_brush",
+      "name": "넓은 바닥솔",
+      "slot": "CleaningTool",
+      "artTier": 3,
+      "background": "#416B9E",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier03PixelV1/tool_wide_floor_brush_tier03_128.png",
+      "guid": "f38158ce587458569f3c4521223a2d60",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "e838cf4d04dfa76c9dc6efdd833399a7e3b1d170bafcd13e474f1170bafcae0d",
+      "source": "source/tool_wide_floor_brush_tier03_source.png",
+      "bounds": [
+        8,
+        8,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "detergent_stain_concentrate",
+      "name": "고농축 얼룩 세제",
+      "slot": "Detergent",
+      "artTier": 3,
+      "background": "#416B9E",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier03PixelV1/detergent_stain_concentrate_tier03_128.png",
+      "guid": "9e62f56990de5abf818914420be89db4",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "27a4ce4def15d192c0e47226f6d9ae90cda56e6f7fc452926cb8d479fdaf837e",
+      "source": "source/detergent_stain_concentrate_tier03_source.png",
+      "bounds": [
+        10,
+        8,
+        54,
+        56
+      ]
+    },
+    {
+      "id": "gloves_grip_rubber",
+      "name": "미끄럼 방지 장갑",
+      "slot": "Gloves",
+      "artTier": 3,
+      "background": "#416B9E",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier03PixelV1/gloves_grip_rubber_tier03_128.png",
+      "guid": "293dca2768bd5da79a0ba200be0bc211",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "2f6b5c839d126cc0982f3590faf85df90cc7470491b84afa20a566a1a8f1b416",
+      "source": "source/gloves_grip_rubber_tier03_source.png",
+      "bounds": [
+        9,
+        8,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "workwear_waterproof_apron",
+      "name": "방수 작업 앞치마",
+      "slot": "Workwear",
+      "artTier": 3,
+      "background": "#416B9E",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier03PixelV1/workwear_waterproof_apron_tier03_128.png",
+      "guid": "ba655df3a2825679ad533366b7aa8a2b",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "99bcf7735a3746c643eca28a4b9ec475cc0687eaa8693aed19be4acb796ebd02",
+      "source": "source/workwear_waterproof_apron_tier03_source.png",
+      "bounds": [
+        12,
+        8,
+        52,
+        56
+      ]
+    },
+    {
+      "id": "tool_modular_floor_brush",
+      "name": "교체형 정밀 바닥솔",
+      "slot": "CleaningTool",
+      "artTier": 4,
+      "background": "#7754A0",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier04PixelV1/tool_modular_floor_brush_tier04_128.png",
+      "guid": "a1b0046ea5615935a5b734757c17bbf8",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "dc060e862e2fc2b745a7823bdeffe97edd650dbe5c5e0a35bd347881a84b3e53",
+      "source": "source/tool_modular_floor_brush_tier04_source.png",
+      "bounds": [
+        8,
+        8,
+        56,
+        56
+      ]
+    },
+    {
+      "id": "detergent_professional_degreaser",
+      "name": "전문 탈지 세제",
+      "slot": "Detergent",
+      "artTier": 4,
+      "background": "#7754A0",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier04PixelV1/detergent_professional_degreaser_tier04_128.png",
+      "guid": "2b4aa8e452735f4394c965723a625167",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "fbed05627f05ce6eb2641b17c4ad677778ee9e9446c94d24239fcbd4b5b0c010",
+      "source": "source/detergent_professional_degreaser_tier04_source.png",
+      "bounds": [
+        21,
+        8,
+        43,
+        56
+      ]
+    },
+    {
+      "id": "gloves_chemical_guard",
+      "name": "내화학 보호 장갑",
+      "slot": "Gloves",
+      "artTier": 4,
+      "background": "#7754A0",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier04PixelV1/gloves_chemical_guard_tier04_128.png",
+      "guid": "7085d1417c51551288ff62b65bd074e7",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "f36ee3e9f2d2739349a67e4da7753cf511a6efe1c1210d058115bf2e40200594",
+      "source": "source/gloves_chemical_guard_tier04_source.png",
+      "bounds": [
+        11,
+        8,
+        53,
+        56
+      ]
+    },
+    {
+      "id": "workwear_reinforced_vest",
+      "name": "강화 작업 조끼",
+      "slot": "Workwear",
+      "artTier": 4,
+      "background": "#7754A0",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier04PixelV1/workwear_reinforced_vest_tier04_128.png",
+      "guid": "3fb11be0aa8a5e2cb0ba3454bb830ae3",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "d78d1a77b9b2a577a1d6876d406d1ecc54c24ecd33305ff1e5273759448fea66",
+      "source": "source/workwear_reinforced_vest_tier04_source.png",
+      "bounds": [
+        12,
+        8,
+        52,
+        56
+      ]
+    },
+    {
+      "id": "tool_expert_wide_brush",
+      "name": "전문가 광폭 브러시",
+      "slot": "CleaningTool",
+      "artTier": 5,
+      "background": "#B28A3F",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier05PixelV1/tool_expert_wide_brush_tier05_128.png",
+      "guid": "3d06def948685836a154bec4a03838c3",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "bebbe9305c99bc5eb74ec73c6c73339a156fe1162e5b354c3a38e3d85268edc4",
+      "source": "source/tool_expert_wide_brush_tier05_source.png",
+      "bounds": [
+        8,
+        8,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "detergent_premium_concentrate",
+      "name": "프리미엄 농축 세제",
+      "slot": "Detergent",
+      "artTier": 5,
+      "background": "#B28A3F",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier05PixelV1/detergent_premium_concentrate_tier05_128.png",
+      "guid": "2fc2c1f1e2ae5b34bf4e76a1f45249e3",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "2d0e049b93a8168d1a4fae28677bb1f63d94e6240ed52928d802b052579b8e42",
+      "source": "source/detergent_premium_concentrate_tier05_source.png",
+      "bounds": [
+        14,
+        8,
+        50,
+        56
+      ]
+    },
+    {
+      "id": "gloves_expert_protection",
+      "name": "전문가 보호 장갑",
+      "slot": "Gloves",
+      "artTier": 5,
+      "background": "#B28A3F",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier05PixelV1/gloves_expert_protection_tier05_128.png",
+      "guid": "578bfc60705655529e81b96cdbd8982b",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "7f11809b003e675b98ec2ba8386af832f55b9a55523f2a73a2ef79bd8194fc98",
+      "source": "source/gloves_expert_protection_tier05_source.png",
+      "bounds": [
+        8,
+        9,
+        56,
+        55
+      ]
+    },
+    {
+      "id": "workwear_expert_coverall",
+      "name": "전문가 작업복",
+      "slot": "Workwear",
+      "artTier": 5,
+      "background": "#B28A3F",
+      "asset": "Assets/_Project/Art/Equipment/Icons/Generated/Tier05PixelV1/workwear_expert_coverall_tier05_128.png",
+      "guid": "35239e344d3757f0ab44a8e4dd6923e2",
+      "spriteFileId": 21300000,
+      "logicalSize": 64,
+      "textureSize": 128,
+      "sha256": "e9e75c768936e558d1af372af32861a8d5a42d5ee419c7de207d6d332c4d0454",
+      "source": "source/workwear_expert_coverall_tier05_source.png",
+      "bounds": [
+        17,
+        8,
+        46,
+        56
+      ]
+    }
+  ],
+  "checks": {
+    "newItems": 16,
+    "existingItemsRetained": 4,
+    "exactTierBackgrounds": true,
+    "binaryTransparency": true,
+    "minimumPadding": 8,
+    "integerUpscale": true,
+    "sharedForegroundPaletteColors": 64,
+    "protectedFilesUnchanged": 31
+  }
+}

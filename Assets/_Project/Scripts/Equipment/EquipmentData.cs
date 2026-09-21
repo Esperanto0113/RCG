@@ -19,6 +19,9 @@ public class EquipmentData : ScriptableObject
     public EquipmentGrade grade;
     public int minStage = 1;
 
+    [Header("합성: 동일 장비 3개로 획득할 다음 등급")]
+    public EquipmentData synthesisResult;
+
     [Header("옵션")]
     public List<EquipmentOption> options = new List<EquipmentOption>();
 }

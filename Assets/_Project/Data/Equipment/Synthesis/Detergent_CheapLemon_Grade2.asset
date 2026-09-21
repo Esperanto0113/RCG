@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08eb9738c72943d28a5c379ffce5f541, type: 3}
+  m_Name: Detergent_CheapLemon_Grade2
+  m_EditorClassIdentifier: 
+  equipmentId: detergent_cheap_lemon_grade2
+  equipmentName: 희귀 레몬향 싸구려 세제
+  description: 향은 조금 과하지만 반지하 곰팡이 얼룩에는 제법 든든하다.
+  icon: {fileID: 21300000, guid: 8bcf4509ad9155279f2d53613dde0edd, type: 3}
+  slot: 1
+  grade: 2
+  minStage: 1
+  options:
+  - statType: 7
+    value: 4
+  - statType: 5
+    value: 2
+  synthesisResult: {fileID: 11400000, guid: 07c711d8375c4c93991be0ccc3c04443, type: 2}

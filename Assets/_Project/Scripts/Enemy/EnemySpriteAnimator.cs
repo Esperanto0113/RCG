@@ -1,28 +1,42 @@
+using System;
 using UnityEngine;
 
-// 움직임은 시각 자식에만 적용하므로 전투 거리와 충돌체는 흔들리지 않습니다.
+// All movement is drawn into the atlas frames. The visual root and collider stay fixed.
 [DisallowMultipleComponent]
 public sealed class EnemySpriteAnimator : MonoBehaviour
 {
     public enum MonsterKind { Dust, Elite, Boss }
     public const float AttackImpactTime = 0.24f;
-    const float AttackDuration = 0.64f;
-    const float DeathDuration = 0.72f;
+    const float AttackDuration = 0.68f;
+    const float DeathDuration = 1.05f;
     const float GroundY = -0.5f;
     static readonly string[] Paths = { "dust", "grime", "boss" };
-    const float BasicHeight = 0.92f;
-    static readonly float[] Heights = { BasicHeight, BasicHeight * 2f, BasicHeight * 3f };
-    static Sprite moteSprite;
+    static readonly float[] Heights = { 0.92f, 1.84f, 2.76f };
+    static readonly Sprite[][] CachedFrames = new Sprite[3][];
+    static readonly AtlasData[] CachedData = new AtlasData[3];
+
+    [Serializable] sealed class AtlasData
+    {
+        public float referenceHeight;
+        public FrameData[] frames;
+        public ClipData idle, attack, death;
+    }
+    [Serializable] sealed class ClipData
+    {
+        public float duration;
+        public int[] frames;
+        public float[] starts;
+    }
+    [Serializable] sealed class FrameData { public int x, y, width, height; public float pivotX; public float tintR = 1f, tintG = 1f, tintB = 1f; }
+
     SpriteRenderer body;
-    SpriteRenderer[] motes;
+    Sprite[] frames;
+    AtlasData atlas;
     MonsterKind kind;
-    float baseScale = 1f;
-    float footY;
     float clock;
     float attackTime = -1f;
     float hitTime;
     float deathTime;
-    float facing = -1f;
     bool dying;
     public bool DeathComplete => dying && (deathTime >= DeathDuration || body == null || body.sprite == null);
     public MonsterKind Kind => kind;
@@ -33,8 +47,10 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         visual.transform.SetParent(transform, false);
         body = visual.AddComponent<SpriteRenderer>();
         body.sortingOrder = 9;
+        // Sorting follows the planted root, not changing attack-frame bounds.
+        body.spriteSortPoint = SpriteSortPoint.Pivot;
         foreach (MeshRenderer legacy in GetComponentsInChildren<MeshRenderer>()) legacy.enabled = false;
-        clock = Random.value * 6f;
+        clock = UnityEngine.Random.value * 1.8f;
         Configure(MonsterKind.Dust);
     }
 
@@ -42,34 +58,70 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
     {
         kind = monsterKind;
         if (body == null) return;
-        body.sprite = Resources.Load<Sprite>("Characters/Monsters/" + Paths[(int)kind]);
-        if (body.sprite == null)
+        int index = (int)kind;
+        if (CachedFrames[index] == null)
         {
-            Debug.LogError("Missing monster sprite: " + Paths[(int)kind], this);
-            return;
+            string path = "Characters/Monsters/Animation/" + Paths[index];
+            var texture = Resources.Load<Texture2D>(path + "_sheet");
+            var manifest = Resources.Load<TextAsset>(path);
+            if (texture == null || manifest == null)
+            {
+                Debug.LogError("Missing monster animation atlas: " + path, this);
+                body.sprite = null;
+                return;
+            }
+            var data = JsonUtility.FromJson<AtlasData>(manifest.text);
+            if (data.frames == null || data.frames.Length < 36 || data.referenceHeight <= 0f ||
+                !ValidClip(data.idle, data.frames.Length) || !ValidClip(data.attack, data.frames.Length) ||
+                !ValidClip(data.death, data.frames.Length) ||
+                Mathf.Abs(data.attack.duration - AttackDuration) > 0.0001f ||
+                Mathf.Abs(data.death.duration - DeathDuration) > 0.0001f)
+            {
+                Debug.LogError("Invalid monster animation manifest: " + path, this);
+                body.sprite = null;
+                return;
+            }
+            var sprites = new Sprite[data.frames.Length];
+            for (int i = 0; i < sprites.Length; i++)
+            {
+                FrameData frame = data.frames[i];
+                // Rects are trimmed mechanically; the pivot is the authored foot anchor.
+                sprites[i] = Sprite.Create(texture, new Rect(frame.x, frame.y, frame.width, frame.height),
+                    new Vector2(frame.pivotX, 0f), 128f, 0, SpriteMeshType.FullRect);
+                sprites[i].name = Paths[index] + "_" + (i < 12 ? "idle" : i < 24 ? "attack" : "death") + "_" + i % 12;
+            }
+            CachedFrames[index] = sprites;
+            CachedData[index] = data;
         }
-        // Tight 메시의 실제 발끝을 사용해 투명 여백 때문에 공중에 뜨지 않게 합니다.
-        footY = float.MaxValue;
-        float topY = float.MinValue;
-        foreach (Vector2 vertex in body.sprite.vertices)
-        {
-            footY = Mathf.Min(footY, vertex.y);
-            topY = Mathf.Max(topY, vertex.y);
-        }
-        baseScale = Heights[(int)kind] / Mathf.Max(0.01f, topY - footY);
-        Pose(Vector2.one, Vector2.zero, 0f, 1f);
+        frames = CachedFrames[index];
+        atlas = CachedData[index];
+        dying = false;
+        deathTime = hitTime = 0f;
+        attackTime = -1f;
+        body.sprite = frames[0];
+        float scale = Heights[index] * 128f / atlas.referenceHeight;
+        body.transform.localScale = new Vector3(scale, scale, 1f);
+        body.transform.localPosition = new Vector3(0f, GroundY, -0.02f);
+        body.transform.localRotation = Quaternion.identity;
+        body.color = Color.white;
     }
 
     public void PlayAttack(Vector3 target)
     {
-        if (dying) return;
-        facing = target.x < transform.position.x ? -1f : 1f;
-        body.flipX = facing > 0f;
+        if (dying || frames == null) return;
+        body.flipX = target.x > transform.position.x;
         attackTime = 0f;
+        RenderFrame();
     }
 
-    public void CancelAttack() => attackTime = -1f;
-    public void PlayHit() { if (!dying) hitTime = 0.3f; }
+    public void CancelAttack()
+    {
+        attackTime = -1f;
+        clock = 0f;
+        if (!dying) RenderFrame();
+    }
+
+    public void PlayHit() { if (!dying) { hitTime = 0.12f; RenderFrame(); } }
 
     public void PlayDeath()
     {
@@ -78,97 +130,64 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         deathTime = 0f;
         attackTime = -1f;
         hitTime = 0f;
-        CreateMotes();
+        RenderFrame();
     }
 
     void Update()
     {
-        if (body == null || body.sprite == null) return;
-        float dt = Time.deltaTime;
+        Advance(Time.deltaTime);
+    }
+
+    // Kept separate from Update so editor validation can sample exact combat boundaries.
+    void Advance(float dt)
+    {
         clock += dt;
-        if (dying)
+        if (dying) deathTime += dt;
+        else
         {
-            deathTime += dt;
-            float t = Mathf.Clamp01(deathTime / DeathDuration);
-            float collapse = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - 0.12f) / 0.65f));
-            Pose(new Vector2(1f + collapse * 0.65f, 1f - collapse * 0.96f),
-                Vector2.zero, Mathf.Sin(t * 32f) * (1f - t) * 5f,
-                1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - 0.4f) / 0.6f)));
-            body.color = new Color(1f, 1f, 1f, body.color.a);
-            for (int i = 0; i < motes.Length; i++)
+            if (attackTime >= 0f)
             {
-                float side = (i - 3.5f) / 3.5f;
-                motes[i].transform.localPosition = new Vector3(side * t * Heights[(int)kind],
-                    GroundY + 0.15f + Mathf.Sin(t * Mathf.PI) * (0.25f + (i % 3) * 0.13f), -0.02f);
-                motes[i].transform.localScale = Vector3.one * (0.055f + (i % 3) * 0.02f) * (1f - t);
-                Color color = motes[i].color;
-                color.a = 1f - t;
-                motes[i].color = color;
+                attackTime += dt;
+                if (attackTime >= AttackDuration) { attackTime = -1f; clock = 0f; }
             }
-            return;
+            hitTime = Mathf.Max(0f, hitTime - dt);
         }
-
-        float bob = Mathf.Sin(clock * (kind == MonsterKind.Dust ? 6f : 3.8f));
-        Vector2 scale = new Vector2(1f - bob * 0.025f, 1f + bob * 0.035f);
-        Vector2 offset = new Vector2(0f, kind == MonsterKind.Dust ? (bob + 1f) * 0.022f : 0f);
-        float angle = bob * 1.8f;
-        if (attackTime >= 0f)
-        {
-            attackTime += dt;
-            if (attackTime < AttackImpactTime)
-            {
-                float windup = Mathf.Clamp01(attackTime / (AttackImpactTime * 0.7f));
-                float strike = Mathf.Clamp01((attackTime - AttackImpactTime * 0.7f) / (AttackImpactTime * 0.3f));
-                scale = Vector2.Lerp(new Vector2(1.12f, 0.86f), new Vector2(1.2f, 0.92f), strike);
-                offset.x = facing * Mathf.Lerp(-0.1f * windup, 0.3f, strike);
-                angle = facing * Mathf.Lerp(-9f * windup, 12f, strike);
-            }
-            else
-            {
-                float recovery = Mathf.SmoothStep(0f, 1f, (attackTime - AttackImpactTime) / (AttackDuration - AttackImpactTime));
-                scale = Vector2.Lerp(new Vector2(1.2f, 0.92f), Vector2.one, recovery);
-                offset.x = facing * 0.3f * (1f - recovery);
-                angle = facing * 12f * (1f - recovery);
-                if (attackTime >= AttackDuration) attackTime = -1f;
-            }
-        }
-        hitTime = Mathf.Max(0f, hitTime - dt);
-        bool blink = hitTime > 0f && Mathf.FloorToInt(hitTime / 0.05f) % 2 == 1;
-        offset.x += hitTime > 0f ? Mathf.Sin(hitTime * 110f) * 0.04f : 0f;
-        Pose(scale, offset, angle, blink ? 0.2f : 1f);
+        RenderFrame();
     }
 
-    void Pose(Vector2 scale, Vector2 offset, float angle, float alpha)
+    void RenderFrame()
     {
-        if (body.sprite == null) return;
-        body.transform.localScale = new Vector3(baseScale * scale.x, baseScale * scale.y, 1f);
-        body.transform.localPosition = new Vector3(offset.x,
-            GroundY - footY * baseScale * scale.y + offset.y, -0.02f);
-        body.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
-        body.color = new Color(1f, 1f, 1f, alpha);
+        if (body == null || frames == null) return;
+        ClipData clip = dying ? atlas.death : attackTime >= 0f ? atlas.attack : atlas.idle;
+        float time = dying ? deathTime : attackTime >= 0f ? attackTime : clock % clip.duration;
+        int index = clip.frames[Sample(time, clip.starts)];
+        body.sprite = frames[index];
+        FrameData frame = atlas.frames[index];
+        // Hold the fully collapsed remains before fading them out.
+        float alpha = dying ? 1f - Mathf.Clamp01((deathTime - 0.9f) / 0.15f) : 1f;
+        // A single gentle warm pulse replaces repeated transparency strobes.
+        float hit = Mathf.SmoothStep(0f, 1f, hitTime / 0.12f);
+        Color tint = new Color(frame.tintR, frame.tintG, frame.tintB, 1f);
+        if (QualitySettings.activeColorSpace == ColorSpace.Gamma) tint = tint.gamma;
+        body.color = new Color(tint.r, tint.g * (1f - 0.10f * hit),
+            tint.b * (1f - 0.16f * hit), alpha);
     }
 
-    void CreateMotes()
+    static bool ValidClip(ClipData clip, int count)
     {
-        if (moteSprite == null)
-        {
-            var texture = new Texture2D(1, 1);
-            texture.SetPixel(0, 0, Color.white);
-            texture.Apply();
-            moteSprite = Sprite.Create(texture, new Rect(0, 0, 1, 1), Vector2.one * 0.5f, 1f);
-        }
-        motes = new SpriteRenderer[8];
-        Color tint = kind == MonsterKind.Dust ? new Color(0.55f, 0.5f, 0.44f) :
-            kind == MonsterKind.Elite ? new Color(0.46f, 0.53f, 0.15f) : new Color(0.35f, 0.23f, 0.31f);
-        for (int i = 0; i < motes.Length; i++)
-        {
-            var mote = new GameObject("GrimeFragment");
-            mote.transform.SetParent(transform, false);
-            motes[i] = mote.AddComponent<SpriteRenderer>();
-            motes[i].sprite = moteSprite;
-            motes[i].color = tint;
-            motes[i].sortingOrder = 11;
-            mote.transform.localScale = Vector3.zero;
-        }
+        if (clip == null || clip.duration <= 0f || clip.frames == null || clip.starts == null ||
+            clip.frames.Length == 0 || clip.frames.Length != clip.starts.Length || clip.starts[0] != 0f)
+            return false;
+        for (int i = 0; i < clip.frames.Length; i++)
+            if (clip.frames[i] < 0 || clip.frames[i] >= count ||
+                float.IsNaN(clip.starts[i]) || clip.starts[i] >= clip.duration ||
+                (i > 0 && clip.starts[i] <= clip.starts[i - 1])) return false;
+        return true;
+    }
+
+    static int Sample(float time, float[] starts)
+    {
+        for (int i = starts.Length - 1; i > 0; i--) if (time >= starts[i]) return i;
+        return 0;
     }
 }

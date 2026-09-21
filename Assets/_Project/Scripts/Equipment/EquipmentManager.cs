@@ -127,6 +127,43 @@ public class EquipmentManager : MonoBehaviour
         return Mathf.Floor(enhanceBaseCost * Mathf.Pow(enhanceCostGrowth, equipment.enhanceLevel));
     }
 
+    public const int SynthesisMaterialCount = 3;
+
+    public EquipmentData GetSynthesisResult(EquipmentData source)
+    {
+        if (source == null || source.grade >= EquipmentGrade.Legendary) return null;
+        var result = source.synthesisResult;
+        return result != null && result.slot == source.slot && (int)result.grade == (int)source.grade + 1
+            ? result : null;
+    }
+
+    public List<OwnedEquipment> GetSynthesisMaterials(EquipmentData source)
+    {
+        var materials = new List<OwnedEquipment>();
+        if (source == null || inventory == null) return materials;
+        foreach (var item in inventory)
+            if (item != null && item.data == source && item.enhanceLevel == 0 && !IsEquipped(item)
+                && !materials.Contains(item)) materials.Add(item);
+        return materials;
+    }
+
+    public bool TrySynthesize(EquipmentData source, out OwnedEquipment result)
+    {
+        result = null;
+        var resultData = GetSynthesisResult(source);
+        if (resultData == null) return false;
+        var materials = GetSynthesisMaterials(source);
+        if (materials.Count < SynthesisMaterialCount) return false;
+
+        // Validate everything before consuming anything. Observers receive one complete transaction.
+        result = new OwnedEquipment(resultData);
+        for (int i = 0; i < SynthesisMaterialCount; i++)
+            inventory.RemoveAll(item => ReferenceEquals(item, materials[i]));
+        inventory.Add(result);
+        NotifyEquipmentChanged();
+        return true;
+    }
+
     public bool TryEnhance(OwnedEquipment equipment)
     {
         if (equipment?.data == null || player == null) return false;

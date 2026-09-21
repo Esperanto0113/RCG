@@ -1,0 +1,3 @@
+dust: 36 coherent-sheet frames, source hash, runtime/candidate byte match, rects and neutral tint PASS
+grime: 36 coherent-sheet frames, source hash, runtime/candidate byte match, rects and neutral tint PASS
+boss: 36 coherent-sheet frames, source hash, runtime/candidate byte match, rects and neutral tint PASS

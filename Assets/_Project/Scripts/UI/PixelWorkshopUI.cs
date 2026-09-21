@@ -1,0 +1,461 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using static PixelWorkshopTheme;
+
+// Presentation only. PlayerStats, EquipmentManager and PlayerSkillManager remain the source of truth.
+// Coordinates use the approved 360px design grid; the existing canvas uses a 1080px reference.
+[DisallowMultipleComponent, DefaultExecutionOrder(450)]
+public sealed class PixelWorkshopUI : MonoBehaviour
+{
+    public const float PlayFraction = .675f;
+    public int SelectedTab { get; private set; }
+    public RectTransform PanelRoot => panel;
+    public RectTransform NavigationRoot => navigation;
+    PlayerStats player;
+    EquipmentManager equipment;
+    PlayerSkillManager skills;
+    PlayerController controller;
+    ContentMenuUI menu;
+    ContentPopupUI popup;
+    SkillWindowUI skillWindow;
+    RectTransform root, safe, panel, navigation, combat, profile, stageGroup;
+    Image leftGutter, rightGutter;
+    readonly RectTransform[] pages = new RectTransform[4];
+    readonly Button[] tabs = new Button[4];
+    readonly List<Action> refresh = new List<Action>();
+    readonly List<Action> gearRefresh = new List<Action>();
+    readonly Image[] combatIcons = new Image[5];
+    readonly TMP_Text[] cooldowns = new TMP_Text[5];
+    readonly Image[] cooldownFills = new Image[5];
+    TMP_Text level, gold, stage, autoState, hpLabel;
+    Image hpFill;
+    RectTransform inventory;
+    ScrollRect gearScroll;
+    RectTransform equipmentDetails;
+    TMP_Text equipmentDescription;
+    Button equipAction, enhanceAction;
+    OwnedEquipment inspected;
+    Button pointMode, goldMode;
+    RectTransform pointCards, goldCards;
+    ScrollRect upgradeScroll;
+    bool useGold;
+    float nextRefresh;
+    Vector2 lastSize;
+    Rect lastSafe;
+    Camera playCamera;
+    Rect originalCameraRect;
+    public Texture portraitTexture;
+    readonly string[] slotLabels = { "청소도구", "세제", "장갑", "작업복" };
+
+    void Start()
+    {
+        player = FindAnyObjectByType<PlayerStats>();
+        if (player == null) { enabled = false; return; }
+        controller = player.GetComponent<PlayerController>();
+        skills = player.GetComponent<PlayerSkillManager>();
+        equipment = player.GetComponent<EquipmentManager>();
+        if (equipment == null) equipment = player.gameObject.AddComponent<EquipmentManager>();
+        equipment.player = player;
+        menu = GetComponentInChildren<ContentMenuUI>(true);
+        popup = GetComponentInChildren<ContentPopupUI>(true);
+        skillWindow = GetComponentInChildren<SkillWindowUI>(true);
+        leftGutter = Rect("PortraitLeftGutter", transform).gameObject.AddComponent<Image>();
+        rightGutter = Rect("PortraitRightGutter", transform).gameObject.AddComponent<Image>();
+        leftGutter.color = rightGutter.color = Ink;
+        leftGutter.raycastTarget = rightGutter.raycastTarget = false;
+        root = Rect("PixelWorkshop", transform); root.localScale = Vector3.one * 3;
+        safe = Rect("SafeArea", root);
+        BuildHud();
+        panel = Panel("WorkshopPanel", safe, 0, 432, 360, 144).rectTransform;
+        panel.GetComponent<Image>().raycastTarget = true;
+        navigation = Panel("Navigation", safe, 0, 576, 360, 64, "dark").rectTransform;
+        string[] names = { "상태", "강화", "장비", "스킬" }, icons = { "status", "upgrade", "equipment", "skill" };
+        for (int i = 0; i < 4; i++)
+        {
+            int index = i;
+            tabs[i] = Button("Tab_" + icons[i], navigation, names[i], 6 + i * 87, 6, 81, 52, () => SelectTab(index));
+            Box(tabs[i].GetComponentInChildren<TMP_Text>().rectTransform, 3, 31, 75, 18);
+            Icon("Icon", tabs[i].transform, Sprite(icons[i]), 27, 4, 28, 28);
+            pages[i] = Rect("Page_" + icons[i], panel); Stretch(pages[i], 10, 8, 10, 8);
+        }
+        BuildStatus(); BuildUpgrades(); BuildEquipment(); BuildSkills();
+        if (menu != null)
+        {
+            menu.RemoveContent("skills"); menu.SetWorkshopBounds(panel);
+            menu.RefreshContents(); menu.transform.SetAsLastSibling();
+        }
+        equipment.EquipmentChanged += RefreshEquipment;
+        playCamera = Camera.main;
+        if (playCamera != null) originalCameraRect = playCamera.rect;
+        Layout(); SelectTab(0); RefreshEquipment(); UpdateValues();
+    }
+    void OnDestroy()
+    {
+        if (equipment != null) equipment.EquipmentChanged -= RefreshEquipment;
+        if (playCamera != null) playCamera.rect = originalCameraRect;
+    }
+    void Update()
+    {
+        if (root == null) return;
+        Layout();
+        if (Time.unscaledTime < nextRefresh) return;
+        nextRefresh = Time.unscaledTime + .1f; UpdateValues();
+    }
+    public void SelectTab(int index)
+    {
+        if (index < 0 || index >= pages.Length || pages[index] == null) return;
+        SelectedTab = index;
+        for (int i = 0; i < 4; i++) { pages[i].gameObject.SetActive(i == index); Selected(tabs[i], i == index); }
+        menu?.Close(); popup?.Close(); UpdateValues();
+    }
+    void Layout()
+    {
+        var canvasRect = (RectTransform)transform;
+        if (lastSize == canvasRect.rect.size && lastSafe == Screen.safeArea) return;
+        lastSize = canvasRect.rect.size; lastSafe = Screen.safeArea;
+        float width = canvasRect.rect.width / 3, height = canvasRect.rect.height / 3;
+        if (width <= 0 || height <= 0 || Screen.width <= 0 || Screen.height <= 0) return;
+        // Keep the portrait composition usable in a landscape Editor/Game window too.
+        float fit = Mathf.Min(width / 360f, height / 640f);
+        float frameLeft = (width - 360 * fit) / 2;
+        root.localScale = Vector3.one * (3 * fit);
+        Box(root, frameLeft * 3, 0, 360, height / fit);
+        Box(leftGutter.rectTransform, 0, 0, frameLeft * 3, height * 3);
+        Box(rightGutter.rectTransform, (frameLeft + 360 * fit) * 3, 0, frameLeft * 3, height * 3);
+        if (menu != null)
+        {
+            menu.transform.localScale = Vector3.one * fit;
+            Box((RectTransform)menu.transform, frameLeft * 3, 0, 1080, height * 3 / fit);
+        }
+        float left = Mathf.Max(0, width * Screen.safeArea.xMin / Screen.width - frameLeft) / fit;
+        float top = height * (1 - Screen.safeArea.yMax / Screen.height) / fit;
+        float safeRight = Mathf.Min(360, (width * Screen.safeArea.xMax / Screen.width - frameLeft) / fit);
+        float safeWidth = safeRight - left;
+        float safeHeight = height * Screen.safeArea.height / Screen.height / fit;
+        Box(safe, left, top, safeWidth, safeHeight);
+        float playHeight = Mathf.Round(safeHeight * PlayFraction);
+        float panelHeight = safeHeight - playHeight - 64;
+        Box(panel, 0, playHeight, safeWidth, panelHeight);
+        Box(navigation, 0, safeHeight - 64, safeWidth, 64);
+        for (int i = 0; i < 4; i++)
+        {
+            float cell = (safeWidth - 12) / 4;
+            Box((RectTransform)tabs[i].transform, 6 + i * cell, 6, cell - 6, 52);
+            Box(tabs[i].GetComponentInChildren<TMP_Text>().rectTransform, 3, 31, cell - 12, 18);
+            Box((RectTransform)tabs[i].transform.Find("Icon"), (cell - 6 - 28) / 2, 4, 28, 28);
+        }
+        Box(combat, 12, playHeight - 60, safeWidth - 24, 48);
+        Box(stageGroup, (safeWidth - 160) / 2, 94, 160, 38);
+        // The camera draws the entire play region, so characters never disappear behind a tab.
+        if (playCamera != null)
+        {
+            float panelTop = (top + playHeight) * fit / height;
+            playCamera.rect = new Rect(frameLeft / width, 1 - panelTop, 360 * fit / width, panelTop);
+        }
+        var start = transform.Find("Start") as RectTransform;
+        if (start != null)
+        {
+            start.anchorMin = start.anchorMax = new Vector2(.5f, .5f); start.pivot = new Vector2(.5f, .5f);
+            start.anchoredPosition = new Vector2(0, height * .12f * 3); start.sizeDelta = new Vector2(480, 144);
+            if (start.TryGetComponent<Image>(out var image)) Frame(image, "green", 3);
+            foreach (var text in start.GetComponentsInChildren<TMP_Text>()) { text.fontSize = 48; text.color = PixelWorkshopTheme.Light; }
+        }
+    }
+    void BuildHud()
+    {
+        profile = Rect("Profile", safe); Box(profile, 12, 12, 244, 76);
+        var face = Panel("Portrait", profile, 0, 0, 40, 40, "dark");
+        if (portraitTexture != null)
+        {
+            var raw = Rect("ExistingPortrait", face.transform).gameObject.AddComponent<RawImage>();
+            raw.texture = portraitTexture; raw.raycastTarget = false; Box(raw.rectTransform, 4, 4, 32, 32);
+        }
+        else Icon("PortraitIcon", face.transform, Sprite("status"), 4, 4, 32, 32);
+        var badge = Panel("Identity", profile, 44, 0, 160, 40, "dark");
+        level = Text("Level", badge.transform, "", 16, 8, 3, 144, 20); level.color = PixelWorkshopTheme.Light;
+        hpFill = Gauge("HP", badge.transform, 8, 26, 144, 7, Green);
+        hpLabel = Text("HPValue", profile, "", 12, 46, 40, 160, 16); hpLabel.color = PixelWorkshopTheme.Light;
+        var currency = Panel("Currency", profile, 0, 57, 154, 23, "dark");
+        Icon("Coin", currency.transform, Sprite("coin"), 3, 3, 16, 16);
+        gold = Text("Gold", currency.transform, "", 16, 24, 0, 123, 23); gold.color = PixelWorkshopTheme.Light;
+        stageGroup = Rect("Stage", safe);
+        var stageBacking = Panel("StageBadge", stageGroup, 15, 0, 130, 26, "dark");
+        stage = Text("StageValue", stageBacking.transform, "", 16, 4, 0, 122, 26, TextAlignmentOptions.Center); stage.color = PixelWorkshopTheme.Light;
+        combat = Rect("CombatSlots", safe);
+        var auto = Panel("AutoState", combat, 0, 0, 46, 48, "green");
+        autoState = Text("AutoLabel", auto.transform, "AUTO", 12, 2, 0, 42, 48, TextAlignmentOptions.Center); autoState.color = PixelWorkshopTheme.Light;
+        for (int i = 0; i < 5; i++)
+        {
+            var slot = Button("CombatSlot_" + i, combat, "", 54 + i * 57, 0, 51, 48, () => SelectTab(3), "dark");
+            combatIcons[i] = Icon("Icon", slot.transform, Sprite("lock"), 11, 4, 28, 28);
+            cooldowns[i] = Text("Cooldown", slot.transform, "", 12, 2, 29, 47, 14, TextAlignmentOptions.Center);
+            cooldowns[i].color = PixelWorkshopTheme.Light;
+            cooldownFills[i] = Gauge("Recharge", slot.transform, 5, 42, 41, 3, Green);
+        }
+    }
+    Image Gauge(string name, Transform parent, float x, float y, float width, float height, Color color)
+    {
+        var track = Rect(name, parent); Box(track, x, y, width, height);
+        var back = track.gameObject.AddComponent<Image>(); back.color = Ink; back.raycastTarget = false;
+        var fillRect = Rect("Fill", track); Stretch(fillRect, 1, 1, 1, 1);
+        var fill = fillRect.gameObject.AddComponent<Image>(); fill.color = color; fill.raycastTarget = false;
+        return fill;
+    }
+    static void Fill(Image image, float amount)
+    {
+        var rect = image.rectTransform;
+        float width = Mathf.Max(1, ((RectTransform)rect.parent).rect.width);
+        rect.anchorMax = new Vector2(Mathf.Floor(Mathf.Clamp01(amount) * width) / width, 1);
+    }
+    ScrollRect Scroll(string name, RectTransform parent, float top, out RectTransform content, float height)
+    {
+        var view = Rect(name, parent); Stretch(view, 0, 0, 0, top);
+        var surface = view.gameObject.AddComponent<Image>(); surface.color = Color.clear; surface.raycastTarget = true;
+        view.gameObject.AddComponent<RectMask2D>();
+        content = Rect("Content", view); Box(content, 0, 0, 340, height);
+        content.anchorMax = new Vector2(1, 1); content.sizeDelta = new Vector2(0, height);
+        var scroll = view.gameObject.AddComponent<ScrollRect>(); scroll.viewport = view; scroll.content = content;
+        scroll.horizontal = false; scroll.vertical = true; scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 24; scroll.decelerationRate = .08f;
+        return scroll;
+    }
+    void Value(Transform parent, string name, string label, Func<string> get, float x, float y, float width = 79)
+    {
+        var card = Panel(name, parent, x, y, width, 64);
+        Text("Name", card.transform, label, 12, 5, 5, width - 10, 16).color = Muted;
+        var value = Text("Value", card.transform, "", 24, 5, 25, width - 10, 30);
+        refresh.Add(() => value.text = get());
+    }
+    void BuildStatus()
+    {
+        var page = pages[0];
+        Text("Heading", page, "청소부의 기록", 16, 1, 0, 220, 23);
+        Text("ScrollHint", page, "아래로 더 보기", 12, 234, 2, 104, 20, TextAlignmentOptions.Right).color = Muted;
+        Scroll("StatsScroll", page, 26, out var content, 292);
+        Value(content, "Attack", "공격력", () => player.GetFinalAttackPower().ToString("0"), 0, 0);
+        Value(content, "Health", "최대 체력", () => player.GetFinalMaxHP().ToString("0"), 87, 0);
+        Value(content, "Defense", "방어력", () => player.GetFinalDefense().ToString("0"), 174, 0);
+        Value(content, "Speed", "공격속도", () => player.GetFinalAttackSpeed().ToString("0.00"), 261, 0);
+        var exp = Gauge("Experience", content, 0, 74, 340, 9, Green);
+        var expText = Text("ExperienceValue", content, "", 12, 3, 88, 334, 18);
+        refresh.Add(() => { Fill(exp, player.currentExp / Mathf.Max(1, player.maxExp)); expText.text = $"경험치 {player.currentExp:0} / {player.maxExp:0}  ·  포인트 {player.freeStatPoint}"; });
+        string[] names = { "체력 회복", "치명타 확률", "치명타", "방어 관통", "골드 획득", "경험치 획득" };
+        Func<string>[] values = { () => $"{player.GetFinalHPRegen():0.0}/초", () => $"{player.GetFinalCriticalChance():0.0}%",
+            () => $"{player.GetFinalCriticalDamage():0}%", () => $"{player.GetFinalArmorIgnoreRate():0.0}%",
+            () => $"{player.GetGoldGainMultiplier()*100:0}%", () => $"{player.GetExpGainMultiplier()*100:0}%" };
+        for (int i = 0; i < names.Length; i++)
+        {
+            int index = i; int y = 112 + i * 28;
+            Text("StatLabel_" + i, content, names[i], 16, 4, y, 178, 24);
+            var value = Text("StatValue_" + i, content, "", 16, 184, y, 148, 24, TextAlignmentOptions.Right);
+            refresh.Add(() => value.text = values[index]());
+        }
+    }
+    void BuildUpgrades()
+    {
+        var page = pages[1];
+        var resource = Text("Resource", page, "", 12, 0, 1, 107, 42);
+        resource.textWrappingMode = TextWrappingModes.Normal;
+        refresh.Add(() => resource.text = useGold ? $"보유 골드\n{player.gold:0}G" : $"성장 포인트\n{player.freeStatPoint}P");
+        pointMode = Button("PointMode", page, "포인트", 112, 0, 108, 44, () => SetUpgradeMode(false));
+        goldMode = Button("GoldMode", page, "골드", 228, 0, 108, 44, () => SetUpgradeMode(true));
+        upgradeScroll = Scroll("UpgradeScroll", page, 46, out pointCards, 80); pointCards.name = "PointCards";
+        goldCards = Rect("GoldCards", upgradeScroll.viewport); Box(goldCards, 0, 0, 340, 282);
+        UpgradeCard(pointCards, "levelAttack", "공격력", 0, () => player.GetFinalAttackPower().ToString("0"), () => 1,
+            () => player.freeStatPoint > 0, player.AddAttackPower, false);
+        UpgradeCard(pointCards, "levelSpeed", "공격속도", 1, () => player.GetFinalAttackSpeed().ToString("0.00"), () => 1,
+            () => player.freeStatPoint > 0, player.AddAttackSpeed, false);
+        UpgradeCard(pointCards, "levelRegen", "체력 회복", 2, () => player.GetFinalHPRegen().ToString("0.0"), () => 1,
+            () => player.freeStatPoint > 0, player.AddHPRegen, false);
+        string[] labels = { "공격력", "공격속도", "체력 회복", "치명 확률", "치명 피해", "방어 관통", "골드 획득", "경험 획득" };
+        string[] ids = { "goldAttack", "goldSpeed", "goldRegen", "goldCritChance", "goldCritDamage", "goldArmorIgnore", "goldGain", "expGain" };
+        Func<int>[] levels = { () => player.goldAttackPowerLevel, () => player.goldAttackSpeedLevel, () => player.goldHPRegenLevel,
+            () => player.goldCriticalChanceLevel, () => player.goldCriticalDamageLevel, () => player.goldArmorIgnoreLevel, () => player.goldGainLevel, () => player.expGainLevel };
+        Func<float>[] values = { player.GetFinalAttackPower, player.GetFinalAttackSpeed, player.GetFinalHPRegen,
+            player.GetFinalCriticalChance, player.GetFinalCriticalDamage, player.GetFinalArmorIgnoreRate,
+            () => player.GetGoldGainMultiplier() * 100, () => player.GetExpGainMultiplier() * 100 };
+        Func<float, bool>[] actions = { player.UpgradeAttackPower, player.UpgradeAttackSpeed, player.UpgradeHPRegen,
+            player.UpgradeCriticalChance, player.UpgradeCriticalDamage, player.UpgradeArmorIgnore, player.UpgradeGoldGain, player.UpgradeExpGain };
+        for (int i = 0; i < labels.Length; i++)
+        {
+            int index = i;
+            Func<float> cost = () => GoldCost(levels[index]());
+            UpgradeCard(goldCards, ids[i], labels[i], i, () => values[index]().ToString(index == 1 ? "0.00" : "0.#") + (index > 2 ? "%" : ""), cost,
+                () => player.gold >= cost(), () => actions[index](cost()), true);
+        }
+        SetUpgradeMode(false);
+    }
+    float GoldCost(int upgradeLevel) => player.GetGoldUpgradeCost(upgradeLevel);
+    void UpgradeCard(Transform parent, string id, string label, int index, Func<string> value, Func<float> cost, Func<bool> available, Action action, bool goldCost)
+    {
+        var card = Panel(id + "Card", parent, (index % 3) * 116, (index / 3) * 96, 108, 80);
+        Text("Name", card.transform, label, 12, 5, 2, 98, 16).color = Muted;
+        var number = Text("Value", card.transform, "", 16, 5, 18, 98, 20);
+        var button = Button(id + "Button", card.transform, "", 4, 35, 100, 44, () => { action(); UpdateValues(); }, "green");
+        refresh.Add(() =>
+        {
+            number.text = value(); button.interactable = available();
+            button.GetComponentInChildren<TMP_Text>().text = $"+ {cost():0}{(goldCost ? "G" : "P")}";
+        });
+    }
+    public void SetUpgradeMode(bool goldModeSelected)
+    {
+        useGold = goldModeSelected;
+        pointCards.gameObject.SetActive(!useGold); goldCards.gameObject.SetActive(useGold);
+        upgradeScroll.content = useGold ? goldCards : pointCards;
+        upgradeScroll.StopMovement(); upgradeScroll.verticalNormalizedPosition = 1;
+        Selected(pointMode, !useGold); Selected(goldMode, useGold);
+    }
+    void BuildEquipment()
+    {
+        var page = pages[2];
+        Text("Heading", page, "장착 장비", 16, 0, 0, 170, 23);
+        Text("Hint", page, "아래에 보관함", 12, 220, 1, 118, 22, TextAlignmentOptions.Right).color = Muted;
+        gearScroll = Scroll("GearScroll", page, 26, out var content, 300);
+        for (int i = 0; i < 4; i++)
+        {
+            var slot = (EquipmentSlot)i;
+            var button = Button("GearSlot_" + i, content, "", i * 87, 0, 79, 80, () =>
+            {
+                var item = equipment.GetEquipped(slot);
+                if (item?.data != null) InspectEquipment(item);
+                else gearScroll.verticalNormalizedPosition = 0;
+            });
+            var icon = Icon("Icon", button.transform, null, 21, 4, 36, 36);
+            var label = Text("Slot", button.transform, slotLabels[i], 12, 3, 41, 73, 16, TextAlignmentOptions.Center);
+            var state = Text("State", button.transform, "", 12, 3, 59, 73, 16, TextAlignmentOptions.Center);
+            gearRefresh.Add(() =>
+            {
+                var item = equipment.GetEquipped(slot);
+                bool occupied = item?.data != null;
+                var preview = equipment.inventory.Find(candidate => candidate?.data != null && candidate.data.slot == slot);
+                icon.sprite = occupied ? item.data.icon : preview?.data?.icon;
+                icon.enabled = icon.sprite != null;
+                icon.color = occupied ? Color.white : new Color(1, 1, 1, .35f);
+                state.text = occupied ? "+" + item.enhanceLevel : "비어 있음";
+                Frame(button.GetComponent<Image>(), occupied ? "green" : "paper");
+                label.color = state.color = occupied ? PixelWorkshopTheme.Light : Ink;
+            });
+        }
+        Text("InventoryTitle", content, "보관함 · 눌러서 장착 / 강화", 16, 0, 110, 340, 24);
+        inventory = Rect("Inventory", content); Box(inventory, 0, 140, 340, 176);
+    }
+    void RefreshEquipment()
+    {
+        if (inventory == null) return;
+        foreach (var action in gearRefresh) action();
+        for (int i = inventory.childCount - 1; i >= 0; i--)
+        { var child = inventory.GetChild(i).gameObject; child.SetActive(false); Destroy(child); }
+        for (int i = 0; i < equipment.inventory.Count; i++)
+        {
+            var item = equipment.inventory[i]; if (item?.data == null) continue;
+            var button = Button("Inventory_" + i, inventory, "", i % 4 * 87, i / 4 * 90, 79, 82, () => InspectEquipment(item));
+            Icon("Icon", button.transform, item.data.icon, 20, 3, 40, 40);
+            Text("Name", button.transform, item.data.equipmentName, 12, 3, 43, 73, 18, TextAlignmentOptions.Center);
+            Text("State", button.transform, equipment.IsEquipped(item) ? "장착 +" + item.enhanceLevel : "+" + item.enhanceLevel,
+                12, 3, 62, 73, 17, TextAlignmentOptions.Center);
+        }
+        if (equipment.inventory.Count == 0) Text("Empty", inventory, "보유 장비가 없습니다", 16, 0, 0, 340, 44);
+        float height = Mathf.Max(44, Mathf.Ceil(equipment.inventory.Count / 4f) * 90);
+        inventory.sizeDelta = new Vector2(340, height);
+        gearScroll.content.sizeDelta = new Vector2(0, 140 + height);
+        UpdateEquipmentDetails();
+    }
+    void InspectEquipment(OwnedEquipment item)
+    {
+        if (popup == null || item?.data == null) return;
+        inspected = item; popup.Open("장비 상세");
+        if (equipmentDetails == null)
+        {
+            equipmentDetails = Rect("PixelEquipmentDetails", popup.ContentRoot); Stretch(equipmentDetails);
+            equipmentDescription = Text("Description", equipmentDetails, "", 48, 0, 0, 880, 720);
+            equipmentDescription.textWrappingMode = TextWrappingModes.Normal;
+            equipAction = Button("EquipAction", equipmentDetails, "장착", 0, 740, 426, 144, ToggleEquipment, "green");
+            enhanceAction = Button("EnhanceAction", equipmentDetails, "강화", 450, 740, 426, 144, () =>
+            { if (equipment.TryEnhance(inspected)) UpdateEquipmentDetails(); }, "orange");
+            foreach (var button in new[] { equipAction, enhanceAction })
+            {
+                Frame(button.GetComponent<Image>(), button == equipAction ? "green" : "orange", 3);
+                var label = button.GetComponentInChildren<TMP_Text>(); label.fontSize = 48;
+            }
+        }
+        popup.ShowContent(equipmentDetails); UpdateEquipmentDetails();
+    }
+    void ToggleEquipment()
+    {
+        if (inspected?.data == null) return;
+        if (equipment.IsEquipped(inspected)) equipment.Unequip(inspected.data.slot); else equipment.Equip(inspected);
+    }
+    void UpdateEquipmentDetails()
+    {
+        if (equipmentDescription == null || inspected?.data == null) return;
+        var data = inspected.data;
+        string[] grades = { "일반", "고급", "희귀", "영웅", "전설" };
+        var description = new StringBuilder($"{data.equipmentName} +{inspected.enhanceLevel}\n{slotLabels[(int)data.slot]} / {grades[(int)data.grade]}\n\n{data.description}\n\n");
+        foreach (var option in data.options) description.AppendLine($"{StatName(option.statType)} +{option.value * inspected.GetEnhanceMultiplier():0.##}");
+        equipmentDescription.text = description.ToString();
+        equipAction.GetComponentInChildren<TMP_Text>().text = equipment.IsEquipped(inspected) ? "장착 해제" : "장착";
+        enhanceAction.GetComponentInChildren<TMP_Text>().text = $"강화 {equipment.GetEnhanceCost(inspected):0}G";
+        enhanceAction.interactable = player.gold >= equipment.GetEnhanceCost(inspected);
+        var size = equipmentDetails.rect.size;
+        if (size.x > 0 && size.y > 0)
+        {
+            Box(equipmentDescription.rectTransform, 12, 12, size.x - 24, size.y - 174);
+            Box((RectTransform)equipAction.transform, 0, size.y - 144, size.x / 2 - 12, 144);
+            Box((RectTransform)enhanceAction.transform, size.x / 2 + 12, size.y - 144, size.x / 2 - 12, 144);
+            foreach (var button in new[] { equipAction, enhanceAction }) Stretch(button.GetComponentInChildren<TMP_Text>().rectTransform, 12, 12, 12, 12);
+        }
+    }
+    static string StatName(EquipmentStatType type)
+    {
+        switch (type)
+        {
+            case EquipmentStatType.AttackPower: return "공격력"; case EquipmentStatType.AttackSpeed: return "공격속도";
+            case EquipmentStatType.MaxHP: return "최대 체력"; case EquipmentStatType.Defense: return "방어력";
+            case EquipmentStatType.HPRegen: return "체력 회복"; case EquipmentStatType.CriticalChance: return "치명 확률";
+            case EquipmentStatType.CriticalDamage: return "치명 피해"; case EquipmentStatType.ArmorIgnoreRate: return "방어 관통";
+            default: return type.ToString();
+        }
+    }
+    void BuildSkills()
+    {
+        var page = pages[3];
+        Text("Heading", page, "스킬 작업대", 16, 0, 0, 182, 44);
+        Button("OpenSkillTree", page, "트리 관리", 216, 0, 120, 44, () => skillWindow?.Open(), "green");
+        Scroll("SkillsScroll", page, 46, out var content, 80);
+        string[] icons = { "sweep", "wipe", "spray" };
+        for (int i = 0; i < 3; i++)
+        {
+            int category = i;
+            var button = Button("SkillCategory_" + i, content, "", i * 116, 0, 108, 80, () => skillWindow?.OpenCategory(category));
+            Icon("Icon", button.transform, Sprite(icons[i]), 38, 4, 32, 32);
+            Text("Name", button.transform, SkillTreeDefinition.CategoryNames[i], 16, 4, 37, 100, 20, TextAlignmentOptions.Center);
+            var points = Text("Points", button.transform, "", 12, 3, 61, 102, 18, TextAlignmentOptions.Center);
+            refresh.Add(() => points.text = skills != null ? $"사용 가능 {skills.TreePoints((SkillCategory)category)}P" : "불러오는 중");
+        }
+    }
+    void UpdateValues()
+    {
+        if (player == null || level == null) return;
+        level.text = $"청소부  Lv.{player.level}"; gold.text = $"{player.gold:0}";
+        hpLabel.text = $"HP {player.currentHP:0}/{player.GetFinalMaxHP():0}";
+        Fill(hpFill, player.currentHP / Mathf.Max(1, player.GetFinalMaxHP()));
+        stage.text = $"STAGE {(StageManager.Instance != null ? StageManager.Instance.currentStage : 1):00}";
+        bool running = controller != null && controller.currentState != PlayerController.PlayerState.Paused && controller.currentState != PlayerController.PlayerState.Dead;
+        autoState.text = running ? "AUTO\nON" : "AUTO\n대기";
+        for (int i = 0; i < 5; i++)
+        {
+            var skill = skills != null ? skills.GetEquipped(i) : null;
+            combatIcons[i].sprite = skill != null ? Sprite(new[] { "sweep", "wipe", "spray" }[(int)skill.category]) : Sprite("lock");
+            float cooldown = skill != null ? skills.GetCooldown(skill.skillId) : 0;
+            cooldowns[i].text = skill == null ? "빈칸" : cooldown > 0 ? cooldown.ToString("0.0") : "준비";
+            Fill(cooldownFills[i], skill == null ? 0 : 1 - cooldown / Mathf.Max(.1f, skill.cooldown));
+        }
+        foreach (var action in refresh) action();
+        if (popup != null && popup.IsOpen) UpdateEquipmentDetails();
+    }
+}

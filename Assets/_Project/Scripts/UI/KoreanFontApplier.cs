@@ -2,10 +2,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.TextCore.LowLevel;
 
-// 역할: TextMeshPro 텍스트가 한글을 안정적으로 표시하도록 동적 한글 폰트를 적용합니다.
+// 역할: TextMeshPro 텍스트가 한글을 안정적으로 표시하도록 픽셀 한글 폰트를 적용합니다.
 public class KoreanFontApplier : MonoBehaviour
 {
-    const string KoreanFontResourcePath = "Fonts/NotoSansCJKkr-Regular";
+    const string KoreanFontResourcePath = "Fonts/NeoDunggeunmo";
 
     public Font koreanFont;
 
@@ -39,7 +39,7 @@ public class KoreanFontApplier : MonoBehaviour
         TMP_FontAsset fontAsset = EnsureFontAsset(null);
         if (fontAsset == null) return;
 
-        // 모든 TMP 텍스트가 한글 글리프를 가진 동적 폰트를 쓰게 한다.
+        // 공통 비트맵 폰트로 한글과 숫자의 픽셀 모양을 유지한다.
         text.font = fontAsset;
     }
 
@@ -47,25 +47,27 @@ public class KoreanFontApplier : MonoBehaviour
     {
         // 폰트 에셋은 한 번만 만들고 여러 텍스트가 공유합니다.
         if (sharedFontAsset != null) return sharedFontAsset;
+        sharedFontAsset = Resources.Load<TMP_FontAsset>("Fonts/NeoDunggeunmo Pixel");
+        if (sharedFontAsset != null) return sharedFontAsset;
 
-        Font sourceFont = preferredFont != null
-            ? preferredFont
-            : Resources.Load<Font>(KoreanFontResourcePath);
+        Font sourceFont = Resources.Load<Font>(KoreanFontResourcePath);
+        if (sourceFont == null) sourceFont = preferredFont;
 
         if (sourceFont == null)
             return null;
 
         sharedFontAsset = TMP_FontAsset.CreateFontAsset(
             sourceFont,
-            90,
-            9,
-            GlyphRenderMode.SDFAA,
+            16,
+            1,
+            GlyphRenderMode.RASTER_HINTED,
             2048,
             2048,
             AtlasPopulationMode.Dynamic,
             true);
 
-        sharedFontAsset.name = "NotoSansCJKkr Dynamic SDF";
+        sharedFontAsset.name = "NeoDunggeunmo Pixel Bitmap";
+        foreach (Texture2D atlas in sharedFontAsset.atlasTextures) atlas.filterMode = FilterMode.Point;
         return sharedFontAsset;
     }
 }

@@ -9,7 +9,7 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 #endif
 
-// Owns the expandable menu and keeps it inside the space between the existing HUDs.
+// Keeps extra content above the workshop panel and inside the safe area.
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RectTransform))]
 [DefaultExecutionOrder(200)]
@@ -31,17 +31,13 @@ public class ContentMenuUI : MonoBehaviour
     [Header("추가 콘텐츠")]
     [SerializeField] List<ContentEntry> contents = new List<ContentEntry>();
 
-    [Header("UI 에셋")]
-    [SerializeField] Sprite menuIcon;
-    [SerializeField] Sprite closeIcon;
-    [SerializeField] Sprite buttonSprite;
-    [SerializeField] Sprite pressedButtonSprite;
-    [SerializeField] Sprite panelSprite;
+    Sprite menuIcon;
+    Sprite closeIcon;
+    Sprite buttonSprite;
+    Sprite pressedButtonSprite;
+    Sprite panelSprite;
 
-    [Header("배치 기준 (비어 있으면 Canvas에서 찾습니다)")]
-    [SerializeField] RectTransform topHud;
-    [SerializeField] RectTransform progressBars;
-    [SerializeField] RectTransform bottomPanel;
+    RectTransform bottomPanel;
 
     [Header("크기 및 간격")]
     [SerializeField, Min(64f)] float buttonSize = 96f;
@@ -50,9 +46,9 @@ public class ContentMenuUI : MonoBehaviour
     [SerializeField, Min(0f)] float edgeMargin = 20f;
     [SerializeField, Min(0f)] float gap = 12f;
 
-    const float HeaderHeight = 64f;
-    const float FooterHeight = 64f;
-    const float RowHeight = 148f;
+    const float HeaderHeight = 108f;
+    const float FooterHeight = 144f;
+    const float RowHeight = 156f;
     const float EmptyHeight = 164f;
 
     readonly Vector3[] corners = new Vector3[4];
@@ -79,7 +75,13 @@ public class ContentMenuUI : MonoBehaviour
         canvas = GetComponentInParent<Canvas>();
         if (canvas == null) return;
 
-        ResolveLayoutReferences();
+        menuIcon = PixelWorkshopTheme.Sprite("menu");
+        closeIcon = PixelWorkshopTheme.Sprite("close");
+        buttonSprite = PixelWorkshopTheme.Sprite("frame-paper");
+        pressedButtonSprite = PixelWorkshopTheme.Sprite("frame-green");
+        panelSprite = PixelWorkshopTheme.Sprite("frame-paper");
+        buttonSize = 132; drawerWidth = 564; maxDrawerHeight = 900; edgeMargin = 36;
+        contents.RemoveAll(entry => entry != null && entry.id == "skills");
         BuildIfNeeded();
         RefreshContents();
         Close();
@@ -192,12 +194,9 @@ public class ContentMenuUI : MonoBehaviour
         ApplyLayout();
     }
 
-    void ResolveLayoutReferences()
+    public void SetWorkshopBounds(RectTransform workshopPanel)
     {
-        Transform parent = canvas.transform;
-        if (topHud == null) topHud = parent.Find("UpsideMenuBar") as RectTransform;
-        if (progressBars == null) progressBars = parent.Find("ProgressBars") as RectTransform;
-        if (bottomPanel == null) bottomPanel = parent.Find("Main_Info_Background") as RectTransform;
+        bottomPanel = workshopPanel;
     }
 
     void BuildIfNeeded()
@@ -212,12 +211,12 @@ public class ContentMenuUI : MonoBehaviour
         toggleButton.onClick.AddListener(Toggle);
         ApplyButtonStyle(toggleButton);
         RectTransform icon = CreateImage("MenuIcon", toggleButton.transform, menuIcon, Color.white).rectTransform;
-        Center(icon, new Vector2(52f, 52f), Vector2.zero);
+        Center(icon, new Vector2(72f, 72f), Vector2.zero);
 
-        drawer = CreateImage("ContentDrawer", shell, panelSprite, new Color(0.72f, 0.88f, 1f)).rectTransform;
+        drawer = CreateImage("ContentDrawer", shell, panelSprite, Color.white).rectTransform;
         drawer.GetComponent<Image>().raycastTarget = true;
-        TMP_Text title = CreateText("Title", drawer, "메뉴", 30f);
-        PlaceTop(title.rectTransform, 12f, 8f, -24f, 48f);
+        TMP_Text title = CreateText("Title", drawer, "추가 콘텐츠", 48f);
+        PlaceTop(title.rectTransform, 24f, 12f, -48f, 84f);
 
         viewport = CreateRect("Viewport", drawer);
         Stretch(viewport, new Vector2(12f, FooterHeight), new Vector2(-22f, -HeaderHeight));
@@ -244,7 +243,7 @@ public class ContentMenuUI : MonoBehaviour
         track.pivot = new Vector2(1f, 0.5f);
         track.offsetMin = new Vector2(-14f, FooterHeight + 4f);
         track.offsetMax = new Vector2(-8f, -HeaderHeight - 4f);
-        RectTransform handle = CreateImage("Handle", track, null, new Color(0.83f, 0.92f, 1f, 0.8f)).rectTransform;
+        RectTransform handle = CreateImage("Handle", track, null, PixelWorkshopTheme.Green).rectTransform;
         Stretch(handle, Vector2.zero, Vector2.zero);
         scrollbar = track.gameObject.AddComponent<Scrollbar>();
         scrollbar.handleRect = handle;
@@ -273,50 +272,29 @@ public class ContentMenuUI : MonoBehaviour
         closeRect.anchoredPosition = new Vector2(0f, 6f);
         closeRect.sizeDelta = new Vector2(-24f, FooterHeight - 10f);
         RectTransform closeImage = CreateImage("CloseIcon", closeRect, closeIcon, Color.white).rectTransform;
-        Center(closeImage, new Vector2(28f, 28f), Vector2.zero);
+        Center(closeImage, new Vector2(64f, 64f), Vector2.zero);
 
         drawer.gameObject.SetActive(false);
     }
 
     void BuildRow(ContentEntry entry, int index)
     {
-        Button button = CreateButton("Content_" + entry.id, list, null);
-        PlaceTop((RectTransform)button.transform, 0f, index * RowHeight, 0f, RowHeight);
-        button.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.035f);
-        // Runtime listeners are also supported; an unlocked entry may be wired from code.
+        Button button = CreateButton("Content_" + entry.id, list, PixelWorkshopTheme.Sprite("frame-paper"));
+        PlaceTop((RectTransform)button.transform, 0, index * RowHeight, 0, RowHeight - 12);
         button.interactable = entry.unlocked;
         button.onClick.AddListener(() =>
         {
             if (!entry.visible || !entry.unlocked) return;
-            Close();
-            entry.onOpen?.Invoke();
+            Close(); entry.onOpen?.Invoke();
         });
-
-        Color color = entry.unlocked ? Color.white : new Color(0.66f, 0.72f, 0.79f);
-        RectTransform itemIcon = CreateImage("Icon", button.transform, entry.icon != null ? entry.icon : menuIcon, color).rectTransform;
-        itemIcon.anchorMin = itemIcon.anchorMax = new Vector2(0.5f, 1f);
-        itemIcon.sizeDelta = new Vector2(64f, 64f);
-        itemIcon.anchoredPosition = new Vector2(0f, -42f);
-
-        TMP_Text label = CreateText("Name", button.transform, entry.displayName, 26f);
-        label.color = color;
-        label.enableAutoSizing = true;
-        label.fontSizeMin = 18f;
-        label.fontSizeMax = 26f;
-        PlaceTop(label.rectTransform, 4f, 82f, -8f, 62f);
-
-        if (!entry.unlocked)
-        {
-            TMP_Text locked = CreateText("Locked", button.transform, "잠김", 18f);
-            locked.alignment = TextAlignmentOptions.TopRight;
-            PlaceTop(locked.rectTransform, 8f, 8f, -16f, 28f);
-        }
-
-        RectTransform separator = CreateImage("Separator", button.transform, null, new Color(1f, 1f, 1f, 0.14f)).rectTransform;
-        separator.anchorMin = Vector2.zero;
-        separator.anchorMax = new Vector2(1f, 0f);
-        separator.sizeDelta = new Vector2(-24f, 1f);
-        separator.anchoredPosition = Vector2.zero;
+        Sprite icon = PixelWorkshopTheme.Sprite(entry.id);
+        if (icon == null) icon = entry.icon != null ? entry.icon : menuIcon;
+        RectTransform itemIcon = CreateImage("Icon", button.transform, icon, Color.white).rectTransform;
+        itemIcon.anchorMin = itemIcon.anchorMax = new Vector2(0, .5f);
+        itemIcon.sizeDelta = new Vector2(72, 72); itemIcon.anchoredPosition = new Vector2(60, 0);
+        TMP_Text label = CreateText("Name", button.transform, entry.displayName + (entry.unlocked ? "" : " · 잠김"), 48);
+        label.alignment = TextAlignmentOptions.MidlineLeft;
+        PlaceTop(label.rectTransform, 116, 12, -132, RowHeight - 36);
     }
 
     void ApplyLayout()
@@ -324,16 +302,14 @@ public class ContentMenuUI : MonoBehaviour
         if (shell == null || Screen.width <= 0 || Screen.height <= 0) return;
         Camera camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         Rect safe = Screen.safeArea;
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(root, safe.min, camera, out Vector2 min);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(root, safe.max, camera, out Vector2 max);
+        Vector2 min = root.rect.min + Vector2.Scale(root.rect.size, new Vector2(safe.xMin / Screen.width, safe.yMin / Screen.height));
+        Vector2 max = root.rect.min + Vector2.Scale(root.rect.size, new Vector2(safe.xMax / Screen.width, safe.yMax / Screen.height));
         float top = Mathf.Min(max.y, root.rect.yMax) - gap;
         float bottom = Mathf.Max(min.y, root.rect.yMin) + gap;
         float right = Mathf.Min(max.x, root.rect.xMax) - edgeMargin;
         float left = Mathf.Max(min.x, root.rect.xMin) + edgeMargin;
         float buttonTop = Mathf.Min(max.y, root.rect.yMax) - edgeMargin;
 
-        if (TryGetBounds(topHud, out Rect hud)) top = Mathf.Min(top, hud.yMin - gap);
-        if (TryGetBounds(progressBars, out Rect bars)) bottom = Mathf.Max(bottom, bars.yMax + gap);
         if (TryGetBounds(bottomPanel, out Rect panel)) bottom = Mathf.Max(bottom, panel.yMax + gap);
 
         bool fits = buttonTop - bottom >= buttonSize && right - left >= buttonSize;
@@ -344,7 +320,7 @@ public class ContentMenuUI : MonoBehaviour
             return;
         }
 
-        // Use the former settings slot; the drawer starts below the top HUD.
+        // Anchor the menu in the upper-right corner of the play area.
         Position((RectTransform)toggleButton.transform, right, buttonTop, buttonSize, buttonSize);
         float panelTop = Mathf.Min(top, buttonTop - buttonSize - gap);
         float panelRight = right;
@@ -458,7 +434,7 @@ public class ContentMenuUI : MonoBehaviour
 
     void ApplyButtonStyle(Button button)
     {
-        button.GetComponent<Image>().color = new Color(0.68f, 0.88f, 1f);
+        button.GetComponent<Image>().color = Color.white;
         if (pressedButtonSprite == null) return;
         button.transition = Selectable.Transition.SpriteSwap;
         button.spriteState = new SpriteState
@@ -484,6 +460,7 @@ public class ContentMenuUI : MonoBehaviour
         image.sprite = sprite;
         image.color = color;
         image.type = sprite != null && sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+        if (image.type == Image.Type.Sliced) image.pixelsPerUnitMultiplier = 2f / 3f;
         image.preserveAspect = image.type == Image.Type.Simple;
         image.raycastTarget = false;
         return image;
@@ -504,7 +481,7 @@ public class ContentMenuUI : MonoBehaviour
         KoreanFontApplier.Apply(text);
         text.text = value;
         text.fontSize = size;
-        text.color = Color.white;
+        text.color = PixelWorkshopTheme.Ink;
         text.alignment = TextAlignmentOptions.Center;
         text.textWrappingMode = TextWrappingModes.Normal;
         text.overflowMode = TextOverflowModes.Ellipsis;

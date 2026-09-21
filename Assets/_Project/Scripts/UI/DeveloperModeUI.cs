@@ -14,6 +14,7 @@ public sealed class DeveloperModeUI : MonoBehaviour
     PlayerStats player;
     PlayerSkillManager skills;
     bool visible;
+    ContentMenuUI workshopMenu;
     Vector2 scroll;
     GUISkin panelSkin;
     string stage = "1";
@@ -39,6 +40,16 @@ public sealed class DeveloperModeUI : MonoBehaviour
         {
             player = FindAnyObjectByType<PlayerStats>();
             if (player != null) { skills = player.GetComponent<PlayerSkillManager>(); inputs.Clear(); }
+        }
+        if (workshopMenu == null)
+        {
+            workshopMenu = FindAnyObjectByType<ContentMenuUI>();
+            if (workshopMenu != null)
+            {
+                var entry = new ContentMenuUI.ContentEntry { id = "developer", displayName = "개발자 모드" };
+                entry.onOpen.AddListener(() => visible = !visible);
+                workshopMenu.RegisterContent(entry);
+            }
         }
     }
 
@@ -94,7 +105,7 @@ public sealed class DeveloperModeUI : MonoBehaviour
     void DrawPanel(float screenWidth, float screenHeight)
     {
         GUI.depth = -1000;
-        if (GUI.Button(new Rect(10, 10, 230, 48), visible ? "개발자 모드 닫기 [F8]" : "개발자 모드 [F8]")) visible = !visible;
+        if ((visible || workshopMenu == null) && GUI.Button(new Rect(10, 10, 230, 48), visible ? "개발자 모드 닫기 [F8]" : "개발자 모드 [F8]")) visible = !visible;
         if (!visible) return;
         float width = Mathf.Min(760, screenWidth - 20);
         GUILayout.BeginArea(new Rect(10, 66, width, Mathf.Max(100, screenHeight - 78)), GUI.skin.box);
@@ -118,7 +129,7 @@ public sealed class DeveloperModeUI : MonoBehaviour
         GUILayout.Label($"최종 공격력 {player.GetFinalAttackPower():G5} / 공격 속도 {player.GetFinalAttackSpeed():G4} / 체력 {player.currentHP:G5}/{player.GetFinalMaxHP():G5}");
         if (GUILayout.Button("체력 모두 회복"))
         {
-            if (player.currentHP > 0) { player.currentHP = player.GetFinalMaxHP(); player.uiManager?.RefreshStatsUI(); }
+            if (player.currentHP > 0) { player.currentHP = player.GetFinalMaxHP(); }
             else message = "사망 후 재시작이 끝날 때까지 기다려 주세요.";
         }
         GUILayout.Space(12);
@@ -161,7 +172,7 @@ public sealed class DeveloperModeUI : MonoBehaviour
             {
                 set(value);
                 player.currentHP = Mathf.Min(player.currentHP, player.GetFinalMaxHP());
-                player.uiManager?.RefreshStatsUI();
+
                 message = label + " 변경 완료";
             }
             else message = $"{min}~{max} 사이의 {(integer ? "정수" : "숫자")}를 입력하세요.";

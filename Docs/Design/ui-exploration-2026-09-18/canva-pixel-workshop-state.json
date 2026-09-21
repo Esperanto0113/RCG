@@ -1,0 +1,1213 @@
+{
+  "design_id": "DAHVhweQ0mQ",
+  "design_edit_url": "https://www.canva.com/d/Fk_41KVIC-hm0lZ",
+  "draft_edit_url": "https://www.canva.com/d/mIFftg797OA4-jU",
+  "transaction_id": "8443639652400241943",
+  "status": "superseded_unapproved_v1_transaction_unavailable",
+  "selected_style": "03 도트 작업실",
+  "pages": [
+    {
+      "page_id": "PByNqvx9kRNP6Rnl",
+      "page_number": 1,
+      "dimension": {
+        "width": 1600,
+        "height": 1000
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBvGVnpknbnVnrYV",
+      "page_number": 2,
+      "dimension": {
+        "width": 1600,
+        "height": 1000
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    }
+  ],
+  "thumbnails": [
+    {
+      "width": -1,
+      "height": -1,
+      "url": "https://export-download.canva.com/8e086b32-fbc0-43e5-b4d5-8d39c5cccdbd/0/0001-1955078489415527782.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260918%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260918T062451Z&X-Amz-Expires=8926&X-Amz-Signature=6db6843f0d3bbd878c456c4fa40376d7ef0ab3dd9370cea39373f61b2b63e4e5&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2018%20Sep%202026%2008%3A53%3A37%20GMT"
+    },
+    {
+      "width": -1,
+      "height": -1,
+      "url": "https://export-download.canva.com/4d6eb55a-815a-4d57-a447-bc52898884be/0/0002-5273105516382930577.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260918%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260918T050638Z&X-Amz-Expires=12482&X-Amz-Signature=e0c8d634cbddb82038456a0a2187cb2250a03b0f73ff5625e809e9365b43b704&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2018%20Sep%202026%2008%3A34%3A40%20GMT"
+    }
+  ],
+  "operations": [
+    {
+      "type": "update_title",
+      "title": "RCG 도트 작업실 — UI 상세 시안 v1"
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBSJb651Kh5zcfL6",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBSJb651Kh5zcfL6",
+      "left": 85.52,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBSJb651Kh5zcfL6",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBPv67Ztz75x2CHs",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBPv67Ztz75x2CHs",
+      "left": 169.84,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBPv67Ztz75x2CHs",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBNtbRTDXppdD1lk",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBNtbRTDXppdD1lk",
+      "left": 254.16000000000003,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBNtbRTDXppdD1lk",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB4CcBWxGhpSd05r",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB4CcBWxGhpSd05r",
+      "left": 338.48,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LB4CcBWxGhpSd05r",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBNMHj8hWVD6r1ll",
+      "text": "청소부 상태"
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBNMHj8hWVD6r1ll",
+      "width": 118,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBNMHj8hWVD6r1ll",
+      "formatting": {
+        "font_size": 14,
+        "font_weight": "bold",
+        "color": "#384E53"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBpJQJKYzhg4clTh",
+      "width": 66.37,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBpJQJKYzhg4clTh",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBgNVyW65rqxfS5f",
+      "width": 66.37,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBgNVyW65rqxfS5f",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBjSbrP4FJN37jmX",
+      "width": 66.38,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBjSbrP4FJN37jmX",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LByYzzDgZvPH3ZNm",
+      "width": 66.38,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LByYzzDgZvPH3ZNm",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBZR7z5kbzQzltkK",
+      "width": 66.37,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBZR7z5kbzQzltkK",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBh5fJyzlwrHT20T",
+      "width": 66.37,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBh5fJyzlwrHT20T",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB5l967L6wgF7F82",
+      "width": 66.38,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LB5l967L6wgF7F82",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBTJLmr6rJ0pHClw",
+      "width": 66.38,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBTJLmr6rJ0pHClw",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBwLWLFsFjcP0qJf",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBwLWLFsFjcP0qJf",
+      "left": 463.52000000000004,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBwLWLFsFjcP0qJf",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBTvdJDF4Dpvy8zj",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBTvdJDF4Dpvy8zj",
+      "left": 547.8399999999999,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBTvdJDF4Dpvy8zj",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBY5k9PDZFDWQ0Dn",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBY5k9PDZFDWQ0Dn",
+      "left": 632.16,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBY5k9PDZFDWQ0Dn",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBpJ9ffk9NG22JlC",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBpJ9ffk9NG22JlC",
+      "left": 716.4799999999999,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBpJ9ffk9NG22JlC",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBm2HKhJ92dZtjNY",
+      "width": 118,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBm2HKhJ92dZtjNY",
+      "formatting": {
+        "font_size": 14,
+        "font_weight": "bold",
+        "color": "#384E53"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB0mTrlRTbNll129",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB0mTrlRTbNll129",
+      "left": 841.52,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LB0mTrlRTbNll129",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBnzxkcT1J0tLXQJ",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBnzxkcT1J0tLXQJ",
+      "left": 925.8399999999999,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBnzxkcT1J0tLXQJ",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB5CtlMRcFLqjSgR",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB5CtlMRcFLqjSgR",
+      "left": 1010.1600000000001,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LB5CtlMRcFLqjSgR",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBM1nNZJ3VGKk7Vl",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBM1nNZJ3VGKk7Vl",
+      "left": 1094.48,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBM1nNZJ3VGKk7Vl",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBmGpyMqKxqTgsTH",
+      "text": "청소 장비"
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBmGpyMqKxqTgsTH",
+      "width": 118,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBmGpyMqKxqTgsTH",
+      "formatting": {
+        "font_size": 14,
+        "font_weight": "bold",
+        "color": "#384E53"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBpJmtgZ11S3RS8Z",
+      "width": 76,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBpJmtgZ11S3RS8Z",
+      "left": 827.475,
+      "top": 701.51
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBpJmtgZ11S3RS8Z",
+      "formatting": {
+        "font_size": 10,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBsw0BKVWjdzQS6x",
+      "width": 76,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBsw0BKVWjdzQS6x",
+      "left": 909.825,
+      "top": 701.51
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBsw0BKVWjdzQS6x",
+      "formatting": {
+        "font_size": 10,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBNQWMV7fS6LYsr6",
+      "width": 76,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBNQWMV7fS6LYsr6",
+      "left": 992.175,
+      "top": 701.51
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBNQWMV7fS6LYsr6",
+      "formatting": {
+        "font_size": 10,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBY1FMpCnrz1NJH2",
+      "width": 76,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBY1FMpCnrz1NJH2",
+      "left": 1074.53,
+      "top": 701.51
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBY1FMpCnrz1NJH2",
+      "formatting": {
+        "font_size": 10,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBXVvkYqyTV4ZT86",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBXVvkYqyTV4ZT86",
+      "left": 1219.52,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBXVvkYqyTV4ZT86",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB1M3pWPhYFGx3Tc",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB1M3pWPhYFGx3Tc",
+      "left": 1303.84,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LB1M3pWPhYFGx3Tc",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB5DK89zNhKp4PwM",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB5DK89zNhKp4PwM",
+      "left": 1388.1599999999999,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LB5DK89zNhKp4PwM",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBSdhZrPjmVpLhdq",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBSdhZrPjmVpLhdq",
+      "left": 1472.48,
+      "top": 802.37
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBSdhZrPjmVpLhdq",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBNcfYXgjCVGb1NL",
+      "width": 118,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBNcfYXgjCVGb1NL",
+      "formatting": {
+        "font_size": 14,
+        "font_weight": "bold",
+        "color": "#384E53"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBxk6SQYfG9vgWMm",
+      "width": 76,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBxk6SQYfG9vgWMm",
+      "left": 1219.175,
+      "top": 689.71
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBxk6SQYfG9vgWMm",
+      "formatting": {
+        "font_size": 10,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB81zPKvYfDnwDJh",
+      "width": 76,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LB81zPKvYfDnwDJh",
+      "left": 1328.995,
+      "top": 689.71
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LB81zPKvYfDnwDJh",
+      "formatting": {
+        "font_size": 10,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBtG3fmpXF606xWH",
+      "width": 84,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PByNqvx9kRNP6Rnl-LBtG3fmpXF606xWH",
+      "left": 1434.8,
+      "top": 689.71
+    },
+    {
+      "type": "format_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBtG3fmpXF606xWH",
+      "formatting": {
+        "font_size": 10,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PByNqvx9kRNP6Rnl-LBPgWcFcMhDsC3V1",
+      "text": "스킬 장착 ›"
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LB7BkFfwwcwrNVpY",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PBvGVnpknbnVnrYV-LB7BkFfwwcwrNVpY",
+      "left": 636.38,
+      "top": 819.63
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LB7BkFfwwcwrNVpY",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBFpW0XGsCwYDcch",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBFpW0XGsCwYDcch",
+      "left": 722.13,
+      "top": 819.63
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBFpW0XGsCwYDcch",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBCz4PzVnrrq58RH",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBCz4PzVnrrq58RH",
+      "left": 807.88,
+      "top": 819.63
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBCz4PzVnrrq58RH",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBRwjkp10Z8L42Ll",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBRwjkp10Z8L42Ll",
+      "left": 893.63,
+      "top": 819.63
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBRwjkp10Z8L42Ll",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBvGVnpknbnVnrYV-LB7HNm8Ty4p3yRnb",
+      "text": "청소부 상태"
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LB7HNm8Ty4p3yRnb",
+      "width": 118,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LB7HNm8Ty4p3yRnb",
+      "formatting": {
+        "font_size": 14,
+        "font_weight": "bold",
+        "color": "#384E53"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LB3hg4zTZWx44Pxg",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LB3hg4zTZWx44Pxg",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LB0Ft6clcDN9hn60",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LB0Ft6clcDN9hn60",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBSqcQ0vwHrSNgDw",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBSqcQ0vwHrSNgDw",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBGScfLcMY0QTSR1",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBGScfLcMY0QTSR1",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBfp1b5RV24BCN43",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBfp1b5RV24BCN43",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBtt3731k6Gq3QZg",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBtt3731k6Gq3QZg",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBL4NDfNgsL6gpVk",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBL4NDfNgsL6gpVk",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LB1vnn92tmSmRT4P",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LB1vnn92tmSmRT4P",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBgx8WPzHMN8qWlg",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBgx8WPzHMN8qWlg",
+      "left": 1056.38,
+      "top": 819.63
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBgx8WPzHMN8qWlg",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBwTTdMg54rkwCMr",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBwTTdMg54rkwCMr",
+      "left": 1142.13,
+      "top": 819.63
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBwTTdMg54rkwCMr",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBNldxQmNrszdcj3",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBNldxQmNrszdcj3",
+      "left": 1227.88,
+      "top": 819.63
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBNldxQmNrszdcj3",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBQ0yQd3jB6khnVZ",
+      "width": 42,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "position_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBQ0yQd3jB6khnVZ",
+      "left": 1313.63,
+      "top": 819.63
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBQ0yQd3jB6khnVZ",
+      "formatting": {
+        "font_size": 12,
+        "font_weight": "bold",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBvGVnpknbnVnrYV-LB0W3SpGq9kyFF2Z",
+      "text": "청소부 상태"
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LB0W3SpGq9kyFF2Z",
+      "width": 118,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LB0W3SpGq9kyFF2Z",
+      "formatting": {
+        "font_size": 14,
+        "font_weight": "bold",
+        "color": "#384E53"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBtVPpy9qN2XzBf5",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBtVPpy9qN2XzBf5",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LB1wHlLr6HB36nN7",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LB1wHlLr6HB36nN7",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBrbgsBbfKSh2LHQ",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBrbgsBbfKSh2LHQ",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBK5xPLDZ6RQfqDX",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBK5xPLDZ6RQfqDX",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBnPpnygvJMYP2d0",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBnPpnygvJMYP2d0",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBYdSrnZ6PbP3Vhl",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBYdSrnZ6PbP3Vhl",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LB5dLLDxdztQMXQc",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LB5dLLDxdztQMXQc",
+      "formatting": {
+        "font_size": 11,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "resize_element",
+      "element_id": "PBvGVnpknbnVnrYV-LBds6yS4Qcd4W2p7",
+      "width": 67.5,
+      "preserve_aspect_ratio": false
+    },
+    {
+      "type": "format_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBds6yS4Qcd4W2p7",
+      "formatting": {
+        "font_size": 22,
+        "font_weight": "bold",
+        "color": "#384E53",
+        "text_align": "center"
+      }
+    },
+    {
+      "type": "replace_text",
+      "element_id": "PBvGVnpknbnVnrYV-LBjMHv7Y5K1wMMCd",
+      "text": "콘텐츠 확장 공간"
+    }
+  ],
+  "verification": {
+    "initial_operations": 160,
+    "retried_width_only": 61,
+    "remaining_errors": 0
+  },
+  "unity_applied": false,
+  "latest_state_file": "canva-hand-pixel-v2-state.json",
+  "latest_revision": 2
+}

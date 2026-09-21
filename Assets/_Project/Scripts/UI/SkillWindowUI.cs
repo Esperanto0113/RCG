@@ -9,11 +9,11 @@ public class SkillWindowUI : MonoBehaviour
     public const int EquippedSlotCount = 5;
     public const int PreviewSkillsPerCategory = 5;
     [SerializeField] SkillCatalog catalog;
-    static readonly Color Background = new Color(.025f, .05f, .065f);
-    static readonly Color Panel = new Color(.065f, .105f, .13f);
-    static readonly Color Ink = new Color(.92f, .96f, .98f);
-    static readonly Color Muted = new Color(.53f, .62f, .65f);
-    static readonly Color[] Accents = { new Color(.10f, 1f, .56f), new Color(1f, .81f, .19f), new Color(.26f, .84f, 1f) };
+    static readonly Color Background = PixelWorkshopTheme.Paper;
+    static readonly Color Panel = PixelWorkshopTheme.Light;
+    static readonly Color Ink = PixelWorkshopTheme.Ink;
+    static readonly Color Muted = PixelWorkshopTheme.Muted;
+    static readonly Color[] Accents = { PixelWorkshopTheme.Muted, PixelWorkshopTheme.Orange, PixelWorkshopTheme.Ink };
     const float GraphHeight = 1320;
     sealed class NodeView
     {
@@ -33,10 +33,10 @@ public class SkillWindowUI : MonoBehaviour
     RectTransform root, equippedPanel, tabBar, viewport, board, detailPanel, actionRow, toolbar;
     ScrollRect scroll;
     TMP_Text detailTitle, detailDescription, condition, notice, combatStatus;
-    Button invest, equip, unequip, reset, grant;
+    Button invest, equip, unequip, reset, grant, detailToggle;
     SkillTreeNode selected;
     int selectedSlot, selectedCategory;
-    bool confirmingReset;
+    bool confirmingReset, detailsExpanded;
     Vector2 lastSize = new Vector2(-1, -1);
     float nextRefresh;
 
@@ -51,10 +51,14 @@ public class SkillWindowUI : MonoBehaviour
         { catalog = manager.catalog; manager.SkillsChanged += Refresh; }
         Build();
         selected = selected ?? SkillTreeDefinition.ForSkill("sweep_basic");
-        confirmingReset = false;
+        confirmingReset = false; detailsExpanded = false;
         popup.ShowContent(root); Canvas.ForceUpdateCanvases();
         lastSize = new Vector2(-1, -1); Layout(); Refresh();
         scroll.StopMovement(); scroll.verticalNormalizedPosition = 0;
+    }
+    public void OpenCategory(int category)
+    {
+        Open(); SelectCategory(Mathf.Clamp(category, 0, 2));
     }
     void LateUpdate()
     {
@@ -74,19 +78,19 @@ public class SkillWindowUI : MonoBehaviour
         {
             int slot = i;
             slots[i] = MakeButton("EquippedSlot_" + (i + 1), row, "빈 슬롯", () => { selectedSlot = slot; Refresh(); });
-            Cell((RectTransform)slots[i].transform, i, 5, 58);
+            Cell((RectTransform)slots[i].transform, i, 5, 66);
         }
         tabBar = Rect("TreeTabs", root);
         for (int c = 0; c < 3; c++)
         {
             int category = c;
             tabs[c] = MakeButton("Tab_" + c, tabBar, "", () => SelectCategory(category));
-            Cell((RectTransform)tabs[c].transform, c, 3, 42);
+            Cell((RectTransform)tabs[c].transform, c, 3, 66);
         }
         toolbar = Rect("TreeTools", root);
-        grant = MakeButton("DevelopmentPoints", toolbar, "시험 포인트 +10", () => { manager?.GrantDevelopmentPoints((SkillCategory)selectedCategory); Refresh(); });
-        reset = MakeButton("ResetTree", toolbar, "선택 트리 초기화", ResetSelected);
-        Cell((RectTransform)grant.transform, 0, 2, 34); Cell((RectTransform)reset.transform, 1, 2, 34);
+        grant = MakeButton("DevelopmentPoints", toolbar, "시험 +10P", () => { manager?.GrantDevelopmentPoints((SkillCategory)selectedCategory); Refresh(); });
+        reset = MakeButton("ResetTree", toolbar, "트리 초기화", ResetSelected);
+        Cell((RectTransform)grant.transform, 0, 2, 66); Cell((RectTransform)reset.transform, 1, 2, 66);
         var area = Rect("SkillScroll", root); Stretch(area, 0, 0, 0, 0);
         area.SetAsFirstSibling();
         scroll = area.gameObject.AddComponent<ScrollRect>();
@@ -113,11 +117,11 @@ public class SkillWindowUI : MonoBehaviour
             var view = new NodeView { node = node, root = Rect("Node_" + node.id, columns[(int)node.category]) };
             view.root.anchorMin = view.root.anchorMax = new Vector2(.5f, 1); view.root.pivot = new Vector2(.5f, .5f);
             view.root.sizeDelta = new Vector2(170, 150);
-            var circleRect = Rect("Circle", view.root); Center(circleRect, Vector2.zero, Vector2.one * (node.IsActive ? 86 : 62));
+            var circleRect = Rect("Circle", view.root); Center(circleRect, Vector2.zero, Vector2.one * (node.IsActive ? 86 : 66));
             view.circle = circleRect.gameObject.AddComponent<SkillTreeCircle>();
             var button = circleRect.gameObject.AddComponent<Button>(); button.targetGraphic = view.circle;
             button.transition = Selectable.Transition.None;
-            button.onClick.AddListener(() => { selected = node; selectedCategory = (int)node.category; confirmingReset = false; Refresh(); });
+            button.onClick.AddListener(() => { selected = node; selectedCategory = (int)node.category; confirmingReset = false; detailsExpanded = true; lastSize = new Vector2(-1, -1); Layout(); Refresh(); });
             view.glyph = Text("Glyph", circleRect, node.IsActive ? (node.tier + 1).ToString() : ShortName(node), node.IsActive ? 32 : 17, Muted);
             Stretch(view.glyph.rectTransform, 3, 3, -3, -3); view.glyph.alignment = TextAlignmentOptions.Center;
             view.rank = Text("Rank", view.root, "", 17, Ink);
@@ -132,6 +136,11 @@ public class SkillWindowUI : MonoBehaviour
         }
         detailPanel = Surface("SkillDetails", root, Panel);
         detailTitle = Text("Title", detailPanel, "", 23, Ink);
+        detailTitle.textWrappingMode = TextWrappingModes.Normal;
+        detailToggle = MakeButton("ToggleDetails", detailPanel, "정보 펼침", () =>
+        {
+            detailsExpanded = !detailsExpanded; lastSize = new Vector2(-1, -1); Layout();
+        });
         detailDescription = Text("Description", detailPanel, "", 18, Ink); detailDescription.textWrappingMode = TextWrappingModes.Normal;
         condition = Text("Condition", detailPanel, "", 16, Accents[0]); condition.textWrappingMode = TextWrappingModes.Normal;
         notice = Text("Notice", detailPanel, "업적은 추후 연결됩니다. 처음에는 트리마다 1포인트가 있습니다.", 15, Muted);
@@ -140,7 +149,7 @@ public class SkillWindowUI : MonoBehaviour
         invest = MakeButton("Invest", actionRow, "해금 · 1P", () => { if (selected != null) manager?.InvestNode(selected.id); Refresh(); });
         equip = MakeButton("Equip", actionRow, "장착", () => { if (selected?.skillId != null) manager?.Equip(selected.skillId, selectedSlot); Refresh(); });
         unequip = MakeButton("Unequip", actionRow, "슬롯 해제", () => { manager?.Unequip(selectedSlot); Refresh(); });
-        Cell((RectTransform)invest.transform, 0, 3, 40); Cell((RectTransform)equip.transform, 1, 3, 40); Cell((RectTransform)unequip.transform, 2, 3, 40);
+        Cell((RectTransform)invest.transform, 0, 3, 66); Cell((RectTransform)equip.transform, 1, 3, 66); Cell((RectTransform)unequip.transform, 2, 3, 66);
     }
     static string ShortName(SkillTreeNode node)
     {
@@ -178,7 +187,8 @@ public class SkillWindowUI : MonoBehaviour
             var category = (SkillCategory)c;
             int points = ready ? manager.TreePoints(category) : 0;
             Caption(tabs[c], SkillTreeDefinition.CategoryNames[c] + "  " + points + "P");
-            tabs[c].GetComponent<Image>().color = c == selectedCategory ? new Color(Accents[c].r * .25f, Accents[c].g * .25f, Accents[c].b * .25f) : Panel;
+            PixelWorkshopTheme.Frame(tabs[c].GetComponent<Image>(), c == selectedCategory ? "green" : "paper");
+            tabs[c].GetComponentInChildren<TMP_Text>().color = c == selectedCategory ? PixelWorkshopTheme.Light : Ink;
             columnTitles[c].text = SkillTreeDefinition.CategoryNames[c] + "\n" + (ready ? $"사용 가능 {points} / 누적 획득 {manager.TreeEarned(category)}" : "불러오는 중");
         }
         foreach (var view in nodes)
@@ -186,7 +196,7 @@ public class SkillWindowUI : MonoBehaviour
             int rank = ready ? manager.NodeRank(view.node.id) : 0;
             bool available = ready && manager.InvestmentBlock(view.node.id) == null;
             Color accent = Accents[(int)view.node.category];
-            view.circle.color = rank > 0 || available ? accent : new Color(.33f, .39f, .42f);
+            view.circle.color = rank > 0 || available ? accent : PixelWorkshopTheme.Shade;
             view.circle.SetStyle(rank > 0, selected == view.node);
             view.glyph.color = rank > 0 ? Background : (available ? accent : Muted);
             view.rank.text = rank + " / " + view.node.maxRank;
@@ -195,17 +205,18 @@ public class SkillWindowUI : MonoBehaviour
         }
         foreach (var edge in edges)
             edge.image.color = ready && manager.NodeRank(edge.from.id) > 0 && manager.NodeRank(edge.to.id) > 0
-                ? Accents[(int)edge.to.category] : new Color(.23f, .29f, .32f);
+                ? Accents[(int)edge.to.category] : PixelWorkshopTheme.Shade;
         for (int i = 0; i < 5; i++)
         {
             var data = ready ? manager.GetEquipped(i) : null;
             Caption(slots[i], (i + 1) + " · " + (data != null ? data.skillName : "빈 슬롯"));
-            slots[i].GetComponent<Image>().color = i == selectedSlot ? new Color(.2f, .36f, .42f) : new Color(.10f, .16f, .19f);
+            PixelWorkshopTheme.Frame(slots[i].GetComponent<Image>(), i == selectedSlot ? "green" : "paper");
+            slots[i].GetComponentInChildren<TMP_Text>().color = i == selectedSlot ? PixelWorkshopTheme.Light : Ink;
         }
         grant.gameObject.SetActive(ready && manager.DevelopmentPointsAvailable);
         grant.interactable = ready;
         reset.interactable = ready && manager.CanResetTree && manager.TreeSpent((SkillCategory)selectedCategory) > 0;
-        Caption(reset, confirmingReset ? "다시 눌러 초기화 · 환급" : "선택 트리 초기화");
+        Caption(reset, confirmingReset ? "다시 눌러 초기화" : "트리 초기화");
         if (!ready || selected == null)
         {
             detailTitle.text = "스킬 데이터를 불러오지 못했습니다.";
@@ -233,29 +244,35 @@ public class SkillWindowUI : MonoBehaviour
     void Layout()
     {
         if (root == null) return;
-        Vector2 size = root.rect.size;
+        // Two canvas units per logical pixel keep the detailed tree readable and touchable.
+        var parent = (RectTransform)root.parent;
+        float scale = Mathf.Min(2f, parent.rect.height / 700f, parent.rect.width / 440f);
+        if (scale <= 0) return;
+        Vector2 size = parent.rect.size / scale;
+        root.localScale = Vector3.one * scale;
+        Box(root, 0, 0, size.x, size.y);
         if (size == lastSize || size.x <= 0 || size.y <= 0) return;
         lastSize = size;
-        bool wide = size.x >= 1000, shortScreen = size.y < 700, tiny = size.y < 500;
-        float details = tiny ? 184 : shortScreen ? 236 : 272;
-        float header = tiny ? 134 : 200;
-        Top(equippedPanel, 0, 0, 0, tiny ? 64 : 102);
-        equippedPanel.Find("Title").gameObject.SetActive(!tiny);
-        Top((RectTransform)equippedPanel.Find("Slots"), 10, tiny ? 3 : 38, -20, 58);
-        Top(tabBar, 4, tiny ? 69 : 110, -8, 42);
-        toolbar.gameObject.SetActive(!tiny);
-        Top(toolbar, 4, 158, -8, 34);
+        bool wide = size.x >= 1000;
+        float details = detailsExpanded ? 326 : 152;
+        const float header = 262;
+        Top(equippedPanel, 0, 0, 0, 104);
+        Top((RectTransform)equippedPanel.Find("Slots"), 6, 34, -12, 66);
+        Top(tabBar, 4, 108, -8, 66);
+        toolbar.gameObject.SetActive(true); Top(toolbar, 4, 182, -8, 66);
         Stretch(viewport, 6, details + 8, -6, -header);
         detailPanel.anchorMin = Vector2.zero; detailPanel.anchorMax = new Vector2(1, 0); detailPanel.pivot = Vector2.zero;
         detailPanel.anchoredPosition = Vector2.zero; detailPanel.sizeDelta = new Vector2(0, details);
-        Top(detailTitle.rectTransform, 12, 8, -24, tiny ? 25 : 31);
-        Top(detailDescription.rectTransform, 12, tiny ? 36 : 44, -24, tiny ? 55 : shortScreen ? 68 : 78);
-        Top(condition.rectTransform, 12, tiny ? 94 : shortScreen ? 116 : 126, -24, tiny ? 38 : 46);
-        combatStatus.gameObject.SetActive(!tiny);
-        Top(combatStatus.rectTransform, 12, shortScreen ? 164 : 174, -24, 23);
-        notice.gameObject.SetActive(!shortScreen); Top(notice.rectTransform, 12, 199, -24, 20);
+        Top(detailTitle.rectTransform, 12, 8, -148, 66);
+        Box((RectTransform)detailToggle.transform, size.x - 128, 8, 116, 66);
+        Caption(detailToggle, detailsExpanded ? "정보 접기" : "정보 펼침");
+        detailDescription.gameObject.SetActive(detailsExpanded); condition.gameObject.SetActive(detailsExpanded);
+        Top(detailDescription.rectTransform, 12, 80, -24, 98);
+        Top(condition.rectTransform, 12, 180, -24, 52);
+        combatStatus.gameObject.SetActive(detailsExpanded); Top(combatStatus.rectTransform, 12, 232, -24, 22);
+        notice.gameObject.SetActive(false);
         actionRow.anchorMin = Vector2.zero; actionRow.anchorMax = new Vector2(1, 0); actionRow.pivot = Vector2.zero;
-        actionRow.anchoredPosition = new Vector2(8, 8); actionRow.sizeDelta = new Vector2(-16, 40);
+        actionRow.anchoredPosition = new Vector2(8, 8); actionRow.sizeDelta = new Vector2(-16, 66);
         float width = Mathf.Max(1, size.x - 12) / (wide ? 3 : 1);
         for (int c = 0; c < 3; c++)
         {
@@ -287,20 +304,23 @@ public class SkillWindowUI : MonoBehaviour
     static RectTransform Surface(string name, Transform parent, Color color)
     {
         var rect = Rect(name, parent); var graphic = rect.gameObject.AddComponent<Image>();
-        graphic.color = color; graphic.raycastTarget = false; return rect;
+        graphic.color = color; graphic.raycastTarget = false;
+        if (name == "EquippedPanel" || name == "SkillDetails") PixelWorkshopTheme.Frame(graphic);
+        return rect;
     }
     static TMP_Text Text(string name, Transform parent, string value, float size, Color color)
     {
         var text = Rect(name, parent).gameObject.AddComponent<TextMeshProUGUI>(); KoreanFontApplier.Apply(text);
         text.text = value; text.color = color; text.fontSize = size; text.enableAutoSizing = true;
-        text.fontSizeMin = Mathf.Min(13, size); text.fontSizeMax = size; text.raycastTarget = false;
+        text.fontSizeMin = Mathf.Min(16, size); text.fontSizeMax = size; text.raycastTarget = false;
         text.alignment = TextAlignmentOptions.MidlineLeft; text.textWrappingMode = TextWrappingModes.NoWrap;
         text.overflowMode = TextOverflowModes.Ellipsis; return text;
     }
     static Button MakeButton(string name, Transform parent, string caption, UnityEngine.Events.UnityAction action)
     {
-        var rect = Surface(name, parent, new Color(.12f, .21f, .25f)); var image = rect.GetComponent<Image>(); image.raycastTarget = true;
+        var rect = Surface(name, parent, Color.white); var image = rect.GetComponent<Image>(); PixelWorkshopTheme.Frame(image); image.raycastTarget = true;
         var button = rect.gameObject.AddComponent<Button>(); button.targetGraphic = image; button.onClick.AddListener(action);
+        var colors = button.colors; colors.fadeDuration = 0; button.colors = colors;
         var label = Text("Label", rect, caption, 18, Ink); Stretch(label.rectTransform, 5, 2, -5, -2);
         label.textWrappingMode = TextWrappingModes.Normal; label.alignment = TextAlignmentOptions.Center; return button;
     }

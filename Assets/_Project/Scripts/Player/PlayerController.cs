@@ -14,8 +14,6 @@ public class PlayerController : MonoBehaviour
         Paused = 5
     }
 
-    public UIManager uiManager;
-
     [Header("이동")]
     public float moveSpeed = 1f;
     public int moveDirection = 1;
@@ -133,7 +131,6 @@ public class PlayerController : MonoBehaviour
         );
     }
 
-
     /* ================= 전투 감지 ================= */
 
     void CheckEnemyDistance()
@@ -221,7 +218,6 @@ public class PlayerController : MonoBehaviour
         attackCoroutine = StartCoroutine(AttackRoutine()); // 공격 루프 실행
     }
 
-
     IEnumerator AttackRoutine() // 공격 루프
     {
         // StartCoroutine가 핸들을 저장하기 전에 즉사/전투 종료가 발생하지 않게 합니다.
@@ -301,8 +297,6 @@ public class PlayerController : MonoBehaviour
         cleanerAnimator?.FinishWalkingCycle();
 
         LogState("[전투 종료]");
-
-        uiManager?.RefreshStatsUI();
     }
 
     void ResumeAfterMotion()
@@ -333,7 +327,6 @@ public class PlayerController : MonoBehaviour
         StopCoroutine(attackCoroutine);
         attackCoroutine = null;
     }
-
 
     public void OnDeath()
     {
@@ -394,7 +387,7 @@ public class PlayerController : MonoBehaviour
         if (stats != null)
         {
             stats.currentHP = stats.GetFinalMaxHP();
-            stats.uiManager?.RefreshStatsUI();
+
         }
     }
 

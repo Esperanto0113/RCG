@@ -69,7 +69,7 @@ public static class CleanerCharacterSetup
         Require(GameObject.Find("Player_image") == null, "구형 Player_image 초상화 오브젝트가 남아 있습니다.");
 
         bool portraitConnected = false;
-        foreach (PlayerInfoWindowUI infoWindow in Resources.FindObjectsOfTypeAll<PlayerInfoWindowUI>())
+        foreach (PixelWorkshopUI infoWindow in Resources.FindObjectsOfTypeAll<PixelWorkshopUI>())
         {
             if (infoWindow.gameObject.scene != scene)
             {
@@ -150,14 +150,7 @@ public static class CleanerCharacterSetup
 
     static void ApplyCleanerPortrait(Scene scene, Sprite idleSprite)
     {
-        GameObject playerInfo = GameObject.Find("Player_Info");
-        Transform legacyPortrait = playerInfo != null ? playerInfo.transform.Find("Player_image") : null;
-        if (legacyPortrait != null)
-        {
-            UnityEngine.Object.DestroyImmediate(legacyPortrait.gameObject);
-        }
-
-        foreach (PlayerInfoWindowUI infoWindow in Resources.FindObjectsOfTypeAll<PlayerInfoWindowUI>())
+        foreach (PixelWorkshopUI infoWindow in Resources.FindObjectsOfTypeAll<PixelWorkshopUI>())
         {
             if (infoWindow.gameObject.scene != scene)
             {

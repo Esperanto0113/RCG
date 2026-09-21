@@ -172,8 +172,6 @@ public static class SkillMotionValidation
         Cleanup();
         NewPlayer(true, "sweep_basic");
         player.baseAttackSpeed = 100f;
-        var canvas = Make("Canvas").AddComponent<Canvas>();
-        Make("UpsideMenuBar").transform.SetParent(canvas.transform, false);
         var stage = Make("StageManager").AddComponent<StageManager>();
         stage.enabled = false; stage.fadeSpeed = 100;
         var spawner = Make("Spawner").AddComponent<EnemySpawner>();
@@ -246,8 +244,6 @@ public static class SkillMotionValidation
         foreach (int stageNumber in new[] { 1, 10, 20 })
         {
             NewPlayer(false);
-            var canvas = Make("Wave canvas").AddComponent<Canvas>();
-            Make("UpsideMenuBar").transform.SetParent(canvas.transform, false);
             var stage = Make("Wave stage").AddComponent<StageManager>();
             stage.enabled = false;
             stage.currentStage = stageNumber;

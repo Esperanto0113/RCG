@@ -1,0 +1,160 @@
+{
+  "design_id": "DAHVhweQ0mQ",
+  "design_edit_url": "https://www.canva.com/d/Fk_41KVIC-hm0lZ",
+  "draft_edit_url": "https://www.canva.com/d/pxXawqmk8KdUAW1",
+  "transaction_id": "5258468922077081001",
+  "status": "committed",
+  "selected_style": "03 도트 작업실",
+  "revision": 2,
+  "pages": [
+    {
+      "page_id": "PByNqvx9kRNP6Rnl",
+      "page_number": 1,
+      "dimension": {
+        "width": 1600,
+        "height": 1000
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBvGVnpknbnVnrYV",
+      "page_number": 2,
+      "dimension": {
+        "width": 1600,
+        "height": 1000
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBC4kMlZ8Bx81KPQ",
+      "page_number": 3,
+      "dimension": {
+        "width": 1600,
+        "height": 1000
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    },
+    {
+      "page_id": "PBLqx2YfgB5C248b",
+      "page_number": 4,
+      "dimension": {
+        "width": 1600,
+        "height": 1000
+      },
+      "is_responsive": false,
+      "is_empty": false,
+      "is_editable": true
+    }
+  ],
+  "thumbnails": [
+    {
+      "width": -1,
+      "height": -1,
+      "url": "https://export-download.canva.com/6a3ec306-bf3c-4f94-9e10-cd2a72b7de1b/0/0003-5453249526113665511.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260917%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260917T144027Z&X-Amz-Expires=87394&X-Amz-Signature=5ec551fcace7cf08e5e5d89433f18c939a6b0898ae45a769f138068a7084a094&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2018%20Sep%202026%2014%3A57%3A01%20GMT"
+    },
+    {
+      "width": -1,
+      "height": -1,
+      "url": "https://export-download.canva.com/060098cc-eee2-4eea-b608-b60493bd054e/0/0004-3464910293241700543.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH5AO7UJ26%2F20260917%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260917T185211Z&X-Amz-Expires=72708&X-Amz-Signature=4352c12f6f3d4c8471038a2fab811fd49bee19de50865aec95864a931059cf13&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Fri%2C%2018%20Sep%202026%2015%3A03%3A59%20GMT"
+    }
+  ],
+  "operations": [
+    {
+      "type": "insert_fill",
+      "page_id": "PBC4kMlZ8Bx81KPQ",
+      "asset_type": "image",
+      "asset_id": "MAHVjb0Hh6k",
+      "alt_text": "도트 작업실 v2: 상태·강화·장비·스킬 네 탭. 상단 플레이 67.5%, 직접 그린 픽셀 UI.",
+      "left": 0,
+      "top": 0,
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "type": "insert_fill",
+      "page_id": "PBLqx2YfgB5C248b",
+      "asset_type": "image",
+      "asset_id": "MAHVjR-Egaw",
+      "alt_text": "도트 작업실 v2: 제한된 UI 색상, 픽셀 아이콘과 외곽선, 기본 화면 및 던전·설정 메뉴.",
+      "left": 0,
+      "top": 0,
+      "width": 1600,
+      "height": 1000
+    }
+  ],
+  "existing_draft_elements": [
+    {
+      "type": "image",
+      "asset_id": "MAHVjb0Hh6k",
+      "page_index": 3,
+      "alt_text": {
+        "text": "도트 작업실 v2: 상태·강화·장비·스킬 네 탭. 상단 플레이 67.5%, 직접 그린 픽셀 UI.",
+        "decorative": false
+      },
+      "editable": true,
+      "containerElement": {
+        "type": "RECT",
+        "position": {
+          "top": 0,
+          "left": 0
+        },
+        "dimension": {
+          "width": 1600,
+          "height": 1000
+        }
+      },
+      "element_id": "PBC4kMlZ8Bx81KPQ-LB0ZWd3P0zbt7KJn"
+    },
+    {
+      "type": "image",
+      "asset_id": "MAHVjR-Egaw",
+      "page_index": 4,
+      "alt_text": {
+        "text": "도트 작업실 v2: 제한된 UI 색상, 픽셀 아이콘과 외곽선, 기본 화면 및 던전·설정 메뉴.",
+        "decorative": false
+      },
+      "editable": true,
+      "containerElement": {
+        "type": "RECT",
+        "position": {
+          "top": 0,
+          "left": 0
+        },
+        "dimension": {
+          "width": 1600,
+          "height": 1000
+        }
+      },
+      "element_id": "PBLqx2YfgB5C248b-LBZxws90VNNQTb9f"
+    }
+  ],
+  "previous_transaction": {
+    "id": "8443639652400241943",
+    "status": "unavailable_not_found_when_cancel_attempted",
+    "approved": false
+  },
+  "verification": {
+    "native_design_boards_rendered": true,
+    "canva_page3_visually_verified": true,
+    "canva_page4_thumbnail_retrieved": true,
+    "unity_applied": true,
+    "web_prototype_browser_verified": false,
+    "canva_page4_visually_verified": true
+  },
+  "notes": [
+    "사용자의 적용 승인 후 Canva 3·4페이지에 도트 작업실 v2 이미지를 저장했음. transaction 5258468922077081001 committed.",
+    "Canva 1·2페이지는 이전 시안으로 유지. 3·4페이지는 검토용 단일 이미지이며, 개별 픽셀 SVG 원본은 로컬 assets 폴더에 있음.",
+    "Unity에는 개별 스프라이트, 비트맵 한글 폰트, 실제 동작하는 UI 컴포넌트로 적용했음.",
+    "예약 작업 ui는 2026-09-19 사용자 요청에 따라 삭제됨.",
+    "이전 draft_edit_url, thumbnail URL, element 목록은 작업 이력이며 만료될 수 있음."
+  ],
+  "unity_applied": true,
+  "user_approved": true,
+  "unity_report": "/Users/tung/RCG_Project/RCG/Docs/Design/ui-exploration-2026-09-18/unity-applied-2026-09-19/README.md"
+}

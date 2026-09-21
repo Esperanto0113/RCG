@@ -14,6 +14,7 @@ public static class MonsterVisualValidation
     }
 
     // Batch-mode resource/pose checks; does not edit scenes or player saves.
+    [MenuItem("RCG/Validate Monster Animations")]
     public static void Run()
     {
         GameObject enemy = null;
@@ -27,6 +28,10 @@ public static class MonsterVisualValidation
             if (enemy.transform.Find("EnemyVisual") == null) Invoke(animator, "Awake");
             var body = enemy.transform.Find("EnemyVisual").GetComponent<SpriteRenderer>();
             Require(!enemy.GetComponent<MeshRenderer>().enabled, "Legacy quad hidden");
+            Require(enemy.GetComponentsInChildren<SpriteRenderer>().Length == 1,
+                "Exactly one sprite renderer per enemy");
+            Require(body.spriteSortPoint == SpriteSortPoint.Pivot,
+                "Overlap sorting uses the planted root");
             foreach (EnemySpriteAnimator.MonsterKind kind in Enum.GetValues(typeof(EnemySpriteAnimator.MonsterKind)))
             {
                 animator.Configure(kind);
@@ -48,24 +53,81 @@ public static class MonsterVisualValidation
             Require(animator.Kind == EnemySpriteAnimator.MonsterKind.Elite, "Elite selects grime");
             enemy.AddComponent<BossMonster>().ApplyTo(stats);
             Require(animator.Kind == EnemySpriteAnimator.MonsterKind.Boss && stats.isBoss, "Boss selects filth");
-            animator.PlayAttack(enemy.transform.position + Vector3.left);
-            Set(animator, "attackTime", EnemySpriteAnimator.AttackImpactTime);
-            Invoke(animator, "Update");
-            Require(body.transform.localPosition.x < -0.2f, "Attack lunges toward target");
-            animator.CancelAttack();
-            Set(animator, "hitTime", 0.275f);
-            Invoke(animator, "Update");
-            Require(body.color.a < 1f, "Hit blinks transparent");
-            Set(animator, "hitTime", 0f);
-            Invoke(animator, "Update");
-            Require(body.color.a == 1f, "Hit restores opacity");
-            animator.PlayDeath();
-            Set(animator, "deathTime", 0.4f);
-            Invoke(animator, "Update");
-            Require(body.transform.localScale.y < body.transform.localScale.x, "Death collapses");
-            Set(animator, "deathTime", 1f);
-            Invoke(animator, "Update");
-            Require(animator.DeathComplete && body.color.a == 0f, "Death completes invisible");
+            foreach (EnemySpriteAnimator.MonsterKind kind in Enum.GetValues(typeof(EnemySpriteAnimator.MonsterKind)))
+            {
+                animator.Configure(kind);
+                Vector3 position = body.transform.localPosition, scale = body.transform.localScale;
+                var seen = new System.Collections.Generic.HashSet<Sprite>();
+                bool stableRoot = true, stableTint = true;
+                for (float time = 0f; time < 1.8f; time += 1f / 120f)
+                {
+                    Set(animator, "clock", time);
+                    Advance(animator, 0f);
+                    seen.Add(body.sprite);
+                    stableRoot &= body.transform.localPosition == position && body.transform.localScale == scale &&
+                        body.transform.localRotation == Quaternion.identity;
+                    stableTint &= body.color == Color.white;
+                }
+                Require(seen.Count == 12, kind + " twelve coherent idle drawings");
+                Require(stableRoot && stableTint, kind + " idle keeps root and display color fixed");
+                Set(animator, "clock", 0f);
+                Advance(animator, 0f);
+                Sprite neutral = body.sprite;
+                animator.PlayAttack(enemy.transform.position + Vector3.left);
+                Require(body.sprite == neutral, kind + " attack starts from neutral drawing");
+                Require(!body.flipX, kind + " faces left");
+                Advance(animator, EnemySpriteAnimator.AttackImpactTime - 0.001f);
+                Sprite windup = body.sprite;
+                Advance(animator, 0.001f);
+                Require(body.sprite != windup && body.sprite.name.EndsWith("_attack_5"),
+                    kind + " impact drawing matches damage boundary");
+                Require(body.transform.localPosition == position && body.transform.localScale == scale,
+                    kind + " attack articulates without moving root");
+                animator.CancelAttack();
+                Require(body.sprite.name.Contains("idle"), kind + " cancel restores idle immediately");
+                animator.PlayAttack(enemy.transform.position + Vector3.right);
+                Require(body.flipX, kind + " faces right");
+                Advance(animator, 0.7f);
+                Require(body.sprite.name.Contains("idle"), kind + " recovery finishes");
+                Require(body.sprite == neutral, kind + " attack recovery joins first idle drawing");
+                animator.PlayAttack(enemy.transform.position + Vector3.left);
+                seen.Clear();
+                for (int step = 0; step < 80; step++)
+                {
+                    Advance(animator, 1f / 120f);
+                    seen.Add(body.sprite);
+                }
+                Require(seen.Count == 13, kind + " twelve coherent attack drawings plus neutral are visible");
+                Advance(animator, 0.1f);
+                animator.PlayHit();
+                Advance(animator, 0.04f);
+                Require(body.color.a == 1f, kind + " hit never makes the body transparent");
+                bool opaque = true;
+                for (int tick = 0; tick < 24; tick++)
+                {
+                    Advance(animator, 0.005f);
+                    opaque &= body.color.a == 1f;
+                }
+                Advance(animator, 0.2f);
+                Require(opaque && body.color == Color.white, kind + " hit stays opaque and restores neutral color");
+                animator.PlayDeath();
+                seen.Clear();
+                for (float time = 0f; time < 0.9f; time += 1f / 120f)
+                {
+                    Set(animator, "deathTime", time);
+                    Advance(animator, 0f);
+                    seen.Add(body.sprite);
+                    stableRoot &= body.transform.localPosition == position && body.transform.localScale == scale;
+                }
+                Require(seen.Count == 12 && !animator.DeathComplete && stableRoot,
+                    kind + " twelve collapse drawings finish without moving the root");
+                Sprite remains = body.sprite;
+                animator.PlayAttack(enemy.transform.position + Vector3.left);
+                animator.CancelAttack();
+                Require(body.sprite == remains, kind + " death cannot be interrupted by attack");
+                Advance(animator, 0.4f);
+                Require(animator.DeathComplete && body.color.a == 0f, kind + " death completes invisible");
+            }
             Debug.Log("[MonsterVisualValidation] SUCCESS");
         }
         catch (Exception error)
@@ -80,6 +142,8 @@ public static class MonsterVisualValidation
         }
     }
 
+    static void Advance(EnemySpriteAnimator target, float dt) => typeof(EnemySpriteAnimator).GetMethod("Advance",
+        BindingFlags.Instance | BindingFlags.NonPublic).Invoke(target, new object[] { dt });
     static void Invoke(object target, string method) => target.GetType().GetMethod(method,
         BindingFlags.Instance | BindingFlags.NonPublic).Invoke(target, null);
     static void Set(object target, string field, object value) => target.GetType().GetField(field,

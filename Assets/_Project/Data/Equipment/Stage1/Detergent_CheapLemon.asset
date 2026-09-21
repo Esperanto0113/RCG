@@ -24,3 +24,4 @@ MonoBehaviour:
     value: 1
   - statType: 5
     value: 0.5
+  synthesisResult: {fileID: 11400000, guid: 702c65a4c12e4ca4873824320aaa7d45, type: 2}

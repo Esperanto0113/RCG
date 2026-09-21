@@ -1,0 +1,73 @@
+dust: corrected linear RGB difference 0.0000% (PASS)
+grime: corrected linear RGB difference 0.0000% (PASS)
+boss: corrected linear RGB difference 0.0000% (PASS)
+[MonsterVisualValidation] PASS Legacy quad hidden
+[MonsterVisualValidation] PASS Dust sprite loads
+[MonsterVisualValidation] PASS Dust alpha import
+[MonsterVisualValidation] PASS Dust visible height matches 1x / 2x / 3x
+[MonsterVisualValidation] PASS Dust feet remain grounded after scaling
+[MonsterVisualValidation] PASS Elite sprite loads
+[MonsterVisualValidation] PASS Elite alpha import
+[MonsterVisualValidation] PASS Elite visible height matches 1x / 2x / 3x
+[MonsterVisualValidation] PASS Elite feet remain grounded after scaling
+[MonsterVisualValidation] PASS Boss sprite loads
+[MonsterVisualValidation] PASS Boss alpha import
+[MonsterVisualValidation] PASS Boss visible height matches 1x / 2x / 3x
+[MonsterVisualValidation] PASS Boss feet remain grounded after scaling
+[MonsterVisualValidation] PASS Elite selects grime
+[MonsterVisualValidation] PASS Boss selects filth
+[MonsterVisualValidation] PASS Dust idle root stays fixed
+[MonsterVisualValidation] PASS Dust twelve distinct idle drawings
+[MonsterVisualValidation] PASS Dust attack starts from neutral drawing
+[MonsterVisualValidation] PASS Dust faces left
+[MonsterVisualValidation] PASS Dust impact drawing matches damage boundary
+[MonsterVisualValidation] PASS Dust attack articulates without moving root
+[MonsterVisualValidation] PASS Dust cancel restores idle immediately
+[MonsterVisualValidation] PASS Dust faces right
+[MonsterVisualValidation] PASS Dust recovery finishes
+[MonsterVisualValidation] PASS Dust attack recovery joins first idle drawing
+[MonsterVisualValidation] PASS Dust all twelve attack drawings plus neutral are visible
+[MonsterVisualValidation] PASS Dust hit never makes the body transparent
+[MonsterVisualValidation] PASS Dust sustained hit remains opaque
+[MonsterVisualValidation] PASS Dust hit restores opacity
+[MonsterVisualValidation] PASS Dust death drawing never squashes transform
+[MonsterVisualValidation] PASS Dust all collapse drawings finish before despawn
+[MonsterVisualValidation] PASS Dust death cannot be interrupted by attack
+[MonsterVisualValidation] PASS Dust death completes invisible
+[MonsterVisualValidation] PASS Elite idle root stays fixed
+[MonsterVisualValidation] PASS Elite twelve distinct idle drawings
+[MonsterVisualValidation] PASS Elite attack starts from neutral drawing
+[MonsterVisualValidation] PASS Elite faces left
+[MonsterVisualValidation] PASS Elite impact drawing matches damage boundary
+[MonsterVisualValidation] PASS Elite attack articulates without moving root
+[MonsterVisualValidation] PASS Elite cancel restores idle immediately
+[MonsterVisualValidation] PASS Elite faces right
+[MonsterVisualValidation] PASS Elite recovery finishes
+[MonsterVisualValidation] PASS Elite attack recovery joins first idle drawing
+[MonsterVisualValidation] PASS Elite all twelve attack drawings plus neutral are visible
+[MonsterVisualValidation] PASS Elite hit never makes the body transparent
+[MonsterVisualValidation] PASS Elite sustained hit remains opaque
+[MonsterVisualValidation] PASS Elite hit restores opacity
+[MonsterVisualValidation] PASS Elite death drawing never squashes transform
+[MonsterVisualValidation] PASS Elite all collapse drawings finish before despawn
+[MonsterVisualValidation] PASS Elite death cannot be interrupted by attack
+[MonsterVisualValidation] PASS Elite death completes invisible
+[MonsterVisualValidation] PASS Boss idle root stays fixed
+[MonsterVisualValidation] PASS Boss twelve distinct idle drawings
+[MonsterVisualValidation] PASS Boss attack starts from neutral drawing
+[MonsterVisualValidation] PASS Boss faces left
+[MonsterVisualValidation] PASS Boss impact drawing matches damage boundary
+[MonsterVisualValidation] PASS Boss attack articulates without moving root
+[MonsterVisualValidation] PASS Boss cancel restores idle immediately
+[MonsterVisualValidation] PASS Boss faces right
+[MonsterVisualValidation] PASS Boss recovery finishes
+[MonsterVisualValidation] PASS Boss attack recovery joins first idle drawing
+[MonsterVisualValidation] PASS Boss all twelve attack drawings plus neutral are visible
+[MonsterVisualValidation] PASS Boss hit never makes the body transparent
+[MonsterVisualValidation] PASS Boss sustained hit remains opaque
+[MonsterVisualValidation] PASS Boss hit restores opacity
+[MonsterVisualValidation] PASS Boss death drawing never squashes transform
+[MonsterVisualValidation] PASS Boss all collapse drawings finish before despawn
+[MonsterVisualValidation] PASS Boss death cannot be interrupted by attack
+[MonsterVisualValidation] PASS Boss death completes invisible
+[MonsterVisualValidation] SUCCESS

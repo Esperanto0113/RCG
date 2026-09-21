@@ -11,6 +11,9 @@ public sealed class DeveloperModeUI : MonoBehaviour
 {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
     readonly Dictionary<string, string> inputs = new Dictionary<string, string>();
+    static readonly float[] gameSpeeds = { 1f, 2f, 3f, 5f, 10f };
+    float previousTimeScale;
+    bool hasSpeedOverride;
     PlayerStats player;
     PlayerSkillManager skills;
     bool visible;
@@ -56,6 +59,11 @@ public sealed class DeveloperModeUI : MonoBehaviour
     void OnDisable()
     {
         if (skills != null) skills.DevelopmentNoCooldown = false;
+        if (hasSpeedOverride)
+        {
+            Time.timeScale = previousTimeScale;
+            hasSpeedOverride = false;
+        }
     }
 
     void OnGUI()
@@ -110,6 +118,7 @@ public sealed class DeveloperModeUI : MonoBehaviour
         float width = Mathf.Min(760, screenWidth - 20);
         GUILayout.BeginArea(new Rect(10, 66, width, Mathf.Max(100, screenHeight - 78)), GUI.skin.box);
         GUILayout.Label("개발자 모드 · 현재 실행에만 적용");
+        DrawGameSpeed();
         if (player == null) { GUILayout.Label("플레이어를 불러오는 중입니다..."); GUILayout.EndArea(); return; }
         scroll = GUILayout.BeginScrollView(scroll);
         GUILayout.Label("능력치 · 기본 수치에 장비·성장 보너스가 추가됩니다.");
@@ -158,6 +167,29 @@ public sealed class DeveloperModeUI : MonoBehaviour
         GUILayout.EndArea();
     }
 
+    void DrawGameSpeed()
+    {
+        GUILayout.Label($"게임 속도 · 현재 {Time.timeScale:0.##}배속");
+        GUILayout.BeginHorizontal();
+        foreach (float speed in gameSpeeds)
+        {
+            string label = Mathf.Approximately(Time.timeScale, speed) ? $"[{speed:0}x]" : $"{speed:0}x";
+            if (GUILayout.Button(label))
+            {
+                if (!hasSpeedOverride)
+                {
+                    previousTimeScale = Time.timeScale;
+                    hasSpeedOverride = true;
+                }
+                // Keep the physics timestep unchanged to preserve simulation precision at higher speeds.
+                Time.timeScale = speed;
+            }
+        }
+        GUILayout.EndHorizontal();
+        GUILayout.Label("전투·이동·스킬 대기시간에 적용됩니다. 패널을 닫아도 유지되며, 1x로 복구합니다.");
+        GUILayout.Space(12);
+    }
+
     void Number(string label, Func<float> get, Action<float> set, float min = 0, float max = 1e12f, bool integer = false)
     {
         if (!inputs.ContainsKey(label)) inputs[label] = get().ToString("R", CultureInfo.InvariantCulture);
@@ -181,4 +213,3 @@ public sealed class DeveloperModeUI : MonoBehaviour
     }
 #endif
 }
-

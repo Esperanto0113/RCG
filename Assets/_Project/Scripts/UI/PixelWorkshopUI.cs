@@ -15,6 +15,12 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     public int SelectedTab { get; private set; }
     public RectTransform PanelRoot => panel;
     public RectTransform NavigationRoot => navigation;
+    public bool IsPanelExpanded { get; private set; }
+    const float PanelTransitionDuration = .24f;
+    Button panelToggle;
+    RectTransform panelChevron;
+    float panelExpansion;
+    bool layoutDirty;
     PlayerStats player;
     EquipmentManager equipment;
     PlayerSkillManager skills;
@@ -37,7 +43,8 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     ScrollRect gearScroll;
     RectTransform equipmentDetails;
     TMP_Text equipmentDescription;
-    Button equipAction, enhanceAction;
+    Button equipAction, enhanceAction, synthesisAction;
+    EquipmentSynthesisUI synthesisWindow;
     OwnedEquipment inspected;
     Button pointMode, goldMode;
     RectTransform pointCards, goldCards;
@@ -83,6 +90,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
             pages[i] = Rect("Page_" + icons[i], panel); Stretch(pages[i], 10, 8, 10, 8);
         }
         BuildStatus(); BuildUpgrades(); BuildEquipment(); BuildSkills();
+        BuildPanelToggle();
         if (menu != null)
         {
             menu.RemoveContent("skills"); menu.SetWorkshopBounds(panel);
@@ -101,6 +109,12 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     void Update()
     {
         if (root == null) return;
+        float target = IsPanelExpanded ? 1f : 0f;
+        if (panelExpansion != target)
+        {
+            panelExpansion = Mathf.MoveTowards(panelExpansion, target, Time.unscaledDeltaTime / PanelTransitionDuration);
+            layoutDirty = true;
+        }
         Layout();
         if (Time.unscaledTime < nextRefresh) return;
         nextRefresh = Time.unscaledTime + .1f; UpdateValues();
@@ -112,10 +126,42 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         for (int i = 0; i < 4; i++) { pages[i].gameObject.SetActive(i == index); Selected(tabs[i], i == index); }
         menu?.Close(); popup?.Close(); UpdateValues();
     }
+    void BuildPanelToggle()
+    {
+        panelToggle = Button("PanelToggle", safe, "", 144, 412, 72, 20,
+            () => SetPanelExpanded(!IsPanelExpanded), "green");
+        panelChevron = Rect("Chevron", panelToggle.transform);
+        Box(panelChevron, 29, 6, 14, 8);
+        panelChevron.pivot = new Vector2(.5f, .5f);
+        panelChevron.anchoredPosition += new Vector2(7, -4);
+        // Grid-aligned chevron matches the existing pixel icons without relying on font glyphs.
+        for (int i = 0; i < 4; i++)
+        {
+            AddChevronPixel(6 - i * 2, i * 2);
+            if (i > 0) AddChevronPixel(6 + i * 2, i * 2);
+        }
+    }
+    void AddChevronPixel(float x, float y)
+    {
+        var pixel = Rect("Pixel", panelChevron).gameObject.AddComponent<Image>();
+        Box(pixel.rectTransform, x, y, 2, 2);
+        pixel.color = PixelWorkshopTheme.Light; pixel.raycastTarget = false;
+    }
+    public void SetPanelExpanded(bool expanded, bool animate = true)
+    {
+        if (panelToggle == null) return;
+        IsPanelExpanded = expanded;
+        panelChevron.localRotation = Quaternion.Euler(0, 0, expanded ? 180 : 0);
+        menu?.Close(); popup?.Close();
+        if (!animate) panelExpansion = expanded ? 1 : 0;
+        layoutDirty = true;
+        Layout();
+    }
     void Layout()
     {
         var canvasRect = (RectTransform)transform;
-        if (lastSize == canvasRect.rect.size && lastSafe == Screen.safeArea) return;
+        if (!layoutDirty && lastSize == canvasRect.rect.size && lastSafe == Screen.safeArea) return;
+        layoutDirty = false;
         lastSize = canvasRect.rect.size; lastSafe = Screen.safeArea;
         float width = canvasRect.rect.width / 3, height = canvasRect.rect.height / 3;
         if (width <= 0 || height <= 0 || Screen.width <= 0 || Screen.height <= 0) return;
@@ -137,9 +183,14 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         float safeWidth = safeRight - left;
         float safeHeight = height * Screen.safeArea.height / Screen.height / fit;
         Box(safe, left, top, safeWidth, safeHeight);
-        float playHeight = Mathf.Round(safeHeight * PlayFraction);
+        float collapsedPlayHeight = Mathf.Round(safeHeight * PlayFraction);
+        // Leave room for the profile, stage badge, combat slots and the toggle on short screens.
+        float expandedPlayHeight = Mathf.Min(collapsedPlayHeight, Mathf.Max(248, safeHeight * .4f));
+        float playHeight = Mathf.Round(Mathf.Lerp(collapsedPlayHeight, expandedPlayHeight,
+            Mathf.SmoothStep(0, 1, panelExpansion)));
         float panelHeight = safeHeight - playHeight - 64;
         Box(panel, 0, playHeight, safeWidth, panelHeight);
+        Box((RectTransform)panelToggle.transform, (safeWidth - 72) / 2, playHeight - 20, 72, 20);
         Box(navigation, 0, safeHeight - 64, safeWidth, 64);
         for (int i = 0; i < 4; i++)
         {
@@ -148,7 +199,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
             Box(tabs[i].GetComponentInChildren<TMP_Text>().rectTransform, 3, 31, cell - 12, 18);
             Box((RectTransform)tabs[i].transform.Find("Icon"), (cell - 6 - 28) / 2, 4, 28, 28);
         }
-        Box(combat, 12, playHeight - 60, safeWidth - 24, 48);
+        Box(combat, 12, playHeight - 92, safeWidth - 24, 48);
         Box(stageGroup, (safeWidth - 160) / 2, 94, 160, 38);
         // The camera draws the entire play region, so characters never disappear behind a tab.
         if (playCamera != null)
@@ -314,8 +365,9 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     {
         var page = pages[2];
         Text("Heading", page, "장착 장비", 16, 0, 0, 170, 23);
-        Text("Hint", page, "아래에 보관함", 12, 220, 1, 118, 22, TextAlignmentOptions.Right).color = Muted;
-        gearScroll = Scroll("GearScroll", page, 26, out var content, 300);
+        var synthesis = Button("Synthesis", page, "장비 합성", 236, 0, 104, 28, () => OpenSynthesis(), "orange");
+        synthesis.GetComponentInChildren<TMP_Text>().fontSize = 14;
+        gearScroll = Scroll("GearScroll", page, 34, out var content, 300);
         for (int i = 0; i < 4; i++)
         {
             var slot = (EquipmentSlot)i;
@@ -356,7 +408,8 @@ public sealed class PixelWorkshopUI : MonoBehaviour
             var button = Button("Inventory_" + i, inventory, "", i % 4 * 87, i / 4 * 90, 79, 82, () => InspectEquipment(item));
             Icon("Icon", button.transform, item.data.icon, 20, 3, 40, 40);
             Text("Name", button.transform, item.data.equipmentName, 12, 3, 43, 73, 18, TextAlignmentOptions.Center);
-            Text("State", button.transform, equipment.IsEquipped(item) ? "장착 +" + item.enhanceLevel : "+" + item.enhanceLevel,
+            string grade = new[] { "일반", "고급", "희귀", "영웅", "전설" }[(int)item.data.grade];
+            Text("State", button.transform, (equipment.IsEquipped(item) ? "장착" : grade) + " +" + item.enhanceLevel,
                 12, 3, 62, 73, 17, TextAlignmentOptions.Center);
         }
         if (equipment.inventory.Count == 0) Text("Empty", inventory, "보유 장비가 없습니다", 16, 0, 0, 340, 44);
@@ -364,6 +417,12 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         inventory.sizeDelta = new Vector2(340, height);
         gearScroll.content.sizeDelta = new Vector2(0, 140 + height);
         UpdateEquipmentDetails();
+    }
+    void OpenSynthesis(EquipmentData preferred = null)
+    {
+        if (popup == null) return;
+        if (synthesisWindow == null) synthesisWindow = gameObject.AddComponent<EquipmentSynthesisUI>();
+        synthesisWindow.Open(equipment, popup, preferred);
     }
     void InspectEquipment(OwnedEquipment item)
     {
@@ -377,6 +436,10 @@ public sealed class PixelWorkshopUI : MonoBehaviour
             equipAction = Button("EquipAction", equipmentDetails, "장착", 0, 740, 426, 144, ToggleEquipment, "green");
             enhanceAction = Button("EnhanceAction", equipmentDetails, "강화", 450, 740, 426, 144, () =>
             { if (equipment.TryEnhance(inspected)) UpdateEquipmentDetails(); }, "orange");
+            synthesisAction = Button("SynthesisAction", equipmentDetails, "동일 장비 합성", 0, 900, 876, 120,
+                () => OpenSynthesis(inspected?.data), "orange");
+            Frame(synthesisAction.GetComponent<Image>(), "orange", 3);
+            synthesisAction.GetComponentInChildren<TMP_Text>().fontSize = 42;
             foreach (var button in new[] { equipAction, enhanceAction })
             {
                 Frame(button.GetComponent<Image>(), button == equipAction ? "green" : "orange", 3);
@@ -392,7 +455,8 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     }
     void UpdateEquipmentDetails()
     {
-        if (equipmentDescription == null || inspected?.data == null) return;
+        if (equipmentDescription == null || inspected?.data == null || !equipmentDetails.gameObject.activeInHierarchy) return;
+        if (!equipment.inventory.Contains(inspected)) return;
         var data = inspected.data;
         string[] grades = { "일반", "고급", "희귀", "영웅", "전설" };
         var description = new StringBuilder($"{data.equipmentName} +{inspected.enhanceLevel}\n{slotLabels[(int)data.slot]} / {grades[(int)data.grade]}\n\n{data.description}\n\n");
@@ -404,13 +468,14 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         var size = equipmentDetails.rect.size;
         if (size.x > 0 && size.y > 0)
         {
-            Box(equipmentDescription.rectTransform, 12, 12, size.x - 24, size.y - 174);
-            Box((RectTransform)equipAction.transform, 0, size.y - 144, size.x / 2 - 12, 144);
-            Box((RectTransform)enhanceAction.transform, size.x / 2 + 12, size.y - 144, size.x / 2 - 12, 144);
-            foreach (var button in new[] { equipAction, enhanceAction }) Stretch(button.GetComponentInChildren<TMP_Text>().rectTransform, 12, 12, 12, 12);
+            Box(equipmentDescription.rectTransform, 12, 12, size.x - 24, Mathf.Max(0, size.y - 306));
+            Box((RectTransform)equipAction.transform, 0, size.y - 276, size.x / 2 - 12, 132);
+            Box((RectTransform)enhanceAction.transform, size.x / 2 + 12, size.y - 276, size.x / 2 - 12, 132);
+            Box((RectTransform)synthesisAction.transform, 0, size.y - 120, size.x, 120);
+            foreach (var button in new[] { equipAction, enhanceAction, synthesisAction }) Stretch(button.GetComponentInChildren<TMP_Text>().rectTransform, 12, 12, 12, 12);
         }
     }
-    static string StatName(EquipmentStatType type)
+    public static string StatName(EquipmentStatType type)
     {
         switch (type)
         {

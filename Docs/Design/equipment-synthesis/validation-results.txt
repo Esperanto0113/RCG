@@ -1,0 +1,79 @@
+[EquipmentSynthesisValidation] PASS Insufficient materials are atomic
+[EquipmentSynthesisValidation] PASS Duplicate reference is not a third item
+[EquipmentSynthesisValidation] PASS Equipped item protected
+[EquipmentSynthesisValidation] PASS Enhanced item protected
+[EquipmentSynthesisValidation] PASS Synthesis succeeds
+[EquipmentSynthesisValidation] PASS Exactly three materials consumed
+[EquipmentSynthesisValidation] PASS Fresh higher grade result
+[EquipmentSynthesisValidation] PASS Single event and unrelated state preserved
+[EquipmentSynthesisValidation] PASS Repeat execution cannot duplicate rewards
+[EquipmentSynthesisValidation] PASS Result equips with higher stats
+[EquipmentSynthesisValidation] PASS Valid progression: detergent_cheap_lemon
+[EquipmentSynthesisValidation] PASS Valid progression: detergent_cheap_lemon_grade1
+[EquipmentSynthesisValidation] PASS Valid progression: detergent_cheap_lemon_grade2
+[EquipmentSynthesisValidation] PASS Valid progression: detergent_cheap_lemon_grade3
+[EquipmentSynthesisValidation] PASS Legendary cannot synthesize
+[EquipmentSynthesisValidation] PASS Valid progression: gloves_thin_rubber
+[EquipmentSynthesisValidation] PASS Valid progression: gloves_thin_rubber_grade1
+[EquipmentSynthesisValidation] PASS Valid progression: gloves_thin_rubber_grade2
+[EquipmentSynthesisValidation] PASS Valid progression: gloves_thin_rubber_grade3
+[EquipmentSynthesisValidation] PASS Legendary cannot synthesize
+[EquipmentSynthesisValidation] PASS Valid progression: tool_old_broom
+[EquipmentSynthesisValidation] PASS Valid progression: tool_old_broom_grade1
+[EquipmentSynthesisValidation] PASS Valid progression: tool_old_broom_grade2
+[EquipmentSynthesisValidation] PASS Valid progression: tool_old_broom_grade3
+[EquipmentSynthesisValidation] PASS Legendary cannot synthesize
+[EquipmentSynthesisValidation] PASS Valid progression: workwear_faded_apron
+[EquipmentSynthesisValidation] PASS Valid progression: workwear_faded_apron_grade1
+[EquipmentSynthesisValidation] PASS Valid progression: workwear_faded_apron_grade2
+[EquipmentSynthesisValidation] PASS Valid progression: workwear_faded_apron_grade3
+[EquipmentSynthesisValidation] PASS Legendary cannot synthesize
+[EquipmentSynthesisValidation] PASS Invalid recipe rejected
+[EquipmentSynthesisValidation] PASS Existing panel expansion preserved
+[EquipmentSynthesisValidation] PASS Synthesis enabled
+[EquipmentSynthesisValidation] PASS Equipment button opens synthesis
+[EquipmentSynthesisValidation] PASS Ready recipe enabled
+[EquipmentSynthesisValidation] PASS Text fits: Rule
+[EquipmentSynthesisValidation] PASS Text fits: Protection
+[EquipmentSynthesisValidation] PASS Text fits: RecipeTitle
+[EquipmentSynthesisValidation] PASS Text fits: State
+[EquipmentSynthesisValidation] PASS Text fits: Plus_0
+[EquipmentSynthesisValidation] PASS Text fits: State
+[EquipmentSynthesisValidation] PASS Text fits: Plus_1
+[EquipmentSynthesisValidation] PASS Text fits: State
+[EquipmentSynthesisValidation] PASS Text fits: Arrow
+[EquipmentSynthesisValidation] PASS Text fits: Name
+[EquipmentSynthesisValidation] PASS Text fits: Stats
+[EquipmentSynthesisValidation] PASS Text fits: Status
+[EquipmentSynthesisValidation] PASS Text fits: Label
+[EquipmentSynthesisValidation] PASS Text fits: InventoryHeading
+[EquipmentSynthesisValidation] PASS Text fits: Label
+[EquipmentSynthesisValidation] PASS Text fits: Name
+[EquipmentSynthesisValidation] PASS Text fits: Count
+[EquipmentSynthesisValidation] PASS Text fits: Label
+[EquipmentSynthesisValidation] PASS Text fits: Name
+[EquipmentSynthesisValidation] PASS Text fits: Count
+[EquipmentSynthesisValidation] PASS Text fits: Label
+[EquipmentSynthesisValidation] PASS Text fits: Name
+[EquipmentSynthesisValidation] PASS Text fits: Count
+[EquipmentSynthesisValidation] PASS Text fits: Label
+[EquipmentSynthesisValidation] PASS Text fits: Name
+[EquipmentSynthesisValidation] PASS Text fits: Count
+[EquipmentSynthesisValidation] PASS Combine enabled
+[EquipmentSynthesisValidation] PASS UI consumes three and adds one
+[EquipmentSynthesisValidation] PASS Success feedback visible
+[EquipmentSynthesisValidation] PASS No accidental second synthesis
+[EquipmentSynthesisValidation] PASS Responsive scroll at (908.00, 1518.00)
+[EquipmentSynthesisValidation] PASS No horizontal overflow (908.00, 1518.00)
+[EquipmentSynthesisValidation] PASS Responsive scroll at (650.00, 840.00)
+[EquipmentSynthesisValidation] PASS No horizontal overflow (650.00, 840.00)
+[EquipmentSynthesisValidation] PASS Responsive scroll at (360.00, 620.00)
+[EquipmentSynthesisValidation] PASS No horizontal overflow (360.00, 620.00)
+[EquipmentSynthesisValidation] PASS Responsive scroll at (908.00, 380.00)
+[EquipmentSynthesisValidation] PASS No horizontal overflow (908.00, 380.00)
+[EquipmentSynthesisValidation] PASS Other popup hides synthesis
+[EquipmentSynthesisValidation] PASS Inventory_0 enabled
+[EquipmentSynthesisValidation] PASS SynthesisAction enabled
+[EquipmentSynthesisValidation] PASS Equipment detail opens synthesis
+[EquipmentSynthesisValidation] PASS One shared synthesis controller
+[EquipmentSynthesisValidation] SUCCESS 78 checks passed

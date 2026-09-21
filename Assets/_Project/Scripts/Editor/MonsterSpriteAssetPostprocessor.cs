@@ -7,7 +7,8 @@ public sealed class MonsterSpriteAssetPostprocessor : AssetPostprocessor
     {
         if (!assetPath.StartsWith("Assets/_Project/Resources/Characters/Monsters/", System.StringComparison.Ordinal)) return;
         var importer = (TextureImporter)assetImporter;
-        importer.textureType = TextureImporterType.Sprite;
+        bool atlas = assetPath.Contains("/Animation/");
+        importer.textureType = atlas ? TextureImporterType.Default : TextureImporterType.Sprite;
         importer.spriteImportMode = SpriteImportMode.Single;
         importer.spritePixelsPerUnit = 128f;
         importer.filterMode = FilterMode.Point;

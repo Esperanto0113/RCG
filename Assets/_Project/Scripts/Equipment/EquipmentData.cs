@@ -17,6 +17,8 @@ public class EquipmentData : ScriptableObject
     [Header("분류")]
     public EquipmentSlot slot;
     public EquipmentGrade grade;
+    // Independent of the legacy five-grade synthesis and reward system.
+    [Range(1, 10)] public int equipmentTier = 1;
     public int minStage = 1;
 
     [Header("합성: 동일 장비 3개로 획득할 다음 등급")]

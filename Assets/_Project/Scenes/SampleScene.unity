@@ -569,7 +569,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   EnemyPrefab: {fileID: 2713142485572305440, guid: a42b4f2e36ae9453bab07f606542b783, type: 3}
   spawnCount: 100
-  bossStageInterval: 10
   healthGrowthPerStage: 1.15
   attackGrowthPerStage: 1.1
   rewardGrowthPerStage: 1.06
@@ -1207,7 +1206,7 @@ MonoBehaviour:
   goldGainLevel: 0
   expGainPercent: 100
   expGainLevel: 0
-  baseAttackPower: 100
+  baseAttackPower: 5
   levelAttackPower: 0
   goldAttackPower: 0
   goldAttackPowerLevel: 0
@@ -1215,16 +1214,16 @@ MonoBehaviour:
   levelAttackSpeed: 0
   goldAttackSpeed: 0
   goldAttackSpeedLevel: 0
-  maxHP: 1000
+  maxHP: 100
   currentHP: 0
   defense: 5
   baseHPRegen: 1
   levelHPRegen: 0
   goldHPRegen: 0
   goldHPRegenLevel: 0
-  criticalChance: 5
+  criticalChance: 0
   goldCriticalChanceLevel: 0
-  criticalDamage: 150
+  criticalDamage: 100
   goldCriticalDamageLevel: 0
   armorIgnoreRate: 0
   goldArmorIgnoreLevel: 0

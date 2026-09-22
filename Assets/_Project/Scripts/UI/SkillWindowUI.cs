@@ -312,7 +312,7 @@ public class SkillWindowUI : MonoBehaviour
     {
         var text = Rect(name, parent).gameObject.AddComponent<TextMeshProUGUI>(); KoreanFontApplier.Apply(text);
         text.text = value; text.color = color; text.fontSize = size; text.enableAutoSizing = true;
-        text.fontSizeMin = Mathf.Min(16, size); text.fontSizeMax = size; text.raycastTarget = false;
+        text.fontSizeMin = size * .65f; text.fontSizeMax = size; text.raycastTarget = false;
         text.alignment = TextAlignmentOptions.MidlineLeft; text.textWrappingMode = TextWrappingModes.NoWrap;
         text.overflowMode = TextOverflowModes.Ellipsis; return text;
     }

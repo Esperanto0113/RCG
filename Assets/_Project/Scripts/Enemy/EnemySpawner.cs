@@ -10,14 +10,10 @@ public class EnemySpawner : MonoBehaviour
     [HideInInspector]
     public int spawnCount = EnemiesPerStage;
 
-    [Header("특수 몬스터 설정")]
-    [Tooltip("이 간격의 스테이지에서는 마지막 웨이브의 마지막 엘리트를 보스로 교체합니다.")]
-    [Min(1)] public int bossStageInterval = 10;
-
     [Header("스테이지 성장률")]
-    [Tooltip("스테이지가 1 오를 때마다 적 최대 체력에 적용할 복리 성장률입니다.")]
+    [Tooltip("기준 체력에 누적 가산하는 성장률입니다. 1.15는 단계당 기준 체력의 15% 증가입니다.")]
     [Min(1f)] public float healthGrowthPerStage = 1.15f;
-    [Tooltip("스테이지가 1 오를 때마다 적 공격력에 적용할 복리 성장률입니다.")]
+    [Tooltip("기준 공격력에 누적 가산하는 성장률입니다. 1.10은 단계당 기준 공격력의 10% 증가입니다.")]
     [Min(1f)] public float attackGrowthPerStage = 1.10f;
     [Tooltip("스테이지가 1 오를 때마다 적 보상에 적용할 복리 성장률입니다.")]
     [Min(1f)] public float rewardGrowthPerStage = 1.06f;
@@ -39,32 +35,57 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        spawnCount = EnemiesPerStage;
+        var manager = StageManager.Instance;
+        ChapterFrameAnimation.RetainChapter(manager != null ? manager.Progress.Chapter : 1);
+        var mode = manager != null ? manager.Mode : EncounterMode.Normal;
+        spawnCount = mode == EncounterMode.Promotion ? 1 : EnemiesPerStage;
         aliveEnemyCount = spawnCount;
-        int stage = StageManager.Instance != null ? StageManager.Instance.currentStage : 1;
+        pendingBoss = mode == EncounterMode.ChapterBoss;
+        // The chapter boss is instantiated only after every normal enemy has died.
+        int initialCount = pendingBoss ? spawnCount - 1 : spawnCount;
+        for (int i = 0; i < initialCount; i++) SpawnOne(i, mode);
+    }
 
-        for (int i = 0; i < spawnCount; i++)
+    bool pendingBoss;
+
+    void SpawnOne(int index, EncounterMode mode)
+    {
+        GameObject enemy = Instantiate(EnemyPrefab,
+            spawnStartPoint.position + Vector3.right * GetSpawnOffset(index), Quaternion.identity);
+        EnemyStats stats = enemy.GetComponent<EnemyStats>();
+        ApplyStageScaling(stats);
+        stats.AssignSpawnGroup(this, index / EnemiesPerWave);
+        var manager = StageManager.Instance;
+        var chapter = ChapterCatalog.Get(manager != null ? manager.Progress.Chapter : 1);
+        bool last = index == spawnCount - 1;
+        stats.enemyName = chapter.Monsters[index % chapter.Monsters.Length];
+        if (last && mode != EncounterMode.Normal)
         {
-            Vector3 spawnPos =
-                spawnStartPoint.position + Vector3.right * GetSpawnOffset(i);
-
-            GameObject enemy =
-                Instantiate(EnemyPrefab, spawnPos, Quaternion.identity);
-
-            EnemyStats enemyStats = enemy.GetComponent<EnemyStats>();
-            if (enemyStats != null)
+            bool promotion = mode == EncounterMode.Promotion && (manager == null || manager.Progress.Chapter > 0);
+            float baseGold = stats.rewardGold, baseExp = stats.rewardExp;
+            var boss = enemy.AddComponent<BossMonster>();
+            boss.eliteStatMultiplier = manager != null && manager.Progress.Chapter == 0
+                ? 1f / 3f : promotion ? 6f : 3f;
+            boss.ApplyTo(stats);
+            if (promotion)
             {
-                ApplyStageScaling(enemyStats);
-                enemyStats.AssignSpawnGroup(this, i / EnemiesPerWave);
-
-                // 스테이지의 100번째 적만 엘리트 또는 보스로 교체합니다.
-                if (i == spawnCount - 1)
-                    ConfigureLastMonster(enemy, enemyStats);
+                // Combat stats are twice the chapter boss; retain the existing promotion rewards.
+                stats.rewardGold = Mathf.Ceil(baseGold * 15f);
+                stats.rewardExp = Mathf.Ceil(baseExp * 15f);
             }
+            stats.enemyName = mode == EncounterMode.Promotion ? chapter.PromotionBoss : chapter.Boss;
         }
-
-        string lastMonsterType = IsBossStage(stage) ? "보스" : "엘리트";
-        Debug.Log($"Stage {stage}: 20마리씩 5묶음 연속 배치, 일반 99마리 + {lastMonsterType} 1마리");
+        else if (last)
+        {
+            enemy.AddComponent<EliteMonster>().ApplyTo(stats);
+            stats.enemyName = chapter.Elite;
+        }
+        enemy.name = stats.enemyName;
+        int chapterIndex = manager != null ? manager.Progress.Chapter : 1;
+        var animator = enemy.GetComponent<EnemySpriteAnimator>();
+        var artwork = ChapterArtLibrary.Monster(chapterIndex, mode, index, last);
+        if (artwork != null) animator?.SetOriginalArtwork(artwork);
+        else animator?.SetChapterTint(ChapterCatalog.Tint(chapterIndex));
     }
 
     public float GetSpawnOffset(int index)
@@ -75,41 +96,20 @@ public class EnemySpawner : MonoBehaviour
         return group * stride + withinGroup * spacing;
     }
 
-    void ConfigureLastMonster(GameObject enemy, EnemyStats enemyStats)
-    {
-        int stage = StageManager.Instance != null ? StageManager.Instance.currentStage : 1;
-
-        if (IsBossStage(stage))
-        {
-            BossMonster boss = enemy.AddComponent<BossMonster>();
-            boss.ApplyTo(enemyStats);
-        }
-        else
-        {
-            EliteMonster elite = enemy.AddComponent<EliteMonster>();
-            elite.ApplyTo(enemyStats);
-        }
-    }
-
-    bool IsBossStage(int stage)
-    {
-        return bossStageInterval > 0 && stage > 0 && stage % bossStageInterval == 0;
-    }
-
     void ApplyStageScaling(EnemyStats enemyStats)
     {
         int stage = StageManager.Instance != null ? StageManager.Instance.currentStage : 1;
-        int stageOffset = Mathf.Max(0, stage - 1);
+        float stageOffset = StageManager.Instance != null ? StageManager.Instance.ScalingOffset : Mathf.Max(0, stage - 1);
 
-        // 일반적인 방치형 RPG처럼 체력은 조금 빠르게, 공격력은 완만하게 복리 성장시킨다.
-        float healthMultiplier = Mathf.Pow(healthGrowthPerStage, stageOffset);
-        float attackMultiplier = Mathf.Pow(attackGrowthPerStage, stageOffset);
+        // Combat grows from the base stats, never by repeatedly multiplying the previous stage.
+        double healthMultiplier = 1d + System.Math.Round(healthGrowthPerStage - 1d, 5) * stageOffset;
+        double attackMultiplier = 1d + System.Math.Round(attackGrowthPerStage - 1d, 5) * stageOffset;
         float rewardMultiplier = Mathf.Pow(rewardGrowthPerStage, stageOffset);
 
-        enemyStats.enemyLevel += stageOffset;
-        enemyStats.maxHP = Mathf.Ceil(enemyStats.maxHP * healthMultiplier);
+        enemyStats.enemyLevel += Mathf.FloorToInt(stageOffset);
+        enemyStats.maxHP = (float)System.Math.Ceiling(enemyStats.maxHP * healthMultiplier - 1e-6);
         enemyStats.currentHP = enemyStats.maxHP;
-        enemyStats.attackPower = Mathf.Ceil(enemyStats.attackPower * attackMultiplier);
+        enemyStats.attackPower = (float)System.Math.Ceiling(enemyStats.attackPower * attackMultiplier - 1e-6);
         enemyStats.rewardGold = Mathf.Ceil(enemyStats.rewardGold * rewardMultiplier);
         enemyStats.rewardExp = Mathf.Ceil(enemyStats.rewardExp * rewardMultiplier);
     }
@@ -121,6 +121,11 @@ public class EnemySpawner : MonoBehaviour
 
         Debug.Log($"남은 적 : {aliveEnemyCount}");
 
+        if (pendingBoss && aliveEnemyCount == 1)
+        {
+            pendingBoss = false;
+            SpawnOne(spawnCount - 1, EncounterMode.ChapterBoss);
+        }
         if (aliveEnemyCount == 0)
         {
             StageManager.Instance?.StageClear();

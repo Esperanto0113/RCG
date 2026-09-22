@@ -1,0 +1,4 @@
+PASS original frame animations: 91 characters, 1456 frames; idle, attack impact, hit, death, runtime ownership and fixed root
+PASS chapter art showcase: 46 live encounters use original backgrounds and monster artwork; all captures written
+PASS chapter encounter integration: tutorial, 1/10/199/200, delayed boss, promotion, 48 backdrops
+PASS chapter gameplay flow: real deaths, challenge buttons, defeat/retry, advancement, no duplicate enemies

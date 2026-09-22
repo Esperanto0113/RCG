@@ -1,0 +1,1967 @@
+{
+  "completed": 137,
+  "expected": 137,
+  "errors": [],
+  "assets": [
+    {
+      "id": "ch00-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "af76221a97800ccd69cf585d37c1aa43856792837efdbfc88357f30b8aa5c8f1",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.7374118927883723,
+      "bounds": [
+        138,
+        52,
+        1199,
+        1230
+      ]
+    },
+    {
+      "id": "ch00-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "b1831d530cdd4b606f588adfef4cfbf440f8dfdc1864e83d33654bde05ad78ee"
+    },
+    {
+      "id": "ch01-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f5e9a35965f4201a1164c49cfcc884cb2a85c91c1de1080e6a2cfb60baac2c0f",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5744761897494207,
+      "bounds": [
+        47,
+        53,
+        1236,
+        1197
+      ]
+    },
+    {
+      "id": "ch01-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "912b2ca10c44a9e7664fba43d5aaf9b144a5b3cfdce269689bb37d20f45ec6ff",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6448392258012001,
+      "bounds": [
+        0,
+        9,
+        1202,
+        1254
+      ]
+    },
+    {
+      "id": "ch01-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "9270923839cd314aa3646a5e6d9e57755045dea7782f9b829f45862400b87985",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6956743206428424,
+      "bounds": [
+        27,
+        53,
+        1200,
+        1230
+      ]
+    },
+    {
+      "id": "ch01-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ec69e027699af5b08243a1250a4928652fffc238540a720302ea43f510f295f0",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.43181309442956384,
+      "bounds": [
+        0,
+        21,
+        1238,
+        1254
+      ]
+    },
+    {
+      "id": "ch01-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4312fa190a037eb37ddc8869ca614f6e040455d824862f3808a964aa7880a0f2",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4050299011266022,
+      "bounds": [
+        0,
+        0,
+        1226,
+        1254
+      ]
+    },
+    {
+      "id": "ch01-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "caa8aa9a1cf6b0e1530cf8b67166e2975d9be7aee4f998be43bfc0d3cbb00cc4",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.42022974646998823,
+      "bounds": [
+        0,
+        8,
+        1239,
+        1254
+      ]
+    },
+    {
+      "id": "ch01-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "66f0d8ac2665ab51249500bd354833053eb4688d0c3b2d32b1c2397def14a400"
+    },
+    {
+      "id": "ch01-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "744b82a6271fd71c1a4acf3e8eeb57b1b652c1c47ca52b900f8609f988368414"
+    },
+    {
+      "id": "ch01-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "baca226781096d4539985e602982e0723f09da45b09d84b291a28409fc2537d4"
+    },
+    {
+      "id": "ch02-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "82ef68475678509807dfdae1321ee813ea3cb376f44cbe034fc8db812356fb4f",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6888336907223838,
+      "bounds": [
+        0,
+        21,
+        1230,
+        1222
+      ]
+    },
+    {
+      "id": "ch02-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a9ce6bdf6457e07b69945eca197722679a457d7abda0eadfd89d10763d5a5500",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6503520472923646,
+      "bounds": [
+        0,
+        10,
+        1224,
+        1254
+      ]
+    },
+    {
+      "id": "ch02-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "8f9eef24ec0974b52ec25738382123e15dbd5d230c7e88e3db5a7ae88c80016c",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6652294793820858,
+      "bounds": [
+        0,
+        21,
+        1236,
+        1254
+      ]
+    },
+    {
+      "id": "ch02-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "b5b91d627051a50b06019310e6f1c59bab4687607a3916c4975e3f5af74bf7f0",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5363404887454245,
+      "bounds": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "ch02-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d53fe234df8339652b778e54da5a06434c753653f3c5904cf1e817e6afa55e76",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.47978398947928036,
+      "bounds": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "ch02-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e6b1c32b70ecd1ada657afbec94a74edfd010994eaac4cffd6398420840aa98d",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.3419335637920377,
+      "bounds": [
+        0,
+        23,
+        1241,
+        1238
+      ]
+    },
+    {
+      "id": "ch02-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "ce99f2b71b8b4decba1b9d4fcaa9936e5c246b6b5a16f1ba6854c86dbcd38a2a"
+    },
+    {
+      "id": "ch02-boss",
+      "kind": "background",
+      "width": 2032,
+      "height": 774,
+      "sha256": "fa69b57dbd72800526cd15d236a2c2cc9b65b7b6f4f18385ab17582f2d549aab"
+    },
+    {
+      "id": "ch02-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "f94cd720fcc270cff35a34cbedc0d22e9f139a0f3a0cf4ae2542a305705852eb"
+    },
+    {
+      "id": "ch03-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "72c7747c2390d916e5947f7b61034d937dc311b34ce8c03d68afae2e2090bf7d",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6464595590760285,
+      "bounds": [
+        49,
+        77,
+        1232,
+        1254
+      ]
+    },
+    {
+      "id": "ch03-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "234ae2db321dc4d29d988f281f9c366b8ec7bd3f3371998b3d11c9a5390fafac",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5735362947022479,
+      "bounds": [
+        0,
+        39,
+        1224,
+        1254
+      ]
+    },
+    {
+      "id": "ch03-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d081f0885a2cf307cd259f99142b99abf0a9a8e36452d868d52ec045a1ce7131",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6798544498116394,
+      "bounds": [
+        33,
+        51,
+        1222,
+        1198
+      ]
+    },
+    {
+      "id": "ch03-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "77b859e13f9699b9aa596afc48b91a721f29d83d15b5393f2bd930e96d29f479",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.42907862304739663,
+      "bounds": [
+        0,
+        21,
+        1239,
+        1254
+      ]
+    },
+    {
+      "id": "ch03-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e898b7b557256b3bf7cd2d6754fb49d077df60294d368c6dec5078c79909eece",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.37423148635689557,
+      "bounds": [
+        0,
+        14,
+        1237,
+        1254
+      ]
+    },
+    {
+      "id": "ch03-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "72e5bee5cb4dd21e7489fff710dfd294decccaf8b07d883737687b4301a8f505",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.3484416056815956,
+      "bounds": [
+        0,
+        0,
+        1248,
+        1254
+      ]
+    },
+    {
+      "id": "ch03-normal",
+      "kind": "background",
+      "width": 2172,
+      "height": 724,
+      "sha256": "8c6cbe8bd9ba6cfb6f2881d612d7ca61589d915bf903f99de3f428635222b0b1"
+    },
+    {
+      "id": "ch03-boss",
+      "kind": "background",
+      "width": 2056,
+      "height": 765,
+      "sha256": "77f777508bd82269920073e7d612fe24c1c9f0ac56dd33c90198ba8874db7830"
+    },
+    {
+      "id": "ch03-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "42afb6981192663787f0337a0ea6e908cfc61cbfd2448d0332f95ec29570e50a"
+    },
+    {
+      "id": "ch04-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4ba8cfeeef50b0230fc3d4796e1de4653c9409d7cb526c3d65f607b9fe5b8f67",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6698659981838022,
+      "bounds": [
+        0,
+        53,
+        1236,
+        1226
+      ]
+    },
+    {
+      "id": "ch04-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "fbb82153868079c12c572803f89fd6943621e95983f545a1a4a6d78be6991200",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.7536781819708035,
+      "bounds": [
+        49,
+        50,
+        1200,
+        1236
+      ]
+    },
+    {
+      "id": "ch04-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "2f75d1e09672b67cd4087d5d2e2347b6b19b05d1e8c59f3fb2a80844b37c29da",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.538173856418631,
+      "bounds": [
+        41,
+        53,
+        1214,
+        1254
+      ]
+    },
+    {
+      "id": "ch04-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "70d928a9af0d01779039598eb102e6295f315c79863a8a75f1ac9b84a22dc095",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.52164175118091,
+      "bounds": [
+        0,
+        19,
+        1238,
+        1254
+      ]
+    },
+    {
+      "id": "ch04-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5e3118e026034d68b05186240c733ba16f69df633508315c95c10bcb4ff90127",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.35569177038580213,
+      "bounds": [
+        0,
+        0,
+        1239,
+        1254
+      ]
+    },
+    {
+      "id": "ch04-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "2afe570d87d6509fad0df0412a17b8b4ae66d7ae5e3a5ce1db4deb88f1c2a208",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.46786932533595843,
+      "bounds": [
+        0,
+        19,
+        1253,
+        1254
+      ]
+    },
+    {
+      "id": "ch04-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "442d6bc7beda399c2722c719e0f3faf193de07c3ce38f1b6bc8eb8a9a8541e95"
+    },
+    {
+      "id": "ch04-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "33f17c7d7ed6d3b606c1db541d834130224c0975906d2e6b2c72654d4b52dfbd"
+    },
+    {
+      "id": "ch04-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "38a96403ab2cc96733a3059cd43454e9e224b6b9e9fddc2bdb54392e5d492e37"
+    },
+    {
+      "id": "ch05-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d7fc14456b8675ef0e33ae5e5a22198c83284fd6b86221f7d6e09fd4a163f372",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5832532069626001,
+      "bounds": [
+        0,
+        21,
+        1216,
+        1236
+      ]
+    },
+    {
+      "id": "ch05-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "aa1f130103f9b54c6d1a5a8ff4f112ab35126ea8c54d823aff53befb5d82bbb8",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6783218739904713,
+      "bounds": [
+        0,
+        39,
+        1236,
+        1222
+      ]
+    },
+    {
+      "id": "ch05-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e2e7924d3975ded0451b7bb705f4ef0cf72683820ddcb97cb575d2a7910580f2",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5736628434941202,
+      "bounds": [
+        0,
+        39,
+        1222,
+        1254
+      ]
+    },
+    {
+      "id": "ch05-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "584cb312ff0485a68bb36bceb07063ff26dcafa3d967f38dbffab275ef7dfd13",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5052908841627048,
+      "bounds": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "ch05-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "3bda3c1014adaa0e35555fd20383775279cceefc7c6eb5e3f0086afb51d92563",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.46067194228866354,
+      "bounds": [
+        0,
+        0,
+        1238,
+        1254
+      ]
+    },
+    {
+      "id": "ch05-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "6541c46424e1a3d6431f1515c2fd6387e57434540bf91655b167d575d0753852",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4615692304561607,
+      "bounds": [
+        0,
+        19,
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "ch05-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "6bc83f03935c937ddab1dd3b1accf7af5561625a018bb1794b73e4b5a77b79b9"
+    },
+    {
+      "id": "ch05-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "7549a51523e0a27e3c168fbdc5617da229790df1eecb3263b9c4a120ee1b3461"
+    },
+    {
+      "id": "ch05-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "91717a5e037b40e7895eee34c300e54ddd6aa6a9bf3e3478ce5749dacac362aa"
+    },
+    {
+      "id": "ch06-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "28a3c8b772f9e42e93baf992bc231403903c4fdb517a6eeb0e895c432b07c88f",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4482008450152494,
+      "bounds": [
+        0,
+        17,
+        1222,
+        1254
+      ]
+    },
+    {
+      "id": "ch06-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "cc3ee5c664932d0ee9fd36ac69ebc1da87b6abcd1fc7a2e92cd0cbaf0228e0d4",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5754574198291146,
+      "bounds": [
+        0,
+        0,
+        1234,
+        1254
+      ]
+    },
+    {
+      "id": "ch06-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "27021f79ec2281d2c4d0549aaf7b30f551011d0f67b961cd59538d094f21a282",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.47650008012637074,
+      "bounds": [
+        0,
+        8,
+        1208,
+        1254
+      ]
+    },
+    {
+      "id": "ch06-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "749bc58022a1bc1cafe6809186367c31bd9e94f5bbce6b3a5598d858167ed633",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4370372066166576,
+      "bounds": [
+        0,
+        0,
+        1238,
+        1254
+      ]
+    },
+    {
+      "id": "ch06-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "0ae51b089d60693460575d1a9a2c049e8dc65428e73df1a0aaccd9452351dff5",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4561772344446734,
+      "bounds": [
+        0,
+        12,
+        1238,
+        1254
+      ]
+    },
+    {
+      "id": "ch06-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "928b4b4ae21fdfa37607961b0f41535021c7d2529de23867761a41bb1df65c3e",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.3328850072113734,
+      "bounds": [
+        0,
+        12,
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "ch06-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "4450b54932cc399e34f0eba23b4a95b6b42889575b6b67898f58f1fd364ee27f"
+    },
+    {
+      "id": "ch06-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "1950d8654e53b34d18bcae95c89fc81adb87c0b96dc92e33689ccef9eaa85eaf"
+    },
+    {
+      "id": "ch06-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "e51c94a3a694f85cf97e546e81fd23f38f124980447341f9f48d45dcc13c7cdf"
+    },
+    {
+      "id": "ch07-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "34a9615e011d5841f4bfe71f83f278d76a5d15270c786c99eaf39f79115c59d8",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5159254341450262,
+      "bounds": [
+        0,
+        17,
+        1226,
+        1254
+      ]
+    },
+    {
+      "id": "ch07-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d6ca130dda572d01581cfab5a19749e2d7df34e0cc67af0e7cfc8deee41ce91c",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5894013161074355,
+      "bounds": [
+        0,
+        19,
+        1230,
+        1254
+      ]
+    },
+    {
+      "id": "ch07-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "21338c9909f76a3e6137a86bc205466960730051537288e4d91316673ef266a1",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6246410211406433,
+      "bounds": [
+        0,
+        21,
+        1240,
+        1254
+      ]
+    },
+    {
+      "id": "ch07-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e50e58bc88b7c0ebb85b758275d06290ba7047fbc62449f684f616f8f2a5c57e",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6018902192410125,
+      "bounds": [
+        0,
+        33,
+        1238,
+        1254
+      ]
+    },
+    {
+      "id": "ch07-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "660005507705e1579ed8dc10eac75c4255ac593e96ab4e5235fcb4065bfa8461",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5829734005886109,
+      "bounds": [
+        0,
+        8,
+        1236,
+        1254
+      ]
+    },
+    {
+      "id": "ch07-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "fbc4e327e35b2227fdc08e5bd23957fa66552e525a3c82348e93034b86e45238",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5459492939976446,
+      "bounds": [
+        0,
+        39,
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "ch07-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "e415ab5f97373207fcfc977c5bd8c68a4c6158435ac0c8ae23993bf04ca18f6c"
+    },
+    {
+      "id": "ch07-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "7e59e8301acb6e72b8ec0ba409618586791c511b706bdd5787a7d6c08bdebd05"
+    },
+    {
+      "id": "ch07-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "344ec42a391b59a21b354ba2657c35217431410da2b683aec035d4ea1d21a47f"
+    },
+    {
+      "id": "ch08-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f24f2f79aedf03aafd10bb5799f621153b5d5eed6e179f1c3559dd571bf9ca68",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5761340425153066,
+      "bounds": [
+        0,
+        25,
+        1216,
+        1254
+      ]
+    },
+    {
+      "id": "ch08-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f426aa0852e12e8d4ac2afd78d0db586698175c4b437bc9ae192d60889f9591e",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6326231338822625,
+      "bounds": [
+        0,
+        31,
+        1236,
+        1254
+      ]
+    },
+    {
+      "id": "ch08-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "77a10a6402043d5a00b6fed83afec1895af28a59807cd99966676903a9f90705",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5491708828399838,
+      "bounds": [
+        0,
+        19,
+        1224,
+        1254
+      ]
+    },
+    {
+      "id": "ch08-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "0f34086a2865278bcbf59dfbe241cf80c710a748a020ded304448ea76f3ce2de",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.43516059614019825,
+      "bounds": [
+        0,
+        0,
+        1232,
+        1254
+      ]
+    },
+    {
+      "id": "ch08-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e0a887d3d7080772c3b82005cb9f3d7818c2c6fe5b0ca60e26e509178f793955",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.3758130282935118,
+      "bounds": [
+        0,
+        7,
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "ch08-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "47e0c39fb68e65fe81ea32867bb55e502efb186db5f2df994f21555607512a36",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.3760559511000206,
+      "bounds": [
+        0,
+        9,
+        1240,
+        1254
+      ]
+    },
+    {
+      "id": "ch08-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "dd66a7cd7863a7cff686d4b2fd91ac3091729d3737cc6c3be52e0babd7dfbcf4"
+    },
+    {
+      "id": "ch08-boss",
+      "kind": "background",
+      "width": 1983,
+      "height": 793,
+      "sha256": "00e59fda8984d90f17f49cc54c82c3d17253359e4eee7cb34358302e839fe932"
+    },
+    {
+      "id": "ch08-promotion",
+      "kind": "background",
+      "width": 2079,
+      "height": 756,
+      "sha256": "b9ce1f10c58943c17fc378b0c144874c0b3c7e25f56f9cdffcd9bf0d935f0709"
+    },
+    {
+      "id": "ch09-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ab69b561cb5ba71392171f1e76faefc0091458c056c91ff08f2db861572047bd",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.632311531329411,
+      "bounds": [
+        0,
+        19,
+        1236,
+        1254
+      ]
+    },
+    {
+      "id": "ch09-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c49e66fef800586a6f7ef16fa42a9da81537512d2258eb5d07dea4a400d2cce0",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6000587593385377,
+      "bounds": [
+        0,
+        21,
+        1234,
+        1254
+      ]
+    },
+    {
+      "id": "ch09-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a1e34e16386c5e9f761c5283e23f767ec5a049215d88fc4af01ef80ffc504eb5",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.506462255391996,
+      "bounds": [
+        0,
+        19,
+        1238,
+        1254
+      ]
+    },
+    {
+      "id": "ch09-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "78034da3c9077ab1eaee34048b46a8c71f4922037c6d0c255a71e1988cf7a2a7",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4602624075049157,
+      "bounds": [
+        0,
+        0,
+        1230,
+        1254
+      ]
+    },
+    {
+      "id": "ch09-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c18b1c4d8aeb0954f823b34a4f8d95e26bd3113da9af4a85377479d806e97cf2",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.46244362537487693,
+      "bounds": [
+        0,
+        0,
+        1251,
+        1254
+      ]
+    },
+    {
+      "id": "ch09-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e4e07c2fb35540a8bb0c99ed83e7dee658ee4ad89a8bc02fe3d194f350a73617",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4665001818741431,
+      "bounds": [
+        0,
+        9,
+        1240,
+        1254
+      ]
+    },
+    {
+      "id": "ch09-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "024de4d52c54c6c5101584215976cc163275659783e3af081caff39634840ad8"
+    },
+    {
+      "id": "ch09-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "81670699b2c64c4bdfe656bf2faa0bd9b13370c7ff84983a116b8f52a05f9b1a"
+    },
+    {
+      "id": "ch09-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "de2ebcb79e3022ed4dc05aef1792c52af0efd556f54e53618bdc20fe7862c71c"
+    },
+    {
+      "id": "ch10-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c8d0911d47ed616ab1711f44cc041c2223ed85fc99d5d592dc10e8a768ae9a72",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5803152400357134,
+      "bounds": [
+        0,
+        21,
+        1203,
+        1254
+      ]
+    },
+    {
+      "id": "ch10-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "409c1abacd36afc1cca41dfa43c8b7860bc86258b5db590d0345317d4f50db85",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4856910835883387,
+      "bounds": [
+        0,
+        3,
+        1234,
+        1254
+      ]
+    },
+    {
+      "id": "ch10-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "fc671b9ba98656983738ee3fa7c7a31f0e3eba94709e039cdfc53278c49f79f3",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6191250200315926,
+      "bounds": [
+        0,
+        18,
+        1242,
+        1254
+      ]
+    },
+    {
+      "id": "ch10-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "c8ab9a9d7f16d7c69f180a415ce4dd47684da48498d85c4484a07452f812c35a",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4953857385234872,
+      "bounds": [
+        0,
+        17,
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "ch10-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e7196f95081abbe27570a56f58028e563126db61186bb14f90b74a2ce3d013be",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4432355537240957,
+      "bounds": [
+        0,
+        3,
+        1242,
+        1254
+      ]
+    },
+    {
+      "id": "ch10-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "0edf37f41c35ded3343d87bdbde5e907d40255f01df2ba6b38860e6b142f1d84",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.39215880792309904,
+      "bounds": [
+        0,
+        0,
+        1241,
+        1254
+      ]
+    },
+    {
+      "id": "ch10-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "62cdb92477359745232728a244f52718fc80a73a21503cc5f99d27a32e3b812a"
+    },
+    {
+      "id": "ch10-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "0b0b9891dc5da9b361cd1848eb15d7985f9e30f214f4ed5fdd0f5c1de1ffae83"
+    },
+    {
+      "id": "ch10-promotion",
+      "kind": "background",
+      "width": 2056,
+      "height": 765,
+      "sha256": "e284f2f6cafca2f31b519607a120aadd4d69bf28390336594d0c3e34b4a087a1"
+    },
+    {
+      "id": "ch11-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "ab52af6253377eebde462a1d25d7abb8c9a31ad3d28ec258a3d6f1bc110cf656",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.472826349620608,
+      "bounds": [
+        0,
+        29,
+        1236,
+        1254
+      ]
+    },
+    {
+      "id": "ch11-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4dff2cb7e287cbb422971be135e80f8a0b6fbe9fa93cc1725b3b57fd6bafb8d3",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5241981639614478,
+      "bounds": [
+        0,
+        7,
+        1238,
+        1254
+      ]
+    },
+    {
+      "id": "ch11-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "6e7e4d845a15a353c287395421b07e2c132c63a7f6c002edc9754d35b92411ed",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5479499095716673,
+      "bounds": [
+        0,
+        19,
+        1230,
+        1254
+      ]
+    },
+    {
+      "id": "ch11-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a889d7fdd0a5a579bd23d9600400f79c8716b9eaaa026d97992f69670bd590dd",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.48036140808742167,
+      "bounds": [
+        0,
+        9,
+        1238,
+        1254
+      ]
+    },
+    {
+      "id": "ch11-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "28dab0c30adb9975754409895d31e17b4d4f48c0960d430be9c49548f090d8f1",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.416903230237403,
+      "bounds": [
+        0,
+        21,
+        1236,
+        1254
+      ]
+    },
+    {
+      "id": "ch11-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d90359a639577869b7ae962c9cc9b08113d72aea4b5d744554a1216378659911",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4340973319190393,
+      "bounds": [
+        0,
+        19,
+        1240,
+        1254
+      ]
+    },
+    {
+      "id": "ch11-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "9c3e48a44e287780f7d4a6d4e0fd9c0922aaaa4ab7b8e493ee416d087d248ab5"
+    },
+    {
+      "id": "ch11-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "67411b11f059d9eb4d80ee5df7f87ec337365f406e6d77ab5d3a27d344f508a3"
+    },
+    {
+      "id": "ch11-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "cccde37721bd963ce396efd8eedfb7fe296a1a5383a2e37df103580588c2fef9"
+    },
+    {
+      "id": "ch12-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "8571c4452e2adb8bba451e3c320d8de6d3f234e899b318985c44eae27a5eaf24",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6975839991453188,
+      "bounds": [
+        0,
+        19,
+        1236,
+        1254
+      ]
+    },
+    {
+      "id": "ch12-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a2f44cc38e3bef14a3afe52ac08f198c7d5ca7745d48cb21de633dd19d6d4dbd",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5391137514658039,
+      "bounds": [
+        0,
+        34,
+        1207,
+        1254
+      ]
+    },
+    {
+      "id": "ch12-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "8f870c8f2494d22b16eadd15eb43fe48027b0ace745ab2c27953c73ef2a1d60b",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.580831609980439,
+      "bounds": [
+        0,
+        19,
+        1218,
+        1254
+      ]
+    },
+    {
+      "id": "ch12-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "38aadec5bacc72d5ff3d73f8e874eb94e6ec2d32842edd02ce4578eebc34b023",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4657796804611209,
+      "bounds": [
+        0,
+        0,
+        1232,
+        1254
+      ]
+    },
+    {
+      "id": "ch12-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f82bd1a13ec27c9097b197e9a463a127d6b45947aff4a142d40f62ac86d5e52c",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4031017808403857,
+      "bounds": [
+        0,
+        21,
+        1254,
+        1228
+      ]
+    },
+    {
+      "id": "ch12-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e9faf5b24342a01dd7018a8b1e4109ae66e22b4be3028ff763285ea39be668df",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.38929142851328696,
+      "bounds": [
+        0,
+        23,
+        1226,
+        1254
+      ]
+    },
+    {
+      "id": "ch12-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "c6542567d7240b9873e828c1da95b6a967714afb7b4aae473b3f1434b308efcb"
+    },
+    {
+      "id": "ch12-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "932eea9f21d3c4351cffe2625ca0f75cd59dd5f3db8b234331ad5b74a471abcd"
+    },
+    {
+      "id": "ch12-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "81253b3ceb21fa0ad009ab98a4a23ee9e8739c7c92a6c35133e608ce9d9f0310"
+    },
+    {
+      "id": "ch13-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "11ae53c0c29a95ac7b9de5d605dc45883540fbf1018c4ab44b586cd1036845db",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.48569044766476144,
+      "bounds": [
+        0,
+        23,
+        1236,
+        1254
+      ]
+    },
+    {
+      "id": "ch13-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f601a0a382a457d14a17cf6a3828580548a92b817ee62f2fa0029add9fbf346b",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6307516107944212,
+      "bounds": [
+        0,
+        0,
+        1224,
+        1254
+      ]
+    },
+    {
+      "id": "ch13-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "98a8c28a8e38c5f22892d96d0a4728abb29275565f859b8df31961ff5d95d5c9",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5203953409695037,
+      "bounds": [
+        0,
+        9,
+        1246,
+        1254
+      ]
+    },
+    {
+      "id": "ch13-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "9817903706b8896ecb7dc5675919c0b946095c3cce9adbe2a3e8dcc63396d119",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.475260665074314,
+      "bounds": [
+        0,
+        13,
+        1240,
+        1254
+      ]
+    },
+    {
+      "id": "ch13-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d90e386761a58a5f992801015f1b4aa9bdf6a4fb37db4b82517c5d00de123b37",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4373691587239812,
+      "bounds": [
+        0,
+        13,
+        1242,
+        1254
+      ]
+    },
+    {
+      "id": "ch13-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "39057a1ffc8251833d00fc66eb8b2b8d5a831fdb7e1c872a8cfb83ac5dcd242b",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4552220772316466,
+      "bounds": [
+        0,
+        0,
+        1236,
+        1254
+      ]
+    },
+    {
+      "id": "ch13-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "62d3aa7bc93d082f66372dba8ef60401358232dbedd1dad63c14f51b3d811e51"
+    },
+    {
+      "id": "ch13-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "5f68f0a892e239eb2aac055b27152d7c344588248a0ee6289dcf2e2ee4370cac"
+    },
+    {
+      "id": "ch13-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "246d67794b06f0f94ee1a1a1ed028af394a620b8445add87e56c5f417d23d2b6"
+    },
+    {
+      "id": "ch14-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e83b4acf401115b1d0f02ea860bba1ae340373fe2511856bd68681419339ebe8",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6238060534837165,
+      "bounds": [
+        0,
+        23,
+        1222,
+        1254
+      ]
+    },
+    {
+      "id": "ch14-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "1666892d55064ac107dc202cd4dd7604993afa653c91b68fa018eb9e258f933c",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6345181861424621,
+      "bounds": [
+        0,
+        39,
+        1224,
+        1254
+      ]
+    },
+    {
+      "id": "ch14-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f3c9dd5e47ece133fd73d34ad44000ebe6d643fff5160c03daa974c08dafccce",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5254433023256997,
+      "bounds": [
+        0,
+        12,
+        1241,
+        1254
+      ]
+    },
+    {
+      "id": "ch14-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d90117bb521f93ba9006b9766b7910bba301e765d3e6c08172b45725d3e42e65",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5081983267578836,
+      "bounds": [
+        0,
+        5,
+        1239,
+        1254
+      ]
+    },
+    {
+      "id": "ch14-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "bc133a513d68b9edc652b2f4433d14b760a60eeae083eb7472df8fb397173751",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.44436177437940216,
+      "bounds": [
+        0,
+        15,
+        1210,
+        1254
+      ]
+    },
+    {
+      "id": "ch14-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "64170a1a1f31400900932100729aad5b95e8a9443d8350ba4b36baeb59195cd6",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.38327368370178744,
+      "bounds": [
+        0,
+        0,
+        1240,
+        1254
+      ]
+    },
+    {
+      "id": "ch14-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "13f72d192f135730a6e163a270fdff5ae35893e7413ccbdfd165ddc2b80263c0"
+    },
+    {
+      "id": "ch14-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "b3a9825cb2106d07ae7d272ddc17db6fbf4f28052ceef3ce96df94ef0d9c785e"
+    },
+    {
+      "id": "ch14-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "d3cf0a2b3329db5fb65aaa240ada409ecb35dcef84b13b2437580e50515c82d3"
+    },
+    {
+      "id": "ch15-normal0",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "fb460af04ca5dfc10285da2b91cce858d829f5ae874bb617042258346f1a7460",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.659221273424245,
+      "bounds": [
+        0,
+        23,
+        1207,
+        1254
+      ]
+    },
+    {
+      "id": "ch15-normal1",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "1194607941fe37ffcac5320d9e1bb9491a144da6ff23a71b0856370681133f60",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.6427756537930298,
+      "bounds": [
+        0,
+        21,
+        1240,
+        1254
+      ]
+    },
+    {
+      "id": "ch15-normal2",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "3f80194fb2c10a07bb9c25766ea95444758da8635d35c822bd28ac85bdcf984e",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5327144525079553,
+      "bounds": [
+        0,
+        21,
+        1234,
+        1254
+      ]
+    },
+    {
+      "id": "ch15-elite",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4d9e56d1d70e2b4b6e97d021c88c4809d133b945cd552953529369837f8a1c58",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.4963847744633441,
+      "bounds": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "ch15-boss",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "8e3766f587459bce8ef735bd787962ab73b333136170a639244a8d959660a262",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.3335215667121988,
+      "bounds": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "ch15-promotion",
+      "kind": "monster",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "316cf9c4b0f9d9e234d35c345aaf67b993f18f3b4be975adfa3736f74218a28f",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "transparentFraction": 0.5247704951809712,
+      "bounds": [
+        0,
+        17,
+        1232,
+        1254
+      ]
+    },
+    {
+      "id": "ch15-normal",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "413b05975d3051a0868f5cdca2151f41b396514fa6fa7ce0127b90ce92cdebcf"
+    },
+    {
+      "id": "ch15-boss",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "491d387e2dbdbb544e41264941e9a6b592b1d3bb108954a6267fb848b5a77ebc"
+    },
+    {
+      "id": "ch15-promotion",
+      "kind": "background",
+      "width": 2048,
+      "height": 768,
+      "sha256": "ece2b25f2f816ef1ba095d881374ec09a811a90a51faa27756084e14adda77b5"
+    }
+  ]
+}

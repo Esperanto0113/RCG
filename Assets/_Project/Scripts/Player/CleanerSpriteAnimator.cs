@@ -11,6 +11,9 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     const string VisualObjectName = "CleanerVisual";
     const int WalkingFrameCount = 4;
     const int AttackFrameCount = 9;
+    public const int BasicAttackImpactFrame = 6;
+    System.Action pendingBasicImpact;
+    System.Action pendingSkillImpact;
     const int DefeatFrameCount = 9;
 
     [Header("프레임 재생")]
@@ -111,7 +114,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         wantsToMove = false;
     }
 
-    public void PlayBasicAttack(float attackCycleDuration)
+    public void PlayBasicAttack(float attackCycleDuration, System.Action onImpact = null)
     {
         if (!isActiveAndEnabled || !EnsureInitialized() || isDefeated || isWalking || IsAttacking)
         {
@@ -120,6 +123,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
         wantsToMove = false;
         isAttacking = true;
+        pendingBasicImpact = onImpact;
         AttackSequence++;
         ResetFrameClock();
         attackFrameDuration = Mathf.Max(attackCycleDuration / attackFrames.Length, 1f / 120f);
@@ -134,6 +138,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         // 기본 공격을 스킬로 대체할 때 같은 행동 번호를 유지합니다.
         // 그 기본 공격에 죽은 적도 우선 재생된 스킬이 끝날 때까지 남아 있습니다.
         if (!isAttacking) AttackSequence++;
+        pendingBasicImpact = null;
         wantsToMove = isWalking = isAttacking = false;
         activeSkillMotion = motion;
         skillElapsedTime = 0f;
@@ -141,6 +146,23 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         spriteRenderer.sprite = motion.frames[0];
         activeSkillEffect = SkillSpriteEffect.Play(effect, transform, effectTarget, direction);
         return true;
+    }
+
+    public void BindSkillImpact(System.Action impact)
+    {
+        pendingSkillImpact = impact;
+        DispatchSkillImpact();
+    }
+
+    void DispatchSkillImpact()
+    {
+        if (!IsPlayingSkill || pendingSkillImpact == null) return;
+        int impactFrame = activeSkillMotion.impactFrames != null && activeSkillMotion.impactFrames.Length > 0
+            ? activeSkillMotion.impactFrames[0] : activeSkillMotion.frames.Length / 2;
+        if (frameIndex < impactFrame) return;
+        var impact = pendingSkillImpact;
+        pendingSkillImpact = null;
+        impact();
     }
 
     public void CancelSkill()
@@ -155,6 +177,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     public void ClearSkillEffect()
     {
+        pendingSkillImpact = null;
         if (activeSkillEffect != null) activeSkillEffect.Stop();
         activeSkillEffect = null;
     }
@@ -168,6 +191,8 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         {
             frameTimer -= activeSkillMotion.frameDurations[frameIndex];
             frameIndex++;
+            DispatchSkillImpact();
+            if (!IsPlayingSkill) return;
             if (frameIndex >= activeSkillMotion.frames.Length)
             {
                 // 마지막 프레임의 유지 시간까지 끝난 뒤 행동 잠금을 해제합니다.
@@ -183,6 +208,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     {
         ClearSkillEffect();
         activeSkillMotion = null;
+        pendingBasicImpact = null;
         isAttacking = isWalking = wantsToMove = false;
         ResetFrameClock();
     }
@@ -198,6 +224,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
         wantsToMove = false;
         isWalking = false;
+        pendingBasicImpact = null;
         isAttacking = false;
         activeSkillMotion = null;
         isDefeated = true;
@@ -213,6 +240,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         ClearSkillEffect();
         isDefeated = false;
         defeatPlaybackComplete = false;
+        pendingBasicImpact = null;
         isAttacking = false;
         activeSkillMotion = null;
         wantsToMove = false;
@@ -259,8 +287,18 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
             frameTimer -= attackFrameDuration;
             frameIndex++;
 
+            if (frameIndex >= BasicAttackImpactFrame && pendingBasicImpact != null)
+            {
+                if (frameIndex < attackFrames.Length) spriteRenderer.sprite = attackFrames[frameIndex];
+                var impact = pendingBasicImpact;
+                pendingBasicImpact = null;
+                impact();
+                if (!isAttacking) return;
+            }
+
             if (frameIndex >= attackFrames.Length)
             {
+                pendingBasicImpact = null;
                 isAttacking = false;
                 ResetFrameClock();
                 // 이동 재개는 컨트롤러가 물리 상태와 함께 결정합니다.

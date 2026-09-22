@@ -1,0 +1,1380 @@
+{
+  "generator": "built-in image_gen",
+  "jobs": [
+    {
+      "id": "ch00-promotion",
+      "kind": "monster",
+      "chapter": 0,
+      "name": "먼지뭉치 먼지콩",
+      "prompt": "Use case: stylized-concept. Production game asset for a Korean side-scrolling pixel-art cleaning RPG. Create ONE original character sprite on a genuinely transparent alpha background. Subject: tutorial boss '먼지뭉치 먼지콩', an endearing round warm-gray dust bunny made of soft lint with two stubby feet, tiny mitten hands, loose curling dust fibers and large sleepy cream eyes; gentle beginner boss, no weapons. Style: finely hand-pixelled 16-bit RPG sprite, crisp stepped pixel clusters, dark outline, limited warm palette, detailed but readable at 128px tall, no smooth painting or 3D. Full-body three-quarter side view facing LEFT, feet on same baseline near bottom, centered, generous transparent padding, no floor, no shadow beyond the body, no lettering or watermark. Square canvas. This is a new distinct character, not a tint of an existing monster. Preserve actual transparency.",
+      "status": "done",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-0f9412d7-652a-4b74-99dd-fa657bb555f1.png",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch00-promotion.png"
+    },
+    {
+      "id": "ch00-promotion",
+      "kind": "background",
+      "chapter": 0,
+      "name": "초급 실기시험장",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 초급 실기시험장. Environment: a cozy dusty storage room with cleaning tools and wooden shelves. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch00-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-208444cf-a12d-480b-9dce-3ce8978ef2bb.png"
+    },
+    {
+      "id": "ch01-normal0",
+      "kind": "monster",
+      "chapter": 1,
+      "name": "휴지뭉치",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a crumpled white tissue goblin with folded-paper ears and tiny feet. Character name for context only: 휴지뭉치. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch01-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-94231a72-11d9-45eb-8c00-8ebd2d559a3b.png"
+    },
+    {
+      "id": "ch01-normal1",
+      "kind": "monster",
+      "chapter": 1,
+      "name": "캔콩",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a dented teal drink can with pull-tab eyebrows and springy metal feet. Character name for context only: 캔콩. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch01-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-404744fb-c5ff-49d0-96fa-f309e72520b0.png"
+    },
+    {
+      "id": "ch01-normal2",
+      "kind": "monster",
+      "chapter": 1,
+      "name": "껌방울",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a small raspberry-pink chewing gum blob with stretchy stubby arms. Character name for context only: 껌방울. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch01-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-88aaac6e-3536-4db1-bdd9-2ac0fbfa4fe1.png"
+    },
+    {
+      "id": "ch01-elite",
+      "kind": "monster",
+      "chapter": 1,
+      "name": "봉투대장",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a large knotted black garbage bag brute with bottle-cap armor and a tied plastic crest. Character name for context only: 봉투대장. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch01-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-9e5f1105-2a06-4ec4-92ca-38a93f2638e4.png"
+    },
+    {
+      "id": "ch01-boss",
+      "kind": "monster",
+      "chapter": 1,
+      "name": "골목 쓰레기왕 봉투팡",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a rotund heap of colorful garbage bags, carton crown and broom-handle scepter, neighborhood garbage king. Character name for context only: 골목 쓰레기왕 봉투팡. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch01-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-fbea3781-f66f-4797-a2b4-6bfb3d88ccb5.png"
+    },
+    {
+      "id": "ch01-promotion",
+      "kind": "monster",
+      "chapter": 1,
+      "name": "끈적대장 껌덕지",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a huge sticky pink chewed-gum monster with layers of old gum, wrapper cape and elastic fists. Character name for context only: 끈적대장 껌덕지. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch01-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-a28f7a95-ee6a-4e2e-b24f-7805fca2af77.png"
+    },
+    {
+      "id": "ch01-normal",
+      "kind": "background",
+      "chapter": 1,
+      "name": "주택가 골목",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 주택가 골목. Environment: a humble Korean residential alley with brick houses, recycling bins, tangled utility lines and tiny plants. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch01-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-f727b7c8-742b-4504-9c9b-0e7fe5720315.png"
+    },
+    {
+      "id": "ch01-boss",
+      "kind": "background",
+      "chapter": 1,
+      "name": "주택가 골목 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 주택가 골목 오염 중심부. Environment: a humble Korean residential alley with brick houses, recycling bins, tangled utility lines and tiny plants. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch01-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-f0874962-3dc1-4dce-bd3a-3567b925dce9.png"
+    },
+    {
+      "id": "ch01-promotion",
+      "kind": "background",
+      "chapter": 1,
+      "name": "세척 실기시험장",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 세척 실기시험장. Environment: a humble Korean residential alley with brick houses, recycling bins, tangled utility lines and tiny plants. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch01-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-51c3766d-ea77-47a9-9571-2f426c201509.png"
+    },
+    {
+      "id": "ch02-normal0",
+      "kind": "monster",
+      "chapter": 2,
+      "name": "물때방울",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a tiny turquoise water-scale slime with chalky limestone plates. Character name for context only: 물때방울. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch02-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-252a9c65-d3e7-4fa6-9826-ebe709202ed5.png"
+    },
+    {
+      "id": "ch02-normal1",
+      "kind": "monster",
+      "chapter": 2,
+      "name": "머리카락뭉치",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a wiry tangled hair ball creature with braided limbs and comb-tooth horns. Character name for context only: 머리카락뭉치. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch02-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-47fdf5ad-33d2-4e5c-986e-a2780db65971.png"
+    },
+    {
+      "id": "ch02-normal2",
+      "kind": "monster",
+      "chapter": 2,
+      "name": "비누찌꺼기",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a pearly mint soap-scum imp with bubbly shoulders and a chipped soap body. Character name for context only: 비누찌꺼기. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch02-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-b886d579-39a9-48f0-9a84-9be6255389e1.png"
+    },
+    {
+      "id": "ch02-elite",
+      "kind": "monster",
+      "chapter": 2,
+      "name": "배수관 집게",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a bronze pipe crab with drain-grate shell and huge plumbing-plier claws. Character name for context only: 배수관 집게. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch02-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-1395c790-733f-4782-ab75-97b9aa87b031.png"
+    },
+    {
+      "id": "ch02-boss",
+      "kind": "monster",
+      "chapter": 2,
+      "name": "배수관 포식자 막힘턱",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a colossal rusted drain pipe crocodile with a ring of jagged pipe teeth. Character name for context only: 배수관 포식자 막힘턱. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch02-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-fe06e500-eda9-4aa8-a209-a2885401bfe1.png"
+    },
+    {
+      "id": "ch02-promotion",
+      "kind": "monster",
+      "chapter": 2,
+      "name": "하수구의 왕 꾸정물",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a towering murky sewer-water monarch with black hair tendrils, grating crown and flowing sludge robes. Character name for context only: 하수구의 왕 꾸정물. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch02-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-b29d99b5-5104-42c7-9405-b636ad51a59c.png"
+    },
+    {
+      "id": "ch02-normal",
+      "kind": "background",
+      "chapter": 2,
+      "name": "도시 하수도",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 도시 하수도. Environment: old brick municipal sewers with arched drainage tunnels, oxidized pipes and shallow teal water. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch02-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-d53901d6-093a-49be-be89-585b0531643e.png"
+    },
+    {
+      "id": "ch02-boss",
+      "kind": "background",
+      "chapter": 2,
+      "name": "도시 하수도 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 도시 하수도 오염 중심부. Environment: old brick municipal sewers with arched drainage tunnels, oxidized pipes and shallow teal water. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch02-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-0bcd9468-7135-4a56-a898-58b74447dc84.png"
+    },
+    {
+      "id": "ch02-promotion",
+      "kind": "background",
+      "chapter": 2,
+      "name": "중앙 배수시험장",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 중앙 배수시험장. Environment: old brick municipal sewers with arched drainage tunnels, oxidized pipes and shallow teal water. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch02-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-51da6d38-fd32-4a36-8884-9a87a82fb998.png"
+    },
+    {
+      "id": "ch03-normal0",
+      "kind": "monster",
+      "chapter": 3,
+      "name": "포자콩",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a small speckled green mushroom spore creature with a puffy cap. Character name for context only: 포자콩. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch03-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-356beae5-912b-42f2-994a-56c145a41ff2.png"
+    },
+    {
+      "id": "ch03-normal1",
+      "kind": "monster",
+      "chapter": 3,
+      "name": "벽지유령",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a floating ghost made of peeling floral wallpaper, torn hem and shy eyes. Character name for context only: 벽지유령. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch03-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-f7ff1e1b-bca9-4137-9425-af65c9464859.png"
+    },
+    {
+      "id": "ch03-normal2",
+      "kind": "monster",
+      "chapter": 3,
+      "name": "먼지박쥐",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a dust-covered little bat with ragged mothlike wings. Character name for context only: 먼지박쥐. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch03-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-200b71d8-7446-4245-9c4e-5df50e6a5614.png"
+    },
+    {
+      "id": "ch03-elite",
+      "kind": "monster",
+      "chapter": 3,
+      "name": "곰팡이 수문장",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a sturdy fungal sentinel with shelf-mushroom shield and moldy brick armor. Character name for context only: 곰팡이 수문장. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch03-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-e6074fec-2153-4ed1-a59e-dba3246732b4.png"
+    },
+    {
+      "id": "ch03-boss",
+      "kind": "monster",
+      "chapter": 3,
+      "name": "폐건물 주인 벽곰팡",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a broad crumbling wall golem overgrown with moss, broken windows forming a face. Character name for context only: 폐건물 주인 벽곰팡. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch03-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-4afc22aa-86fc-4402-b233-4e21e6e166fb.png"
+    },
+    {
+      "id": "ch03-promotion",
+      "kind": "monster",
+      "chapter": 3,
+      "name": "곰팡이 군주 포자독",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a regal violet-green fungal lord, many mushroom caps, spore sacs and sprawling root legs. Character name for context only: 곰팡이 군주 포자독. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch03-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-d16b0721-5db9-498b-b6e7-9ce40d67b93b.png"
+    },
+    {
+      "id": "ch03-normal",
+      "kind": "background",
+      "chapter": 3,
+      "name": "곰팡이 폐건물",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 곰팡이 폐건물. Environment: an abandoned apartment building interior with peeling floral wallpaper, mold patches and broken wooden fixtures. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch03-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-4cb743c4-27d6-4b96-a0c8-4bf0959e1800.png"
+    },
+    {
+      "id": "ch03-boss",
+      "kind": "background",
+      "chapter": 3,
+      "name": "곰팡이 폐건물 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 곰팡이 폐건물 오염 중심부. Environment: an abandoned apartment building interior with peeling floral wallpaper, mold patches and broken wooden fixtures. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch03-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-11a5f07d-2cdc-4584-b29f-0a3adc03d26c.png"
+    },
+    {
+      "id": "ch03-promotion",
+      "kind": "background",
+      "chapter": 3,
+      "name": "격리 방역시험장",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 격리 방역시험장. Environment: an abandoned apartment building interior with peeling floral wallpaper, mold patches and broken wooden fixtures. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch03-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-edc4fb3a-9a24-4311-a800-77fdccc7e0a5.png"
+    },
+    {
+      "id": "ch04-normal0",
+      "kind": "monster",
+      "chapter": 4,
+      "name": "기름방울",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a glossy amber-black oil droplet imp with liquid arms. Character name for context only: 기름방울. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch04-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-d07e6da1-49ba-4d16-b1e1-f2d8f047378b.png"
+    },
+    {
+      "id": "ch04-normal1",
+      "kind": "monster",
+      "chapter": 4,
+      "name": "녹슨나사",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a little rust-orange steel screw creature with hex-nut hat. Character name for context only: 녹슨나사. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch04-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-1420afdb-05db-4411-89a6-8acba020fa9b.png"
+    },
+    {
+      "id": "ch04-normal2",
+      "kind": "monster",
+      "chapter": 4,
+      "name": "폐필터",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a stout dirty accordion air-filter creature with corrugated body. Character name for context only: 폐필터. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch04-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-a2f3eb50-9a2c-480d-8710-946a9d39010b.png"
+    },
+    {
+      "id": "ch04-elite",
+      "kind": "monster",
+      "chapter": 4,
+      "name": "폐유 작업반장",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: an oily factory foreman monster wearing a battered hardhat, pressure-gauge chest and pipe wrench arms. Character name for context only: 폐유 작업반장. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch04-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-e5099f0a-b3e4-4b4c-afcd-f0b0c76451b8.png"
+    },
+    {
+      "id": "ch04-boss",
+      "kind": "monster",
+      "chapter": 4,
+      "name": "폐유 압축기 오일프레스",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a huge mechanical oil-press monster with hydraulic jaws, leaking yellow-black cylinders and tank treads. Character name for context only: 폐유 압축기 오일프레스. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch04-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-4e749991-a45c-4dc2-9fe4-7eaebe1ec2cf.png"
+    },
+    {
+      "id": "ch04-promotion",
+      "kind": "monster",
+      "chapter": 4,
+      "name": "기름때 철갑수 유막돈",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a squat armored boar made of industrial excavator plates coated in thick oil, piston tusks and tread hooves. Character name for context only: 기름때 철갑수 유막돈. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch04-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-2d30e365-44df-4c15-a2ba-738fffc2e69e.png"
+    },
+    {
+      "id": "ch04-normal",
+      "kind": "background",
+      "chapter": 4,
+      "name": "폐유 공장",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 폐유 공장. Environment: an industrial oil factory with steel catwalks, greasy pipes, hydraulic equipment and amber safety lights. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch04-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-bd15ddbd-e7d5-4b6b-af47-bcb896a93908.png"
+    },
+    {
+      "id": "ch04-boss",
+      "kind": "background",
+      "chapter": 4,
+      "name": "폐유 공장 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 폐유 공장 오염 중심부. Environment: an industrial oil factory with steel catwalks, greasy pipes, hydraulic equipment and amber safety lights. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch04-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-5a9c222e-207d-422a-8a8f-48a7959cc4d1.png"
+    },
+    {
+      "id": "ch04-promotion",
+      "kind": "background",
+      "chapter": 4,
+      "name": "고온 세척시험장",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 고온 세척시험장. Environment: an industrial oil factory with steel catwalks, greasy pipes, hydraulic equipment and amber safety lights. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch04-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-78fa8672-f9ca-4259-ad3d-bf3fce8ffc38.png"
+    },
+    {
+      "id": "ch05-normal0",
+      "kind": "monster",
+      "chapter": 5,
+      "name": "고철통통",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a cute boxy scrap-metal creature with mismatched riveted panels. Character name for context only: 고철통통. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch05-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-a0ad4ac0-d0e9-4233-9dff-985c71b8e0f7.png"
+    },
+    {
+      "id": "ch05-normal1",
+      "kind": "monster",
+      "chapter": 5,
+      "name": "전선뭉치",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a tangled bundle of red blue electric cables with plug hands. Character name for context only: 전선뭉치. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch05-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-a44b35c6-cc99-412e-9a52-d4d31cfb4b75.png"
+    },
+    {
+      "id": "ch05-normal2",
+      "kind": "monster",
+      "chapter": 5,
+      "name": "분진봇",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a small industrial dust-filter robot, cylindrical barrel chassis and little wheeled feet. Character name for context only: 분진봇. Friendly mischievous trash creature with cute readable proportions. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch05-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-5128d439-7aff-4691-80b2-f6c8ce5692cb.png"
+    },
+    {
+      "id": "ch05-elite",
+      "kind": "monster",
+      "chapter": 5,
+      "name": "압축 쓰레기병",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a compressed cube of rubbish formed into an armored soldier with newspaper layers. Character name for context only: 압축 쓰레기병. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch05-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-f985bc7b-53c6-4590-ac6b-277819cd316b.png"
+    },
+    {
+      "id": "ch05-boss",
+      "kind": "monster",
+      "chapter": 5,
+      "name": "중앙 처리기 크러셔",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a heavy industrial waste shredder monster with twin toothed rollers and caution-striped mechanical arms. Character name for context only: 중앙 처리기 크러셔. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch05-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-74524fdd-5b53-44a4-a863-7dfbb6427a7d.png"
+    },
+    {
+      "id": "ch05-promotion",
+      "kind": "monster",
+      "chapter": 5,
+      "name": "폭주 청소병기 싹쓸이 MK.Ⅰ",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a sleek but battered autonomous cleaning war machine, oversized vacuum cannon arm, mop turbines and waste-filled transparent tank. Character name for context only: 폭주 청소병기 싹쓸이 MK.Ⅰ. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch05-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-d8912a9c-8b21-4c5c-bc10-93c1882da771.png"
+    },
+    {
+      "id": "ch05-normal",
+      "kind": "background",
+      "chapter": 5,
+      "name": "폐기물 처리시설",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 폐기물 처리시설. Environment: a sprawling municipal recycling facility with conveyor belts, compactors and sorted scrap bins. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch05-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-eef067ff-ebfb-4f09-a2ba-56e1a6fbf828.png"
+    },
+    {
+      "id": "ch05-boss",
+      "kind": "background",
+      "chapter": 5,
+      "name": "폐기물 처리시설 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 폐기물 처리시설 오염 중심부. Environment: a sprawling municipal recycling facility with conveyor belts, compactors and sorted scrap bins. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch05-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-0ddc68aa-ed38-499b-8307-a52c61192bd0.png"
+    },
+    {
+      "id": "ch05-promotion",
+      "kind": "background",
+      "chapter": 5,
+      "name": "자동화 청소시험장",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 자동화 청소시험장. Environment: a sprawling municipal recycling facility with conveyor belts, compactors and sorted scrap bins. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch05-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-4f2247fe-9f36-4d51-9600-dfce2e86f55a.png"
+    },
+    {
+      "id": "ch06-normal0",
+      "kind": "monster",
+      "chapter": 6,
+      "name": "자각한 폐기물",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: an awakened sentient trash pile with a luminous cyan eye in broken electronics. Character name for context only: 자각한 폐기물. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch06-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-08e23ee0-909f-4506-87e0-f4e15beea0d2.png"
+    },
+    {
+      "id": "ch06-normal1",
+      "kind": "monster",
+      "chapter": 6,
+      "name": "오염 드론",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a hazardous-waste drone with broken propellers, toxic canister torso and glowing core. Character name for context only: 오염 드론. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch06-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-3d74f963-bc10-45cc-a844-b86cbb937c49.png"
+    },
+    {
+      "id": "ch06-normal2",
+      "kind": "monster",
+      "chapter": 6,
+      "name": "폐차괴물",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a small crushed-car beast with headlight eyes and tire feet. Character name for context only: 폐차괴물. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch06-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-b670939d-4d39-4ac3-8dae-0d3a87461b34.png"
+    },
+    {
+      "id": "ch06-elite",
+      "kind": "monster",
+      "chapter": 6,
+      "name": "자아를 가진 고철장군",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a commanding scrap-iron general with a car-door shield and bent rebar halberd. Character name for context only: 자아를 가진 고철장군. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch06-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-5f11a23b-bc84-4787-8821-79725241af54.png"
+    },
+    {
+      "id": "ch06-boss",
+      "kind": "monster",
+      "chapter": 6,
+      "name": "차원균열체 제로더스트",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: an ominous sentient ring of torn scrap metal surrounding a glowing violet dimensional rift, clawed debris legs. Character name for context only: 차원균열체 제로더스트. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch06-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-6d589d97-4c2e-4402-9560-af1a83f34d24.png"
+    },
+    {
+      "id": "ch06-promotion",
+      "kind": "monster",
+      "chapter": 6,
+      "name": "재난폐기물 거신 매립왕",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a colossal landfill titan made of garbage strata, discarded vehicles, rebar and a mountainlike head, toxic green core. Character name for context only: 재난폐기물 거신 매립왕. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch06-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-bfc32880-624a-4208-a890-5ecc40d6daae.png"
+    },
+    {
+      "id": "ch06-normal",
+      "kind": "background",
+      "chapter": 6,
+      "name": "국가 봉쇄 매립지",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 국가 봉쇄 매립지. Environment: a quarantined national landfill, crushed cars, enormous layered waste piles and a distant violet dimensional fissure. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch06-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-beb66b09-4fd9-4916-afd6-8632550efb02.png"
+    },
+    {
+      "id": "ch06-boss",
+      "kind": "background",
+      "chapter": 6,
+      "name": "국가 봉쇄 매립지 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 국가 봉쇄 매립지 오염 중심부. Environment: a quarantined national landfill, crushed cars, enormous layered waste piles and a distant violet dimensional fissure. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch06-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-96c513d4-9c8a-48d1-af84-957125e35dc1.png"
+    },
+    {
+      "id": "ch06-promotion",
+      "kind": "background",
+      "chapter": 6,
+      "name": "국가재난 정화구역",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 국가재난 정화구역. Environment: a quarantined national landfill, crushed cars, enormous layered waste piles and a distant violet dimensional fissure. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch06-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-bb2e42bc-5fcf-47f9-8b25-16a51d933136.png"
+    },
+    {
+      "id": "ch07-normal0",
+      "kind": "monster",
+      "chapter": 7,
+      "name": "저주걸레",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: an enchanted dirty rag ghost with stitch eyes and knotted cloth arms. Character name for context only: 저주걸레. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch07-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-7790dc0b-0d39-4312-b859-83f2210f6e37.png"
+    },
+    {
+      "id": "ch07-normal1",
+      "kind": "monster",
+      "chapter": 7,
+      "name": "촛농슬라임",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a golden melted-candle slime with dim blue ghost flames. Character name for context only: 촛농슬라임. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch07-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-1776c07f-1a92-4a10-9eaf-09b1957d9a71.png"
+    },
+    {
+      "id": "ch07-normal2",
+      "kind": "monster",
+      "chapter": 7,
+      "name": "먼지시종",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a tiny royal dust servant in a torn velvet waistcoat and feather-duster tail. Character name for context only: 먼지시종. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch07-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-cfd7c8c8-87eb-4a7c-aa56-8240a8e58746.png"
+    },
+    {
+      "id": "ch07-elite",
+      "kind": "monster",
+      "chapter": 7,
+      "name": "녹슨 근위갑주",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a rusty royal guard suit of armor, tarnished silver helmet, filthy spear and dust-clogged joints. Character name for context only: 녹슨 근위갑주. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch07-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-b630187c-9976-4842-90d3-fee1edecef77.png"
+    },
+    {
+      "id": "ch07-boss",
+      "kind": "monster",
+      "chapter": 7,
+      "name": "왕궁 오염집사 더스트웰",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a pompous haunted butler made of gray dust, wine-purple tailcoat, tarnished tea-tray shield and cobweb moustache. Character name for context only: 왕궁 오염집사 더스트웰. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch07-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-834b753c-1bea-4ef6-8c0a-550b8999567d.png"
+    },
+    {
+      "id": "ch07-promotion",
+      "kind": "monster",
+      "chapter": 7,
+      "name": "왕궁의 저주받은 갑주 때기사",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: an imposing cursed suit of royal armor crusted with dark grime, broad mirrored shield, chipped crown crest and ragged crimson cape. Character name for context only: 왕궁의 저주받은 갑주 때기사. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch07-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-e8ab10f8-0347-43cf-9917-80feea58f737.png"
+    },
+    {
+      "id": "ch07-normal",
+      "kind": "background",
+      "chapter": 7,
+      "name": "오염된 왕궁",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 오염된 왕궁. Environment: a fantasy royal palace corridor with tarnished gold carvings, crimson hangings, dusty marble columns and stained glass. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch07-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-d6716a19-b231-4326-abb6-55a30b271864.png"
+    },
+    {
+      "id": "ch07-boss",
+      "kind": "background",
+      "chapter": 7,
+      "name": "오염된 왕궁 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 오염된 왕궁 오염 중심부. Environment: a fantasy royal palace corridor with tarnished gold carvings, crimson hangings, dusty marble columns and stained glass. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch07-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-34975b56-d161-409f-b600-2cf3f42e82a1.png"
+    },
+    {
+      "id": "ch07-promotion",
+      "kind": "background",
+      "chapter": 7,
+      "name": "왕실 기사 시험회랑",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 왕실 기사 시험회랑. Environment: a fantasy royal palace corridor with tarnished gold carvings, crimson hangings, dusty marble columns and stained glass. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch07-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-3a59461b-c8af-4095-ab59-b24b0c9caf76.png"
+    },
+    {
+      "id": "ch08-normal0",
+      "kind": "monster",
+      "chapter": 8,
+      "name": "마력찌꺼기",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a crackling purple arcane residue slime with tiny floating rune fragments. Character name for context only: 마력찌꺼기. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch08-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-8afb8ff9-c0d9-4415-b5a5-a514a4062527.png"
+    },
+    {
+      "id": "ch08-normal1",
+      "kind": "monster",
+      "chapter": 8,
+      "name": "잿가루정령",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a small ash elemental with ember eyes and a smoky featherlike crest. Character name for context only: 잿가루정령. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch08-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-7fea8679-4322-4091-a75d-c7f118c44e5d.png"
+    },
+    {
+      "id": "ch08-normal2",
+      "kind": "monster",
+      "chapter": 8,
+      "name": "폐마석",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a broken violet mana crystal creature with stone feet. Character name for context only: 폐마석. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch08-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-d66ef3e3-385e-489d-8f6b-280b29109adc.png"
+    },
+    {
+      "id": "ch08-elite",
+      "kind": "monster",
+      "chapter": 8,
+      "name": "오염 마도골렘",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a hulking imperial arcane golem with brass rings, polluted crystal core and runic fists. Character name for context only: 오염 마도골렘. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch08-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-a7ce7c4e-6954-4ab0-904c-abafde84e241.png"
+    },
+    {
+      "id": "ch08-boss",
+      "kind": "monster",
+      "chapter": 8,
+      "name": "마력폐수 거인 슬러지온",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a towering cobalt-violet magical-wastewater giant pouring from broken alchemy vats, pipe arms and luminous liquid veins. Character name for context only: 마력폐수 거인 슬러지온. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch08-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-15e34da1-06be-433e-8f56-a048879feb00.png"
+    },
+    {
+      "id": "ch08-promotion",
+      "kind": "monster",
+      "chapter": 8,
+      "name": "제국 소각로의 심장 잿불황제",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a regal fire-and-ash emperor emerging from a colossal brass furnace body, crown of embers, black ash mantle and molten heart. Character name for context only: 제국 소각로의 심장 잿불황제. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch08-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-a4c82bf5-782e-423e-b1f7-1b9e8b35f748.png"
+    },
+    {
+      "id": "ch08-normal",
+      "kind": "background",
+      "chapter": 8,
+      "name": "제국 마도공장",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 제국 마도공장. Environment: a grand steampunk arcane imperial factory with brass furnaces, violet mana conduits, gears and polluted alchemy machinery. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch08-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-86be60f6-47c6-4a52-8104-0de5714ca667.png"
+    },
+    {
+      "id": "ch08-boss",
+      "kind": "background",
+      "chapter": 8,
+      "name": "제국 마도공장 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 제국 마도공장 오염 중심부. Environment: a grand steampunk arcane imperial factory with brass furnaces, violet mana conduits, gears and polluted alchemy machinery. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch08-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-da1a4de4-6762-46e7-bf85-7a49ff672652.png"
+    },
+    {
+      "id": "ch08-promotion",
+      "kind": "background",
+      "chapter": 8,
+      "name": "제국 대소각로",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 제국 대소각로. Environment: a grand steampunk arcane imperial factory with brass furnaces, violet mana conduits, gears and polluted alchemy machinery. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch08-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-4059f9fb-7e0a-4913-a0aa-f62d9770c918.png"
+    },
+    {
+      "id": "ch09-normal0",
+      "kind": "monster",
+      "chapter": 9,
+      "name": "독이끼",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a low creeping toxic moss creature with little leaf ears and amber eyes. Character name for context only: 독이끼. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch09-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-bc31d5c2-3182-4760-9ec4-8156d3dc5554.png"
+    },
+    {
+      "id": "ch09-normal1",
+      "kind": "monster",
+      "chapter": 9,
+      "name": "포자요정",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a delicate corrupted spore fairy with mushroom-cap hat and translucent leaflike wings. Character name for context only: 포자요정. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch09-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-44ca28a8-bae7-4e07-84c5-2210467bbb12.png"
+    },
+    {
+      "id": "ch09-normal2",
+      "kind": "monster",
+      "chapter": 9,
+      "name": "썩은씨앗",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a split rotten seed beast with sprout antlers and a dark pulpy center. Character name for context only: 썩은씨앗. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch09-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-348f836f-c28f-457b-a468-b908f7802ac6.png"
+    },
+    {
+      "id": "ch09-elite",
+      "kind": "monster",
+      "chapter": 9,
+      "name": "부패 수목수호자",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a gnarled decaying tree guardian with bark armor, branching antlers and mushrooms. Character name for context only: 부패 수목수호자. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch09-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-2f2b26cb-2433-4836-aeff-5b962859c59d.png"
+    },
+    {
+      "id": "ch09-boss",
+      "kind": "monster",
+      "chapter": 9,
+      "name": "검은 수액 여왕 멜라",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: an elegant black-sap queen with glossy flowing resin gown, thorn crown and twisted wooden limbs. Character name for context only: 검은 수액 여왕 멜라. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch09-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-7f17bc05-74a1-456d-a156-255b66b46775.png"
+    },
+    {
+      "id": "ch09-promotion",
+      "kind": "monster",
+      "chapter": 9,
+      "name": "뿌리먹는 역병충 니드웜",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a huge segmented parasitic root worm, pale armored rings, fungal growths, emerald infection sacs and circular root-chewing jaws. Character name for context only: 뿌리먹는 역병충 니드웜. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch09-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-156046e3-17bd-4835-9ab9-cc6b20a98541.png"
+    },
+    {
+      "id": "ch09-normal",
+      "kind": "background",
+      "chapter": 9,
+      "name": "병든 세계수",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 병든 세계수. Environment: the interior of a colossal sick world tree with intricate roots, bioluminescent leaves, black sap and distant emerald light. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch09-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-849c44b7-e871-438b-b2c8-ac2741164116.png"
+    },
+    {
+      "id": "ch09-boss",
+      "kind": "background",
+      "chapter": 9,
+      "name": "병든 세계수 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 병든 세계수 오염 중심부. Environment: the interior of a colossal sick world tree with intricate roots, bioluminescent leaves, black sap and distant emerald light. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch09-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-abe49ebc-3d48-404b-a93e-5935c3baf21d.png"
+    },
+    {
+      "id": "ch09-promotion",
+      "kind": "background",
+      "chapter": 9,
+      "name": "세계수 뿌리 심장부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 세계수 뿌리 심장부. Environment: the interior of a colossal sick world tree with intricate roots, bioluminescent leaves, black sap and distant emerald light. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch09-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-8b12409a-c6a7-4afe-8301-f8077bef4334.png"
+    },
+    {
+      "id": "ch10-normal0",
+      "kind": "monster",
+      "chapter": 10,
+      "name": "재비늘",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a little dragon-scale creature, ash-gray overlapping scales and ember eyes. Character name for context only: 재비늘. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch10-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-183ee5bc-f055-4e40-aade-db441973dae5.png"
+    },
+    {
+      "id": "ch10-normal1",
+      "kind": "monster",
+      "chapter": 10,
+      "name": "유황방울",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a golden-yellow sulphur slime with jagged mineral crystals. Character name for context only: 유황방울. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch10-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-13b3667e-016b-4e44-864c-19d0c2333b6a.png"
+    },
+    {
+      "id": "ch10-normal2",
+      "kind": "monster",
+      "chapter": 10,
+      "name": "그을음도마뱀",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a charcoal-black soot lizard with orange cracks and tiny horns. Character name for context only: 그을음도마뱀. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch10-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-2892cdc9-7819-43d0-8221-4dd12132f6c4.png"
+    },
+    {
+      "id": "ch10-elite",
+      "kind": "monster",
+      "chapter": 10,
+      "name": "비늘갑옷 와이번",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: an armored wyvern with layered bronze dragon scales, talon feet and ragged wings. Character name for context only: 비늘갑옷 와이번. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch10-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-be6df9f5-b90f-4953-822d-622ec839865b.png"
+    },
+    {
+      "id": "ch10-boss",
+      "kind": "monster",
+      "chapter": 10,
+      "name": "유황둥지 주인 애쉬혼",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a massive sulphur-horned nesting beast with volcanic armor, glowing nostrils and crystalline tusks. Character name for context only: 유황둥지 주인 애쉬혼. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch10-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-4099b05c-543b-4fe1-bd2b-a916bbb49738.png"
+    },
+    {
+      "id": "ch10-promotion",
+      "kind": "monster",
+      "chapter": 10,
+      "name": "천년 묵은 때의 용 스케일드라",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a formidable dragon formed entirely from discarded royal scales and thick ancient grime, encrusted horns, folded wings and heavy clawed legs. Character name for context only: 천년 묵은 때의 용 스케일드라. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch10-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-58c02c37-6c0a-481b-a9ae-4ec701572066.png"
+    },
+    {
+      "id": "ch10-normal",
+      "kind": "background",
+      "chapter": 10,
+      "name": "용골 산맥",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 용골 산맥. Environment: a volcanic dragon-bone mountain sanctuary with enormous fossil ribs, sulphur crystals, smoky peaks and ancient scale piles. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch10-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-b59935a9-b617-4ad4-9f72-5e2ea0987a78.png"
+    },
+    {
+      "id": "ch10-boss",
+      "kind": "background",
+      "chapter": 10,
+      "name": "용골 산맥 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 용골 산맥 오염 중심부. Environment: a volcanic dragon-bone mountain sanctuary with enormous fossil ribs, sulphur crystals, smoky peaks and ancient scale piles. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch10-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-cda07ac8-7d96-4dda-9d32-1e24ee2c0f69.png"
+    },
+    {
+      "id": "ch10-promotion",
+      "kind": "background",
+      "chapter": 10,
+      "name": "용왕의 탈피 둥지",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 용왕의 탈피 둥지. Environment: a volcanic dragon-bone mountain sanctuary with enormous fossil ribs, sulphur crystals, smoky peaks and ancient scale piles. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch10-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-609f92ae-28f4-4447-90ec-c7586a45dbba.png"
+    },
+    {
+      "id": "ch11-normal0",
+      "kind": "monster",
+      "chapter": 11,
+      "name": "저주폐기물",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a small cursed garbage bundle bound in purple talisman ribbons. Character name for context only: 저주폐기물. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch11-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-1173d6f5-2c48-42ad-93cc-f9a49963e446.png"
+    },
+    {
+      "id": "ch11-normal1",
+      "kind": "monster",
+      "chapter": 11,
+      "name": "악취임프",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a mischievous green stink imp with curled horns and a clothespin nose. Character name for context only: 악취임프. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch11-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-0e355338-d35b-4224-b834-8440e9b48935.png"
+    },
+    {
+      "id": "ch11-normal2",
+      "kind": "monster",
+      "chapter": 11,
+      "name": "폐마도구",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a broken demonic magic device creature with ruby lenses and jointed brass legs. Character name for context only: 폐마도구. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch11-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-0beb2eab-63de-4302-bb3a-7b6635603903.png"
+    },
+    {
+      "id": "ch11-elite",
+      "kind": "monster",
+      "chapter": 11,
+      "name": "분리수거 악마기사",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a demon knight clad in distinct waste-sorting bins as armor, three-color shield and trident. Character name for context only: 분리수거 악마기사. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch11-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-4147462b-3800-4928-aae6-771783468710.png"
+    },
+    {
+      "id": "ch11-boss",
+      "kind": "monster",
+      "chapter": 11,
+      "name": "악취대공 스텐치",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a tall aristocratic stench demon with a black-green opera cloak, curled horns and toxic incense censer. Character name for context only: 악취대공 스텐치. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch11-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-3ab42e68-e1a8-4747-8f00-f8a26253f40f.png"
+    },
+    {
+      "id": "ch11-promotion",
+      "kind": "monster",
+      "chapter": 11,
+      "name": "폐기물 마왕 오물바알",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a massive waste demon king with a crown of cursed artifacts, obsidian refuse armor, purple sludge cape and enormous clawed hands. Character name for context only: 폐기물 마왕 오물바알. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch11-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-690b77fc-d911-4a15-892c-7f31c96f7d88.png"
+    },
+    {
+      "id": "ch11-normal",
+      "kind": "background",
+      "chapter": 11,
+      "name": "마계 폐기물 황야",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 마계 폐기물 황야. Environment: a demonic wasteland of cursed magical refuse, black fortresses, broken artifacts and dim green fire. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch11-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-3c6e811b-03b5-4961-bb81-734d92af5bba.png"
+    },
+    {
+      "id": "ch11-boss",
+      "kind": "background",
+      "chapter": 11,
+      "name": "마계 폐기물 황야 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 마계 폐기물 황야 오염 중심부. Environment: a demonic wasteland of cursed magical refuse, black fortresses, broken artifacts and dim green fire. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch11-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-e18ea339-fca1-40e7-bd67-abe15e3403ab.png"
+    },
+    {
+      "id": "ch11-promotion",
+      "kind": "background",
+      "chapter": 11,
+      "name": "마왕성 폐기물 왕좌",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 마왕성 폐기물 왕좌. Environment: a demonic wasteland of cursed magical refuse, black fortresses, broken artifacts and dim green fire. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch11-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-78bed0a4-e54f-455d-a17c-bc44b833f802.png"
+    },
+    {
+      "id": "ch12-normal0",
+      "kind": "monster",
+      "chapter": 12,
+      "name": "빛먼지",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a small sentient mote of golden celestial dust with a faded halo. Character name for context only: 빛먼지. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch12-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-140499ae-b810-4e1b-a041-efebdf0d6c08.png"
+    },
+    {
+      "id": "ch12-normal1",
+      "kind": "monster",
+      "chapter": 12,
+      "name": "먹구름정령",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a chubby dark raincloud elemental with lightning-bolt feet. Character name for context only: 먹구름정령. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch12-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-6db9aec9-3e35-4a96-ac0a-e8ace998e055.png"
+    },
+    {
+      "id": "ch12-normal2",
+      "kind": "monster",
+      "chapter": 12,
+      "name": "검은깃털",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a fallen black feather sprite with tiny silver claws and a single glowing eye. Character name for context only: 검은깃털. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch12-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-8f80c4cc-ca3f-4f83-be2d-47b4c4939faf.png"
+    },
+    {
+      "id": "ch12-elite",
+      "kind": "monster",
+      "chapter": 12,
+      "name": "얼룩진 성역파수꾼",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a tarnished celestial sentinel with cracked ivory armor, stained wings and a broken golden spear. Character name for context only: 얼룩진 성역파수꾼. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch12-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-5801c289-ae59-4406-b645-5c890377c416.png"
+    },
+    {
+      "id": "ch12-boss",
+      "kind": "monster",
+      "chapter": 12,
+      "name": "먹구름 성수 니무스",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a majestic dark storm-cloud sacred beast, lionlike body, silver horns and lightning mane. Character name for context only: 먹구름 성수 니무스. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch12-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-a071d7c2-f250-4ab9-99c3-d98028ab7a69.png"
+    },
+    {
+      "id": "ch12-promotion",
+      "kind": "monster",
+      "chapter": 12,
+      "name": "빛바랜 대천사 아스테리온",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a sorrowful corrupted archangel with six stained ivory feather wings, cracked gold halo, silver armor and dark pollution dripping from feathers. Character name for context only: 빛바랜 대천사 아스테리온. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch12-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-3e9c47df-4ce6-4745-8310-a8b4b819549c.png"
+    },
+    {
+      "id": "ch12-normal",
+      "kind": "background",
+      "chapter": 12,
+      "name": "빛바랜 천상도시",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 빛바랜 천상도시. Environment: a faded celestial city above clouds with ivory arches, broken gold ornaments, shadowed feathers and soft sunbeams. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch12-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-64df6999-4642-4628-b849-b120faba6b54.png"
+    },
+    {
+      "id": "ch12-boss",
+      "kind": "background",
+      "chapter": 12,
+      "name": "빛바랜 천상도시 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 빛바랜 천상도시 오염 중심부. Environment: a faded celestial city above clouds with ivory arches, broken gold ornaments, shadowed feathers and soft sunbeams. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch12-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-c0fa2389-e2e2-447c-b5f5-ee219ddad1c4.png"
+    },
+    {
+      "id": "ch12-promotion",
+      "kind": "background",
+      "chapter": 12,
+      "name": "타락한 천사의 성소",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 타락한 천사의 성소. Environment: a faded celestial city above clouds with ivory arches, broken gold ornaments, shadowed feathers and soft sunbeams. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch12-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-843c77a0-8860-45a8-8cdc-bed7ecd8267f.png"
+    },
+    {
+      "id": "ch13-normal0",
+      "kind": "monster",
+      "chapter": 13,
+      "name": "부패사도",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a hooded corruption acolyte made of mildew-stained fabric and roots. Character name for context only: 부패사도. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch13-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-e741535c-3d49-4b8f-bac6-bf35a6715b87.png"
+    },
+    {
+      "id": "ch13-normal1",
+      "kind": "monster",
+      "chapter": 13,
+      "name": "오염성물",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a little animated cracked holy relic with tarnished gold trim and a black core. Character name for context only: 오염성물. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch13-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-13408087-af58-4975-b3d8-91aef4c1ec7b.png"
+    },
+    {
+      "id": "ch13-normal2",
+      "kind": "monster",
+      "chapter": 13,
+      "name": "역병향로",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a walking plague incense burner with bronze legs, green fumes and skull-like vents. Character name for context only: 역병향로. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch13-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-a5e60116-0698-43f6-90f9-11f811f9b319.png"
+    },
+    {
+      "id": "ch13-elite",
+      "kind": "monster",
+      "chapter": 13,
+      "name": "부패의 대사제",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a grand priest of decay in fungal vestments, crooked ceremonial staff and a tarnished face mask. Character name for context only: 부패의 대사제. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch13-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-c7d419a0-b0be-4c8d-8ee7-32830cd7e49a.png"
+    },
+    {
+      "id": "ch13-boss",
+      "kind": "monster",
+      "chapter": 13,
+      "name": "오염의 신탁자 모르투스",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a blindfolded oracle of pollution with floating broken tablets, a smoke-formed lower body and many incense rings. Character name for context only: 오염의 신탁자 모르투스. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch13-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-fe5a4414-cbf6-4f71-80bb-fe28e2748fc2.png"
+    },
+    {
+      "id": "ch13-promotion",
+      "kind": "monster",
+      "chapter": 13,
+      "name": "부패의 신 세프티온",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: an imposing god of decay with a cracked porcelain face, crown of withered branches, layered black-and-jade robes, fungal throne fragments and a glowing diseased heart. Character name for context only: 부패의 신 세프티온. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch13-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-c1e1250d-0b6b-47ae-a1b7-9b1ae44d3f5b.png"
+    },
+    {
+      "id": "ch13-normal",
+      "kind": "background",
+      "chapter": 13,
+      "name": "부패한 신전",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 부패한 신전. Environment: a decaying divine temple with fractured sacred statues, fungus-covered altars and eerie jade light. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch13-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-ca95321b-f6bc-4c29-95eb-01fc3f711369.png"
+    },
+    {
+      "id": "ch13-boss",
+      "kind": "background",
+      "chapter": 13,
+      "name": "부패한 신전 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 부패한 신전 오염 중심부. Environment: a decaying divine temple with fractured sacred statues, fungus-covered altars and eerie jade light. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch13-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-09a7f3fd-9462-4628-90b6-d2cc121ff59d.png"
+    },
+    {
+      "id": "ch13-promotion",
+      "kind": "background",
+      "chapter": 13,
+      "name": "부패신의 신좌",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 부패신의 신좌. Environment: a decaying divine temple with fractured sacred statues, fungus-covered altars and eerie jade light. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch13-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-9caff344-b88b-4bf5-9cbc-bded570d59b3.png"
+    },
+    {
+      "id": "ch14-normal0",
+      "kind": "monster",
+      "chapter": 14,
+      "name": "차원파편",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a small angular floating shard beast containing a tiny fractured night sky. Character name for context only: 차원파편. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch14-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-d15e5a21-adc8-47e2-b78a-794624fbcde1.png"
+    },
+    {
+      "id": "ch14-normal1",
+      "kind": "monster",
+      "chapter": 14,
+      "name": "시간찌꺼기",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a little creature made of broken clock gears and frozen sand, bent clock-hand limbs. Character name for context only: 시간찌꺼기. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch14-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-c86fcaea-7407-4a31-9aa8-89d3994ad362.png"
+    },
+    {
+      "id": "ch14-normal2",
+      "kind": "monster",
+      "chapter": 14,
+      "name": "균열벌레",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a segmented dimensional rift worm, translucent violet plates and star-filled gaps. Character name for context only: 균열벌레. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch14-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-98f74b94-4cbe-42ff-85e5-040c2eccf46d.png"
+    },
+    {
+      "id": "ch14-elite",
+      "kind": "monster",
+      "chapter": 14,
+      "name": "폐세계의 감시자",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a skeletal watcher wearing fragments of extinct worlds as stone armor, a hollow cosmic eye. Character name for context only: 폐세계의 감시자. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch14-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-738886b4-80ba-4445-99f1-52f845081fb4.png"
+    },
+    {
+      "id": "ch14-boss",
+      "kind": "monster",
+      "chapter": 14,
+      "name": "균열 수문장 리프트모어",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a massive portal gatekeeper with asymmetrical geometric stone limbs and a bright cyan rift across its chest. Character name for context only: 균열 수문장 리프트모어. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch14-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-7ff3632f-9f29-4dff-bc0f-c67c02cbeeae.png"
+    },
+    {
+      "id": "ch14-promotion",
+      "kind": "monster",
+      "chapter": 14,
+      "name": "차원폐기체 널 이터",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: an immense cosmic waste entity made of broken miniature planets, ruined architecture and black void coils around an enormous hungry eye. Character name for context only: 차원폐기체 널 이터. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch14-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-bc247737-fda1-4a61-ba32-c946acb30b59.png"
+    },
+    {
+      "id": "ch14-normal",
+      "kind": "background",
+      "chapter": 14,
+      "name": "차원 잔해 회랑",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 차원 잔해 회랑. Environment: a corridor between shattered worlds, floating ruined buildings, fragments of planets and luminous cyan dimensional seams. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch14-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-3bdfd3c3-6e92-493d-9d41-a8c68cf12349.png"
+    },
+    {
+      "id": "ch14-boss",
+      "kind": "background",
+      "chapter": 14,
+      "name": "차원 잔해 회랑 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 차원 잔해 회랑 오염 중심부. Environment: a corridor between shattered worlds, floating ruined buildings, fragments of planets and luminous cyan dimensional seams. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch14-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-090710bd-ba93-42eb-a289-8ef86cfc6aad.png"
+    },
+    {
+      "id": "ch14-promotion",
+      "kind": "background",
+      "chapter": 14,
+      "name": "세계 폐기장",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 세계 폐기장. Environment: a corridor between shattered worlds, floating ruined buildings, fragments of planets and luminous cyan dimensional seams. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch14-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-f44e56b6-bc3d-4f9d-893a-630f8f7cd0ff.png"
+    },
+    {
+      "id": "ch15-normal0",
+      "kind": "monster",
+      "chapter": 15,
+      "name": "원초얼룩",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a small primordial ink-stain creature with pearly eyes and a liquid asymmetric body. Character name for context only: 원초얼룩. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch15-normal0.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-8c9c39e3-a81e-4125-ab78-9d1b6a2a3198.png"
+    },
+    {
+      "id": "ch15-normal1",
+      "kind": "monster",
+      "chapter": 15,
+      "name": "혼돈방울",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: an iridescent chaos droplet with orbiting tiny crystal flecks. Character name for context only: 혼돈방울. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch15-normal1.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-af05168c-eb78-4cde-ba9b-ca053db8aab7.png"
+    },
+    {
+      "id": "ch15-normal2",
+      "kind": "monster",
+      "chapter": 15,
+      "name": "별가루껍질",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a cracked star-shell creature with nebula light inside and stony little feet. Character name for context only: 별가루껍질. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch15-normal2.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-43ed6303-6370-400a-90b3-137647289541.png"
+    },
+    {
+      "id": "ch15-elite",
+      "kind": "monster",
+      "chapter": 15,
+      "name": "혼돈의 청소방해자",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a humanoid chaos sentinel made of inverted black-and-white fragments and luminous dust. Character name for context only: 혼돈의 청소방해자. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch15-elite.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-e74df626-dcdc-459b-951d-9b40782aefdd.png"
+    },
+    {
+      "id": "ch15-boss",
+      "kind": "monster",
+      "chapter": 15,
+      "name": "혼돈 잔재 오메가더스트",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: a huge many-limbed remnant of primordial chaos, jagged obsidian shell, opalescent cracks and a blazing empty face. Character name for context only: 혼돈 잔재 오메가더스트. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch15-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-d292d5cf-e3f3-41f4-a2f1-e52f3d257d83.png"
+    },
+    {
+      "id": "ch15-promotion",
+      "kind": "monster",
+      "chapter": 15,
+      "name": "최초의 오염 — 원초의 티끌",
+      "prompt": "Use case: stylized-concept. Asset type: finished original enemy sprite for a Korean side-scrolling pixel-art cleaning RPG. ONE character only. Fine hand-pixelled 16-bit RPG art with crisp stepped pixel clusters, dark readable outline, carefully shaded limited palette, readable at small game size; no vector look, no smooth painting, no 3D. Subject: an ancient sentient primordial dust mote, a luminous ivory core inside a regal swirling black-ink body with orbiting cosmic fragments and delicate gold fissures, terrifying but still recognizably a speck of dirt. Character name for context only: 최초의 오염 — 원초의 티끌. Impressive fantasy opponent with a unique memorable silhouette. Full body, three-quarter side view facing LEFT, centered with all appendages inside frame, standing feet or lowermost body at a common bottom baseline, generous transparent padding. Genuinely transparent alpha background, no floor or cast shadow, no text, no labels, no border, no watermark. Square canvas. A distinct original silhouette, not a recolor of another monster.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Monsters/ch15-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-88782ad8-6583-4a6a-8bda-bca00fd95af0.png"
+    },
+    {
+      "id": "ch15-normal",
+      "kind": "background",
+      "chapter": 15,
+      "name": "창세 이전의 공백",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 창세 이전의 공백. Environment: the void before creation, luminous ivory dust, suspended obsidian fragments, opalescent rivers and distant newborn stars. A continuous traversable side-scrolling environment, richly detailed repeating architecture and environment storytelling; no single dominating centerpiece. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch15-normal.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-e531b4c4-514c-4662-987a-1d70086702a4.png"
+    },
+    {
+      "id": "ch15-boss",
+      "kind": "background",
+      "chapter": 15,
+      "name": "창세 이전의 공백 오염 중심부",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 창세 이전의 공백 오염 중심부. Environment: the void before creation, luminous ivory dust, suspended obsidian fragments, opalescent rivers and distant newborn stars. An imposing chapter boss arena, central polluted architectural focal point, monumental scale and accumulated refuse, asymmetrical decoration. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch15-boss.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-356ee196-74d3-430b-809a-79ea5195f5ce.png"
+    },
+    {
+      "id": "ch15-promotion",
+      "kind": "background",
+      "chapter": 15,
+      "name": "최초의 얼룩이 남은 자리",
+      "prompt": "Use case: stylized-concept. Asset type: production panoramic side-scrolling pixel-art GAME BACKGROUND, no characters. Location: 최초의 얼룩이 남은 자리. Environment: the void before creation, luminous ivory dust, suspended obsidian fragments, opalescent rivers and distant newborn stars. A ceremonial qualification trial arena with an unmistakable central examination dais and two framing pillars or natural equivalents, dignified symmetry, luminous cleansing accents; distinct from the ordinary chapter environment. Fine detailed hand-pixelled 16-bit RPG environment art, crisp pixel clusters and deliberate textured shading, cohesive limited palette, atmospheric depth, visually quiet middle combat space so sprites read clearly. Straight side-on orthographic elevation, NOT isometric, NOT a top-down map, NOT a mockup. A continuous horizontal walkable floor line at 22 percent of the image height from the BOTTOM, terrain below it, architecture above it. Keep important scenery in lower two thirds; upper third is atmospheric. Wide panoramic canvas, ideally 3072x768, no lettering, no UI, no borders, no watermark, no creatures or people. Left and right boundaries should connect smoothly for horizontal looping.",
+      "status": "done",
+      "destination": "Assets/_Project/Resources/ChapterArt/Backgrounds/ch15-promotion.png",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-d7b954e3-fbcf-4911-b78c-811c8e281768.png"
+    }
+  ],
+  "generationState": {
+    "status": "complete",
+    "completed": 137,
+    "remaining": 0
+  }
+}

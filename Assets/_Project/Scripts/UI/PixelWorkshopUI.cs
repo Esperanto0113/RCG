@@ -77,6 +77,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         root = Rect("PixelWorkshop", transform); root.localScale = Vector3.one * 3;
         safe = Rect("SafeArea", root);
         BuildHud();
+        BuildChapterControls();
         panel = Panel("WorkshopPanel", safe, 0, 432, 360, 144).rectTransform;
         panel.GetComponent<Image>().raycastTarget = true;
         navigation = Panel("Navigation", safe, 0, 576, 360, 64, "dark").rectTransform;
@@ -213,7 +214,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
             start.anchorMin = start.anchorMax = new Vector2(.5f, .5f); start.pivot = new Vector2(.5f, .5f);
             start.anchoredPosition = new Vector2(0, height * .12f * 3); start.sizeDelta = new Vector2(480, 144);
             if (start.TryGetComponent<Image>(out var image)) Frame(image, "green", 3);
-            foreach (var text in start.GetComponentsInChildren<TMP_Text>()) { text.fontSize = 48; text.color = PixelWorkshopTheme.Light; }
+            foreach (var text in start.GetComponentsInChildren<TMP_Text>()) { FitTextSize(text, 48); text.color = PixelWorkshopTheme.Light; }
         }
     }
     void BuildHud()
@@ -366,7 +367,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         var page = pages[2];
         Text("Heading", page, "장착 장비", 16, 0, 0, 170, 23);
         var synthesis = Button("Synthesis", page, "장비 합성", 236, 0, 104, 28, () => OpenSynthesis(), "orange");
-        synthesis.GetComponentInChildren<TMP_Text>().fontSize = 14;
+        FitTextSize(synthesis.GetComponentInChildren<TMP_Text>(), 14);
         gearScroll = Scroll("GearScroll", page, 34, out var content, 300);
         for (int i = 0; i < 4; i++)
         {
@@ -439,11 +440,11 @@ public sealed class PixelWorkshopUI : MonoBehaviour
             synthesisAction = Button("SynthesisAction", equipmentDetails, "동일 장비 합성", 0, 900, 876, 120,
                 () => OpenSynthesis(inspected?.data), "orange");
             Frame(synthesisAction.GetComponent<Image>(), "orange", 3);
-            synthesisAction.GetComponentInChildren<TMP_Text>().fontSize = 42;
+            FitTextSize(synthesisAction.GetComponentInChildren<TMP_Text>(), 42);
             foreach (var button in new[] { equipAction, enhanceAction })
             {
                 Frame(button.GetComponent<Image>(), button == equipAction ? "green" : "orange", 3);
-                var label = button.GetComponentInChildren<TMP_Text>(); label.fontSize = 48;
+                var label = button.GetComponentInChildren<TMP_Text>(); FitTextSize(label, 48);
             }
         }
         popup.ShowContent(equipmentDetails); UpdateEquipmentDetails();
@@ -503,13 +504,52 @@ public sealed class PixelWorkshopUI : MonoBehaviour
             refresh.Add(() => points.text = skills != null ? $"사용 가능 {skills.TreePoints((SkillCategory)category)}P" : "불러오는 중");
         }
     }
+    void BuildChapterControls()
+    {
+        Panel("ChapterInfoBacking", stageGroup, -90, 29, 340, 32, "dark");
+        var info = Text("ChapterMap", stageGroup, "", 10, -90, 29, 340, 32, TextAlignmentOptions.Center);
+        info.color = PixelWorkshopTheme.Light;
+        var boss = Button("ChapterBossChallenge", stageGroup, "보스 도전", -64, 64, 92, 26,
+            () => StageManager.Instance?.Challenge(EncounterMode.ChapterBoss));
+        var promotion = Button("PromotionChallenge", stageGroup, "승급 도전", 34, 64, 92, 26,
+            () => StageManager.Instance?.Challenge(EncounterMode.Promotion), "green");
+        var farm = Button("ReturnToFarm", stageGroup, "일반전 복귀", 132, 64, 92, 26,
+            () => { var m = StageManager.Instance; if (m != null) m.FarmStage(m.currentStage); });
+        var previous = Button("FarmPrevious", stageGroup, "이전 단계", -15, 94, 92, 24,
+            () => { var m = StageManager.Instance; if (m != null) m.FarmStage(m.currentStage - 1); });
+        var frontier = Button("FarmFrontier", stageGroup, "최신 단계", 83, 94, 92, 24,
+            () => { var m = StageManager.Instance; if (m != null) m.FarmStage(Mathf.Min(200, m.Progress.Cleared + 1)); });
+        foreach (var button in new[] { boss, promotion, farm, previous, frontier })
+            FitTextSize(button.GetComponentInChildren<TMP_Text>(), 12);
+        refresh.Add(() =>
+        {
+            var m = StageManager.Instance;
+            if (m == null) return;
+            var p = m.Progress;
+            info.text = ChapterCatalog.MapName(p) + "\n" +
+                (p.Completed ? "창세 자격 취득 · 전체 챕터 완료" :
+                    m.Mode == EncounterMode.Promotion ? m.Chapter.PromotionBoss :
+                    m.Mode == EncounterMode.ChapterBoss ? m.Chapter.Boss :
+                    $"{m.Chapter.Certificate} · {p.Cleared}/200");
+            boss.gameObject.SetActive(p.CanChallengeBoss && m.Mode == EncounterMode.Normal);
+            promotion.gameObject.SetActive(p.CanPromote && m.Mode == EncounterMode.Normal);
+            boss.interactable = promotion.interactable = !m.IsTransitioning;
+            farm.gameObject.SetActive(p.Chapter > 0 && m.Mode != EncounterMode.Normal);
+            farm.interactable = !m.IsTransitioning;
+            previous.gameObject.SetActive(p.Chapter > 0 && m.Mode == EncounterMode.Normal);
+            frontier.gameObject.SetActive(previous.gameObject.activeSelf);
+            previous.interactable = !m.IsTransitioning && p.Stage > 1;
+            frontier.interactable = !m.IsTransitioning && p.Stage < Mathf.Min(200, p.Cleared + 1);
+        });
+    }
+
     void UpdateValues()
     {
         if (player == null || level == null) return;
         level.text = $"청소부  Lv.{player.level}"; gold.text = $"{player.gold:0}";
         hpLabel.text = $"HP {player.currentHP:0}/{player.GetFinalMaxHP():0}";
         Fill(hpFill, player.currentHP / Mathf.Max(1, player.GetFinalMaxHP()));
-        stage.text = $"STAGE {(StageManager.Instance != null ? StageManager.Instance.currentStage : 1):00}";
+        stage.text = StageManager.Instance != null ? StageManager.Instance.StageLabel : "1-001";
         bool running = controller != null && controller.currentState != PlayerController.PlayerState.Paused && controller.currentState != PlayerController.PlayerState.Dead;
         autoState.text = running ? "AUTO\nON" : "AUTO\n대기";
         for (int i = 0; i < 5; i++)

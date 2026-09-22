@@ -282,7 +282,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
             if (!cleanerAnimator.TryPlaySkill(data.motion, showEffects ? data.visualEffect : null, effectTarget, direction)) return false;
             cooldowns[data.skillId] = data.cooldown * (data.category == SkillCategory.Spray ?
                 1f - Mathf.Clamp(player.TreeBonus(SkillPassive.SprayCooldown), 0, 25) / 100f : 1f);
-            Cast(data, primary, direction);
+            ScheduleImpact(data, primary, direction);
             LastCastId = data.skillId;
             CastCount++;
             nextSlot = (slot + 1) % SlotCount;
@@ -290,6 +290,17 @@ public sealed class PlayerSkillManager : MonoBehaviour
             return true; // One skill replaces one basic attack, including support skills.
         }
         return false;
+    }
+
+    void ScheduleImpact(SkillData data, EnemyStats primary, int direction)
+    {
+        LastHitCount = LastDamageTicks = 0;
+        cleanerAnimator.BindSkillImpact(() =>
+        {
+            if (!isActiveAndEnabled || player == null || player.currentHP <= 0) return;
+            if (data.behavior != SkillBehavior.Shield && !Living(primary)) return;
+            Cast(data, primary, direction);
+        });
     }
 
     void Cast(SkillData data, EnemyStats primary, int direction)
@@ -395,7 +406,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
         Transform target = data.behavior == SkillBehavior.Shield ? transform : primary.transform;
         if (!cleanerAnimator.TryPlaySkill(data.motion, showEffects ? data.visualEffect : null, target, direction)) return false;
         cooldowns[id] = IgnoreCooldown ? 0 : data.cooldown;
-        Cast(data, primary, direction);
+        ScheduleImpact(data, primary, direction);
         LastCastId = id;
         CastCount++;
         return true;

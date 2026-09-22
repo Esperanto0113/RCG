@@ -8,6 +8,7 @@ public sealed class PixelWorkshopAssetPostprocessor : AssetPostprocessor
     {
         if (!assetPath.Contains("/Resources/UI/PixelWorkshop/")) return;
         var importer = (TextureImporter)assetImporter;
+        importer.textureShape = TextureImporterShape.Texture2D;
         importer.textureType = TextureImporterType.Sprite;
         importer.spriteImportMode = SpriteImportMode.Single;
         importer.spritePixelsPerUnit = 100;

@@ -1,1 +1,188 @@
-{"backgrounds":[{"key":"ch01-normal","groundFromBottom":0.30},{"key":"ch02-promotion","groundFromBottom":0.305}]}
+{
+  "backgrounds": [
+    {
+      "key": "ch00-promotion",
+      "groundFromBottom": 0.265
+    },
+    {
+      "key": "ch01-normal",
+      "groundFromBottom": 0.3
+    },
+    {
+      "key": "ch01-boss",
+      "groundFromBottom": 0.29
+    },
+    {
+      "key": "ch01-promotion",
+      "groundFromBottom": 0.269
+    },
+    {
+      "key": "ch02-normal",
+      "groundFromBottom": 0.302
+    },
+    {
+      "key": "ch02-boss",
+      "groundFromBottom": 0.275
+    },
+    {
+      "key": "ch02-promotion",
+      "groundFromBottom": 0.293
+    },
+    {
+      "key": "ch03-normal",
+      "groundFromBottom": 0.293
+    },
+    {
+      "key": "ch03-boss",
+      "groundFromBottom": 0.284
+    },
+    {
+      "key": "ch03-promotion",
+      "groundFromBottom": 0.318
+    },
+    {
+      "key": "ch04-normal",
+      "groundFromBottom": 0.347
+    },
+    {
+      "key": "ch04-boss",
+      "groundFromBottom": 0.269
+    },
+    {
+      "key": "ch04-promotion",
+      "groundFromBottom": 0.35
+    },
+    {
+      "key": "ch05-normal",
+      "groundFromBottom": 0.316
+    },
+    {
+      "key": "ch05-boss",
+      "groundFromBottom": 0.296
+    },
+    {
+      "key": "ch05-promotion",
+      "groundFromBottom": 0.284
+    },
+    {
+      "key": "ch06-normal",
+      "groundFromBottom": 0.272
+    },
+    {
+      "key": "ch06-boss",
+      "groundFromBottom": 0.262
+    },
+    {
+      "key": "ch06-promotion",
+      "groundFromBottom": 0.318
+    },
+    {
+      "key": "ch07-normal",
+      "groundFromBottom": 0.327
+    },
+    {
+      "key": "ch07-boss",
+      "groundFromBottom": 0.265
+    },
+    {
+      "key": "ch07-promotion",
+      "groundFromBottom": 0.247
+    },
+    {
+      "key": "ch08-normal",
+      "groundFromBottom": 0.279
+    },
+    {
+      "key": "ch08-boss",
+      "groundFromBottom": 0.278
+    },
+    {
+      "key": "ch08-promotion",
+      "groundFromBottom": 0.265
+    },
+    {
+      "key": "ch09-normal",
+      "groundFromBottom": 0.29
+    },
+    {
+      "key": "ch09-boss",
+      "groundFromBottom": 0.267
+    },
+    {
+      "key": "ch09-promotion",
+      "groundFromBottom": 0.253
+    },
+    {
+      "key": "ch10-normal",
+      "groundFromBottom": 0.278
+    },
+    {
+      "key": "ch10-boss",
+      "groundFromBottom": 0.287
+    },
+    {
+      "key": "ch10-promotion",
+      "groundFromBottom": 0.235
+    },
+    {
+      "key": "ch11-normal",
+      "groundFromBottom": 0.216
+    },
+    {
+      "key": "ch11-boss",
+      "groundFromBottom": 0.272
+    },
+    {
+      "key": "ch11-promotion",
+      "groundFromBottom": 0.282
+    },
+    {
+      "key": "ch12-normal",
+      "groundFromBottom": 0.272
+    },
+    {
+      "key": "ch12-boss",
+      "groundFromBottom": 0.265
+    },
+    {
+      "key": "ch12-promotion",
+      "groundFromBottom": 0.306
+    },
+    {
+      "key": "ch13-normal",
+      "groundFromBottom": 0.272
+    },
+    {
+      "key": "ch13-boss",
+      "groundFromBottom": 0.238
+    },
+    {
+      "key": "ch13-promotion",
+      "groundFromBottom": 0.325
+    },
+    {
+      "key": "ch14-normal",
+      "groundFromBottom": 0.312
+    },
+    {
+      "key": "ch14-boss",
+      "groundFromBottom": 0.281
+    },
+    {
+      "key": "ch14-promotion",
+      "groundFromBottom": 0.275
+    },
+    {
+      "key": "ch15-normal",
+      "groundFromBottom": 0.278
+    },
+    {
+      "key": "ch15-boss",
+      "groundFromBottom": 0.259
+    },
+    {
+      "key": "ch15-promotion",
+      "groundFromBottom": 0.346
+    }
+  ]
+}

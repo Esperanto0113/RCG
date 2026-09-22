@@ -15,26 +15,36 @@ public class CameraFollow : MonoBehaviour
     void Start()
     {
         // 시작 위치 차이를 기억해 플레이어와 카메라 간 거리를 유지합니다.
-        offset = transform.position - target.position;
+        if (target != null) offset = transform.position - target.position;
     }
 
-    void LateUpdate()
+    Vector3 FollowPosition()
     {
-        // 플레이어 이동이 끝난 뒤 카메라 위치를 보정합니다.
         float targetX = target.position.x + offset.x;
 
         // 마지노선 적용
         if (limitX) targetX = Mathf.Min(targetX, maxX);
 
-        Vector3 targetPos = new Vector3(
+        return new Vector3(
             targetX,
             transform.position.y,
             transform.position.z
         );
+    }
+
+    // Call while the screen is black so a teleport never becomes a visible camera pan.
+    public void SnapToTarget()
+    {
+        if (target != null) transform.position = FollowPosition();
+    }
+
+    void LateUpdate()
+    {
+        if (target == null) return;
 
         transform.position = Vector3.Lerp(
             transform.position,
-            targetPos,
+            FollowPosition(),
             smooth * Time.deltaTime
         );
     }

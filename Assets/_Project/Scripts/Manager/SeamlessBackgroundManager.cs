@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // 역할: 플레이어가 배경 절반을 지나기 전에 다음 배경 타일을 준비합니다.
+[DefaultExecutionOrder(500)]
 public class SeamlessBackgroundManager : MonoBehaviour
 {
     [Header("참조")]
@@ -27,6 +28,34 @@ public class SeamlessBackgroundManager : MonoBehaviour
     MaterialPropertyBlock originalTileProperties;
     int chapterKey = -1;
     float? normalOriginX;
+    Camera viewCamera;
+    Vector3 referenceCameraPosition;
+    bool hasCameraReference;
+    float scrollOffsetX;
+    bool tilesRegistered;
+
+    // The illustration includes the walkable floor. Match the actors' screen-space
+    // scroll instead of treating that floor as a slower, distant parallax layer.
+    void UpdateScrollOffset()
+    {
+        if (viewCamera == null) viewCamera = Camera.main;
+        scrollOffsetX = 0;
+        if (viewCamera == null || target == null) return;
+        if (!hasCameraReference)
+        {
+            referenceCameraPosition = viewCamera.transform.position;
+            hasCameraReference = true;
+        }
+        if (viewCamera.orthographic) return;
+        var cameraTransform = viewCamera.transform;
+        float actorDepth = Vector3.Dot(target.position - cameraTransform.position, cameraTransform.forward);
+        float artDepth = Vector3.Dot(transform.TransformPoint(new Vector3(0, 0, z)) - cameraTransform.position,
+            cameraTransform.forward);
+        if (actorDepth <= .01f || artDepth <= .01f) return;
+        float travel = Vector3.Dot(cameraTransform.position - referenceCameraPosition, cameraTransform.right);
+        Vector3 compensation = cameraTransform.right * (travel * (1 - artDepth / actorDepth));
+        scrollOffsetX = transform.InverseTransformVector(compensation).x;
+    }
 
     public void ApplyChapter(ChapterProgress progress)
     {
@@ -96,23 +125,25 @@ public class SeamlessBackgroundManager : MonoBehaviour
                 target = player.transform;
         }
 
+        UpdateScrollOffset();
+
         if (hideLegacyBackground && legacyBackground != null)
             legacyBackground.SetActive(false);
     }
 
     void Start()
     {
-        RegisterExistingTiles();
         PrepareTilesAroundTarget();
     }
 
-    void Update()
+    void LateUpdate()
     {
         PrepareTilesAroundTarget();
     }
 
     void RegisterExistingTiles()
     {
+        tilesRegistered = true;
         tiles.Clear();
 
         for (int i = 0; i < transform.childCount; i++)
@@ -125,19 +156,38 @@ public class SeamlessBackgroundManager : MonoBehaviour
         }
     }
 
-    void PrepareTilesAroundTarget()
+    public void PrepareTilesAroundTarget()
     {
+        // StageManager may request a backdrop before this component receives Start.
+        // Adopt scene tiles first so startup never creates overlapping duplicate panoramas.
+        if (!tilesRegistered) RegisterExistingTiles();
         if (target == null || tileWidth <= 0f) return;
 
-        int currentIndex = GetTileIndex(target.position.x);
-        EnsureTile(currentIndex);
-
-        float tileStartX = GetTileCenterX(currentIndex) - tileWidth * 0.5f;
-        float normalizedInTile = Mathf.Clamp01((target.position.x - tileStartX) / tileWidth);
-
-        // 타일의 절반을 넘으면 진행 방향 쪽 타일을 미리 준비합니다.
-        EnsureTile(normalizedInTile >= 0.5f ? currentIndex + 1 : currentIndex - 1);
-        CleanupDistantTiles(currentIndex);
+        UpdateScrollOffset();
+        float minimumX = transform.InverseTransformPoint(target.position).x - scrollOffsetX;
+        float maximumX = minimumX;
+        if (viewCamera != null)
+        {
+            // Cover the camera, including both sides of a seam, even when its follow
+            // motion lags behind the player or the player teleports to another tile.
+            var plane = new Plane(transform.forward, transform.TransformPoint(new Vector3(0, 0, z)));
+            bool first = true;
+            for (int x = 0; x <= 1; x++)
+            for (int y = 0; y <= 1; y++)
+            {
+                var ray = viewCamera.ViewportPointToRay(new Vector3(x, y, 0));
+                if (!plane.Raycast(ray, out float distance)) continue;
+                float localX = transform.InverseTransformPoint(ray.GetPoint(distance)).x - scrollOffsetX;
+                if (first) { minimumX = maximumX = localX; first = false; }
+                else { minimumX = Mathf.Min(minimumX, localX); maximumX = Mathf.Max(maximumX, localX); }
+            }
+        }
+        int firstVisible = GetTileIndex(minimumX), lastVisible = GetTileIndex(maximumX);
+        for (int index = firstVisible - 1; index <= lastVisible + 1; index++) EnsureTile(index);
+        CleanupDistantTiles(firstVisible, lastVisible);
+        foreach (var tile in tiles)
+            if (tile.Value != null)
+                tile.Value.transform.localPosition = new Vector3(GetTileCenterX(tile.Key) + scrollOffsetX, centerY, z);
     }
 
     void EnsureTile(int index)
@@ -164,7 +214,7 @@ public class SeamlessBackgroundManager : MonoBehaviour
     {
         if (tile == null) return;
 
-        tile.transform.localPosition = new Vector3(GetTileCenterX(index), centerY, z);
+        tile.transform.localPosition = new Vector3(GetTileCenterX(index) + scrollOffsetX, centerY, z);
         tile.transform.localRotation = Quaternion.Euler(90f, 180f, 0f);
         tile.transform.localScale = new Vector3(tileWidth / 10f, 1f, tileHeight / 10f);
 
@@ -198,21 +248,24 @@ public class SeamlessBackgroundManager : MonoBehaviour
         renderer.receiveShadows = false;
     }
 
-    void CleanupDistantTiles(int currentIndex)
+    void CleanupDistantTiles(int firstVisible, int lastVisible)
     {
         if (keepTileRadius < 1) return;
 
         List<int> removeTargets = new List<int>();
         foreach (KeyValuePair<int, GameObject> pair in tiles)
         {
-            if (Mathf.Abs(pair.Key - currentIndex) > keepTileRadius)
+            if (pair.Key < firstVisible - keepTileRadius || pair.Key > lastVisible + keepTileRadius)
                 removeTargets.Add(pair.Key);
         }
 
         foreach (int index in removeTargets)
         {
             if (tiles.TryGetValue(index, out GameObject tile) && tile != null)
+            {
+                tile.SetActive(false);
                 Destroy(tile);
+            }
 
             tiles.Remove(index);
         }

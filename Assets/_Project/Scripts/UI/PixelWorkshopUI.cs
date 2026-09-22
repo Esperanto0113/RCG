@@ -17,7 +17,8 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     public RectTransform NavigationRoot => navigation;
     public bool IsPanelExpanded { get; private set; }
     const float PanelTransitionDuration = .24f;
-    Button panelToggle;
+    Button panelToggle, promotionTab;
+    PromotionWindowUI promotionWindow;
     RectTransform panelChevron;
     float panelExpansion;
     bool layoutDirty;
@@ -37,7 +38,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     readonly Image[] combatIcons = new Image[5];
     readonly TMP_Text[] cooldowns = new TMP_Text[5];
     readonly Image[] cooldownFills = new Image[5];
-    TMP_Text level, gold, stage, autoState, hpLabel;
+    TMP_Text level, gold, autoState, hpLabel;
     Image hpFill;
     RectTransform inventory;
     ScrollRect gearScroll;
@@ -88,8 +89,10 @@ public sealed class PixelWorkshopUI : MonoBehaviour
             tabs[i] = Button("Tab_" + icons[i], navigation, names[i], 6 + i * 87, 6, 81, 52, () => SelectTab(index));
             Box(tabs[i].GetComponentInChildren<TMP_Text>().rectTransform, 3, 31, 75, 18);
             Icon("Icon", tabs[i].transform, Sprite(icons[i]), 27, 4, 28, 28);
-            pages[i] = Rect("Page_" + icons[i], panel); Stretch(pages[i], 10, 8, 10, 8);
+            pages[i] = Rect("Page_" + icons[i], panel); Stretch(pages[i], 10, 8, 10, 30);
         }
+        promotionTab = Button("Tab_promotion", navigation, "승급", 284, 6, 64, 52, OpenPromotion);
+        Icon("Icon", promotionTab.transform, Sprite("promotion"), 18, 4, 28, 28);
         BuildStatus(); BuildUpgrades(); BuildEquipment(); BuildSkills();
         BuildPanelToggle();
         if (menu != null)
@@ -129,7 +132,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     }
     void BuildPanelToggle()
     {
-        panelToggle = Button("PanelToggle", safe, "", 144, 412, 72, 20,
+        panelToggle = Button("PanelToggle", panel, "", 144, 4, 72, 20,
             () => SetPanelExpanded(!IsPanelExpanded), "green");
         panelChevron = Rect("Chevron", panelToggle.transform);
         Box(panelChevron, 29, 6, 14, 8);
@@ -191,17 +194,21 @@ public sealed class PixelWorkshopUI : MonoBehaviour
             Mathf.SmoothStep(0, 1, panelExpansion)));
         float panelHeight = safeHeight - playHeight - 64;
         Box(panel, 0, playHeight, safeWidth, panelHeight);
-        Box((RectTransform)panelToggle.transform, (safeWidth - 72) / 2, playHeight - 20, 72, 20);
+        Box((RectTransform)panelToggle.transform, (safeWidth - 72) / 2, 4, 72, 20);
         Box(navigation, 0, safeHeight - 64, safeWidth, 64);
         for (int i = 0; i < 4; i++)
         {
-            float cell = (safeWidth - 12) / 4;
+            float cell = (safeWidth - 12) / 5;
             Box((RectTransform)tabs[i].transform, 6 + i * cell, 6, cell - 6, 52);
             Box(tabs[i].GetComponentInChildren<TMP_Text>().rectTransform, 3, 31, cell - 12, 18);
             Box((RectTransform)tabs[i].transform.Find("Icon"), (cell - 6 - 28) / 2, 4, 28, 28);
         }
-        Box(combat, 12, playHeight - 92, safeWidth - 24, 48);
-        Box(stageGroup, (safeWidth - 160) / 2, 94, 160, 38);
+        float promotionCell = (safeWidth - 12) / 5;
+        Box((RectTransform)promotionTab.transform, 6 + 4 * promotionCell, 6, promotionCell - 6, 52);
+        Box(promotionTab.GetComponentInChildren<TMP_Text>().rectTransform, 3, 31, promotionCell - 12, 18);
+        Box((RectTransform)promotionTab.transform.Find("Icon"), (promotionCell - 34) / 2, 4, 28, 28);
+        Box(combat, 12, playHeight - 54, safeWidth - 24, 48);
+        Box(stageGroup, (safeWidth - ChapterTitleReveal.Width) / 2, 96, ChapterTitleReveal.Width, ChapterTitleReveal.Height);
         // The camera draws the entire play region, so characters never disappear behind a tab.
         if (playCamera != null)
         {
@@ -235,8 +242,6 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         Icon("Coin", currency.transform, Sprite("coin"), 3, 3, 16, 16);
         gold = Text("Gold", currency.transform, "", 16, 24, 0, 123, 23); gold.color = PixelWorkshopTheme.Light;
         stageGroup = Rect("Stage", safe);
-        var stageBacking = Panel("StageBadge", stageGroup, 15, 0, 130, 26, "dark");
-        stage = Text("StageValue", stageBacking.transform, "", 16, 4, 0, 122, 26, TextAlignmentOptions.Center); stage.color = PixelWorkshopTheme.Light;
         combat = Rect("CombatSlots", safe);
         var auto = Panel("AutoState", combat, 0, 0, 46, 48, "green");
         autoState = Text("AutoLabel", auto.transform, "AUTO", 12, 2, 0, 42, 48, TextAlignmentOptions.Center); autoState.color = PixelWorkshopTheme.Light;
@@ -506,41 +511,62 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     }
     void BuildChapterControls()
     {
-        Panel("ChapterInfoBacking", stageGroup, -90, 29, 340, 32, "dark");
-        var info = Text("ChapterMap", stageGroup, "", 10, -90, 29, 340, 32, TextAlignmentOptions.Center);
-        info.color = PixelWorkshopTheme.Light;
-        var boss = Button("ChapterBossChallenge", stageGroup, "보스 도전", -64, 64, 92, 26,
-            () => StageManager.Instance?.Challenge(EncounterMode.ChapterBoss));
-        var promotion = Button("PromotionChallenge", stageGroup, "승급 도전", 34, 64, 92, 26,
-            () => StageManager.Instance?.Challenge(EncounterMode.Promotion), "green");
-        var farm = Button("ReturnToFarm", stageGroup, "일반전 복귀", 132, 64, 92, 26,
-            () => { var m = StageManager.Instance; if (m != null) m.FarmStage(m.currentStage); });
-        var previous = Button("FarmPrevious", stageGroup, "이전 단계", -15, 94, 92, 24,
-            () => { var m = StageManager.Instance; if (m != null) m.FarmStage(m.currentStage - 1); });
-        var frontier = Button("FarmFrontier", stageGroup, "최신 단계", 83, 94, 92, 24,
-            () => { var m = StageManager.Instance; if (m != null) m.FarmStage(Mathf.Min(200, m.Progress.Cleared + 1)); });
-        foreach (var button in new[] { boss, promotion, farm, previous, frontier })
-            FitTextSize(button.GetComponentInChildren<TMP_Text>(), 12);
+        // Clip a fixed-size title from its center, preserving text and artwork proportions.
+        var reveal = stageGroup.gameObject.AddComponent<ChapterTitleReveal>();
+        reveal.Initialize();
+        var titleRoot = reveal.Content;
+        var art = Rect("ChapterTitleArt", titleRoot).gameObject.AddComponent<RawImage>();
+        Box(art.rectTransform, 0, 0, 216, 56);
+        art.raycastTarget = false;
+        art.transform.SetAsFirstSibling();
+        var shade = Rect("TitleShade", titleRoot).gameObject.AddComponent<Image>();
+        Box(shade.rectTransform, 0, 0, 216, 56);
+        shade.color = new Color(.035f, .055f, .09f, .72f); shade.raycastTarget = false;
+        shade.transform.SetSiblingIndex(1);
+        var line = Rect("ChapterAccent", titleRoot).gameObject.AddComponent<Image>();
+        Box(line.rectTransform, 0, 54, 216, 2); line.raycastTarget = false;
+        var title = Text("ChapterTitle", titleRoot, "", 16, 8, 8, 200, 23, TextAlignmentOptions.Center);
+        title.color = PixelWorkshopTheme.Light;
+        var map = Text("ChapterMap", titleRoot, "", 11, 8, 33, 200, 16, TextAlignmentOptions.Center);
+        map.color = new Color(.83f, .88f, .92f);
+        int chapter = -1, encounterStage = -1;
+        EncounterMode mode = (EncounterMode)(-1);
         refresh.Add(() =>
         {
             var m = StageManager.Instance;
             if (m == null) return;
-            var p = m.Progress;
-            info.text = ChapterCatalog.MapName(p) + "\n" +
-                (p.Completed ? "창세 자격 취득 · 전체 챕터 완료" :
-                    m.Mode == EncounterMode.Promotion ? m.Chapter.PromotionBoss :
-                    m.Mode == EncounterMode.ChapterBoss ? m.Chapter.Boss :
-                    $"{m.Chapter.Certificate} · {p.Cleared}/200");
-            boss.gameObject.SetActive(p.CanChallengeBoss && m.Mode == EncounterMode.Normal);
-            promotion.gameObject.SetActive(p.CanPromote && m.Mode == EncounterMode.Normal);
-            boss.interactable = promotion.interactable = !m.IsTransitioning;
-            farm.gameObject.SetActive(p.Chapter > 0 && m.Mode != EncounterMode.Normal);
-            farm.interactable = !m.IsTransitioning;
-            previous.gameObject.SetActive(p.Chapter > 0 && m.Mode == EncounterMode.Normal);
-            frontier.gameObject.SetActive(previous.gameObject.activeSelf);
-            previous.interactable = !m.IsTransitioning && p.Stage > 1;
-            frontier.interactable = !m.IsTransitioning && p.Stage < Mathf.Min(200, p.Cleared + 1);
+            if (!m.IsTransitioning && (chapter != m.Progress.Chapter || mode != m.Mode || encounterStage != m.currentStage))
+            {
+                chapter = m.Progress.Chapter; mode = m.Mode; encounterStage = m.currentStage;
+                art.texture = ChapterArtLibrary.Background(chapter, mode);
+                // Preserve the panoramic art's aspect ratio with a centered crop.
+                if (art.texture != null)
+                {
+                    float fraction = Mathf.Min(1, (216f / 56f) / ((float)art.texture.width / art.texture.height));
+                    art.uvRect = new Rect((1 - fraction) / 2, 0, fraction, 1);
+                }
+                line.color = ChapterCatalog.Tint(chapter);
+                title.text = m.Chapter.Title + " " + m.StageLabel;
+                map.text = ChapterCatalog.MapName(m.Progress);
+                reveal.Present(chapter, encounterStage, mode);
+            }
+            if (promotionTab != null)
+            {
+                bool ready = m.Mode == EncounterMode.Normal && !m.IsTransitioning &&
+                    (m.Progress.CanChallengeBoss || m.Progress.CanPromote);
+                Frame(promotionTab.GetComponent<Image>(), ready ? "green" : "paper");
+                promotionTab.GetComponentInChildren<TMP_Text>().color = ready ? PixelWorkshopTheme.Light : Muted;
+            }
+            promotionWindow?.Refresh();
         });
+    }
+
+    void OpenPromotion()
+    {
+        if (popup == null) return;
+        if (promotionWindow == null)
+            promotionWindow = popup.GetComponent<PromotionWindowUI>() ?? popup.gameObject.AddComponent<PromotionWindowUI>();
+        promotionWindow.Open();
     }
 
     void UpdateValues()
@@ -549,7 +575,6 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         level.text = $"청소부  Lv.{player.level}"; gold.text = $"{player.gold:0}";
         hpLabel.text = $"HP {player.currentHP:0}/{player.GetFinalMaxHP():0}";
         Fill(hpFill, player.currentHP / Mathf.Max(1, player.GetFinalMaxHP()));
-        stage.text = StageManager.Instance != null ? StageManager.Instance.StageLabel : "1-001";
         bool running = controller != null && controller.currentState != PlayerController.PlayerState.Paused && controller.currentState != PlayerController.PlayerState.Dead;
         autoState.text = running ? "AUTO\nON" : "AUTO\n대기";
         for (int i = 0; i < 5; i++)

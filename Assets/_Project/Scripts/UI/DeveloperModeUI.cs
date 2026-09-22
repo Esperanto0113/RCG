@@ -78,7 +78,7 @@ public sealed class DeveloperModeUI : MonoBehaviour
         {
             panelSkin = Instantiate(GUI.skin);
             panelBackground = new Texture2D(1, 1);
-            panelBackground.SetPixel(0, 0, new Color(.07f, .09f, .10f, .98f));
+            panelBackground.SetPixel(0, 0, new Color(.07f, .09f, .10f, .45f));
             panelBackground.Apply();
             panelSkin.box.normal.background = panelBackground;
             Font koreanFont = Resources.Load<Font>("Fonts/NeoDunggeunmo");

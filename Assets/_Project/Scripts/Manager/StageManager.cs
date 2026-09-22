@@ -169,7 +169,11 @@ public class StageManager : MonoBehaviour
     {
         currentStage = Progress.Stage;
         var background = FindAnyObjectByType<SeamlessBackgroundManager>();
-        if (background != null) background.ApplyChapter(Progress);
+        if (background != null)
+        {
+            background.ApplyChapter(Progress);
+            background.PrepareTilesAroundTarget();
+        }
     }
 
     IEnumerator StageRoutine()
@@ -289,7 +293,12 @@ public class StageManager : MonoBehaviour
         // MovePosition is applied on the next physics step. Assign position so
         // the player has already moved while the screen is fully faded out.
         playerRb.position = destination;
+        // Update the rendered target too; Rigidbody interpolation can retain the old Transform this frame.
+        playerRb.transform.position = destination;
         Physics.SyncTransforms();
+        var camera = Camera.main;
+        if (camera != null && camera.TryGetComponent<CameraFollow>(out var follow) && follow.target == playerRb.transform)
+            follow.SnapToTarget();
     }
 
     Image CreateFadeImage()

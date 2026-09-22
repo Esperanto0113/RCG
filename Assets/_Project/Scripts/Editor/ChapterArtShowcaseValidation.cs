@@ -14,7 +14,8 @@ public static class ChapterArtShowcaseValidation
     static bool running;
     static double deadline;
     static ChapterArtShowcaseValidation() { if (SessionState.GetBool(Key, false)) Listen(); }
-    public static void Run() { SessionState.SetBool(Key + ".Frames", false); Begin(15); }
+    public static void Run() { SessionState.SetBool(Key + ".Floors", false); SessionState.SetBool(Key + ".Frames", false); Begin(15); }
+    public static void RunFloorAlignment() { SessionState.SetBool(Key + ".Floors", true); SessionState.SetBool(Key + ".Frames", false); Begin(15); }
     public static void RunFrames() { SessionState.SetBool(Key + ".Frames", true); Begin(15); }
     public static void RunAvailable()
     {
@@ -79,6 +80,13 @@ public static class ChapterArtShowcaseValidation
             var progress = manager.Progress;
             Set(progress, "Chapter", chapter); Set(progress, "Rank", chapter - 1);
             Set(progress, "Cleared", 200); Set(progress, "BossCleared", false); Set(progress, "Completed", false);
+            if (SessionState.GetBool(Key + ".Floors", false))
+                foreach (int stage in new[] { 1, 51, 101, 151 })
+                {
+                    if (!manager.FarmStage(stage)) throw new Exception("Cannot enter floor validation district");
+                    yield return Ready(manager);
+                    CheckAndCapture(manager, $"ch{chapter:00}-normal", $"floor-ch{chapter:00}-stage{stage:000}");
+                }
             if (!manager.FarmStage(200)) throw new Exception("Cannot enter showcase normal stage");
             yield return Ready(manager);
             CheckAndCapture(manager, $"ch{chapter:00}-normal");
@@ -96,6 +104,8 @@ public static class ChapterArtShowcaseValidation
             CheckAndCapture(manager, $"ch{chapter:00}-promotion");
         }
         Debug.Log($"PASS chapter art showcase: {1 + 3 * SessionState.GetInt(Key + ".LastChapter", 15)} live encounters use original backgrounds and monster artwork; all captures written");
+        if (SessionState.GetBool(Key + ".Floors", false))
+            Debug.Log("PASS floor alignment: 46 backgrounds and 60 additional normal district entries; projected floor error below one pixel");
     }
     static IEnumerator Ready(StageManager manager)
     {
@@ -103,7 +113,7 @@ public static class ChapterArtShowcaseValidation
         Object.FindAnyObjectByType<PlayerController>().SetMoveEnabled(false);
         yield return null;
     }
-    static void CheckAndCapture(StageManager manager, string name)
+    static void CheckAndCapture(StageManager manager, string name, string captureName = null)
     {
         var enemies = Object.FindObjectsByType<EnemyStats>();
         int expected = manager.Mode == EncounterMode.Normal ? EnemySpawner.EnemiesPerStage : 1;
@@ -118,7 +128,24 @@ public static class ChapterArtShowcaseValidation
         var background = Object.FindAnyObjectByType<SeamlessBackgroundManager>();
         if (background.backgroundMaterial.mainTexture != ChapterArtLibrary.Background(manager.Progress.Chapter, manager.Mode))
             throw new Exception("Procedural background in " + name);
-        ChapterEncounterValidation.Capture("original-" + name);
+        CheckFloor(manager, background, name);
+        ChapterEncounterValidation.Capture(captureName ?? "original-" + name);
+    }
+    [Serializable] sealed class FloorLayout { public FloorEntry[] backgrounds; }
+    [Serializable] sealed class FloorEntry { public string key; public float groundFromBottom; }
+    static void CheckFloor(StageManager manager, SeamlessBackgroundManager background, string name)
+    {
+        var layout = JsonUtility.FromJson<FloorLayout>(Resources.Load<TextAsset>("ChapterArt/layout").text);
+        var entries = Array.FindAll(layout.backgrounds, entry => entry.key == name);
+        if (entries.Length != 1 || entries[0].groundFromBottom <= .05f || entries[0].groundFromBottom >= .6f)
+            throw new Exception("Missing, duplicate or invalid authored floor in " + name);
+        var camera = Camera.main;
+        Vector3 foot = manager.enemySpawner.spawnStartPoint.position + Vector3.down * .5f;
+        Vector3 paintedFloor = background.transform.TransformPoint(new Vector3(0,
+            background.centerY + background.tileHeight * (entries[0].groundFromBottom - .5f), background.z));
+        float error = Mathf.Abs(camera.WorldToViewportPoint(foot).y - camera.WorldToViewportPoint(paintedFloor).y);
+        if (error * 1920 > 1)
+            throw new Exception($"Painted floor misses actor feet in {name}: {error * 1920:F2}px");
     }
     static void Set(ChapterProgress progress, string property, object value) => typeof(ChapterProgress).GetProperty(property, BindingFlags.Public | BindingFlags.Instance).SetValue(progress, value);
     static void Finish(Exception error)

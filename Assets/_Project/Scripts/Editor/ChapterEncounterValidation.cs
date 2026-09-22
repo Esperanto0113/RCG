@@ -128,7 +128,7 @@ public static class ChapterEncounterValidation
         Capture("normal-200");
         Click("ChapterBossChallenge");
         yield return Until(() => !m.IsTransitioning);
-        Require(Enemies().Length == 99 && Enemies().All(e => !e.isBoss), "Button enters boss approach");
+        Require(Enemies().Length == 99 && Enemies().All(e => !e.isBoss), $"Button enters boss approach: count={Enemies().Length}, mode={m.Mode}");
         Object.FindAnyObjectByType<PlayerStats>().TakeDamage(float.MaxValue);
         yield return Until(() => m.Mode == EncounterMode.Normal && !m.IsTransitioning);
         Require(m.Progress.CanChallengeBoss && Enemies().Length == 100, "Boss defeat returns to farming without locking retry");
@@ -264,6 +264,17 @@ public static class ChapterEncounterValidation
     {
         var ui = Object.FindAnyObjectByType<PixelWorkshopUI>();
         ui.SendMessage("UpdateValues");
+        if (name == "ChapterBossChallenge" || name == "PromotionChallenge")
+        {
+            ui.GetComponentsInChildren<Button>(true).Single(b => b.name == "Tab_promotion").onClick.Invoke();
+            // Until pauses the actor for stable captures; UI entry requires live combat.
+            Object.FindAnyObjectByType<PlayerController>().SetMoveEnabled(true);
+            var mode = name == "ChapterBossChallenge" ? EncounterMode.ChapterBoss : EncounterMode.Promotion;
+            var window = Object.FindAnyObjectByType<PromotionWindowUI>();
+            string reason = window.BlockReason(StageManager.Instance.Progress.Chapter, mode);
+            Require(reason.Length == 0, name + " eligibility: " + reason);
+            name += "_" + StageManager.Instance.Progress.Chapter;
+        }
         var button = ui.GetComponentsInChildren<Button>(true).Single(b => b.name == name);
         Require(button.gameObject.activeInHierarchy && button.interactable, name + " available");
         button.onClick.Invoke();
@@ -284,11 +295,11 @@ public static class ChapterEncounterValidation
         camera.transform.position += Vector3.right * shift;
         Physics.SyncTransforms();
         var background = Object.FindAnyObjectByType<SeamlessBackgroundManager>();
-        background.SendMessage("Update");
+        background.PrepareTilesAroundTarget();
         PixelWorkshopValidation.CaptureCurrentGame("Logs/ChapterValidation/" + name + ".png");
         body.position = playerPosition; player.transform.position = playerPosition;
         camera.transform.position = cameraPosition;
-        Physics.SyncTransforms(); background.SendMessage("Update");
+        Physics.SyncTransforms(); background.PrepareTilesAroundTarget();
     }
 
     static EnemyStats[] Enemies() => Object.FindObjectsByType<EnemyStats>();

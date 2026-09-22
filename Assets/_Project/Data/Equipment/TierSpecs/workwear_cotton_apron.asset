@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08eb9738c72943d28a5c379ffce5f541, type: 3}
+  m_Name: workwear_cotton_apron
+  m_EditorClassIdentifier:
+  equipmentId: workwear_cotton_apron
+  equipmentName: "새 면 앞치마"
+  description: "최대 체력과 방어력을 높이는 작업복."
+  icon: {fileID: 0}
+  slot: 3
+  grade: 1
+  equipmentTier: 2
+  minStage: 5
+  synthesisResult: {fileID: 0}
+  options:
+  - statType: 2
+    value: 70

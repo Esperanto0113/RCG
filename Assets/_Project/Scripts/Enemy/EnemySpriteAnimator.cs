@@ -1,14 +1,15 @@
 using System;
 using UnityEngine;
 
-// All movement is drawn into the atlas frames. The visual root and collider stay fixed.
+// Living poses use atlas frames; death splashes droplets without moving the collider.
 [DisallowMultipleComponent]
 public sealed class EnemySpriteAnimator : MonoBehaviour
 {
     public enum MonsterKind { Dust, Elite, Boss }
     public const float AttackImpactTime = 0.24f;
     const float AttackDuration = 0.68f;
-    const float DeathDuration = 1.05f;
+    const float DeathDuration = 0.24f;
+    const float BurstTime = 0.03f;
     const float GroundY = -0.5f;
     static readonly string[] Paths = { "dust", "grime", "boss" };
     static readonly float[] Heights = { 0.92f, 1.84f, 2.76f };
@@ -38,6 +39,16 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
     float hitTime;
     float deathTime;
     bool dying;
+    Vector3 restingScale;
+    BurstFragment[] fragments;
+    Sprite[] dropletFrames;
+    Texture2D dropletTexture;
+    sealed class BurstFragment
+    {
+        public SpriteRenderer renderer;
+        public Vector3 origin, velocity;
+        public float size;
+    }
     public bool DeathComplete => dying && (deathTime >= DeathDuration || body == null || body.sprite == null);
     public MonsterKind Kind => kind;
 
@@ -74,8 +85,7 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
             if (data.frames == null || data.frames.Length < 36 || data.referenceHeight <= 0f ||
                 !ValidClip(data.idle, data.frames.Length) || !ValidClip(data.attack, data.frames.Length) ||
                 !ValidClip(data.death, data.frames.Length) ||
-                Mathf.Abs(data.attack.duration - AttackDuration) > 0.0001f ||
-                Mathf.Abs(data.death.duration - DeathDuration) > 0.0001f)
+                Mathf.Abs(data.attack.duration - AttackDuration) > 0.0001f)
             {
                 Debug.LogError("Invalid monster animation manifest: " + path, this);
                 body.sprite = null;
@@ -95,12 +105,14 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         }
         frames = CachedFrames[index];
         atlas = CachedData[index];
+        ClearBurst();
         dying = false;
         deathTime = hitTime = 0f;
         attackTime = -1f;
         body.sprite = frames[0];
         float scale = Heights[index] * 128f / atlas.referenceHeight;
         body.transform.localScale = new Vector3(scale, scale, 1f);
+        restingScale = body.transform.localScale;
         body.transform.localPosition = new Vector3(0f, GroundY, -0.02f);
         body.transform.localRotation = Quaternion.identity;
         body.color = Color.white;
@@ -130,6 +142,7 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         deathTime = 0f;
         attackTime = -1f;
         hitTime = 0f;
+        CreateBurst();
         RenderFrame();
     }
 
@@ -158,19 +171,150 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
     void RenderFrame()
     {
         if (body == null || frames == null) return;
-        ClipData clip = dying ? atlas.death : attackTime >= 0f ? atlas.attack : atlas.idle;
-        float time = dying ? deathTime : attackTime >= 0f ? attackTime : clock % clip.duration;
+        if (dying) { RenderBurst(); return; }
+        ClipData clip = attackTime >= 0f ? atlas.attack : atlas.idle;
+        float time = attackTime >= 0f ? attackTime : clock % clip.duration;
         int index = clip.frames[Sample(time, clip.starts)];
         body.sprite = frames[index];
         FrameData frame = atlas.frames[index];
-        // Hold the fully collapsed remains before fading them out.
-        float alpha = dying ? 1f - Mathf.Clamp01((deathTime - 0.9f) / 0.15f) : 1f;
         // A single gentle warm pulse replaces repeated transparency strobes.
         float hit = Mathf.SmoothStep(0f, 1f, hitTime / 0.12f);
         Color tint = new Color(frame.tintR, frame.tintG, frame.tintB, 1f);
         if (QualitySettings.activeColorSpace == ColorSpace.Gamma) tint = tint.gamma;
         body.color = new Color(tint.r, tint.g * (1f - 0.10f * hit),
-            tint.b * (1f - 0.16f * hit), alpha);
+            tint.b * (1f - 0.16f * hit), 1f);
+    }
+
+    void CreateBurst()
+    {
+        if (body == null || body.sprite == null) return;
+        CreateDropletSprite();
+        const int count = 12;
+        fragments = new BurstFragment[count];
+        float height = Heights[(int)kind];
+        Vector3 center = body.transform.localPosition + Vector3.up * (height * 0.46f);
+        for (int i = 0; i < count; i++)
+        {
+            var piece = new GameObject("DeathDroplet");
+            piece.transform.SetParent(transform, false);
+            var renderer = piece.AddComponent<SpriteRenderer>();
+            renderer.sprite = dropletFrames[0];
+            renderer.sharedMaterial = body.sharedMaterial;
+            renderer.sortingLayerID = body.sortingLayerID;
+            renderer.sortingOrder = body.sortingOrder + 1;
+            renderer.enabled = false;
+            float angle = (i * 137.5f + 18f) * Mathf.Deg2Rad;
+            Vector3 radial = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f);
+            float speed = 2.1f + (i % 3) * 0.45f;
+            fragments[i] = new BurstFragment
+            {
+                renderer = renderer,
+                origin = center + radial * (height * 0.09f),
+                velocity = (radial * speed + Vector3.up * 0.9f) * height,
+                size = height / 8f * (i % 3 == 0 ? 2f : 1f)
+            };
+        }
+    }
+
+    // Hand-authored 8x8 silhouettes: a liquid streak, a blob, then a few solid pixels.
+    // Keep every texel opaque or transparent and use a fixed three-color palette.
+    void CreateDropletSprite()
+    {
+        const int resolution = 8;
+        string[][] shapes =
+        {
+            new[] { "........", "....##..", "..##oo#.", ".#o++oo#", "#oooooo#", ".##ooo#.", "...###..", "........" },
+            new[] { "........", "...##...", "..#++#..", ".#oooo#.", ".#oooo#.", "..#oo#..", "...##...", "........" },
+            new[] { "........", "........", "........", "...o#...", "...##...", "........", "........", "........" }
+        };
+        dropletTexture = new Texture2D(resolution * shapes.Length, resolution, TextureFormat.RGBA32, false)
+        {
+            name = "EnemyPixelSplash",
+            filterMode = FilterMode.Point,
+            wrapMode = TextureWrapMode.Clamp
+        };
+        var pixels = new Color[resolution * resolution * shapes.Length];
+        Color outline = new Color32(52, 47, 54, 255);
+        Color ink = new Color32(87, 79, 87, 255);
+        Color highlight = new Color32(171, 156, 150, 255);
+        for (int frame = 0; frame < shapes.Length; frame++)
+        for (int y = 0; y < resolution; y++)
+        for (int x = 0; x < resolution; x++)
+        {
+            char pixel = shapes[frame][resolution - 1 - y][x];
+            pixels[y * resolution * shapes.Length + frame * resolution + x] =
+                pixel == '#' ? outline : pixel == 'o' ? ink : pixel == '+' ? highlight : Color.clear;
+        }
+        dropletTexture.SetPixels(pixels);
+        dropletTexture.Apply(false, true);
+        dropletFrames = new Sprite[shapes.Length];
+        for (int frame = 0; frame < shapes.Length; frame++)
+            dropletFrames[frame] = Sprite.Create(dropletTexture,
+                new Rect(frame * resolution, 0, resolution, resolution),
+                new Vector2(0.5f, 0.5f), resolution, 0, SpriteMeshType.FullRect);
+    }
+
+    void RenderBurst()
+    {
+        float anticipation = Mathf.Clamp01(deathTime / BurstTime);
+        body.transform.localScale = Vector3.Scale(restingScale,
+            new Vector3(1f + 0.22f * anticipation, 1f - 0.08f * anticipation, 1f));
+        body.color = new Color(1f, 1f, 1f, deathTime < BurstTime ? 1f : 0f);
+        if (fragments == null) return;
+        // Fit ten pixel poses into the shorter lifetime, preserving the full splash distance.
+        float progress = Mathf.Clamp01((deathTime - BurstTime) / (DeathDuration - BurstTime));
+        progress = Mathf.Floor(progress * 10f) / 10f;
+        float elapsed = progress * 0.42f;
+        float travel = (1f - Mathf.Exp(-5f * elapsed)) / 5f;
+        foreach (BurstFragment fragment in fragments)
+        {
+            var renderer = fragment.renderer;
+            renderer.enabled = deathTime >= BurstTime && deathTime < DeathDuration;
+            Vector3 position = fragment.origin + fragment.velocity * travel
+                + Vector3.down * (Heights[(int)kind] * elapsed * elapsed * 1.4f);
+            float pixelSize = fragment.size / 8f;
+            position.x = Mathf.Round(position.x / pixelSize) * pixelSize;
+            position.y = Mathf.Round(position.y / pixelSize) * pixelSize;
+            renderer.transform.localPosition = position;
+            float angle = Mathf.Atan2(fragment.velocity.y, fragment.velocity.x) * Mathf.Rad2Deg;
+            renderer.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Round(angle / 90f) * 90f);
+            renderer.sprite = dropletFrames[progress < 0.3f ? 0 : progress < 0.7f ? 1 : 2];
+            renderer.transform.localScale = new Vector3(fragment.size, fragment.size, 1f);
+            renderer.color = Color.white;
+        }
+    }
+
+    void OnDestroy() => ClearBurst();
+
+    void ClearBurst()
+    {
+        if (fragments == null) return;
+        foreach (BurstFragment fragment in fragments)
+        {
+            if (fragment.renderer == null) continue;
+            fragment.renderer.enabled = false;
+            if (Application.isPlaying)
+            {
+                Destroy(fragment.renderer.gameObject);
+            }
+            else
+            {
+                DestroyImmediate(fragment.renderer.gameObject);
+            }
+        }
+        fragments = null;
+        if (Application.isPlaying)
+        {
+            foreach (Sprite frame in dropletFrames) Destroy(frame);
+            Destroy(dropletTexture);
+        }
+        else
+        {
+            foreach (Sprite frame in dropletFrames) DestroyImmediate(frame);
+            DestroyImmediate(dropletTexture);
+        }
+        dropletFrames = null;
+        dropletTexture = null;
     }
 
     static bool ValidClip(ClipData clip, int count)

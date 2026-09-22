@@ -1,0 +1,23 @@
+{
+  "reviewedChapters": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "reviewedCharacters": 91,
+  "method": "Original atlas gallery, frame playback preview and Unity encounter captures",
+  "result": "All character identities and distinct idle, attack, hit and death poses reviewed. Regenerated ch03-elite, ch08-promotion and ch10-normal2 reviewed after fixing adjacent-pose contact."
+}

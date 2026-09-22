@@ -52,9 +52,16 @@ public static class PixelWorkshopTheme
         var rect = Rect(name, parent); Box(rect, x, y, width, height);
         var text = rect.gameObject.AddComponent<TextMeshProUGUI>(); KoreanFontApplier.Apply(text);
         text.text = value; text.fontSize = size; text.color = Ink; text.alignment = align;
+        // Keep compact labels inside their boxes, including long Korean names.
+        FitTextSize(text, size);
         text.fontStyle = FontStyles.Normal; text.raycastTarget = false;
         text.textWrappingMode = TextWrappingModes.NoWrap; text.overflowMode = TextOverflowModes.Ellipsis;
         return text;
+    }
+    public static void FitTextSize(TMP_Text text, float size)
+    {
+        text.fontSize = size; text.enableAutoSizing = true;
+        text.fontSizeMin = size * .65f; text.fontSizeMax = size;
     }
     public static Image Icon(string name, Transform parent, Sprite sprite, float x, float y, float width, float height)
     {

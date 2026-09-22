@@ -10,9 +10,9 @@ public class EnemyStats : MonoBehaviour
     public int enemyLevel = 1;
 
     [Header("전투")]
-    public float maxHP = 500f;
+    public float maxHP = 15f;
     public float currentHP;
-    public float attackPower = 110f;
+    public float attackPower = 10f;
 
     [Header("방어력 (퍼센트)")]
     public float defenseRate = 0f;
@@ -63,7 +63,6 @@ public class EnemyStats : MonoBehaviour
         float finalDamage = CalculateDamage(attackPower, armorIgnoreRate);
 
         currentHP -= finalDamage;
-        GetComponent<EnemySpriteAnimator>()?.PlayHit();
 
         LogCombat($"[Enemy HIT] {enemyName} -{finalDamage} HP:{currentHP}/{maxHP}");
 
@@ -71,6 +70,7 @@ public class EnemyStats : MonoBehaviour
         {
             OnDeath();
         }
+        else GetComponent<EnemySpriteAnimator>()?.PlayHit();
     }
 
     public float CalculateDamage(float attack, float armorIgnoreRate)

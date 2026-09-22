@@ -246,20 +246,17 @@ public class PlayerController : MonoBehaviour
                 float attackSpeed = stats.GetFinalAttackSpeed();
                 float attackInterval = 1f / Mathf.Max(attackSpeed, 0.01f);
                 nextAttackTime += attackInterval;
-                cleanerAnimator?.PlayBasicAttack(attackInterval);
-                int hitCount = skills == null && tripleStrike != null
-                    ? tripleStrike.TryAttack(stats, currentEnemyStats, moveDirection)
-                    : 0;
-                if (hitCount == 0)
+                var target = currentEnemyStats;
+                System.Action impact = () =>
                 {
-                    float damage = stats.RollAttackDamage();
-                    LogCombat($"[공격] ATK:{damage} | 공속:{attackSpeed} | 간격:{attackInterval}s");
-                    currentEnemyStats.TakeDamage(damage, stats.GetFinalArmorIgnoreRate());
-                }
-                else
-                {
-                    LogCombat($"[삼중 타격] {hitCount}명 | 간격:{attackInterval}s");
-                }
+                    if (currentState != PlayerState.Fighting || !movementEnabled || stats.currentHP <= 0 ||
+                        target == null || target.IsDead) return;
+                    int hitCount = skills == null && tripleStrike != null
+                        ? tripleStrike.TryAttack(stats, target, moveDirection) : 0;
+                    if (hitCount == 0) target.TakeDamage(stats.RollAttackDamage(), stats.GetFinalArmorIgnoreRate());
+                };
+                if (cleanerAnimator != null) cleanerAnimator.PlayBasicAttack(attackInterval, impact);
+                else impact();
             }
 
             // 치명타로 즉시 전투가 끝났다면 죽은 적의 공격 루프를 시작하지 않습니다.

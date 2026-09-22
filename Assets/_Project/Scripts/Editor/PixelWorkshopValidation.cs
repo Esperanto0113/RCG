@@ -27,6 +27,17 @@ public static class PixelWorkshopValidation
     {
         if (!Application.isBatchMode) throw new InvalidOperationException("Batch-only validator");
         PixelWorkshopFontAsset.Ensure();
+        var legacy = new GameObject("Legacy player baseline validation");
+        var legacyStats = legacy.AddComponent<PlayerStats>();
+        legacyStats.baseAttackPower = 100;
+        legacyStats.maxHP = 1000;
+        legacyStats.criticalChance = 5;
+        legacyStats.criticalDamage = 150;
+        legacyStats.SendMessage("Awake");
+        Require(legacyStats.baseAttackPower == 5 && legacyStats.maxHP == 100 && legacyStats.currentHP == 100 &&
+            legacyStats.criticalChance == 0 && legacyStats.criticalDamage == 100 && legacyStats.baseHPRegen == 1,
+            "Old serialized player stats reset to current baseline at startup");
+        Object.DestroyImmediate(legacy);
         CheckSavedScenes();
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         SessionState.SetBool(Key, true); Listen(); EditorApplication.isPlaying = true;
@@ -88,6 +99,17 @@ public static class PixelWorkshopValidation
             if (phase == 2)
             {
                 if (++frames < 8) return;
+                var reloadedFont = ui.GetComponentInChildren<TMP_Text>(true).font;
+                Require(reloadedFont.atlasTexture.width > 1 && reloadedFont.HasCharacters("청소부"),
+                    "Reloaded font retains its atlas and Korean UI glyphs");
+
+                foreach (var label in ui.GetComponentsInChildren<TMP_Text>())
+                {
+                    if (!label.isActiveAndEnabled || string.IsNullOrWhiteSpace(label.text)) continue;
+                    label.ForceMeshUpdate();
+                    Require(label.textInfo.characterInfo.Take(label.textInfo.characterCount).Any(c => c.isVisible),
+                        "Visible UI text: " + label.name);
+                }
                 if (captureIndex >= captures.Length) { Finish(true, checks + " checks passed; six runtime captures saved"); return; }
                 if (captureIndex < 4) ui.SelectTab(captureIndex);
                 if (captureIndex == 4) { ui.SelectTab(0); Object.FindAnyObjectByType<ContentMenuUI>().Open(); }
@@ -111,6 +133,16 @@ public static class PixelWorkshopValidation
         }
         catch (Exception error) { Finish(false, error.ToString()); }
     }
+    public static void CaptureCurrentGame(string path)
+    {
+        if (captureCanvas == null)
+        {
+            ui = Object.FindAnyObjectByType<PixelWorkshopUI>();
+            PrepareCapture();
+        }
+        Capture(path);
+    }
+
     static void PrepareCapture()
     {
         captureCanvas = ui.GetComponent<Canvas>();
@@ -225,7 +257,34 @@ public static class PixelWorkshopValidation
         Click(tree, "Unequip"); Require(manager.GetEquipped(4) == null, "Skill unequip remains available");
         popup.Close();
         var font = root.GetComponentInChildren<TMP_Text>(true).font;
-        Require(font.name.Contains("NeoDunggeunmo") && font.atlasTexture.filterMode == FilterMode.Point, "Korean pixel font and nearest filtering");
+        Require(font.name.Contains("NeoDunggeunmo") && font.atlasTexture.filterMode == FilterMode.Point
+            && font.atlasRenderMode == UnityEngine.TextCore.LowLevel.GlyphRenderMode.RASTER_HINTED, "Korean pixel font and nearest filtering");
+        Require(font.atlasPadding >= 8, "Bitmap glyph gutters isolate neighboring characters");
+        var hangul = new string(Enumerable.Range(0xAC00, 11172).Select(c => (char)c).ToArray());
+        Require(font.TryAddCharacters(hangul), "All Hangul syllables populate the bitmap atlases");
+        var pixels = font.atlasTextures.Select(t => t != null ? t.GetPixels32() : null).ToArray();
+        foreach (var glyph in font.glyphTable)
+        {
+            var rect = glyph.glyphRect;
+            if (rect.width == 0 || rect.height == 0) continue;
+            int atlas = (int)glyph.atlasIndex;
+            int width = font.atlasTextures[atlas].width;
+            int height = font.atlasTextures[atlas].height;
+            bool clear = true;
+            for (int x = rect.x - 1; x <= rect.x + rect.width; x++)
+                if (x >= 0 && x < width)
+                {
+                    if (rect.y > 0) clear &= pixels[atlas][(rect.y - 1) * width + x].a == 0;
+                    if (rect.y + rect.height < height) clear &= pixels[atlas][(rect.y + rect.height) * width + x].a == 0;
+                }
+            for (int y = rect.y; y < rect.y + rect.height; y++)
+            {
+                if (rect.x > 0) clear &= pixels[atlas][y * width + rect.x - 1].a == 0;
+                if (rect.x + rect.width < width) clear &= pixels[atlas][y * width + rect.x + rect.width].a == 0;
+            }
+            if (!clear) throw new InvalidOperationException("Neighbor pixels touch glyph " + glyph.index);
+        }
+        Require(true, "Every populated glyph has a transparent sampling border");
         Require(PixelWorkshopTheme.Sprite("frame-paper").border != Vector4.zero, "Frames use nine-slice borders");
         player.gold = originalGold; player.freeStatPoint = originalPoints;
         // Capture normal play mode with actual game art and state; batch mode never persists this fixture.

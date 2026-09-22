@@ -48,32 +48,32 @@ public static class StarterSkillsValidation
             var behind = Enemy(-1); var distant = Enemy(8); var offLane = Enemy(1.1f);
             offLane.transform.position += Vector3.forward * 2;
             b.gameObject.AddComponent<BoxCollider>(); b.gameObject.AddComponent<SphereCollider>();
-            Require(manager.TryCast(a, 1) && manager.LastHitCount == 3, "Cleave hits three unique targets");
+            Require(CastAtImpact(a, 1) && manager.LastHitCount == 3, "Cleave hits three unique targets");
             Require(a.currentHP == 850 && b.currentHP == 850 && c.currentHP == 850 && fourth.currentHP == 1000 &&
                 behind.currentHP == 1000 && distant.currentHP == 1000 && offLane.currentHP == 1000, "Cleave damage and spatial exclusions");
             Require(!manager.ResetTree(SkillCategory.Sweep), "Cannot reset during skill motion");
             manager.Unequip(0); manager.Equip("sweep_basic", 0);
-            Require(!manager.TryCast(a, 1) && manager.GetCooldown("sweep_basic") == 5, "Re-equip preserves cooldown and action lock");
-            manager.Tick(5); CompleteMotion(); Require(manager.TryCast(a, 1), "Cooldown and animation both complete before recast");
+            Require(!CastAtImpact(a, 1) && manager.GetCooldown("sweep_basic") == 5, "Re-equip preserves cooldown and action lock");
+            manager.Tick(5); CompleteMotion(); Require(CastAtImpact(a, 1), "Cooldown and animation both complete before recast");
 
             Fresh("sweep_chain");
             a = Enemy(1, 50); b = Enemy(2, 60); c = Enemy(3);
-            Require(manager.TryCast(a, 1) && a.IsDead && b.IsDead && Mathf.Abs(c.currentHP - 910) < .01f, "Chain carries only unused power");
-            Fresh("sweep_chain"); a = Enemy(1, 250); b = Enemy(2); manager.TryCast(a, 1);
+            Require(CastAtImpact(a, 1) && a.IsDead && b.IsDead && Mathf.Abs(c.currentHP - 910) < .01f, "Chain carries only unused power");
+            Fresh("sweep_chain"); a = Enemy(1, 250); b = Enemy(2); CastAtImpact(a, 1);
             Require(a.currentHP == 50 && b.currentHP == 1000, "Chain stops at living target");
-            Fresh("wipe_focus"); a = Enemy(1); b = Enemy(2); manager.TryCast(a, 1);
+            Fresh("wipe_focus"); a = Enemy(1); b = Enemy(2); CastAtImpact(a, 1);
             Require(a.currentHP == 700 && b.currentHP == 1000 && manager.LastDamageTicks == 3, "Focus single target and total damage");
-            Fresh("wipe_armor_strip"); a = Enemy(1); a.defenseRate = 50; manager.TryCast(a, 1);
+            Fresh("wipe_armor_strip"); a = Enemy(1); a.defenseRate = 50; CastAtImpact(a, 1);
             Require(Mathf.Abs(a.currentHP - 883) < .01f && a.defenseRate == 50, "Armor strip before damage, no base mutation");
             manager.Tick(6); Require(a.CalculateDamage(100, 0) == 50, "Armor strip expires");
 
             Fresh("spray_detergent", "wipe_focus"); a = Enemy(1); b = Enemy(2);
-            manager.TryCast(a, 1);
+            CastAtImpact(a, 1);
             Require(a.currentHP == 1000 && manager.LastHitCount == 1 && b.GetComponent<EnemySkillEffects>() == null, "Spray only wets one target");
-            Require(!manager.TryCast(a, 1), "Another ready skill cannot interrupt current skill");
-            CompleteMotion(); manager.TryCast(a, 1);
+            Require(!CastAtImpact(a, 1), "Another ready skill cannot interrupt current skill");
+            CompleteMotion(); CastAtImpact(a, 1);
             Require(a.currentHP == 625 && a.GetComponent<EnemySkillEffects>().WetRemaining == 0, "Wet boosts entire wipe once then consumes");
-            Fresh("spray_serious"); a = Enemy(1, 10000); b = Enemy(2); manager.TryCast(a, 1);
+            Fresh("spray_serious"); a = Enemy(1, 10000); b = Enemy(2); CastAtImpact(a, 1);
             Require(a.GetComponent<EnemySkillEffects>().AttackReductionPercent == 15 && b.currentHP == 1000, "Advanced spray weakens only its target");
             manager.Tick(20); Require(a.GetComponent<EnemySkillEffects>().AttackReductionPercent == 0, "Weakness expires");
 
@@ -81,14 +81,14 @@ public static class StarterSkillsValidation
             foreach (var skill in catalog.skills)
             {
                 Fresh(skill.skillId); a = Enemy(1, 1000000);
-                Require(manager.TryCast(a, 1) && manager.LastCastId == skill.skillId, "Cast " + skill.skillId);
-                Require(!manager.TryCast(a, 1), "Shared action lock " + skill.skillId);
+                Require(CastAtImpact(a, 1) && manager.LastCastId == skill.skillId, "Cast " + skill.skillId);
+                Require(!CastAtImpact(a, 1), "Shared action lock " + skill.skillId);
                 Require(manager.LastHitCount == 1 && (skill.damageMultiplier == 0 || manager.LastDamageTicks == skill.hitCount), "Hit counts " + skill.skillId);
             }
             Fresh("spray_detergent");
             Prepare(manager, new[] { "spray_detergent" }, true);
             float maxHP = player.GetFinalMaxHP(); player.currentHP = maxHP;
-            a = Enemy(1); manager.TryCast(a, 1);
+            a = Enemy(1); CastAtImpact(a, 1);
             Require(Mathf.Abs(manager.ShieldAmount - maxHP * .1f) < .01f, "Coating passive creates ten-percent shield");
             float shield = manager.ShieldAmount;
             Require(manager.AbsorbDamage(shield + 20) == 20 && manager.ShieldAmount == 0, "Shield overflow exact");
@@ -97,7 +97,7 @@ public static class StarterSkillsValidation
             player.currentHP = maxHP * .3f;
             Require(Mathf.Abs(manager.AbsorbDamage(100) - 85) < .01f, "Low-HP passive reduces damage by fifteen percent");
             player.currentHP = 0; manager.RestoreLoadout(manager.CaptureLoadout());
-            Require(player.currentHP == 0 && !manager.TryCast(a, 1), "Restoring stats never revives dead player");
+            Require(player.currentHP == 0 && !CastAtImpact(a, 1), "Restoring stats never revives dead player");
             Require(JsonUtility.ToJson(catalog.skills[0]) == before, "Shared authored assets never mutated");
             return checks;
         }
@@ -140,10 +140,23 @@ public static class StarterSkillsValidation
     {
         Cleanup();
         var obj = new GameObject("Skill validation player", typeof(PlayerStats), typeof(PlayerSkillManager)); objects.Add(obj);
-        player = obj.GetComponent<PlayerStats>(); player.criticalChance = 0; player.criticalDamage = 100; player.baseHPRegen = 0;
+        player = obj.GetComponent<PlayerStats>(); player.baseAttackPower = 100; player.criticalChance = 0; player.criticalDamage = 100; player.baseHPRegen = 0;
         manager = obj.GetComponent<PlayerSkillManager>(); manager.catalog = catalog; manager.persistLoadout = false; manager.showEffects = false;
         manager.EnsureInitialized(); if (ids.Length > 0) Prepare(manager, ids);
     }
+    static bool CastAtImpact(EnemyStats target, int direction)
+    {
+        if (!manager.TryCast(target, direction)) return false;
+        var animator = manager.GetComponent<CleanerSpriteAnimator>();
+        var motion = animator.ActiveSkillMotion;
+        int frame = motion.impactFrames != null && motion.impactFrames.Length > 0 ? motion.impactFrames[0] : motion.frames.Length / 2;
+        float elapsed = .0001f;
+        for (int i = 0; i < frame; i++) elapsed += motion.frameDurations[i];
+        typeof(CleanerSpriteAnimator).GetMethod("UpdateSkillAnimation", BindingFlags.Instance | BindingFlags.NonPublic)
+            .Invoke(animator, new object[] { elapsed });
+        return true;
+    }
+
     static void CompleteMotion()
     {
         var animator = manager.GetComponent<CleanerSpriteAnimator>();

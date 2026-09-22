@@ -32,8 +32,18 @@ public class EnemyController : MonoBehaviour
             if (stats.logCombatDetails)
                 Debug.Log($"[Enemy ATTACK] {stats.enemyName} ATK:{stats.attackPower}");
 
-            GetComponent<EnemySpriteAnimator>()?.PlayAttack(player.transform.position);
-            yield return windupWait;
+            var visual = GetComponent<EnemySpriteAnimator>();
+            while (visual != null && (visual.IsHitReacting || visual.IsAttackPlaying)) yield return null;
+            if (stats == null || stats.IsDead || player == null || player.currentHP <= 0) yield break;
+            visual?.PlayAttack(player.transform.position);
+            int sequence = visual != null ? visual.AttackSequence : 0;
+            if (visual == null) yield return windupWait;
+            else
+            {
+                while (visual != null && visual.AttackSequence == sequence &&
+                    (!visual.AttackImpactReached || visual.IsHitReacting)) yield return null;
+                if (visual == null || visual.AttackSequence != sequence) continue;
+            }
             if (stats == null || stats.IsDead || player == null || player.currentHP <= 0) yield break;
             player.TakeDamage(stats.attackPower);
             yield return attackWait;

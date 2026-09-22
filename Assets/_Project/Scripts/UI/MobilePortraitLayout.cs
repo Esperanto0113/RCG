@@ -46,6 +46,10 @@ public class MobilePortraitLayout : MonoBehaviour
         startButton.anchoredPosition = new Vector2(0f, 180f);
         startButton.sizeDelta = new Vector2(480f, 120f);
         var label = startButton.GetComponentInChildren<TMPro.TMP_Text>();
-        if (label != null) label.fontSize = 40f;
+        if (label != null)
+        {
+            KoreanFontApplier.Apply(label);
+            label.fontSize = 40f;
+        }
     }
 }

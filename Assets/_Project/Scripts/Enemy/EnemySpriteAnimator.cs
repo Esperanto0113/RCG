@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-// Living poses use atlas frames; death splashes droplets without moving the collider.
+// Chapter originals use authored frames; legacy atlases remain a fallback. Death never moves the collider.
 [DisallowMultipleComponent]
 public sealed class EnemySpriteAnimator : MonoBehaviour
 {
@@ -13,6 +13,8 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
     const float GroundY = -0.5f;
     static readonly string[] Paths = { "dust", "grime", "boss" };
     static readonly float[] Heights = { 0.92f, 1.84f, 2.76f };
+    static readonly float[] OriginalHeights = { 0.92f, 1.55f, 2.25f };
+    float VisualHeight => originalArtwork != null ? OriginalHeights[(int)kind] : Heights[(int)kind];
     static readonly Sprite[][] CachedFrames = new Sprite[3][];
     static readonly AtlasData[] CachedData = new AtlasData[3];
 
@@ -29,6 +31,40 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         public float[] starts;
     }
     [Serializable] sealed class FrameData { public int x, y, width, height; public float pivotX; public float tintR = 1f, tintG = 1f, tintB = 1f; }
+
+    Color chapterTint = Color.white;
+    public void SetChapterTint(Color tint) { chapterTint = tint; RenderFrame(); }
+    Sprite originalArtwork;
+    ChapterFrameAnimation frameAnimation;
+    public bool HasFrameAnimation => frameAnimation != null;
+    public bool OwnsCurrentFrame => frameAnimation != null && frameAnimation.Owns(body.sprite);
+    float artworkMinY;
+    public bool HasOriginalArtwork => originalArtwork != null;
+    public string ArtworkName => originalArtwork != null ? originalArtwork.name : "legacy";
+
+    public void SetOriginalArtwork(Sprite sprite)
+    {
+        if (sprite == null || body == null) return;
+        originalArtwork = sprite;
+        chapterTint = Color.white;
+        float minY = float.MaxValue, maxY = float.MinValue;
+        foreach (Vector2 vertex in sprite.vertices)
+        {
+            minY = Mathf.Min(minY, vertex.y);
+            maxY = Mathf.Max(maxY, vertex.y);
+        }
+        artworkMinY = minY;
+        float scale = OriginalHeights[(int)kind] / Mathf.Max(.01f, maxY - minY);
+        restingScale = new Vector3(scale, scale, 1);
+        body.sprite = sprite;
+        frameAnimation = ChapterFrameAnimation.Load(sprite.name);
+        if (frameAnimation != null)
+        {
+            float frameScale = OriginalHeights[(int)kind] / frameAnimation.ReferenceHeight;
+            restingScale = new Vector3(frameScale, frameScale, 1);
+        }
+        RenderFrame();
+    }
 
     SpriteRenderer body;
     Sprite[] frames;
@@ -49,6 +85,10 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         public Vector3 origin, velocity;
         public float size;
     }
+    public bool IsAttackPlaying => !dying && attackTime >= 0f;
+    public bool IsHitReacting => !dying && hitTime > 0f;
+    public bool AttackImpactReached { get; private set; }
+    public int AttackSequence { get; private set; }
     public bool DeathComplete => dying && (deathTime >= DeathDuration || body == null || body.sprite == null);
     public MonsterKind Kind => kind;
 
@@ -67,6 +107,8 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
 
     public void Configure(MonsterKind monsterKind)
     {
+        originalArtwork = null;
+        frameAnimation = null;
         kind = monsterKind;
         if (body == null) return;
         int index = (int)kind;
@@ -120,20 +162,24 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
 
     public void PlayAttack(Vector3 target)
     {
-        if (dying || frames == null) return;
+        if (dying || hitTime > 0f || attackTime >= 0f || frames == null) return;
         body.flipX = target.x > transform.position.x;
         attackTime = 0f;
+        AttackImpactReached = false;
+        AttackSequence++;
         RenderFrame();
     }
 
     public void CancelAttack()
     {
+        AttackSequence++;
+        AttackImpactReached = false;
         attackTime = -1f;
         clock = 0f;
         if (!dying) RenderFrame();
     }
 
-    public void PlayHit() { if (!dying) { hitTime = 0.12f; RenderFrame(); } }
+    public void PlayHit() { if (!dying && hitTime <= 0f) { hitTime = 0.12f; RenderFrame(); } }
 
     public void PlayDeath()
     {
@@ -142,7 +188,7 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         deathTime = 0f;
         attackTime = -1f;
         hitTime = 0f;
-        CreateBurst();
+        if (frameAnimation == null) CreateBurst();
         RenderFrame();
     }
 
@@ -158,9 +204,11 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         if (dying) deathTime += dt;
         else
         {
+            float attackDelta = Mathf.Max(0f, dt - hitTime);
             if (attackTime >= 0f)
             {
-                attackTime += dt;
+                attackTime += attackDelta;
+                if (attackTime >= AttackImpactTime) AttackImpactReached = true;
                 if (attackTime >= AttackDuration) { attackTime = -1f; clock = 0f; }
             }
             hitTime = Mathf.Max(0f, hitTime - dt);
@@ -171,7 +219,17 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
     void RenderFrame()
     {
         if (body == null || frames == null) return;
+        if (frameAnimation != null)
+        {
+            body.sprite = frameAnimation.Sample(clock, attackTime, hitTime, dying, deathTime);
+            body.transform.localScale = restingScale;
+            body.transform.localPosition = new Vector3(0, GroundY, -.02f);
+            body.transform.localRotation = Quaternion.identity;
+            body.color = Color.white;
+            return;
+        }
         if (dying) { RenderBurst(); return; }
+        if (originalArtwork != null) { RenderOriginalArtwork(); return; }
         ClipData clip = attackTime >= 0f ? atlas.attack : atlas.idle;
         float time = attackTime >= 0f ? attackTime : clock % clip.duration;
         int index = clip.frames[Sample(time, clip.starts)];
@@ -181,8 +239,31 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         float hit = Mathf.SmoothStep(0f, 1f, hitTime / 0.12f);
         Color tint = new Color(frame.tintR, frame.tintG, frame.tintB, 1f);
         if (QualitySettings.activeColorSpace == ColorSpace.Gamma) tint = tint.gamma;
-        body.color = new Color(tint.r, tint.g * (1f - 0.10f * hit),
+        body.color = chapterTint * new Color(tint.r, tint.g * (1f - 0.10f * hit),
             tint.b * (1f - 0.16f * hit), 1f);
+    }
+
+    void RenderOriginalArtwork()
+    {
+        body.sprite = originalArtwork;
+        // Sprite-pose animation keeps the authored identity in every combat state.
+        float pulse = Mathf.Sin(clock * 3.5f) * .018f;
+        float strike = 0f, anticipation = 0f;
+        if (attackTime >= 0f)
+        {
+            if (attackTime < AttackImpactTime) anticipation = attackTime / AttackImpactTime;
+            else strike = Mathf.Sin(Mathf.Clamp01((attackTime - AttackImpactTime) / (AttackDuration - AttackImpactTime)) * Mathf.PI);
+        }
+        float hit = Mathf.Clamp01(hitTime / .12f);
+        float sx = 1f + pulse - anticipation * .05f + strike * .09f + hit * .025f;
+        float sy = 1f - pulse + anticipation * .035f - strike * .05f - hit * .025f;
+        body.transform.localScale = Vector3.Scale(restingScale, new Vector3(sx, sy, 1));
+        float direction = body.flipX ? 1 : -1;
+        float lunge = direction * VisualHeight * (.09f * strike - .025f * anticipation);
+        body.transform.localPosition = new Vector3(lunge,
+            GroundY - artworkMinY * restingScale.y * sy, -.02f);
+        body.transform.localRotation = Quaternion.identity;
+        body.color = new Color(1, 1 - .10f * hit, 1 - .16f * hit, 1);
     }
 
     void CreateBurst()
@@ -191,8 +272,8 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         CreateDropletSprite();
         const int count = 12;
         fragments = new BurstFragment[count];
-        float height = Heights[(int)kind];
-        Vector3 center = body.transform.localPosition + Vector3.up * (height * 0.46f);
+        float height = VisualHeight;
+        Vector3 center = new Vector3(0, GroundY + height * .46f, -.02f);
         for (int i = 0; i < count; i++)
         {
             var piece = new GameObject("DeathDroplet");
@@ -271,7 +352,7 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
             var renderer = fragment.renderer;
             renderer.enabled = deathTime >= BurstTime && deathTime < DeathDuration;
             Vector3 position = fragment.origin + fragment.velocity * travel
-                + Vector3.down * (Heights[(int)kind] * elapsed * elapsed * 1.4f);
+                + Vector3.down * (VisualHeight * elapsed * elapsed * 1.4f);
             float pixelSize = fragment.size / 8f;
             position.x = Mathf.Round(position.x / pixelSize) * pixelSize;
             position.y = Mathf.Round(position.y / pixelSize) * pixelSize;

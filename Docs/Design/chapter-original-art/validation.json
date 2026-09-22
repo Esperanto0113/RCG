@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "originalArt": {
+    "completed": 137,
+    "expected": 137,
+    "monsterSlots": 91,
+    "backgrounds": 46,
+    "lastCompletedChapter": 15
+  },
+  "newFrameAnimationSheets": {
+    "completed": 91,
+    "expected": 91,
+    "frames": 1456,
+    "unityValidated": 91
+  },
+  "checks": {
+    "pngAlphaDimensionsDuplicates": "passed",
+    "runtimeAndEditorCompilation": "passed",
+    "progressionAssertions": 12247,
+    "unityOriginalSpritePoseBaselineDeath": "passed",
+    "unityLiveEncounters": 46,
+    "unityExitCodes": [
+      0,
+      0,
+      0
+    ],
+    "unityFrameAnimation": "91 characters / 1456 frames, passed in Play Mode",
+    "unityLiveEncountersWithFrames": 46,
+    "animationFileValidation": "passed",
+    "gameplayFlow": "passed: real deaths, challenge buttons, defeat/retry, advancement, no duplicate enemies"
+  },
+  "limitation": "The isolated Unity Editor emitted its existing SearchDatabase initialization exception; frame and encounter validations passed with exit code 0."
+}

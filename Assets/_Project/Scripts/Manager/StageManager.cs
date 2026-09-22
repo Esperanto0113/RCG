@@ -5,10 +5,52 @@ using System.Collections;
 public class StageManager : MonoBehaviour
 {
     public const int WavesPerStage = 5;
-    public static StageManager Instance;
+    static StageManager instance;
+    public static StageManager Instance
+    {
+        get
+        {
+            if (instance == null) instance = FindAnyObjectByType<StageManager>();
+            return instance;
+        }
+        set => instance = value;
+    }
 
     [Header("Stage")]
     public int currentStage = 1;
+    [field: SerializeField]
+    public ChapterProgress Progress { get; private set; } = new ChapterProgress();
+    public ChapterDefinition Chapter => ChapterCatalog.Get(Progress.Chapter);
+    public EncounterMode Mode => Progress.Mode;
+    // Continuous growth across chapters, with a finite logarithmic tail.
+    public float ScalingOffset => (float)ChapterProgress.ScalingOffset(Progress.Chapter, Progress.CombatStage);
+    public string StageLabel => Progress.Chapter == 0 ? "승급 튜토리얼" :
+        Mode == EncounterMode.ChapterBoss ? $"CH.{Progress.Chapter} 보스전" :
+        Mode == EncounterMode.Promotion ? $"CH.{Progress.Chapter} 승급전" : $"{Progress.Chapter}-{currentStage:000}";
+
+    public bool Challenge(EncounterMode mode)
+    {
+        if (!CanChangeEncounter() || !Progress.Challenge(mode)) return false;
+        StartCoroutine(RestartRoundRoutine());
+        return true;
+    }
+
+    public bool FarmStage(int stage)
+    {
+        if (!CanChangeEncounter() || !Progress.Farm(stage)) return false;
+        currentStage = Progress.Stage;
+        StartCoroutine(RestartRoundRoutine());
+        return true;
+    }
+
+    bool CanChangeEncounter()
+    {
+        if (playerController == null) playerController = FindAnyObjectByType<PlayerController>();
+        if (playerRb == null && playerController != null) playerRb = playerController.GetComponent<Rigidbody>();
+        if (initialPlayerPosition == Vector3.zero && playerRb != null) initialPlayerPosition = playerRb.position;
+        return !changingStage && enemySpawner != null && playerController != null &&
+            playerController.currentState != PlayerController.PlayerState.Dead;
+    }
     public bool IsTransitioning => changingStage;
 
     [Header("스테이지 클리어 골드")]
@@ -35,8 +77,8 @@ public class StageManager : MonoBehaviour
     public Transform playerStartPoint;
 
     bool changingStage = false;
-    PlayerController playerController;
-    Vector3 initialPlayerPosition;
+    [SerializeField, HideInInspector] PlayerController playerController;
+    [SerializeField, HideInInspector] Vector3 initialPlayerPosition;
 
     void Awake()
     {
@@ -71,6 +113,7 @@ public class StageManager : MonoBehaviour
             return;
         }
 
+        RefreshEncounter();
         enemySpawner.SpawnEnemy();
     }
 
@@ -81,25 +124,52 @@ public class StageManager : MonoBehaviour
         StartCoroutine(StageRoutine());
     }
 
-    // Use the restart path so teleporting never grants a clear reward.
-    public bool DevelopmentJumpToStage(int stage)
+    // Developer navigation bypasses unlocks, while normal Challenge/Farm rules remain unchanged.
+    public bool DevelopmentJumpToEncounter(int chapter, int stage, EncounterMode mode, out string reason)
     {
-        if (!(Application.isEditor || Debug.isDebugBuild) || changingStage || stage < 1 ||
-            enemySpawner == null || playerController == null ||
-            playerController.currentState == PlayerController.PlayerState.Dead) return false;
-        // Reject stages whose exponential scaling would overflow float combat values.
-        if (stage > 500) return false;
-        currentStage = stage;
+        reason = "";
+        if (!(Application.isEditor || Debug.isDebugBuild))
+        { reason = "개발 환경에서만 사용할 수 있습니다."; return false; }
+        var target = ChapterProgress.CreateDevelopmentEncounter(chapter, stage, mode);
+        if (target == null)
+        { reason = "챕터 0은 튜토리얼 승급전만, 챕터 1~15는 일반전 1~200 또는 보스전·승급전을 선택하세요."; return false; }
+        if (!CanChangeEncounter())
+        { reason = "전투 준비·전환·사망 복구가 끝난 후 다시 이동하세요."; return false; }
+        if (Time.timeScale <= 0)
+        { reason = "게임 속도를 1배속 이상으로 설정한 후 이동하세요."; return false; }
+        Progress = target;
+        currentStage = target.Stage;
         StartCoroutine(RestartRoundRoutine());
+        reason = "이동 시작: " + StageLabel + " · 진행 조건 설정, 이동 보상 없음";
         return true;
     }
+
+    public bool DevelopmentRestartEncounter(out string reason)
+    {
+        if (!(Application.isEditor || Debug.isDebugBuild) || !CanChangeEncounter() || Time.timeScale <= 0)
+        { reason = "전투 전환·사망 복구가 끝나고 게임이 재생 중일 때 다시 시작하세요."; return false; }
+        StartCoroutine(RestartRoundRoutine());
+        reason = "현재 전투를 다시 시작합니다. 진행 상태와 보유 보상은 유지됩니다.";
+        return true;
+    }
+
+    public bool DevelopmentJumpToStage(int stage) =>
+        DevelopmentJumpToEncounter(Mathf.Max(1, Progress.Chapter), stage, EncounterMode.Normal, out _);
 
     // 플레이어가 쓰러지면 스테이지 번호는 유지한 채 현재 라운드만 처음부터 시작한다.
     public void RestartCurrentRound()
     {
         if (changingStage) return;
 
+        Progress.Retreat();
         StartCoroutine(RestartRoundRoutine());
+    }
+
+    void RefreshEncounter()
+    {
+        currentStage = Progress.Stage;
+        var background = FindAnyObjectByType<SeamlessBackgroundManager>();
+        if (background != null) background.ApplyChapter(Progress);
     }
 
     IEnumerator StageRoutine()
@@ -120,7 +190,9 @@ public class StageManager : MonoBehaviour
 
         ResetPlayerPosition();
 
-        currentStage++;
+        Progress.Clear();
+        RefreshEncounter();
+        if (playerController != null) playerController.RestoreAfterRoundRestart();
 
         enemySpawner.SpawnEnemy();
 
@@ -140,7 +212,7 @@ public class StageManager : MonoBehaviour
 
         if (stats == null) return;
 
-        int stageOffset = Mathf.Max(0, currentStage - 1);
+        float stageOffset = ScalingOffset;
         float baseReward = Mathf.Ceil(baseStageClearGold * Mathf.Pow(stageClearGoldGrowth, stageOffset));
         float earnedGold = stats.AddGold(baseReward);
         Debug.Log($"[스테이지 클리어] Stage {currentStage} 보너스 골드: {earnedGold}");
@@ -154,7 +226,7 @@ public class StageManager : MonoBehaviour
 
         if (stats == null) return;
 
-        int stageOffset = Mathf.Max(0, currentStage - 1);
+        float stageOffset = ScalingOffset;
         float baseReward = Mathf.Ceil(baseStageClearExp * Mathf.Pow(stageClearExpGrowth, stageOffset));
         float earnedExp = stats.AddExp(baseReward);
         Debug.Log($"[스테이지 클리어] Stage {currentStage} 보너스 경험치: {earnedExp}");
@@ -178,6 +250,7 @@ public class StageManager : MonoBehaviour
 
         if (enemySpawner != null)
         {
+            RefreshEncounter();
             enemySpawner.SpawnEnemy();
         }
 
@@ -193,7 +266,10 @@ public class StageManager : MonoBehaviour
     {
         // EnemySpawner가 관리하지 않는 적까지 포함해 이번 라운드의 적을 모두 정리한다.
         foreach (GameObject enemy in GameObject.FindGameObjectsWithTag("Enemy"))
+        {
+            enemy.SetActive(false);
             Destroy(enemy);
+        }
     }
 
     void ResetPlayerPosition()

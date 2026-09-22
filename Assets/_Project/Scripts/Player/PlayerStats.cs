@@ -40,7 +40,7 @@ public class PlayerStats : MonoBehaviour
 
     /* ================= 공격력 ================= */
 
-    public float baseAttackPower = 100f;
+    public float baseAttackPower = 5f;
     public float levelAttackPower = 0f;
     public float goldAttackPower = 0f;
     public int goldAttackPowerLevel = 0;
@@ -54,7 +54,7 @@ public class PlayerStats : MonoBehaviour
 
     /* ================= 체력 / 방어 ================= */
 
-    public float maxHP = 1000f;
+    public float maxHP = 100f;
     public float currentHP;
     public float defense = 5f;
 
@@ -70,7 +70,7 @@ public class PlayerStats : MonoBehaviour
     public float criticalChance = 0f;
     public int goldCriticalChanceLevel = 0;
 
-    public float criticalDamage = 150f;
+    public float criticalDamage = 100f;
     public int goldCriticalDamageLevel = 0;
 
     public float armorIgnoreRate = 0f;
@@ -95,6 +95,12 @@ public class PlayerStats : MonoBehaviour
 
     void Awake()
     {
+        // Scene serialization can retain the old balance even after field defaults change.
+        // Each fresh player starts from the current baseline; runtime upgrades still apply normally.
+        baseAttackPower = 5f;
+        maxHP = 100f;
+        criticalChance = 0f;
+        criticalDamage = 100f;
         currentHP = GetFinalMaxHP();
     }
 

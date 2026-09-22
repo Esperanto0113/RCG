@@ -111,22 +111,43 @@ public static class MonsterVisualValidation
                 Advance(animator, 0.2f);
                 Require(opaque && body.color == Color.white, kind + " hit stays opaque and restores neutral color");
                 animator.PlayDeath();
-                seen.Clear();
-                for (float time = 0f; time < 0.9f; time += 1f / 120f)
-                {
-                    Set(animator, "deathTime", time);
-                    Advance(animator, 0f);
-                    seen.Add(body.sprite);
-                    stableRoot &= body.transform.localPosition == position && body.transform.localScale == scale;
-                }
-                Require(seen.Count == 12 && !animator.DeathComplete && stableRoot,
-                    kind + " twelve collapse drawings finish without moving the root");
+                Vector3 root = enemy.transform.position;
+                Advance(animator, 0.015f);
+                Require(body.color.a == 1f && body.transform.localScale.x > scale.x,
+                    kind + " body squashes briefly before splashing");
                 Sprite remains = body.sprite;
+                Advance(animator, 0.02f);
+                var pieces = Array.FindAll(enemy.GetComponentsInChildren<SpriteRenderer>(), r => r != body);
+                Require(pieces.Length == 12 && Array.TrueForAll(pieces, r => r.enabled) && body.color.a == 0f,
+                    kind + " splash replaces body with twelve droplets");
+                Require(Array.TrueForAll(pieces, r => r.sprite == pieces[0].sprite &&
+                    r.transform.localScale.x == r.transform.localScale.y && r.sprite.rect.width == 8f &&
+                    r.sprite.texture.filterMode == FilterMode.Point),
+                    kind + " splash uses eight-pixel sprites with square texels and point filtering");
+                Vector3 firstPosition = pieces[0].transform.localPosition;
+                Sprite firstSplashFrame = pieces[0].sprite;
                 animator.PlayAttack(enemy.transform.position + Vector3.left);
                 animator.CancelAttack();
+                animator.PlayHit();
+                animator.PlayDeath();
                 Require(body.sprite == remains, kind + " death cannot be interrupted by attack");
-                Advance(animator, 0.4f);
-                Require(animator.DeathComplete && body.color.a == 0f, kind + " death completes invisible");
+                Advance(animator, 0.1f);
+                Require(!animator.DeathComplete && pieces[0].transform.localPosition != firstPosition &&
+                    pieces[0].color.a == 1f && pieces[0].sprite != firstSplashFrame && enemy.transform.position == root,
+                    kind + " pixel droplets scatter and change silhouette while gameplay root stays fixed");
+                Require(Array.TrueForAll(pieces, r =>
+                    Mathf.Abs(Mathf.DeltaAngle(r.transform.localEulerAngles.z,
+                        Mathf.Round(r.transform.localEulerAngles.z / 90f) * 90f)) < 0.01f),
+                    kind + " splash keeps pixel edges axis aligned");
+                Advance(animator, 0.104f);
+                Require(!animator.DeathComplete, kind + " splash remains active just before 0.24 seconds");
+                Advance(animator, 0.002f);
+                Require(animator.DeathComplete && body.color.a == 0f && Array.TrueForAll(pieces, r => !r.enabled),
+                    kind + " death completes invisible at 0.24 seconds");
+                animator.Configure(kind);
+                Require(enemy.GetComponentsInChildren<SpriteRenderer>().Length == 1 &&
+                    body.color.a == 1f && body.transform.localScale == scale,
+                    kind + " reconfiguration cleans up droplets and restores body");
             }
             Debug.Log("[MonsterVisualValidation] SUCCESS");
         }

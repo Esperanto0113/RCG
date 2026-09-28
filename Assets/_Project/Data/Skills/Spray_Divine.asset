@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
+  m_Name: Spray_Divine
+  m_EditorClassIdentifier:
+  icon: {fileID: 0}
+  motion: {fileID: 0}
+  visualEffect: {fileID: 0}
+  displayOrder: 5
+  range: 16
+  laneRadius: 1.5
+  hitCount: 1
+  effectDuration: 10
+  armorReductionPercent: 25
+  wetDamageBonusPercent: 50
+  shieldMaxHPPercent: 0
+  attackReductionPercent: 0
+  skillId: spray_divine
+  skillName: "신성용해 뿌리기"
+  category: 2
+  behavior: 4
+  damageMultiplier: 0
+  targetCount: 1
+  actionDuration: 0.8
+  cooldown: 18
+  description: "신성한 방어를 녹여 결정적인 일격을 준비한다.\n불림 +50%, 방어력 -25%, 자신 치명타 피해 +40%p. 10초."
+  criticalDamageBuff: 40

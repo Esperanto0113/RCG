@@ -17,6 +17,7 @@ public class PlayerController : MonoBehaviour
     [Header("이동")]
     public float moveSpeed = 1f;
     public int moveDirection = 1;
+    [Min(0f)] public float runAfterCombatDelay = 1.5f;
 
     [Header("전투")]
     public float battleStartDistance = 1.5f;
@@ -44,6 +45,12 @@ public class PlayerController : MonoBehaviour
     Coroutine deathCoroutine;
     float nextEnemyScanTime;
     bool movementEnabled = true;
+    float timeWithoutCombat;
+
+    public bool ShouldRun => movementEnabled && currentState == PlayerState.Moving &&
+        moveSpeed != 0f && moveDirection != 0 &&
+        (cleanerAnimator == null || !cleanerAnimator.IsAttacking) &&
+        timeWithoutCombat >= Mathf.Max(0f, runAfterCombatDelay);
 
     public bool IsMotionInProgress => cleanerAnimator != null &&
         (cleanerAnimator.IsWalking || cleanerAnimator.IsAttacking);
@@ -78,6 +85,22 @@ public class PlayerController : MonoBehaviour
             if (skills != null && skills.isActiveAndEnabled) skills.Tick(Time.deltaTime);
             else if (skills == null) tripleStrike?.TickCooldown(Time.deltaTime);
         }
+        UpdateRunReadiness(Time.deltaTime);
+    }
+
+    void UpdateRunReadiness(float deltaTime)
+    {
+        // Count active non-combat time, not attack cooldowns, pauses or stage fades.
+        if (!movementEnabled || currentState == PlayerState.Fighting ||
+            currentState == PlayerState.Stopping || currentState == PlayerState.Dead ||
+            currentState == PlayerState.Paused ||
+            (cleanerAnimator != null && cleanerAnimator.IsAttacking))
+        {
+            timeWithoutCombat = 0f;
+            return;
+        }
+        timeWithoutCombat = Mathf.Min(Mathf.Max(0f, runAfterCombatDelay),
+            timeWithoutCombat + Mathf.Max(0f, deltaTime));
     }
 
     void FixedUpdate() // 물리 업데이트(이동 정지 죽음(정지))
@@ -196,6 +219,7 @@ public class PlayerController : MonoBehaviour
         if (enemy == null || currentState != PlayerState.Moving || !movementEnabled) return;
 
         currentState = PlayerState.Stopping;
+        timeWithoutCombat = 0f;
         SetBattleTarget(enemy.GetComponent<EnemyStats>());
         StopMove();
         cleanerAnimator?.FinishWalkingCycle();
@@ -286,6 +310,8 @@ public class PlayerController : MonoBehaviour
     {
         if (currentState == PlayerState.Dead) return;
 
+        timeWithoutCombat = 0f;
+
         StopAttackRoutine();
         SetBattleTarget(null);
         // 전투가 외부에서 종료되더라도 남은 공격 모션은 제자리에서 마무리합니다.
@@ -307,6 +333,7 @@ public class PlayerController : MonoBehaviour
         if (TryAcquireBattleTarget())
         {
             currentState = PlayerState.Stopping;
+            timeWithoutCombat = 0f;
             cleanerAnimator?.FinishWalkingCycle();
             return;
         }
@@ -334,6 +361,7 @@ public class PlayerController : MonoBehaviour
         if (currentEnemyController != null) currentEnemyController.StopAttack();
 
         currentState = PlayerState.Dead;
+        timeWithoutCombat = 0f;
         skills?.ClearEffects();
         movementEnabled = false;
         attackingEnemyController = null;
@@ -373,6 +401,7 @@ public class PlayerController : MonoBehaviour
 
     public void RestoreAfterRoundRestart()
     {
+        timeWithoutCombat = 0f;
         currentState = PlayerState.Paused; // 페이드가 끝날 때까지 이동은 계속 막는다.
         movementEnabled = false;
         deathCoroutine = null;
@@ -405,6 +434,7 @@ public class PlayerController : MonoBehaviour
         if (currentState == PlayerState.Dead) return;
 
         movementEnabled = enable;
+        if (!enable) timeWithoutCombat = 0f;
         StopMove();
 
         if (!enable)

@@ -121,12 +121,12 @@ public static class CleanerSpriteStyleValidation
             foreach (float duration in new[] { .9f, .18f })
             {
                 animator.PlayBasicAttack(duration);
-                CheckFrame(Frame("basicAttack", 0), "Attack first frame");
+                CheckFrame(idle, "Attack holds idle pose");
                 float frameDuration = Get<float>("attackFrameDuration");
                 for (int i = 1; i < 9; i++)
                 {
                     Step("UpdateAttackAnimation", frameDuration);
-                    CheckFrame(Frame("basicAttack", i), "Attack " + i);
+                    CheckFrame(idle, "Attack holds idle " + i);
                 }
                 Require(animator.IsAttacking, "Attack retains final frame duration");
                 Step("UpdateAttackAnimation", frameDuration);

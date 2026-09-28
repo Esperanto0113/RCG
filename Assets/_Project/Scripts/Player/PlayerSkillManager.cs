@@ -49,6 +49,16 @@ public sealed class PlayerSkillManager : MonoBehaviour
     bool saveBlocked;
     float coatingCooldown;
     EnemyStats lastWipeTarget;
+    struct Buff
+    {
+        public float value, remaining;
+        public void Apply(float amount, float duration) { value = Mathf.Max(value, amount); remaining = Mathf.Max(remaining, duration); }
+        public void Tick(float delta) { remaining = Mathf.Max(0, remaining - delta); if (remaining <= 0) value = 0; }
+    }
+    Buff speedBuff, critBuff, critDamageBuff, regenBuff;
+    public float AttackSpeedBuff => speedBuff.value;
+    public float CriticalChanceBuff => critBuff.value;
+    public float CriticalDamageBuff => critDamageBuff.value;
     string SavePath => Path.Combine(Application.persistentDataPath, "skill_loadout.json");
     bool CanPersist => persistLoadout && !Application.isBatchMode;
 
@@ -204,9 +214,10 @@ public sealed class PlayerSkillManager : MonoBehaviour
             {
                 var data = SkillLoadoutStore.Load(path);
                 if (data == null) continue;
-                if (data.version > 2) break; // Don't overwrite a save from a newer game version.
+                if (data.version > 3) break; // Don't overwrite a save from a newer game version.
                 if (!RestoreInternal(data)) continue;
                 if (data.version == 1 && !File.Exists(SavePath + ".v1.bak")) File.Copy(path, SavePath + ".v1.bak");
+                if (data.version == 2 && !File.Exists(SavePath + ".v2.bak")) File.Copy(path, SavePath + ".v2.bak");
                 if (path != SavePath && File.Exists(SavePath))
                     File.Copy(SavePath, SavePath + ".invalid-" + DateTime.UtcNow.Ticks);
                 return;
@@ -221,6 +232,9 @@ public sealed class PlayerSkillManager : MonoBehaviour
     public void Tick(float deltaTime)
     {
         if (!EnsureInitialized() || deltaTime <= 0 || float.IsNaN(deltaTime) || float.IsInfinity(deltaTime)) return;
+        if (player.currentHP > 0 && regenBuff.remaining > 0)
+            player.currentHP = Mathf.Min(player.GetFinalMaxHP(), player.currentHP + player.GetFinalMaxHP() * regenBuff.value / 100f * Mathf.Min(deltaTime, regenBuff.remaining));
+        speedBuff.Tick(deltaTime); critBuff.Tick(deltaTime); critDamageBuff.Tick(deltaTime); regenBuff.Tick(deltaTime);
         foreach (SkillData data in catalog.skills)
             cooldowns[data.skillId] = Mathf.Max(0, GetCooldown(data.skillId) - deltaTime);
         ShieldRemaining = Mathf.Max(0, ShieldRemaining - deltaTime);
@@ -237,6 +251,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
 
     public void ClearEffects()
     {
+        speedBuff = critBuff = critDamageBuff = regenBuff = default;
         if (cleanerAnimator != null) cleanerAnimator.ClearSkillEffect();
         ShieldAmount = ShieldRemaining = 0;
         foreach (var effect in timedEffects) if (effect != null) effect.Clear();
@@ -279,10 +294,10 @@ public sealed class PlayerSkillManager : MonoBehaviour
             if (data.behavior == SkillBehavior.Shield && ShieldAmount > 0) continue;
             // 피해를 적용하기 전에 모션을 시작해야 즉사한 적도 이 모션의 완료를 기다립니다.
             Transform effectTarget = data.behavior == SkillBehavior.Shield ? transform : primary.transform;
-            if (!cleanerAnimator.TryPlaySkill(data.motion, showEffects ? data.visualEffect : null, effectTarget, direction)) return false;
+            if (!BeginSkill(data, primary, direction, effectTarget)) return false;
             cooldowns[data.skillId] = data.cooldown * (data.category == SkillCategory.Spray ?
                 1f - Mathf.Clamp(player.TreeBonus(SkillPassive.SprayCooldown), 0, 25) / 100f : 1f);
-            ScheduleImpact(data, primary, direction);
+            if (data.actionDuration <= 0) ScheduleImpact(data, primary, direction);
             LastCastId = data.skillId;
             CastCount++;
             nextSlot = (slot + 1) % SlotCount;
@@ -301,6 +316,99 @@ public sealed class PlayerSkillManager : MonoBehaviour
             if (data.behavior != SkillBehavior.Shield && !Living(primary)) return;
             Cast(data, primary, direction);
         });
+    }
+
+    bool BeginSkill(SkillData data, EnemyStats primary, int direction, Transform effectTarget)
+    {
+        if (data.actionDuration <= 0)
+            return cleanerAnimator.TryPlaySkill(data.motion, showEffects ? data.visualEffect : null, effectTarget, direction);
+        LastHitCount = LastDamageTicks = 0;
+        return cleanerAnimator.TryPlayTimedSkill(data.actionDuration, () =>
+        {
+            if (isActiveAndEnabled && player.currentHP > 0) CastRevised(data, primary, direction);
+        });
+    }
+
+    void CastRevised(SkillData data, EnemyStats primary, int direction)
+    {
+        LastHitCount = LastDamageTicks = 0;
+        float rolled = player.RollAttackDamage();
+        float attack = player.GetFinalAttackPower();
+        float ignore = 100f * (1f - (1f - player.GetFinalArmorIgnoreRate() / 100f) * (1f - data.skillArmorIgnorePercent / 100f));
+        if (data.category == SkillCategory.Spray)
+        {
+            // Roll direct damage before granting crit buffs; buffs still apply if the target died meanwhile.
+            speedBuff.Apply(data.attackSpeedBuffPercent, data.effectDuration);
+            critBuff.Apply(data.criticalChanceBuff, data.effectDuration);
+            critDamageBuff.Apply(data.criticalDamageBuff, data.effectDuration);
+            regenBuff.Apply(data.regenMaxHPPerSecond, data.effectDuration);
+            if (Living(primary))
+            {
+                if (data.damageMultiplier > 0) { primary.TakeDamage(rolled * data.damageMultiplier, ignore); LastDamageTicks++; }
+                LastHitCount = 1;
+                if (Living(primary))
+                {
+                    var fx = Effects(primary);
+                    float duration = data.effectDuration * (1 + player.TreeBonus(SkillPassive.WetDuration) / 100f);
+                    if (data.wetDamageBonusPercent > 0) fx.ApplyWet(data.wetDamageBonusPercent + player.TreeBonus(SkillPassive.WetBonus), duration);
+                    if (data.armorReductionPercent > 0) fx.ApplyArmorReduction(data.armorReductionPercent, duration);
+                    if (data.attackReductionPercent > 0) fx.ApplyAttackReduction(data.attackReductionPercent, duration);
+                    if (data.dotVulnerabilityPercent > 0) fx.ApplyDotVulnerability(data.dotVulnerabilityPercent, duration);
+                    if (data.wearExtension > 0) fx.ExtendWear(data.wearExtension);
+                }
+            }
+            float coating = player.TreeBonus(SkillPassive.SprayShield);
+            if (coating > 0 && coatingCooldown <= 0)
+            { ShieldAmount = Mathf.Max(ShieldAmount, player.GetFinalMaxHP() * coating / 100f); ShieldRemaining = Mathf.Max(ShieldRemaining, 3); coatingCooldown = 8; }
+            return;
+        }
+        if (!Living(primary)) return;
+        SelectTargets(data, primary, direction);
+        float categoryBonus = player.TreeBonus(data.category == SkillCategory.Sweep ? SkillPassive.SweepDamage : SkillPassive.WipeDamage);
+        if (data.category == SkillCategory.Sweep && targets.Count > 1) categoryBonus += player.TreeBonus(SkillPassive.MultiTargetDamage);
+        float scaled = rolled * (1 + categoryBonus / 100f);
+        float chainPower = scaled * data.damageMultiplier;
+        bool killed = false;
+        foreach (var enemy in targets)
+        {
+            if (!Living(enemy)) continue;
+            var fx = Effects(enemy);
+            int stacks = fx.WearCount;
+            float settlement = data.consumeWear ? fx.ConsumeWearDamage() : 0;
+            float bonus = 0;
+            if (enemy.currentHP >= enemy.maxHP) bonus += data.fullHealthBonusPercent;
+            bonus += data.missingHealthBonusPercent * (1 - Mathf.Clamp01(enemy.currentHP / enemy.maxHP));
+            if (data.category == SkillCategory.Wipe)
+            {
+                if (enemy.isBoss || enemy.GetComponent<EliteMonster>() != null) bonus += data.eliteBonusPercent + player.TreeBonus(SkillPassive.EliteDamage);
+                if (lastWipeTarget == enemy) bonus += player.TreeBonus(SkillPassive.SameTargetDamage);
+            }
+            float raw = data.behavior == SkillBehavior.Chain ? chainPower : scaled * (data.damageMultiplier + (data.consumeWear ? stacks * data.wearBurstPerStack : 0));
+            raw *= (1 + bonus / 100f) * fx.ConsumeWetMultiplier();
+            float healthBefore = enemy.currentHP;
+            float expected = enemy.CalculateDamage(raw, ignore);
+            for (int hit = 0; hit < data.hitCount && Living(enemy); hit++)
+            { enemy.TakeDamage(raw / data.hitCount, ignore); LastDamageTicks++; }
+            LastHitCount++;
+            if (Living(enemy) && settlement > 0) enemy.TakeResolvedDamage(settlement);
+            if (Living(enemy))
+            {
+                if (data.armorReductionPercent > 0) fx.ApplyArmorReduction(data.armorReductionPercent + stacks * data.armorReductionPerWear, data.effectDuration);
+                if (data.wearStacks > 0) fx.AddWear(data.wearStacks, attack, player.GetFinalArmorIgnoreRate(), data.refreshWear);
+                float threshold = enemy.isBoss ? data.executeBossPercent : enemy.GetComponent<EliteMonster>() != null ? data.executeElitePercent : data.executeNormalPercent;
+                if (threshold > 0 && enemy.currentHP <= enemy.maxHP * threshold / 100f) enemy.TakeResolvedDamage(enemy.currentHP);
+            }
+            killed |= enemy.IsDead;
+            if (data.behavior == SkillBehavior.Chain)
+            {
+                if (!enemy.IsDead) break;
+                float unused = chainPower * Mathf.Clamp01(1 - healthBefore / Mathf.Max(expected, .0001f));
+                chainPower = Mathf.Min(scaled * data.damageMultiplier, unused * data.chainCarryRate + scaled * data.chainBaseMultiplier);
+            }
+        }
+        if (data.category == SkillCategory.Wipe) lastWipeTarget = primary;
+        if (data.category == SkillCategory.Sweep && killed)
+            cooldowns[data.skillId] = Mathf.Max(0, GetCooldown(data.skillId) - player.TreeBonus(SkillPassive.SweepKillCooldown));
     }
 
     void Cast(SkillData data, EnemyStats primary, int direction)
@@ -404,9 +512,9 @@ public sealed class PlayerSkillManager : MonoBehaviour
         if (primary == null && data.behavior != SkillBehavior.Shield) return false;
         int direction = primary != null && primary.transform.position.x < transform.position.x ? -1 : 1;
         Transform target = data.behavior == SkillBehavior.Shield ? transform : primary.transform;
-        if (!cleanerAnimator.TryPlaySkill(data.motion, showEffects ? data.visualEffect : null, target, direction)) return false;
+        if (!BeginSkill(data, primary, direction, target)) return false;
         cooldowns[id] = IgnoreCooldown ? 0 : data.cooldown;
-        ScheduleImpact(data, primary, direction);
+        if (data.actionDuration <= 0) ScheduleImpact(data, primary, direction);
         LastCastId = id;
         CastCount++;
         return true;
@@ -430,7 +538,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
         foreach (var obj in GameObject.FindGameObjectsWithTag("Enemy"))
         {
             var enemy = obj.GetComponent<EnemyStats>();
-            if (enemy == primary || !Eligible(enemy, data, direction)) continue;
+            if (enemy == primary || !Eligible(enemy, data, direction) || !primary.SharesSpawnGroup(enemy)) continue;
             if (data.behavior == SkillBehavior.Chain && (enemy.transform.position.x - primary.transform.position.x) * forward < 0) continue;
             candidates.Add(enemy);
         }

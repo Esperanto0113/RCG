@@ -45,7 +45,8 @@ public class EnemyController : MonoBehaviour
                 if (visual == null || visual.AttackSequence != sequence) continue;
             }
             if (stats == null || stats.IsDead || player == null || player.currentHP <= 0) yield break;
-            player.TakeDamage(stats.attackPower);
+            float reduction = GetComponent<EnemySkillEffects>()?.AttackReductionPercent ?? 0f;
+            player.TakeDamage(stats.attackPower * (1f - reduction / 100f));
             yield return attackWait;
         }
     }

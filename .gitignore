@@ -12,6 +12,12 @@
 /[Uu]ser[Ss]ettings/
 *.log
 
+# Local character/effect drafts, previews and validation artifacts.
+# Approved runtime sprites are shared from Assets instead.
+/output/characters/
+/output/effects/
+/output/validation/
+
 # MemoryCaptures can get excessive in size.
 # They also could contain extremely sensitive data
 /[Mm]emoryCaptures/

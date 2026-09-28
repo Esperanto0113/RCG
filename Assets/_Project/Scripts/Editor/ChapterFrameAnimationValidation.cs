@@ -90,7 +90,7 @@ public static class ChapterFrameAnimationValidation
         Require(hits == 1, "Defeat cancels pending damage");
         cleaner.ResetAfterDefeat();
         var motion = ScriptableObject.CreateInstance<SkillMotionData>();
-        var sprite = Resources.LoadAll<Sprite>("Characters/Cleaner/basicAttack/frame_000")[0];
+        var sprite = Resources.Load<Sprite>("Characters/FormalCleaner/walk/frame_000");
         motion.frames = new[] { sprite, sprite, sprite };
         motion.frameDurations = new[] { .2f, .2f, .2f };
         motion.impactFrames = new[] { 1 };

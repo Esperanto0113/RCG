@@ -12,23 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
   m_Name: Spray_Frenzy
   m_EditorClassIdentifier:
-  skillId: spray_frenzy
-  skillName: 마구 뿌리기
-  description: 한 대상에게 3번 분사해 총 공격력 90% 피해. 7초간 불림 +40% 부여.
   icon: {fileID: 0}
-  category: 2
-  behavior: 4
-  motion: {fileID: 11400000, guid: b0ae8c82cd0e5eed8625b49eb69e2315, type: 2}
-  visualEffect: {fileID: 11400000, guid: 1316c17c522d51bfa10b74eb477acd5b, type: 2}
+  motion: {fileID: 0}
+  visualEffect: {fileID: 0}
   displayOrder: 2
-  cooldown: 12
-  range: 7
+  range: 16
   laneRadius: 1.5
-  damageMultiplier: 0.9
-  targetCount: 1
-  hitCount: 3
-  effectDuration: 7
+  hitCount: 1
+  effectDuration: 8
   armorReductionPercent: 0
-  wetDamageBonusPercent: 40
+  wetDamageBonusPercent: 25
   shieldMaxHPPercent: 0
   attackReductionPercent: 0
+  skillId: spray_frenzy
+  skillName: "태초의 이슬 뿌리기"
+  category: 2
+  behavior: 4
+  damageMultiplier: 0
+  targetCount: 1
+  actionDuration: 0.65
+  cooldown: 16
+  description: "생명의 이슬로 오염을 불리고 몸에 활력을 되찾는다.\n불림 +25%. 자신 공속 +20%, 초당 최대 HP 0.5% 회복. 8초."
+  attackSpeedBuffPercent: 20
+  regenMaxHPPerSecond: 0.5

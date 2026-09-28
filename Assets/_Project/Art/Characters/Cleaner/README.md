@@ -1,18 +1,21 @@
 # Cleaner 도트 캐릭터 연결
 
 원본 동작 경로: `/Users/tung/Desktop/도트자료/Cleaner/edb4b43d-0f5b-48c6-b26f-e943d990aa51`
-현재 걷기 이미지: `output/cleaner-base/skill-matched-v3/ready` (2026-09-16 적용).
-현재 기본 공격 이미지: `output/cleaner-base/basic-attack-style-v4/ready` (2026-09-16 적용).
+현재 걷기·달리기 이미지: `output/characters/cleaner-redesign-v1/movement`의 승인된 GIF 프레임 (2026-09-28 적용).
+기본 공격 이미지는 사용하지 않으며, 공격 시간과 타격 판정만 정지 자세로 처리합니다 (2026-09-28 적용).
 현재 스킬·대기 미세 조정본: `output/cleaner-skills/face-polish-v4/ready` (2026-09-17 적용, 색상은 color-unified-v3 유지).
 쓸기·대기는 `output/cleaner-skills/sweep-brightness-v5/ready`의 중간톤 밝기 보정본을 적용합니다 (2026-09-17).
 패배 이미지는 `output/cleaner-base/skill-matched-v2/ready`를 유지합니다.
 
 - 기본 자세: `Resources/Characters/Cleaner/east.png` (68x68, 기존 쓸기 스킬 첫 자세와 동일)
-- 이동: `Resources/Characters/Cleaner/walking/frame_000.png` ~ `frame_003.png` (68x68, 8 FPS 반복)
-- 기본 공격: `Resources/Characters/Cleaner/basicAttack/frame_000.png` ~ `frame_008.png` (68x68, 공격 주기에 맞춘 1회 재생)
+- 이동: `Resources/Characters/FormalCleaner/walk/frame_000.png` ~ `frame_007.png` (256x288, 8 FPS 반복)
+- 달리기: `Resources/Characters/FormalCleaner/run/frame_000.png` ~ `frame_007.png` (256x288, 12 FPS 반복)
+- 기본 공격: 별도 이미지 없음. 공격 주기와 타격 판정만 유지하며 현재 이동 프레임을 외형으로 사용
 - 스킬: `Resources/Characters/Cleaner/skills/{sweep,wipe,spray}/frame_000.png` ~ `frame_007.png` (68x68, 각 8프레임)
 - 패배: `Resources/Characters/Cleaner/lose/frame_000.png` ~ `frame_008.png` (68x68, 10 FPS 1회 재생 후 마지막 프레임 유지)
-- 임포트: PPU 48, Point 필터, 무압축, 밉맵 없음, 공통 커스텀 피벗, Full Rect
+- 임포트: PPU 224, Point 필터, 무압축, 밉맵 없음, 공통 커스텀 피벗, Full Rect
+
+달리기는 전투가 끝난 뒤 `PlayerController.runAfterCombatDelay`(기본 1.5초)가 지나고 이동 중일 때 선택합니다. 전투, 스킬, 일시정지, 라운드 재시작은 대기 시간을 초기화합니다. 이동 속도 자체는 변경하지 않습니다. `output/characters`, `output/effects`, `output/validation`은 제작·검증 보관용이며 `.gitignore`로 GitHub 공유에서 제외합니다.
 
 기본 모션은 원본 프레임 순서와 동작을 참고해 제작했습니다. v3에서는 걷기 4장의 기존 동작과 발 높이를 유지하면서 얼굴·머리카락·옷의 도트 표현을 스킬 기준에 맞췄습니다. 실제 캔버스 크기와 PPU는 v2에서도 같았으며, 이번 조정은 원화의 표현 밀도와 색 배치를 대상으로 합니다. 걷기는 스킬 캐릭터 전용 25색 팔레트를 사용하며 병 전용 녹색은 포함하지 않습니다.
 

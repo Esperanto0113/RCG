@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
+  m_Name: Wipe_Causality
+  m_EditorClassIdentifier:
+  icon: {fileID: 0}
+  motion: {fileID: 0}
+  visualEffect: {fileID: 0}
+  displayOrder: 5
+  range: 16
+  laneRadius: 1.5
+  hitCount: 1
+  effectDuration: 0
+  armorReductionPercent: 0
+  wetDamageBonusPercent: 0
+  shieldMaxHPPercent: 0
+  attackReductionPercent: 0
+  skillId: wipe_causality
+  skillName: "인과말소 닦기"
+  category: 1
+  behavior: 2
+  damageMultiplier: 8
+  targetCount: 1
+  actionDuration: 0.8
+  cooldown: 18
+  description: "적에게 남은 마지막 흔적까지 닦아낸다.\n공격력 800%. 적중 후 체력 일반 20%·정예 10%·보스 3% 이하면 처형."
+  executeNormalPercent: 20
+  executeElitePercent: 10
+  executeBossPercent: 3

@@ -12,23 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
   m_Name: Spray_Detergent
   m_EditorClassIdentifier:
-  skillId: spray_detergent
-  skillName: 열심히 뿌리기
-  description: 한 대상을 6초간 불립니다. 다음 쓸기·닦기 피해 +25%, 적중 시 소모.
   icon: {fileID: 0}
+  motion: {fileID: 0}
+  visualEffect: {fileID: 0}
+  displayOrder: 0
+  range: 16
+  laneRadius: 1.5
+  hitCount: 1
+  effectDuration: 8
+  armorReductionPercent: 0
+  wetDamageBonusPercent: 0
+  shieldMaxHPPercent: 0
+  attackReductionPercent: 20
+  skillId: spray_detergent
+  skillName: "재난진압 뿌리기"
   category: 2
   behavior: 4
-  motion: {fileID: 11400000, guid: b0ae8c82cd0e5eed8625b49eb69e2315, type: 2}
-  visualEffect: {fileID: 11400000, guid: 1316c17c522d51bfa10b74eb477acd5b, type: 2}
-  displayOrder: 0
-  cooldown: 8
-  range: 7
-  laneRadius: 1.5
-  damageMultiplier: 0
+  damageMultiplier: 1.5
   targetCount: 1
-  hitCount: 1
-  effectDuration: 6
-  armorReductionPercent: 0
-  wetDamageBonusPercent: 25
-  shieldMaxHPPercent: 0
-  attackReductionPercent: 0
+  actionDuration: 0.5
+  cooldown: 10
+  description: "진압용 세제로 적의 공격 기세를 꺾는다.\n공격력 150%. 적 공격력 -20%, 8초."

@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
+  m_Name: Wipe_Creation
+  m_EditorClassIdentifier:
+  icon: {fileID: 0}
+  motion: {fileID: 0}
+  visualEffect: {fileID: 0}
+  displayOrder: 6
+  range: 16
+  laneRadius: 1.5
+  hitCount: 1
+  effectDuration: 0
+  armorReductionPercent: 0
+  wetDamageBonusPercent: 0
+  shieldMaxHPPercent: 0
+  attackReductionPercent: 0
+  skillId: wipe_creation
+  skillName: "세계창조 닦기"
+  category: 1
+  behavior: 2
+  damageMultiplier: 16
+  targetCount: 1
+  actionDuration: 1.5
+  cooldown: 24
+  description: "쌓인 오염을 한 번에 지워 티끌 없는 세계를 드러낸다.\n공격력 1600% + 소비한 마모당 160%. 남은 마모 피해 즉시 정산."
+  consumeWear: 1
+  wearBurstPerStack: 1.6

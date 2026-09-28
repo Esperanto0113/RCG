@@ -12,23 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
   m_Name: Wipe_Focus
   m_EditorClassIdentifier:
-  skillId: wipe_focus
-  skillName: 열심히 닦기
-  description: 한 대상을 3번 닦아 총 공격력 300% 피해. 불림을 소모합니다.
   icon: {fileID: 0}
-  category: 1
-  behavior: 2
-  motion: {fileID: 11400000, guid: bf16af820e5954188e7e2e9ab6674113, type: 2}
-  visualEffect: {fileID: 11400000, guid: 114e45856e7d5a2ba13d4f5b1358ab6e, type: 2}
+  motion: {fileID: 0}
+  visualEffect: {fileID: 0}
   displayOrder: 0
-  cooldown: 5
-  range: 7
+  range: 16
   laneRadius: 1.5
-  damageMultiplier: 3
-  targetCount: 1
-  hitCount: 3
+  hitCount: 1
   effectDuration: 0
   armorReductionPercent: 0
   wetDamageBonusPercent: 0
   shieldMaxHPPercent: 0
   attackReductionPercent: 0
+  skillId: wipe_focus
+  skillName: "재앙말소 닦기"
+  category: 1
+  behavior: 2
+  damageMultiplier: 7
+  targetCount: 1
+  actionDuration: 0.7
+  cooldown: 6
+  description: "재앙의 근원을 힘껏 문질러 깊은 피해를 남긴다.\n공격력 700%. 정예·보스에게 피해 +30%."
+  eliteBonusPercent: 30

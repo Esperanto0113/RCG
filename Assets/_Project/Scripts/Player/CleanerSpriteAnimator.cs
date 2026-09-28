@@ -6,7 +6,6 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 {
     const string IdleResourcePath = "Characters/Cleaner/east";
     const string WalkingResourceRoot = "Characters/Cleaner/walking";
-    const string AttackResourceRoot = "Characters/Cleaner/basicAttack";
     const string DefeatResourceRoot = "Characters/Cleaner/lose";
     const string VisualObjectName = "CleanerVisual";
     const int WalkingFrameCount = 4;
@@ -18,17 +17,24 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     [Header("프레임 재생")]
     [SerializeField, Min(1f)] float walkingFramesPerSecond = 8f;
+    [SerializeField, Min(1f)] float runningFramesPerSecond = 12f;
     [SerializeField, Min(1f)] float defeatFramesPerSecond = 10f;
     [SerializeField] int sortingOrder = 10;
 
     SpriteRenderer spriteRenderer;
     Sprite idleSprite;
     Sprite[] walkingFrames;
+    Sprite[] runningFrames;
+    Sprite[] movementFrames;
+    bool isRunning;
     Sprite[] attackFrames;
     Sprite[] defeatFrames;
     SkillMotionData activeSkillMotion;
     SkillSpriteEffect activeSkillEffect;
     float skillElapsedTime;
+    float timedSkillRemaining;
+    float timedSkillDuration;
+    System.Action timedImpact;
 
     bool initialized;
     bool loadErrorLogged;
@@ -42,7 +48,8 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     float attackFrameDuration;
 
     public bool IsWalking => isWalking;
-    public bool IsPlayingSkill => activeSkillMotion != null;
+    public bool IsRunning => isWalking && isRunning;
+    public bool IsPlayingSkill => activeSkillMotion != null || timedSkillRemaining > 0;
     public bool IsAttacking => isAttacking || IsPlayingSkill;
     public SkillMotionData ActiveSkillMotion => activeSkillMotion;
     public SkillSpriteEffect ActiveSkillEffect => activeSkillEffect;
@@ -50,6 +57,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     {
         get
         {
+            if (timedSkillRemaining > 0) return timedSkillRemaining;
             if (!IsPlayingSkill) return 0f;
             float remaining = -frameTimer;
             for (int i = frameIndex; i < activeSkillMotion.frameDurations.Length; i++)
@@ -58,6 +66,19 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         }
     }
     public int AttackSequence { get; private set; }
+
+    // New skill artwork stays outside Assets. Keep action lock and death sequencing on this clock.
+    public bool TryPlayTimedSkill(float duration, System.Action impact)
+    {
+        if (!isActiveAndEnabled || !EnsureInitialized() || isDefeated || IsPlayingSkill || duration <= 0) return false;
+        if (!isAttacking) AttackSequence++;
+        pendingBasicImpact = null;
+        wantsToMove = isWalking = isAttacking = false;
+        timedSkillDuration = timedSkillRemaining = duration;
+        timedImpact = impact;
+        spriteRenderer.sprite = idleSprite;
+        return true;
+    }
 
     void Awake()
     {
@@ -101,11 +122,26 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         }
 
         wantsToMove = moving;
+        var controller = GetComponent<PlayerController>();
+        bool running = moving && runningFrames != null && controller != null &&
+            controller.ShouldRun;
+        if (running != isRunning)
+        {
+            float oldFps = Mathf.Max(1f, isRunning ? runningFramesPerSecond : walkingFramesPerSecond);
+            float phase = (frameIndex + frameTimer * oldFps) / movementFrames.Length;
+            isRunning = running;
+            movementFrames = running ? runningFrames : walkingFrames;
+            float position = Mathf.Repeat(phase, 1f) * movementFrames.Length;
+            frameIndex = Mathf.FloorToInt(position);
+            frameTimer = (position - frameIndex) /
+                Mathf.Max(1f, isRunning ? runningFramesPerSecond : walkingFramesPerSecond);
+            if (isWalking && moving) spriteRenderer.sprite = movementFrames[frameIndex];
+        }
         if (isWalking == moving) return;
 
         isWalking = moving;
         ResetFrameClock();
-        spriteRenderer.sprite = isWalking ? walkingFrames[0] : idleSprite;
+        spriteRenderer.sprite = isWalking ? movementFrames[0] : idleSprite;
     }
 
     // 새 걷기 주기는 시작하지 않고 현재 주기의 마지막 프레임까지 재생합니다.
@@ -167,6 +203,8 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     public void CancelSkill()
     {
+        timedSkillRemaining = 0;
+        timedImpact = null;
         ClearSkillEffect();
         if (!IsPlayingSkill) return;
         activeSkillMotion = null;
@@ -177,6 +215,8 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     public void ClearSkillEffect()
     {
+        timedSkillRemaining = 0;
+        timedImpact = null;
         pendingSkillImpact = null;
         if (activeSkillEffect != null) activeSkillEffect.Stop();
         activeSkillEffect = null;
@@ -185,6 +225,13 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     void UpdateSkillAnimation(float deltaTime)
     {
         if (!IsPlayingSkill) return;
+        if (timedSkillRemaining > 0)
+        {
+            timedSkillRemaining = Mathf.Max(0, timedSkillRemaining - deltaTime);
+            if (timedImpact != null && timedSkillRemaining <= timedSkillDuration * .5f)
+            { var impact = timedImpact; timedImpact = null; impact(); }
+            return;
+        }
         skillElapsedTime += deltaTime;
         frameTimer += deltaTime;
         while (frameTimer >= activeSkillMotion.frameDurations[frameIndex])
@@ -255,14 +302,14 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     void UpdateWalkingAnimation()
     {
-        float frameDuration = 1f / Mathf.Max(1f, walkingFramesPerSecond);
+        float frameDuration = 1f / Mathf.Max(1f, isRunning ? runningFramesPerSecond : walkingFramesPerSecond);
         frameTimer += Time.deltaTime;
 
         while (frameTimer >= frameDuration)
         {
             frameTimer -= frameDuration;
             frameIndex++;
-            if (frameIndex >= walkingFrames.Length)
+            if (frameIndex >= movementFrames.Length)
             {
                 if (!wantsToMove)
                 {
@@ -274,7 +321,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
                 frameIndex = 0;
             }
-            spriteRenderer.sprite = walkingFrames[frameIndex];
+            spriteRenderer.sprite = movementFrames[frameIndex];
         }
     }
 
@@ -359,8 +406,21 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
         idleSprite = Resources.Load<Sprite>(IdleResourcePath);
         walkingFrames = LoadFrames(WalkingResourceRoot, WalkingFrameCount);
-        attackFrames = LoadFrames(AttackResourceRoot, AttackFrameCount);
         defeatFrames = LoadFrames(DefeatResourceRoot, DefeatFrameCount);
+        var revisedWalk = LoadFrames("Characters/FormalCleaner/walk", 8);
+        runningFrames = LoadFrames("Characters/FormalCleaner/run", 8);
+        if (revisedWalk != null && runningFrames != null)
+        {
+            walkingFrames = revisedWalk;
+            idleSprite = revisedWalk[0];
+            defeatFrames = new Sprite[DefeatFrameCount];
+            // Only locomotion is approved for import. Do not switch to the previous character in combat.
+            for (int i = 0; i < defeatFrames.Length; i++) defeatFrames[i] = idleSprite;
+        }
+        // Keep attack timing and hit callbacks without loading unused attack artwork.
+        attackFrames = new Sprite[AttackFrameCount];
+        for (int i = 0; i < attackFrames.Length; i++) attackFrames[i] = idleSprite;
+        movementFrames = walkingFrames;
 
         if (idleSprite == null || walkingFrames == null || attackFrames == null || defeatFrames == null)
         {

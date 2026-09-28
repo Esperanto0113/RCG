@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Version 1: equipped IDs. Version 2: equipped IDs and the complete tree transaction.
+// Version 1: equipped IDs. Version 2: original tree. Version 3: five introductory sweep prerequisites.
 [Serializable]
 public sealed class SkillLoadoutData
 {

@@ -12,23 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
   m_Name: Spray_Serious
   m_EditorClassIdentifier:
-  skillId: spray_serious
-  skillName: 진심 뿌리기
-  description: 한 대상에게 공격력 100% 피해. 8초간 불림 +55%, 적 공격력 -15%.
   icon: {fileID: 0}
-  category: 2
-  behavior: 4
-  motion: {fileID: 11400000, guid: b0ae8c82cd0e5eed8625b49eb69e2315, type: 2}
-  visualEffect: {fileID: 11400000, guid: 1316c17c522d51bfa10b74eb477acd5b, type: 2}
+  motion: {fileID: 0}
+  visualEffect: {fileID: 0}
   displayOrder: 3
-  cooldown: 16
-  range: 7
+  range: 16
   laneRadius: 1.5
-  damageMultiplier: 1
-  targetCount: 1
   hitCount: 1
   effectDuration: 8
   armorReductionPercent: 0
-  wetDamageBonusPercent: 55
+  wetDamageBonusPercent: 20
   shieldMaxHPPercent: 0
-  attackReductionPercent: 15
+  attackReductionPercent: 0
+  skillId: spray_serious
+  skillName: "용왕의 폭압 뿌리기"
+  category: 2
+  behavior: 4
+  damageMultiplier: 5
+  targetCount: 1
+  actionDuration: 0.75
+  cooldown: 12
+  description: "압축한 물줄기로 적을 꿰뚫고 예리한 공격을 준비한다.\n공격력 500%. 불림 +20%, 자신 치명타 확률 +10%p. 8초."
+  criticalChanceBuff: 10

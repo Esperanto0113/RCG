@@ -12,23 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
   m_Name: Sweep_Serious
   m_EditorClassIdentifier:
-  skillId: sweep_serious
-  skillName: 진심 쓸기
-  description: 전방 최대 5명에게 각각 공격력 400% 피해. 불림을 소모합니다.
   icon: {fileID: 0}
-  category: 0
-  behavior: 0
-  motion: {fileID: 11400000, guid: e0d91000cb895a0cb8ce4c4754a21b27, type: 2}
-  visualEffect: {fileID: 11400000, guid: eb9958515b1b5e3a9caf7599df1be60c, type: 2}
-  displayOrder: 3
-  cooldown: 14
-  range: 7
+  motion: {fileID: 0}
+  visualEffect: {fileID: 0}
+  displayOrder: 8
+  range: 16
   laneRadius: 1.5
-  damageMultiplier: 4
-  targetCount: 5
   hitCount: 1
   effectDuration: 0
   armorReductionPercent: 0
   wetDamageBonusPercent: 0
   shieldMaxHPPercent: 0
   attackReductionPercent: 0
+  skillId: sweep_serious
+  skillName: "마계평정 쓸기"
+  category: 0
+  behavior: 0
+  damageMultiplier: 3
+  targetCount: 15
+  actionDuration: 1.1
+  cooldown: 13
+  description: "마계조차 잠재우는 쓸기로 약해진 적들을 정리한다.\n공격력 300%. 잃은 체력 비율에 따라 피해 최대 +100%."
+  missingHealthBonusPercent: 100

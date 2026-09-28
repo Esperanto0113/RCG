@@ -52,9 +52,10 @@ public sealed class SkillTreeNode
 
 public static class SkillTreeDefinition
 {
-    public const int PointsToMaxTree = 45;
+    public static int PointsToMaxTree(SkillCategory category) => category == SkillCategory.Sweep ? 52 : 47;
+    public static readonly string[] IntroSweepIds = { "sweep_intro_basic", "sweep_intro_chain", "sweep_intro_frenzy", "sweep_intro_serious", "sweep_intro_combo" };
     public static readonly string[] CategoryNames = { "쓸기", "닦기", "뿌리기" };
-    public static readonly int[] TierRequirements = { 0, 4, 10, 18, 28 };
+    public static readonly int[] TierRequirements = { 0, 4, 10, 18, 28, 36, 42 };
     public static readonly IReadOnlyList<SkillTreeNode> Nodes = Build().AsReadOnly();
     public static SkillTreeNode Find(string id)
     {
@@ -73,11 +74,15 @@ public static class SkillTreeDefinition
         var nodes = new List<SkillTreeNode>();
         string[] prefixes = { "sweep", "wipe", "spray" };
         string[][] skills = {
-            new[] { "sweep_basic", "sweep_chain", "sweep_frenzy", "sweep_serious", "sweep_combo" },
-            new[] { "wipe_focus", "wipe_armor_strip", "wipe_frenzy", "wipe_serious", "wipe_combo" },
-            new[] { "spray_detergent", "spray_strong", "spray_frenzy", "spray_serious", "spray_combo" }
+            new[] { "sweep_basic", "sweep_chain", "sweep_frenzy", "sweep_serious", "sweep_combo", "sweep_dimension", "sweep_creation" },
+            new[] { "wipe_focus", "wipe_armor_strip", "wipe_frenzy", "wipe_serious", "wipe_combo", "wipe_causality", "wipe_creation" },
+            new[] { "spray_detergent", "spray_strong", "spray_frenzy", "spray_serious", "spray_combo", "spray_divine", "spray_creation" }
         };
-        string[] levels = { "열심히 ", "더 열심히 ", "마구 ", "진심 ", "진심 연속 " };
+        string[][] titles = {
+            new[] { "국토평정 쓸기", "제국횡단 쓸기", "용왕의 숨결 쓸기", "마계평정 쓸기", "신역소거 쓸기", "차원절단 쓸기", "천지개벽 쓸기" },
+            new[] { "재앙말소 닦기", "저주말소 닦기", "역린박리 닦기", "불멸말소 닦기", "권능말소 닦기", "인과말소 닦기", "세계창조 닦기" },
+            new[] { "재난진압 뿌리기", "만능용제 뿌리기", "태초의 이슬 뿌리기", "용왕의 폭압 뿌리기", "심연침식 뿌리기", "신성용해 뿌리기", "창세의 첫물 뿌리기" }
+        };
         SkillPassive[][] effects = {
             new[] { SkillPassive.Attack, SkillPassive.Gold, SkillPassive.SweepDamage, SkillPassive.Experience,
                 SkillPassive.CriticalChance, SkillPassive.MoveSpeed, SkillPassive.MultiTargetDamage, SkillPassive.SweepKillCooldown },
@@ -93,18 +98,24 @@ public static class SkillTreeDefinition
         };
         float[][] values = { new[] { 2f, 3f, 4f, 3f, 1f, 2f, 3f, .2f },
             new[] { 2f, 3f, 4f, 2f, 4f, 5f, 4f, 4f }, new[] { 3f, 5f, 2f, 4f, 5f, 3f, 2f, 3f } };
+        string[] introTitles = { "열심히 쓸기", "더 열심히 쓸기", "마구 쓸기", "진심 쓸기", "진심 연속 쓸기" };
+        for (int i = 0; i < IntroSweepIds.Length; i++)
+            nodes.Add(new SkillTreeNode(IntroSweepIds[i], introTitles[i], SkillCategory.Sweep, i, 0,
+                IntroSweepIds[i], SkillPassive.None, 0, i, i == 0 ? Array.Empty<string>() : new[] { IntroSweepIds[i - 1] }));
         for (int c = 0; c < 3; c++)
-        for (int tier = 0; tier < 5; tier++)
+        for (int tier = 0; tier < 7; tier++)
         {
             string activeId = skills[c][tier];
-            string[] parents = tier == 0 ? Array.Empty<string>() : new[] { prefixes[c] + "_p" + ((tier - 1) * 2), prefixes[c] + "_p" + ((tier - 1) * 2 + 1) };
-            nodes.Add(new SkillTreeNode(activeId, levels[tier] + CategoryNames[c], (SkillCategory)c, tier, 0,
-                activeId, SkillPassive.None, 0, TierRequirements[tier], parents));
-            if (tier == 4) continue;
+            string[] parents = tier == 0 ? Array.Empty<string>() : tier >= 5 ? new[] { skills[c][tier - 1] } : new[] { prefixes[c] + "_p" + ((tier - 1) * 2), prefixes[c] + "_p" + ((tier - 1) * 2 + 1) };
+            int offset = c == 0 ? 5 : 0;
+            if (c == 0 && tier == 0) parents = new[] { IntroSweepIds[4] };
+            nodes.Add(new SkillTreeNode(activeId, titles[c][tier], (SkillCategory)c, tier + offset, 0,
+                activeId, SkillPassive.None, 0, TierRequirements[tier] + offset, parents));
+            if (tier >= 4) continue;
             for (int side = 0; side < 2; side++)
             {
                 int p = tier * 2 + side;
-                nodes.Add(new SkillTreeNode(prefixes[c] + "_p" + p, names[c][p], (SkillCategory)c, tier, side == 0 ? -1 : 1,
+                nodes.Add(new SkillTreeNode(prefixes[c] + "_p" + p, names[c][p], (SkillCategory)c, tier + offset, side == 0 ? -1 : 1,
                     null, effects[c][p], values[c][p], 0, activeId));
             }
         }

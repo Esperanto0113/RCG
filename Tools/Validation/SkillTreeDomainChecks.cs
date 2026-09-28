@@ -11,13 +11,14 @@ public static class SkillTreeDomainChecks
     {
         checks = 0;
         var definitions = SkillTreeDefinition.Nodes;
-        Check(definitions.Count == 39, "39 nodes");
-        Check(definitions.Select(n => n.id).Distinct().Count() == 39, "Unique stable IDs");
+        Check(definitions.Count == 50, "50 nodes");
+        Check(definitions.Select(n => n.id).Distinct().Count() == 50, "Unique stable IDs");
         foreach (SkillCategory category in Enum.GetValues(typeof(SkillCategory)))
         {
             var group = definitions.Where(n => n.category == category).ToArray();
-            Check(group.Length == 13 && group.Count(n => n.IsActive) == 5, "Five active / eight passive per tree");
-            Check(group.Sum(n => n.maxRank) == 45, "45 points to max a tree");
+            int actives = category == SkillCategory.Sweep ? 12 : 7;
+            Check(group.Length == actives + 8 && group.Count(n => n.IsActive) == actives, "Active/passive counts");
+            Check(group.Sum(n => n.maxRank) == SkillTreeDefinition.PointsToMaxTree(category), "Exact category cost");
             foreach (var node in group)
                 Check(node.parents.All(id => SkillTreeDefinition.Find(id)?.category == category), "Parents stay in tree");
         }
@@ -26,6 +27,9 @@ public static class SkillTreeDomainChecks
         Check(!tree.Invest("sweep_combo") && !tree.Invest("sweep_p0"), "Cannot skip ancestors");
         Check(!tree.Invest("missing") && !tree.Grant((SkillCategory)99, 3), "Unknown input rejected");
         Check(!tree.Grant(SkillCategory.Sweep, 0) && !tree.Grant(SkillCategory.Sweep, -1), "Invalid grant rejected");
+        Check(!tree.Invest("sweep_basic"), "National sweep requires all five restored skills");
+        tree.Grant(SkillCategory.Sweep, 5);
+        foreach (string id in SkillTreeDefinition.IntroSweepIds) Check(tree.Invest(id), "Ordered intro unlock " + id);
         Check(tree.Invest("sweep_basic") && !tree.Invest("sweep_basic"), "Active bought once");
         Check(!tree.Invest("sweep_p0") && tree.Available(SkillCategory.Sweep) == 0, "No negative points");
         Check(tree.Grant(SkillCategory.Sweep, 10), "Grant category points");
@@ -39,7 +43,7 @@ public static class SkillTreeDomainChecks
         Check(SkillTreeProgress.TryRestore(data, out var restored), "Valid snapshot restores");
         Check(restored.Available(SkillCategory.Sweep) == tree.Available(SkillCategory.Sweep), "Remaining points restored");
         data.earnedTreePoints[0] = 0;
-        Check(tree.Earned(SkillCategory.Sweep) == 11, "Snapshot arrays defensive");
+        Check(tree.Earned(SkillCategory.Sweep) == 16, "Snapshot arrays defensive");
         Check(!SkillTreeProgress.TryRestore(data, out _), "Over-budget save rejected");
         tree.Capture(data); data.nodeRanks.Add(new SkillNodeRank { nodeId = "sweep_p1", rank = 1 });
         Check(!SkillTreeProgress.TryRestore(data, out _), "Duplicate saved rank rejected");
@@ -52,28 +56,55 @@ public static class SkillTreeDomainChecks
         Check(!SkillTreeProgress.TryRestore(data, out _), "Large balance cannot validate missing predecessors");
         tree.Capture(data); data.version = 99;
         Check(!SkillTreeProgress.TryRestore(data, out _), "Future schema rejected");
-        Check(tree.Reset(SkillCategory.Sweep) && tree.Available(SkillCategory.Sweep) == 11 && tree.Bonus(SkillPassive.Gold) == 0, "Reset fully refunds and removes bonuses");
-        Check(!tree.Reset(SkillCategory.Sweep) && tree.Available(SkillCategory.Sweep) == 11, "Repeated reset cannot mint points");
+        Check(tree.Reset(SkillCategory.Sweep) && tree.Available(SkillCategory.Sweep) == 16 && tree.Bonus(SkillPassive.Gold) == 0, "Reset fully refunds and removes bonuses");
+        Check(!tree.Reset(SkillCategory.Sweep) && tree.Available(SkillCategory.Sweep) == 16, "Repeated reset cannot mint points");
         foreach (SkillCategory category in Enum.GetValues(typeof(SkillCategory)))
         {
-            var full = new SkillTreeProgress(); full.Grant(category, 45);
+            int cost = SkillTreeDefinition.PointsToMaxTree(category);
+            var full = new SkillTreeProgress(); full.Grant(category, cost);
             foreach (var node in definitions.Where(n => n.category == category))
                 for (int i = 0; i < node.maxRank; i++) Check(full.Invest(node.id), "Every authored rank reachable");
-            Check(full.Spent(category) == 45 && full.Available(category) == 0, "Exact full-tree cost");
+            Check(full.Spent(category) == cost && full.Available(category) == 0, "Exact full-tree cost");
             full.Capture(data); data.nodeRanks.Reverse();
-            Check(SkillTreeProgress.TryRestore(data, out var copy) && copy.Spent(category) == 45, "Restore independent of JSON node order");
+            Check(SkillTreeProgress.TryRestore(data, out var copy) && copy.Spent(category) == cost, "Restore independent of JSON node order");
         }
         var legacy = SkillTreeProgress.MigrateLegacy(new[] { "sweep_chain", "wipe_armor_strip", "spray_coating", "spray_detergent" });
-        Check(legacy.Rank("sweep_chain") == 1 && legacy.Spent(SkillCategory.Sweep) == 5, "Legacy second-tier prerequisite credit");
+        Check(legacy.Rank("sweep_chain") == 1 && legacy.Spent(SkillCategory.Sweep) == 10, "Legacy second-tier prerequisite credit");
         Check(legacy.Rank("spray_detergent") == 1 && legacy.Earned(SkillCategory.Spray) == 1, "Legacy coating maps once to spray");
         legacy.Capture(data);
         for (int i = 0; i < 5; i++)
         {
-            Check(SkillTreeProgress.TryRestore(data, out var copy) && copy.Earned(SkillCategory.Sweep) == 5, "Repeated restore doesn't mint migration points");
+            Check(SkillTreeProgress.TryRestore(data, out var copy) && copy.Earned(SkillCategory.Sweep) == 10, "Repeated restore doesn't mint migration points");
             copy.Capture(data);
         }
         var huge = new SkillTreeProgress(); huge.Grant(SkillCategory.Sweep, int.MaxValue);
         Check(!huge.Grant(SkillCategory.Sweep, 1), "Point overflow rejected");
+        CheckPreviousSchema();
         return checks;
+    }
+    static void CheckPreviousSchema()
+    {
+        var old = new SkillLoadoutData { version = 2, earnedTreePoints = new[] { 12, 1, 1 },
+            equippedSkillIds = new[] { "sweep_chain" }, nodeRanks = new List<SkillNodeRank> {
+                new SkillNodeRank { nodeId="sweep_basic", rank=1 },
+                new SkillNodeRank { nodeId="sweep_p1", rank=3 },
+                new SkillNodeRank { nodeId="sweep_chain", rank=1 } } };
+        Check(SkillTreeProgress.TryRestore(old, out var migrated), "Version 2 migrates");
+        Check(migrated.Available(SkillCategory.Sweep)==7 && migrated.Rank("sweep_chain")==1, "Old balance and unlocked skills preserved");
+        Check(old.version==2 && old.earnedTreePoints[0]==12 && old.nodeRanks.Count==3, "Migration does not mutate input");
+        foreach (string id in SkillTreeDefinition.IntroSweepIds) Check(migrated.Rank(id)==1, "Prerequisites credited " + id);
+        var saved=new SkillLoadoutData(); migrated.Capture(saved);
+        Check(saved.version==3, "Capture current schema");
+        for(int i=0;i<5;i++)
+        {
+            Check(SkillTreeProgress.TryRestore(saved,out migrated) && migrated.Earned(SkillCategory.Sweep)==17, "No repeated grant");
+            migrated.Capture(saved);
+        }
+        old.nodeRanks.RemoveAt(0);
+        Check(!SkillTreeProgress.TryRestore(old,out _), "Invalid old graph cannot gain prerequisites");
+        old.nodeRanks.Clear();
+        Check(SkillTreeProgress.TryRestore(old,out migrated) && migrated.Earned(SkillCategory.Sweep)==12 && migrated.Rank("sweep_intro_basic")==0, "Unstarted tree receives no migration grant");
+        old.nodeRanks.Add(new SkillNodeRank {nodeId="sweep_intro_basic",rank=1});
+        Check(!SkillTreeProgress.TryRestore(old,out _), "Old schema rejects new node IDs");
     }
 }

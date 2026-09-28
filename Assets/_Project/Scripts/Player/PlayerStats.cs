@@ -123,7 +123,7 @@ public class PlayerStats : MonoBehaviour
         => (baseAttackPower + levelAttackPower + goldAttackPower + GetEquipmentBonus().attackPower) * (1f + TreeBonus(SkillPassive.Attack) / 100f);
 
     public float GetFinalAttackSpeed()
-        => baseAttackSpeed + levelAttackSpeed + goldAttackSpeed + GetEquipmentBonus().attackSpeed;
+        => (baseAttackSpeed + levelAttackSpeed + goldAttackSpeed + GetEquipmentBonus().attackSpeed) * (1f + (GetComponent<PlayerSkillManager>()?.AttackSpeedBuff ?? 0f) / 100f);
 
     public float GetFinalHPRegen()
         => (baseHPRegen + levelHPRegen + goldHPRegen + GetEquipmentBonus().hpRegen) * (1f + TreeBonus(SkillPassive.HPRegen) / 100f);
@@ -135,10 +135,10 @@ public class PlayerStats : MonoBehaviour
         => (defense + GetEquipmentBonus().defense) * (1f + TreeBonus(SkillPassive.Defense) / 100f);
 
     public float GetFinalCriticalChance()
-        => Mathf.Clamp(criticalChance + GetEquipmentBonus().criticalChance + TreeBonus(SkillPassive.CriticalChance), 0, 100);
+        => Mathf.Clamp(criticalChance + GetEquipmentBonus().criticalChance + TreeBonus(SkillPassive.CriticalChance) + (GetComponent<PlayerSkillManager>()?.CriticalChanceBuff ?? 0f), 0, 100);
 
     public float GetFinalCriticalDamage()
-        => criticalDamage + GetEquipmentBonus().criticalDamage + TreeBonus(SkillPassive.CriticalDamage);
+        => criticalDamage + GetEquipmentBonus().criticalDamage + TreeBonus(SkillPassive.CriticalDamage) + (GetComponent<PlayerSkillManager>()?.CriticalDamageBuff ?? 0f);
 
     public float GetFinalArmorIgnoreRate()
         => Mathf.Clamp(armorIgnoreRate + GetEquipmentBonus().armorIgnoreRate + TreeBonus(SkillPassive.ArmorIgnore), 0, 100);

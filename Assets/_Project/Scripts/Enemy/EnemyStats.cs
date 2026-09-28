@@ -61,7 +61,13 @@ public class EnemyStats : MonoBehaviour
         if (isDead) return;   // ★ 이미 죽었으면 추가 처리 금지
 
         float finalDamage = CalculateDamage(attackPower, armorIgnoreRate);
+        TakeResolvedDamage(finalDamage);
+    }
 
+    // Continuous damage is already mitigated and must not restart hit-stun every frame.
+    public void TakeResolvedDamage(float finalDamage, bool react = true)
+    {
+        if (isDead || finalDamage <= 0 || float.IsNaN(finalDamage)) return;
         currentHP -= finalDamage;
 
         LogCombat($"[Enemy HIT] {enemyName} -{finalDamage} HP:{currentHP}/{maxHP}");
@@ -70,7 +76,7 @@ public class EnemyStats : MonoBehaviour
         {
             OnDeath();
         }
-        else GetComponent<EnemySpriteAnimator>()?.PlayHit();
+        else if (react) GetComponent<EnemySpriteAnimator>()?.PlayHit();
     }
 
     public float CalculateDamage(float attack, float armorIgnoreRate)

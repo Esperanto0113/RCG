@@ -24,13 +24,11 @@ public sealed class SkillCatalog : ScriptableObject
                 !cells.Add(skill.category + ":" + skill.displayOrder) ||
                 !Enum.IsDefined(typeof(SkillCategory), skill.category) ||
                 !Enum.IsDefined(typeof(SkillBehavior), skill.behavior) || skill.displayOrder < 0 ||
-                skill.motion == null || !skill.motion.IsValid ||
-                skill.visualEffect == null || !skill.visualEffect.IsValid ||
-                Mathf.Abs(skill.visualEffect.Duration - skill.motion.Duration) > 0.001f ||
+                !ValidPresentation(skill) ||
                 !Finite(skill.cooldown) || skill.cooldown < 0.1f || !Finite(skill.range) || skill.range <= 0 ||
                 !Finite(skill.laneRadius) || skill.laneRadius < 0 ||
                 !Finite(skill.damageMultiplier) || skill.damageMultiplier < 0 ||
-                skill.targetCount < 1 || skill.targetCount > 10 || skill.hitCount < 1 || skill.hitCount > 10 ||
+                skill.targetCount < 1 || skill.targetCount > 20 || skill.hitCount < 1 || skill.hitCount > 10 ||
                 !Finite(skill.effectDuration) || skill.effectDuration < 0 ||
                 !Percent(skill.armorReductionPercent) || !Percent(skill.wetDamageBonusPercent) || !Percent(skill.shieldMaxHPPercent) ||
                 !Percent(skill.attackReductionPercent))
@@ -44,5 +42,12 @@ public sealed class SkillCatalog : ScriptableObject
     }
 
     static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+    static bool ValidPresentation(SkillData skill)
+    {
+        if (!Finite(skill.actionDuration) || skill.actionDuration < 0) return false;
+        if (skill.actionDuration > 0) return true;
+        return skill.motion != null && skill.motion.IsValid && skill.visualEffect != null && skill.visualEffect.IsValid &&
+            Mathf.Abs(skill.visualEffect.Duration - skill.motion.Duration) < .001f;
+    }
     static bool Percent(float value) => Finite(value) && value >= 0 && value <= 100;
 }

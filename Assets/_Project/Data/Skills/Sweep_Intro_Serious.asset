@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b006275be64b2d8f8ac70190bd3a01, type: 3}
+  m_Name: Sweep_Intro_Serious
+  m_EditorClassIdentifier:
+  icon: {fileID: 0}
+  motion: {fileID: 0}
+  visualEffect: {fileID: 0}
+  displayOrder: 3
+  range: 7
+  laneRadius: 1.5
+  hitCount: 1
+  effectDuration: 0
+  armorReductionPercent: 0
+  wetDamageBonusPercent: 0
+  shieldMaxHPPercent: 0
+  attackReductionPercent: 0
+  skillId: sweep_intro_serious
+  skillName: "진심 쓸기"
+  category: 0
+  behavior: 0
+  damageMultiplier: 4
+  targetCount: 5
+  actionDuration: 0.79
+  cooldown: 14
+  chainCarryRate: 0
+  description: "빗자루로 전방의 적을 힘껏 쓸어낸다.\n대상마다 총 공격력 400% 피해, 1회 타격."

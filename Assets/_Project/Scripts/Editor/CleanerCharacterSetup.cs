@@ -52,7 +52,8 @@ public static class CleanerCharacterSetup
         Sprite idleSprite = Resources.Load<Sprite>("Characters/Cleaner/east");
         Require(idleSprite != null, "east 스프라이트를 Resources에서 불러올 수 없습니다.");
         ValidateFrames("walking", 4);
-        ValidateFrames("basicAttack", 9);
+        Require(Resources.LoadAll<Sprite>("Characters/Cleaner/basicAttack").Length == 0,
+            "Unused basic attack artwork must remain outside Assets.");
         ValidateFrames("lose", 9);
 
         GameObject player = GameObject.Find("Dongwhi");
@@ -90,7 +91,7 @@ public static class CleanerCharacterSetup
             "이전 임시 캐릭터 텍스처가 남아 있습니다."
         );
 
-        Debug.Log("[CleanerCharacterSetup] 검증 완료: east 1, walking 4, basicAttack 9, lose 9, 구형 시각 자산 0.");
+        Debug.Log("[CleanerCharacterSetup] 검증 완료: east 1, walking 4, basicAttack 0, lose 9, 구형 시각 자산 0.");
     }
 
     static void RemoveLegacyWorldVisual(GameObject player)

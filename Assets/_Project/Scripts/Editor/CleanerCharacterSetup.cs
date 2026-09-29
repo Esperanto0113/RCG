@@ -9,8 +9,8 @@ using UnityEngine.SceneManagement;
 public static class CleanerCharacterSetup
 {
     const string ScenePath = "Assets/_Project/Scenes/SampleScene.unity";
-    const string CleanerResourceRoot = "Assets/_Project/Resources/Characters/Cleaner";
-    const string IdleAssetPath = CleanerResourceRoot + "/east.png";
+    const string CleanerResourceRoot = "Assets/_Project/Resources/Characters/FormalCleaner";
+    const string IdleAssetPath = CleanerResourceRoot + "/walk/frame_000.png";
 
     [MenuItem("RCG/Character/Apply Cleaner Pixel Character")]
     public static void Apply()
@@ -42,19 +42,19 @@ public static class CleanerCharacterSetup
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
-        Debug.Log("[CleanerCharacterSetup] 새 Cleaner 도트와 패배 모션 연결을 완료했습니다.");
+        Debug.Log("[CleanerCharacterSetup] 현재 FormalCleaner 도트 연결을 완료했습니다.");
     }
 
     [MenuItem("RCG/Character/Validate Cleaner Pixel Character")]
     public static void Validate()
     {
         Scene scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
-        Sprite idleSprite = Resources.Load<Sprite>("Characters/Cleaner/east");
+        Sprite idleSprite = Resources.Load<Sprite>("Characters/FormalCleaner/walk/frame_000");
         Require(idleSprite != null, "east 스프라이트를 Resources에서 불러올 수 없습니다.");
-        ValidateFrames("walking", 4);
+        ValidateFrames("walk", 8);
         Require(Resources.LoadAll<Sprite>("Characters/Cleaner/basicAttack").Length == 0,
             "Unused basic attack artwork must remain outside Assets.");
-        ValidateFrames("lose", 9);
+        ValidateFrames("run", 8);
 
         GameObject player = GameObject.Find("Dongwhi");
         Require(player != null && player.CompareTag("Player"), "Player/Dongwhi 오브젝트가 없습니다.");
@@ -91,7 +91,7 @@ public static class CleanerCharacterSetup
             "이전 임시 캐릭터 텍스처가 남아 있습니다."
         );
 
-        Debug.Log("[CleanerCharacterSetup] 검증 완료: east 1, walking 4, basicAttack 0, lose 9, 구형 시각 자산 0.");
+        Debug.Log("[CleanerCharacterSetup] 검증 완료: walk 8, run 8, basicAttack 0, 구형 시각 자산 0.");
     }
 
     static void RemoveLegacyWorldVisual(GameObject player)
@@ -167,7 +167,7 @@ public static class CleanerCharacterSetup
     {
         for (int i = 0; i < expectedCount; i++)
         {
-            string resourcePath = $"Characters/Cleaner/{folder}/frame_{i:000}";
+            string resourcePath = $"Characters/FormalCleaner/{folder}/frame_{i:000}";
             Require(Resources.Load<Sprite>(resourcePath) != null, $"프레임을 불러올 수 없습니다: {resourcePath}");
         }
     }

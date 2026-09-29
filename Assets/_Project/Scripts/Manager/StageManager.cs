@@ -168,6 +168,9 @@ public class StageManager : MonoBehaviour
     void RefreshEncounter()
     {
         currentStage = Progress.Stage;
+        var music = GetComponent<ChapterMusicPlayer>();
+        if (music == null) music = gameObject.AddComponent<ChapterMusicPlayer>();
+        music.ApplyChapter(Progress);
         var background = FindAnyObjectByType<SeamlessBackgroundManager>();
         if (background != null)
         {

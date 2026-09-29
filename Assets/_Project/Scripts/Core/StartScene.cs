@@ -1,13 +1,19 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// 역할: 시작 화면 버튼에서 실제 게임 씬으로 넘어가게 하는 간단한 씬 전환 스크립트입니다.
+// The start screen's full-screen touch target opens the existing gameplay scene.
 public class StartScene : MonoBehaviour
 {
+    bool loading;
     public void ChangeScene()
     {
-        // Build Settings에 등록된 SampleScene을 이름으로 불러옵니다.
+        if (loading) return;
+        if (!Application.CanStreamedLevelBeLoaded("SampleScene"))
+        {
+            Debug.LogError("SampleScene must be enabled in Build Profiles.", this);
+            return;
+        }
+        loading = true;
         SceneManager.LoadScene("SampleScene");
-        //test
     }
 }

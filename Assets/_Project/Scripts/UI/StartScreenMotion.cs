@@ -12,6 +12,9 @@ public sealed class StartScreenMotion : MonoBehaviour
     Material runtimeMaterial;
     Material originalMaterial;
     float elapsed;
+    bool transitioning;
+
+    public void SetTransitioning(bool value) => transitioning = value;
     static readonly int Phase = Shader.PropertyToID("_Phase");
     static readonly int Strength = Shader.PropertyToID("_Strength");
     static readonly int Mop = Shader.PropertyToID("_Mop");
@@ -46,9 +49,12 @@ public sealed class StartScreenMotion : MonoBehaviour
         runtimeMaterial.SetVector(Strength, new Vector4(breathing, hair, creatures, 0));
         runtimeMaterial.SetFloat(Mop, cleaning);
         runtimeMaterial.SetFloat(Blink, Mathf.Clamp01((Pulse(t, 1.8f) + Pulse(t, 4.6f)) * blinking));
-        Color color = touchPrompt.color;
-        color.a = 1 - .55f * (.5f - .5f * Mathf.Cos(phase * 2));
-        touchPrompt.color = color;
+        if (!transitioning)
+        {
+            Color color = touchPrompt.color;
+            color.a = 1 - .55f * (.5f - .5f * Mathf.Cos(phase * 2));
+            touchPrompt.color = color;
+        }
     }
     static float Pulse(float time, float center) => Mathf.Exp(-Mathf.Pow((time - center) / .105f, 4));
     void OnDestroy()

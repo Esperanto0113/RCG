@@ -20158,8 +20158,8 @@
       "referenceReady": true,
       "status": "generated",
       "destination": "Assets/_Project/Resources/ChapterArt/Animations/ch15-promotion_sheet.png",
-      "prompt": "A square transparent PNG sprite sheet of exactly 16 isolated pixel-art sprites of the SAME monster from the reference, arranged evenly in 4 columns by 4 rows, each cell square. TRUE transparent alpha, no checkerboard pattern, no gray or white background, no text. Character fully inside each cell with clear empty gutters. Row1 four idle poses, relaxed then blink then limbs sway then relaxed. Row2 four attack poses: wind-up, attack extending, attack at full extension to LEFT, recover. Row3 four visibly distinct hit-recoil poses with eyes squinting, startled then recoil then recovery. Row4 four death poses: crumpled body, scattered chunks, sparse dust particles, final cell empty transparent. Preserve original monster proportions and colors; actual moving limbs and changing expressions. Same scale and ground baseline in all 16 cells. Original detailed crisp pixel-art game character animation.",
-      "source": "/Users/shindonghwi/.codex/generated_images/01a0c6e7-24ab-7a11-9f2a-e5cf72a491f4/exec-f6418242-695f-420e-93b8-b95a80343a35.png",
+      "prompt": "Production 4x4 animation sprite atlas of the EXACT creature in the reference: a god's discarded failed replica, roughly 65% severely decayed and 35% pristine radiant divinity. Preserve the reference identity and this proportion in every living frame. Viewer-left has one gorgeous large immaculate pearl-white feather wing with blue iridescence and gold edges, serene white mask face and elegant hand, fully opaque beautiful white-gold armor/robes. Viewer-right and lower majority are ruined hollow grey ceramic lattices, matte black root/tar mass, eroded cavities, sparse rotted wings, tarnished broken eye-halo. Keep strong dark-matte decay versus brilliant clean beauty contrast, not a recolor. Fully clothed ceramic fantasy construct, NO bare anatomy, flesh, blood or gore.\nDetailed crisp pixel art, three-quarter facing LEFT. One square transparent PNG, EXACTLY four columns and four rows equal square cells. ALL silhouette and effects fit within cell with generous transparent gutters and margins, no clipping or touching neighboring sprites. Consistent scale and ground baseline.\nRow1 four visibly distinct idle poses: pristine wing slowly breathes, rotten roots sag and shift, broken halo fragments drift.\nRow2 four attacks: gather light in beautiful hand; extend hand and dark root LEFT; release white-gold slash mixed with black residue LEFT wholly inside cell; recover.\nRow3 four hit/recoil poses: flinch, torso recoil, wings contract, recovery.\nRow4 collapse; crumble into tarnished gold/grey shell/black roots; sparse debris and white feathers; FINAL bottom-right cell EMPTY transparent. First15 cells visibly populated.\nKeep the same asymmetrical pristine/eroded regions throughout, clean single-character sprites, true alpha transparency, no background, grid, words, labels, watermark or checkerboard.",
+      "source": "/Users/shindonghwi/.codex/generated_images/01a0ea82-83cc-72c3-bab4-c3cea44cd9f9/exec-4b1c3418-8356-4ada-9c82-6fc012645323.png",
       "inspection": {
         "size": [
           1254,
@@ -20167,9 +20167,9 @@
         ],
         "xCuts": [
           0,
-          316,
-          627,
-          944,
+          311,
+          623,
+          953,
           1254
         ],
         "yCuts": [
@@ -20182,7 +20182,21 @@
         "rowXCuts": [
           [
             0,
-            316,
+            314,
+            627,
+            940,
+            1254
+          ],
+          [
+            0,
+            310,
+            614,
+            969,
+            1254
+          ],
+          [
+            0,
+            314,
             627,
             940,
             1254
@@ -20190,22 +20204,8 @@
           [
             0,
             314,
-            626,
+            627,
             944,
-            1254
-          ],
-          [
-            0,
-            314,
-            627,
-            941,
-            1254
-          ],
-          [
-            0,
-            314,
-            627,
-            940,
             1254
           ]
         ],
@@ -20217,7 +20217,7 @@
           ],
           [
             0,
-            29,
+            77,
             0
           ],
           [
@@ -20233,9 +20233,9 @@
         ],
         "seamInk": {
           "x": [
-            0,
-            31,
-            0
+            13,
+            119,
+            48
           ],
           "y": [
             0,
@@ -20245,134 +20245,135 @@
         },
         "bounds": [
           [
-            32,
-            19,
-            316,
-            307
-          ],
-          [
-            30,
-            18,
+            20,
+            15,
             311,
-            307
+            314
           ],
           [
-            32,
-            19,
-            313,
-            307
-          ],
-          [
-            37,
-            18,
-            314,
-            306
-          ],
-          [
-            17,
+            16,
             14,
-            294,
-            308
+            307,
+            314
           ],
           [
-            8,
-            12,
-            312,
-            308
+            13,
+            23,
+            309,
+            314
           ],
           [
-            0,
-            39,
-            318,
-            307
+            16,
+            17,
+            300,
+            314
           ],
           [
             24,
-            14,
-            304,
-            307
+            17,
+            302,
+            312
           ],
           [
-            29,
-            15,
-            302,
+            1,
+            6,
+            304,
+            312
+          ],
+          [
+            0,
+            19,
+            355,
+            313
+          ],
+          [
+            3,
+            18,
+            272,
+            312
+          ],
+          [
+            33,
+            9,
+            303,
+            308
+          ],
+          [
+            30,
+            30,
+            307,
+            308
+          ],
+          [
+            35,
+            62,
+            301,
+            309
+          ],
+          [
+            13,
+            9,
+            298,
+            308
+          ],
+          [
+            14,
+            14,
+            313,
             299
           ],
           [
-            32,
-            14,
-            302,
-            301
+            7,
+            63,
+            309,
+            296
           ],
           [
-            31,
-            14,
-            314,
-            301
-          ],
-          [
-            32,
-            17,
-            305,
-            302
-          ],
-          [
-            20,
-            28,
-            312,
-            292
-          ],
-          [
-            31,
-            6,
-            293,
-            288
-          ],
-          [
-            20,
-            29,
-            304,
-            285
+            2,
+            100,
+            317,
+            294
           ],
           null
         ],
         "frameHashes": [
-          "fa7e66de6be8aefe19eb4b1c9bfa0013cf49e865a82186da0cb4b1a65a965583",
-          "c5c7cae42f50ac58bc37a3480b7bab09409e7245643a90db63e406a65cc4171b",
-          "c4ba7d522cb0efd598f13467df08945a4127a0c878ff119f812d2d4ba3271b55",
-          "27e94ecaf73b84715ead295eefe110943bfdb4c10836bad05a9644155052ce10",
-          "2a95ba5338db5377f974f51d43d0595882afa29599001b6dc355a70922438298",
-          "48e2e29cf5fcb0e38b9c087d46ac8496e63bc1250040690f808c9ab2ecfc0535",
-          "875e5243ce9441bd3fd984ca6d707d191dd1fcc12ae0d4710cd2e70faa4a1566",
-          "bbb7990d39063d02703e65933a36cff0d880fcf0817f86eae3725be3e10e7c7b",
-          "ccec8be266b93815231d08b4de10e749c8be877b51f239d19f920d6935acc394",
-          "4d1f30c67fea548a783a34e9c46d594bf80903c9ffadb5838af30816346ce58c",
-          "8755c7739ae4c7f110a7bf53ef36a0cb3ff8793aa7161a1e15320d3f670a55a6",
-          "26189fbd01f437bebd4be06329fc680196e6401fcf4bfb94bea969c57e0a0646",
-          "54706d7f3f0804932936e310aa47c3c7c4910cac0f5101dd3d5ad32716c2e6f8",
-          "1d2106d18cf37ff6daad7a633cb2f2f6a621a744c6ee8e369e747186e4b20a52",
-          "11fa05575c3dc1c286932650c28a8b3f19124608d1a19ed265d46e1813b5307e",
-          "54d2588604987fa4eb1fa18489abb256a411cccdd76c56ccb36296cd3aa38792"
+          "309ab3f556b93be5a50f11249d37ff210753548f12c3c244883fa7710f2694e4",
+          "e60cea50533e17ee9b21367ba11069a9ab3bbe655a165c5fb08939372e8d0486",
+          "a37dc502c3e6fdb25d8c97d8eb44cde219b8e99a4054e5fe6be4beb67e27e481",
+          "66c871e8345bd47830c92b0d129d0774d8d213e94841c248d698562e25f62dc0",
+          "ac35ef8e9babdc8205462fb313412d892b32a6bd58c70ad30d566ca19321bf51",
+          "6658d5c2e8bf77786a37392c95598ffbeae7df0c8b3a553845dcb39f7da96343",
+          "3688365208ec7c05a9525dc021ae94f38d234e57a2d6922223871109303598b3",
+          "09bb7448c0f3c40efd4e1845d2721bb68b8fa21ac65b95b7d494efafe1711ac3",
+          "02f7e44db08e5d25efec582403f4d6557e19846ae4f46066274bcb65844d67a2",
+          "0a2ee8e0ab8dd0926dfc2b13c636b838444ea8ba712010ab0ba83de16f1c4bba",
+          "2ff3aaa6c98a5dc74dc4e80b54fae16355f73b4ce5a4b3c3d8f6defea4605a5e",
+          "ac29cbb1480ff86b968025190a3c277b59a99c8d8468ff0aa4c5f4ab3fdca3a6",
+          "107f39ccc8cd37f68bc85cfb020c3d274470b2f556a8c9fdde5f32823909a1b1",
+          "ca0abf204665a95cb2ed14743698aa143fc9c62690410f43decaa1ae8051fd52",
+          "a194138de8d40837dbf60470e1dc9a2031bdb80f0c47ddddba6fd88d58df51e3",
+          "eba8615c7ea375cccfb2730eff0c45de87956a5c714380af8bc5f4d013053ede"
         ],
         "meshQuads": [
-          401,
-          424,
-          446,
-          407,
-          414,
-          454,
-          423,
-          444,
-          450,
-          512,
-          457,
-          424,
-          289,
-          554,
-          521,
+          299,
+          339,
+          350,
+          343,
+          358,
+          568,
+          417,
+          301,
+          309,
+          308,
+          277,
+          334,
+          264,
+          239,
+          275,
           0
         ]
-      }
+      },
+      "visualConcept": "신이 버린 실패한 분신: 약 65%는 심하게 침식된 검은 잔재와 속이 빈 껍질, 약 35%는 찬란한 순백·진주빛 날개와 황금 장식"
     }
   ]
 }

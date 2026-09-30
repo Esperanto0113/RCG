@@ -1929,16 +1929,16 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "dc868eada2ab7a040659914e5ec6c5f04fb0b1545faeb86b9e99a05246390ed0",
+      "sha256": "5fdc077d326c3f1bdd20dd13c3b85111eeb70c7942bd31c71e9008e391f0bd1d",
       "alphaExtrema": [
         0,
         255
       ],
-      "transparentFraction": 0.5247704951809712,
+      "transparentFraction": 0.2301871650272557,
       "bounds": [
         0,
-        17,
-        1232,
+        0,
+        1254,
         1254
       ]
     },

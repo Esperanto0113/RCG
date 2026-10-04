@@ -39,15 +39,29 @@ public sealed class SkillSpriteEffect : MonoBehaviour
     public void Sample(float elapsed)
     {
         if (data == null) return;
+        if (elapsed >= 0f && (elapsed < data.StartDelay ||
+            (data.endProgress < 1f && elapsed >= data.EndTime)))
+        {
+            spriteRenderer.sprite = null;
+            spriteRenderer.enabled = false;
+            return;
+        }
         int index = data.FrameAt(elapsed);
         if (index < 0) { Stop(); return; }
+        spriteRenderer.enabled = true;
         if (anchor != null) lastAnchorPosition = anchor.position;
         Vector3 position = lastAnchorPosition + anchorOffset;
         position.x += data.positionOffset.x * direction;
         position.y += data.positionOffset.y;
         position.z = foregroundZ + data.positionOffset.z;
-        transform.SetPositionAndRotation(position, Quaternion.identity);
-        transform.localScale = new Vector3(data.scale * direction, data.scale, 1f);
+        var rotation = Quaternion.Euler(0f, 0f, data.rotationDegrees * direction);
+        var effectScale = new Vector3(data.scale * data.horizontalScale * direction, data.scale, 1f);
+        // Rotate about the fixed canvas center without moving the effect away from its target.
+        Vector3 center = data.frames[0].bounds.center;
+        center = Vector3.Scale(center, effectScale);
+        position += center - rotation * center;
+        transform.SetPositionAndRotation(position, rotation);
+        transform.localScale = effectScale;
         spriteRenderer.sortingOrder = data.sortingOrder;
         spriteRenderer.sprite = data.frames[index];
     }

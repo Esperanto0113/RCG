@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d450a78f5025c5da0947be6a2536e1b, type: 3}
+  m_Name: Spray_WaterColumn
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: 21300000, guid: 761b0f5463228436683a647044cce73c, type: 3}
+  - {fileID: 21300000, guid: 057f03415e2a107ff27d22eb11340220, type: 3}
+  - {fileID: 21300000, guid: 5f2a3c0e427c23a9b256b463f5c526a1, type: 3}
+  - {fileID: 21300000, guid: 212aa1e980b8b10ed87e15ad36c87dcc, type: 3}
+  - {fileID: 21300000, guid: 1a2d89da767aae03be75a8e8d2e3fa33, type: 3}
+  - {fileID: 21300000, guid: 95682b89f6baffc966c1bb6a9b647a3d, type: 3}
+  - {fileID: 21300000, guid: f56bd032d5c127e1bbaec1df88e76b63, type: 3}
+  - {fileID: 21300000, guid: 943e297aebaa96468951336f7e5725dd, type: 3}
+  - {fileID: 21300000, guid: 9f02581b3006ae4a8ca7823f941bdd00, type: 3}
+  - {fileID: 21300000, guid: 1d5aefd3debb5181007c4a4b7851dce8, type: 3}
+  - {fileID: 21300000, guid: dac922b9163284e876663e18472d0b55, type: 3}
+  - {fileID: 21300000, guid: 147d6ed178b63246003fcee26770dcaa, type: 3}
+  frameDurations:
+  - 0.07
+  - 0.06
+  - 0.06
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.08
+  - 0.16
+  startProgress: 0.24
+  endProgress: 0.54
+  anchor: 0
+  positionOffset: {x: 0.36, y: 0.695, z: -0.15}
+  scale: 0.7
+  horizontalScale: 0.85714286
+  rotationDegrees: 0
+  sortingOrder: 100

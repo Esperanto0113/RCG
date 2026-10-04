@@ -50,5 +50,9 @@ public sealed class SkillData : ScriptableObject
     [Range(0f, 100f)] public float criticalChanceBuff;
     [Range(0f, 100f)] public float criticalDamageBuff;
     [Range(0f, 100f)] public float regenMaxHPPerSecond;
-    public float ActionDuration => actionDuration > 0 ? actionDuration : motion != null ? motion.Duration : 0f;
+    public float PlaybackDuration => actionDuration > 0
+        ? Mathf.Max(actionDuration, motion != null && motion.IsValid ? motion.Duration * 1.15f : 0f)
+        : motion != null ? motion.Duration : 0f;
+    public float RecoveryDuration => actionDuration > 0 && motion != null && motion.IsValid ? .25f : 0f;
+    public float ActionDuration => PlaybackDuration + RecoveryDuration;
 }

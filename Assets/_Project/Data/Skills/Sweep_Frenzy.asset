@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Sweep_Frenzy
   m_EditorClassIdentifier:
   icon: {fileID: 0}
-  motion: {fileID: 0}
-  visualEffect: {fileID: 0}
+  motion: {fileID: 11400000, guid: 6adbc980b125300ef23ce8ea562f5c26, type: 2}
+  visualEffect: {fileID: 11400000, guid: 586bdf8565c614f38a729fc388299966, type: 2}
   displayOrder: 7
   range: 16
   laneRadius: 1.5

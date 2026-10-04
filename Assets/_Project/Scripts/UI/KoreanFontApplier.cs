@@ -11,6 +11,28 @@ public class KoreanFontApplier : MonoBehaviour
 
     static TMP_FontAsset sharedFontAsset;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetRuntimeFont()
+    {
+        TMPro_EventManager.TEXT_CHANGED_EVENT.Remove(OnTextChanged);
+        sharedFontAsset = null;
+    }
+
+    static void OnTextChanged(Object changed)
+    {
+        if (changed is TMP_Text text && text.font == sharedFontAsset)
+            ApplyBitmapFiltering();
+    }
+
+    static void ApplyBitmapFiltering()
+    {
+        if (sharedFontAsset == null) return;
+        // TMP creates additional dynamic atlas textures with Bilinear filtering.
+        // Keep new pages as crisp as the first page when more Korean glyphs appear.
+        foreach (Texture2D atlas in sharedFontAsset.atlasTextures)
+            if (atlas != null && atlas.filterMode != FilterMode.Point) atlas.filterMode = FilterMode.Point;
+    }
+
     void Awake()
     {
         EnsureFontAsset(koreanFont);
@@ -38,6 +60,7 @@ public class KoreanFontApplier : MonoBehaviour
 
         TMP_FontAsset fontAsset = EnsureFontAsset(null);
         if (fontAsset == null) return;
+        ApplyBitmapFiltering();
 
         // 도트 한글 폰트와 비트맵 재질을 함께 적용해 픽셀 모양을 유지한다.
         text.font = fontAsset;
@@ -48,9 +71,8 @@ public class KoreanFontApplier : MonoBehaviour
 
     static TMP_FontAsset EnsureFontAsset(Font preferredFont)
     {
-        // 폰트 에셋은 한 번만 만들고 여러 텍스트가 공유합니다.
-        if (sharedFontAsset != null) return sharedFontAsset;
-        sharedFontAsset = Resources.Load<TMP_FontAsset>("Fonts/NeoDunggeunmo Clean Pixel");
+        // Share a fresh runtime atlas across scenes, not an imported dynamic atlas
+        // that the Editor may clear/reimport while entering or leaving Play mode.
         if (sharedFontAsset != null) return sharedFontAsset;
 
         Font sourceFont = Resources.Load<Font>(KoreanFontResourcePath);
@@ -70,7 +92,9 @@ public class KoreanFontApplier : MonoBehaviour
             true);
 
         sharedFontAsset.name = "NeoDunggeunmo Clean Pixel";
-        foreach (Texture2D atlas in sharedFontAsset.atlasTextures) atlas.filterMode = FilterMode.Point;
+        ApplyBitmapFiltering();
+        TMPro_EventManager.TEXT_CHANGED_EVENT.Remove(OnTextChanged);
+        TMPro_EventManager.TEXT_CHANGED_EVENT.Add(OnTextChanged);
         return sharedFontAsset;
     }
 }

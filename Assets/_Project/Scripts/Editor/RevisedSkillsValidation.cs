@@ -332,6 +332,28 @@ public static class RevisedSkillsValidation
         Object.DestroyImmediate(sheet); Object.DestroyImmediate(rt); Object.DestroyImmediate(go);
     }
 
+    static void CheckPixelFont(TMP_Text label)
+    {
+        var font=label.font;
+        Require(font!=null && !EditorUtility.IsPersistent(font),"Pixel font atlas is runtime-only");
+        Require(font.faceInfo.familyName=="NeoDunggeunmo" && font.faceInfo.pointSize==16 && font.atlasPadding==8,
+            "Original Korean pixel font size and glyph padding");
+        Require(font.atlasRenderMode==UnityEngine.TextCore.LowLevel.GlyphRenderMode.RASTER_HINTED,
+            "Pixel font uses hinted bitmap glyphs");
+        var hangul=new char[11172];
+        for(int i=0;i<hangul.Length;i++) hangul[i]=(char)(0xAC00+i);
+        Require(font.TryAddCharacters(new string(hangul)),"All Korean syllables populate runtime atlases");
+        label.ForceMeshUpdate(true,true);
+        int atlasCount=0;
+        foreach(var atlas in font.atlasTextures)
+        {
+            if(atlas==null) continue;
+            atlasCount++;
+            Require(atlas.filterMode==FilterMode.Point,"Additional font pages retain Point filtering");
+        }
+        Require(atlasCount>1,"Font test covers dynamic multi-atlas growth");
+    }
+
     static void CheckTreeUI()
     {
         Fresh();
@@ -343,6 +365,7 @@ public static class RevisedSkillsValidation
         var window=menu.GetComponent<SkillWindowUI>(); var popup=menu.GetComponent<ContentPopupUI>();
         window.Open(); Canvas.ForceUpdateCanvases();
         var root=popup.ContentRoot.Find("SkillWindow");
+        CheckPixelFont(root.Find("SkillDetails/Title").GetComponent<TMP_Text>());
         var scroll=root.Find("SkillScroll").GetComponent<ScrollRect>();
         Near(scroll.verticalNormalizedPosition,1,"Tree opens at top");
         Require(root.GetComponentsInChildren<SkillTreeCircle>(true).Length==50,"50 nodes in UI");
@@ -360,6 +383,36 @@ public static class RevisedSkillsValidation
         Require(skills.NodeRank("sweep_intro_basic")==1,"UI unlocks restored first skill");
         var equip=root.Find("SkillDetails/Actions/Equip").GetComponent<Button>(); equip.onClick.Invoke();
         Require(skills.GetEquipped(0)?.skillId=="sweep_intro_basic","UI equips restored first skill");
+        var unequip=root.Find("SkillDetails/Actions/Unequip").GetComponent<Button>();
+        window.OpenCategory(1);
+        root.Find("EquippedPanel/Slots/EquippedSlot_1").GetComponent<Button>().onClick.Invoke();
+        Require(root.Find("SkillDetails/Title").GetComponent<TMP_Text>().text.Contains("열심히 쓸기"),
+            "Occupied slot selects its equipped skill even from another category");
+        Require(unequip.interactable && unequip.GetComponentInChildren<TMP_Text>().text=="1번 해제",
+            "Selected occupied slot exposes an explicit unequip action");
+        unequip.onClick.Invoke();
+        Require(skills.GetEquipped(0)==null && skills.NodeRank("sweep_intro_basic")==1,
+            "Unequip clears only the slot, not the unlocked skill");
+        var cooldowns=(Dictionary<string,float>)typeof(PlayerSkillManager).GetField("cooldowns",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(skills);
+        cooldowns["sweep_intro_basic"]=3.5f;
+        for(int slot=0;slot<PlayerSkillManager.SlotCount;slot++)
+        {
+            window.OpenSlot(slot);
+            Require(equip.interactable && equip.GetComponentInChildren<TMP_Text>().text==(slot+1)+"번 장착",
+                "Empty slot retains the selected unlocked skill " + slot);
+            equip.onClick.Invoke();
+            Require(skills.GetEquipped(slot)?.skillId=="sweep_intro_basic","Equip into slot " + slot);
+            Require(!skills.Equip("sweep_intro_basic",(slot+1)%PlayerSkillManager.SlotCount),"Duplicate skill blocked " + slot);
+            Require(unequip.interactable,"Unequip remains available " + slot);
+            unequip.onClick.Invoke();
+            Require(skills.GetEquipped(slot)==null && !unequip.interactable,"Unequip updates selected slot " + slot);
+            Near(skills.GetCooldown("sweep_intro_basic"),3.5f,"Re-equipping cannot reset cooldown");
+        }
+        cooldowns["sweep_intro_basic"]=0;
+        window.OpenSlot(0); equip.onClick.Invoke();
+        popup.Close(); window.OpenSlot(0);
+        Require(skills.GetEquipped(0)?.skillId=="sweep_intro_basic" && unequip.interactable,
+            "Closing and reopening retains the equipped skill and unequip action");
         window.OpenCategory(1); Near(scroll.verticalNormalizedPosition,1,"Category starts at top");
         Near(scroll.content.sizeDelta.y,1920,"Short tree has no excess scroll tail");
         window.OpenCategory(0); Near(scroll.content.sizeDelta.y,2820,"Extended sweep tree height");

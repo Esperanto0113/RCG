@@ -247,7 +247,9 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         autoState = Text("AutoLabel", auto.transform, "AUTO", 12, 2, 0, 42, 48, TextAlignmentOptions.Center); autoState.color = PixelWorkshopTheme.Light;
         for (int i = 0; i < 5; i++)
         {
-            var slot = Button("CombatSlot_" + i, combat, "", 54 + i * 57, 0, 51, 48, () => SelectTab(3), "dark");
+            int slotIndex = i;
+            var slot = Button("CombatSlot_" + i, combat, "", 54 + i * 57, 0, 51, 48,
+                () => { SelectTab(3); skillWindow?.OpenSlot(slotIndex); }, "dark");
             combatIcons[i] = Icon("Icon", slot.transform, Sprite("lock"), 11, 4, 28, 28);
             cooldowns[i] = Text("Cooldown", slot.transform, "", 12, 2, 29, 47, 14, TextAlignmentOptions.Center);
             cooldowns[i].color = PixelWorkshopTheme.Light;

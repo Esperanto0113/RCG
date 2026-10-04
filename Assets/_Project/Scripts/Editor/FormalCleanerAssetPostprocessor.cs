@@ -16,13 +16,16 @@ public sealed class FormalCleanerAssetPostprocessor : AssetPostprocessor
         importer.mipmapEnabled = false;
         importer.alphaIsTransparency = true;
         importer.npotScale = TextureImporterNPOTScale.None;
-        importer.maxTextureSize = 512;
+        bool fullCanvas = assetPath.Contains("/skills/") || assetPath.Contains("/basicAttack/");
+        importer.maxTextureSize = fullCanvas ? 1024 : 512;
         var settings = new TextureImporterSettings();
         importer.ReadTextureSettings(settings);
         settings.spriteAlignment = (int)SpriteAlignment.Custom;
         // Approved GIF frames are 256x288, with feet at (128,262).
         // Preserve the existing world foot baseline (-23/48).
-        settings.spritePivot = new Vector2(.5f, (26f + 23f / 48f * 224f) / 288f);
+        settings.spritePivot = fullCanvas
+            ? new Vector2(.5f, (82f + 23f / 48f * 224f) / 512f)
+            : new Vector2(.5f, (26f + 23f / 48f * 224f) / 288f);
         settings.spriteMeshType = SpriteMeshType.FullRect;
         importer.SetTextureSettings(settings);
     }

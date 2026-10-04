@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d450a78f5025c5da0947be6a2536e1b, type: 3}
+  m_Name: Sweep_DustWave
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: 21300000, guid: c1769ebd4e77d16d661a479061473676, type: 3}
+  - {fileID: 21300000, guid: 436868d1159a1e57aba876fd55742adc, type: 3}
+  - {fileID: 21300000, guid: 0d695abebaa0ed6081c67981a8409e85, type: 3}
+  - {fileID: 21300000, guid: 2c0d5128ad1de9873e502d6e19de539c, type: 3}
+  - {fileID: 21300000, guid: 90033b0725f91472f4be225fafb9944a, type: 3}
+  - {fileID: 21300000, guid: 6b463c9c9ce86c7c148614cfc9c168c7, type: 3}
+  - {fileID: 21300000, guid: 65cdb88a0edb0734a07725d4524c968c, type: 3}
+  - {fileID: 21300000, guid: 97c60c9f742747b5ee72735493545547, type: 3}
+  - {fileID: 21300000, guid: 0471a1dcead3d53b2d2b81023064b0db, type: 3}
+  - {fileID: 21300000, guid: a4d94ad96aa724dcb7ba802e84658cc3, type: 3}
+  - {fileID: 21300000, guid: 3f5ae041c11ef1102f9a0121c8189e84, type: 3}
+  - {fileID: 21300000, guid: 3f13950783d9b1f328e778b8b8f5cd84, type: 3}
+  frameDurations:
+  - 0.08
+  - 0.06
+  - 0.06
+  - 0.07
+  - 0.08
+  - 0.09
+  - 0.08
+  - 0.08
+  - 0.09
+  - 0.09
+  - 0.1
+  - 0.3
+  startProgress: 0.28
+  anchor: 0
+  positionOffset: {x: 0.25, y: -0.25, z: -0.15}
+  scale: 1
+  horizontalScale: 0.7475
+  rotationDegrees: 0
+  sortingOrder: 100

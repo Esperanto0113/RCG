@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Wipe_Causality
   m_EditorClassIdentifier:
   icon: {fileID: 0}
-  motion: {fileID: 0}
-  visualEffect: {fileID: 0}
+  motion: {fileID: 11400000, guid: b5bb0737be441c64b3acb083fd8caaa5, type: 2}
+  visualEffect: {fileID: 11400000, guid: 8d6409655df8a691f18c67eed5061c58, type: 2}
   displayOrder: 5
   range: 16
   laneRadius: 1.5

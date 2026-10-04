@@ -62,6 +62,13 @@ for i,row in enumerate(rows):
     guids.append(re.search(r'guid: (\w+)',meta.read_text())[1])
     values=dict(icon='{fileID: 0}',motion='{fileID: 0}',visualEffect='{fileID: 0}',displayOrder=orders[row['category']],range=16,laneRadius=1.5,hitCount=1,
         effectDuration=0,armorReductionPercent=0,wetDamageBonusPercent=0,shieldMaxHPPercent=0,attackReductionPercent=0)
+    # Rebuilding balance data must not discard approved artwork bindings.
+    if path.exists():
+        existing = path.read_text()
+        for field in ('icon', 'motion', 'visualEffect'):
+            match = re.search(r'^  ' + field + r': (.+)$', existing, re.MULTILINE)
+            if match:
+                values[field] = match[1]
     values.update({k:v for k,v in row.items() if k!='file'})
     orders[row['category']]+=1
     text=re.sub(r'  m_Name: .*','  m_Name: '+name,header)

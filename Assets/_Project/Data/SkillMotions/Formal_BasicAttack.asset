@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a24e6a21b3ff5897aaaf62a493af56a9, type: 3}
+  m_Name: Formal_BasicAttack
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: 21300000, guid: 3307fdd1d365e4f0c7ac735cf25bc748, type: 3}
+  - {fileID: 21300000, guid: cad54b56cc2ee8c14fd057c6558ef952, type: 3}
+  - {fileID: 21300000, guid: 80c24cef32ba468b035b0edb58ff4ab5, type: 3}
+  - {fileID: 21300000, guid: e19674df8caf7dd13cd698abb6722109, type: 3}
+  - {fileID: 21300000, guid: 6387fab401ee6fddd3f441f67ef41a01, type: 3}
+  - {fileID: 21300000, guid: 2d63527336f4d6a60d22776f7eceb26a, type: 3}
+  - {fileID: 21300000, guid: bb8ec426f629d7af8ac9991f035a32e3, type: 3}
+  - {fileID: 21300000, guid: 756de4b29bf76fba45570f261437e5e1, type: 3}
+  frameDurations:
+  - 0.18
+  - 0.18
+  - 0.18
+  - 0.18
+  - 0.18
+  - 0.18
+  - 0.18
+  - 0.18

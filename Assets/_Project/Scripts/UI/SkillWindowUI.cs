@@ -60,6 +60,23 @@ public class SkillWindowUI : MonoBehaviour
     {
         Open(); SelectCategory(Mathf.Clamp(category, 0, 2));
     }
+    public void OpenSlot(int slot)
+    {
+        Open(); SelectSlot(Mathf.Clamp(slot, 0, EquippedSlotCount - 1));
+    }
+    void SelectSlot(int slot)
+    {
+        selectedSlot = slot;
+        confirmingReset = false;
+        var equipped = manager != null ? manager.GetEquipped(slot) : null;
+        if (equipped != null)
+        {
+            selected = SkillTreeDefinition.ForSkill(equipped.skillId);
+            selectedCategory = (int)equipped.category;
+        }
+        // Empty slots keep the chosen skill so it can be equipped into that slot.
+        lastSize = new Vector2(-1, -1); Layout(); Refresh();
+    }
     void LateUpdate()
     {
         if (root == null || !root.gameObject.activeInHierarchy) return;
@@ -71,13 +88,13 @@ public class SkillWindowUI : MonoBehaviour
         if (root != null) return;
         root = Surface("SkillWindow", popup.ContentRoot, Background); Stretch(root, 0, 0, 0, 0);
         equippedPanel = Surface("EquippedPanel", root, Panel);
-        var title = Text("Title", equippedPanel, "장착 스킬 · 슬롯 선택 후 장착", 20, Ink);
+        var title = Text("Title", equippedPanel, "슬롯 선택 → 스킬 선택 → 장착 / 해제", 20, Ink);
         Top(title.rectTransform, 14, 5, -28, 28);
         var row = Rect("Slots", equippedPanel); Top(row, 10, 38, -20, 58);
         for (int i = 0; i < 5; i++)
         {
             int slot = i;
-            slots[i] = MakeButton("EquippedSlot_" + (i + 1), row, "빈 슬롯", () => { selectedSlot = slot; Refresh(); });
+            slots[i] = MakeButton("EquippedSlot_" + (i + 1), row, "빈 슬롯", () => SelectSlot(slot));
             var slotLabel = slots[i].GetComponentInChildren<TMP_Text>();
             slotLabel.textWrappingMode = TextWrappingModes.NoWrap;
             slotLabel.fontSizeMin = 9; slotLabel.fontSizeMax = 14;
@@ -220,10 +237,12 @@ public class SkillWindowUI : MonoBehaviour
         grant.interactable = ready;
         reset.interactable = ready && manager.CanResetTree && manager.TreeSpent((SkillCategory)selectedCategory) > 0;
         Caption(reset, confirmingReset ? "다시 눌러 초기화" : "트리 초기화");
+        unequip.interactable = ready && manager.GetEquipped(selectedSlot) != null;
+        Caption(unequip, (selectedSlot + 1) + "번 해제");
         if (!ready || selected == null)
         {
             detailTitle.text = "스킬 데이터를 불러오지 못했습니다.";
-            invest.interactable = equip.interactable = unequip.interactable = false; return;
+            invest.interactable = equip.interactable = false; return;
         }
         int current = manager.NodeRank(selected.id);
         SkillData skill = selected.IsActive ? catalog.Find(selected.skillId) : null;
@@ -236,9 +255,15 @@ public class SkillWindowUI : MonoBehaviour
             (block ?? (selected.IsActive ? "1포인트로 해금 후 선택한 슬롯에 장착하세요." : "1포인트로 강화합니다. 장착 없이 적용됩니다.")));
         if (selected.IsActive && current == 0 && selected.requiredSpent > 0 && !confirmingReset)
             condition.text += $" · 선행 갈래 중 하나 + 누적 {selected.requiredSpent}P 필요";
-        invest.interactable = block == null; Caption(invest, selected.IsActive ? "해금 · 1P" : "강화 · 1P");
-        equip.interactable = selected.IsActive && current > 0 && manager.EquippedIndex(selected.skillId) < 0;
-        Caption(equip, (selectedSlot + 1) + "번 장착"); unequip.interactable = manager.GetEquipped(selectedSlot) != null;
+        int equippedIndex = selected.IsActive ? manager.EquippedIndex(selected.skillId) : -1;
+        if (selected.IsActive && current > 0 && !confirmingReset && manager.LastProgressError == null)
+            condition.text = equippedIndex >= 0
+                ? $"{equippedIndex + 1}번 슬롯에 장착 중입니다. 해당 슬롯을 선택한 뒤 해제할 수 있습니다."
+                : $"해금된 스킬입니다. {selectedSlot + 1}번 장착을 누르면 선택한 슬롯에 적용됩니다.";
+        invest.interactable = block == null;
+        Caption(invest, selected.IsActive ? (current > 0 ? "해금 완료" : "해금 · 1P") : "강화 · 1P");
+        equip.interactable = selected.IsActive && current > 0 && equippedIndex < 0;
+        Caption(equip, equippedIndex >= 0 ? (equippedIndex + 1) + "번 장착 중" : (selectedSlot + 1) + "번 장착");
         combatStatus.text = manager.IsCasting ? $"스킬 행동 중 · 다음 스킬까지 {manager.CastTimeRemaining:0.00}초" :
             manager.CanResetTree ? "위에서 아래로 성장 · 초기화 시 포인트 환급" : "전투 중에는 트리를 초기화할 수 없습니다.";
     }

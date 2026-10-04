@@ -8,7 +8,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "af76221a97800ccd69cf585d37c1aa43856792837efdbfc88357f30b8aa5c8f1",
+      "sha256": "b35a720bc996c830631de840b734aa57386b7a7bd1a19142ce2a037c5a811cd7",
       "alphaExtrema": [
         0,
         255
@@ -26,14 +26,14 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "b1831d530cdd4b606f588adfef4cfbf440f8dfdc1864e83d33654bde05ad78ee"
+      "sha256": "9b88378339a8014436df0874916e6698a2d2a976f2ae77d0febe9f2eb1069433"
     },
     {
       "id": "ch01-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "f5e9a35965f4201a1164c49cfcc884cb2a85c91c1de1080e6a2cfb60baac2c0f",
+      "sha256": "173e835d9a8694efe7f3ee8e00d87b210a3899473f515ad744f482f86e408e2d",
       "alphaExtrema": [
         0,
         255
@@ -51,7 +51,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "912b2ca10c44a9e7664fba43d5aaf9b144a5b3cfdce269689bb37d20f45ec6ff",
+      "sha256": "4f6f52321ac4d1ef9120b1d28d1f87c41a279eb4a8924bda22b35b94e16f7597",
       "alphaExtrema": [
         0,
         255
@@ -69,7 +69,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "9270923839cd314aa3646a5e6d9e57755045dea7782f9b829f45862400b87985",
+      "sha256": "e083682ea8c6d7d956a55c059629d603473fa63ead30182001f2b5550c0a4333",
       "alphaExtrema": [
         0,
         255
@@ -87,7 +87,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "ec69e027699af5b08243a1250a4928652fffc238540a720302ea43f510f295f0",
+      "sha256": "8f729837aceff8d7367277e2d7801d822538c5de5046daaf6d60bf85de27b41e",
       "alphaExtrema": [
         0,
         255
@@ -105,7 +105,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "4312fa190a037eb37ddc8869ca614f6e040455d824862f3808a964aa7880a0f2",
+      "sha256": "f10a96ee1200c4f8000e5ba64c1d08a3d2769c23325ac9c7e934711ac0d5b37b",
       "alphaExtrema": [
         0,
         255
@@ -123,7 +123,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "caa8aa9a1cf6b0e1530cf8b67166e2975d9be7aee4f998be43bfc0d3cbb00cc4",
+      "sha256": "b2626dea5a97dfb5a7288ad9a2fb44399736f94de7eac397155a4eb81c4337c2",
       "alphaExtrema": [
         0,
         255
@@ -141,28 +141,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "66f0d8ac2665ab51249500bd354833053eb4688d0c3b2d32b1c2397def14a400"
+      "sha256": "fe4e61399f42691809c6e91cdebb3a7551bd13ea548cf081f8da968fa3753162"
     },
     {
       "id": "ch01-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "744b82a6271fd71c1a4acf3e8eeb57b1b652c1c47ca52b900f8609f988368414"
+      "sha256": "7ac20450bedefe078243144fc409a1c8b0dce24db7491315a53cb7358fe0d1cc"
     },
     {
       "id": "ch01-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "baca226781096d4539985e602982e0723f09da45b09d84b291a28409fc2537d4"
+      "sha256": "399e3a4939adc62c3c0c68146d003c55be4d7513580a2f98130a2869cea0111a"
     },
     {
       "id": "ch02-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "82ef68475678509807dfdae1321ee813ea3cb376f44cbe034fc8db812356fb4f",
+      "sha256": "1bcd244f0103aa519041a4957549b032addefa62da5b9cd8cfbf9973b685aad8",
       "alphaExtrema": [
         0,
         255
@@ -180,7 +180,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "a9ce6bdf6457e07b69945eca197722679a457d7abda0eadfd89d10763d5a5500",
+      "sha256": "17ee1b34defdde2723d374c38b7982336df703dc9069b49e39f2d73578fcd610",
       "alphaExtrema": [
         0,
         255
@@ -198,7 +198,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "8f9eef24ec0974b52ec25738382123e15dbd5d230c7e88e3db5a7ae88c80016c",
+      "sha256": "55d4234baaafbc95ee841efbce9d369fe307d4bb1c0078a8b2cf4263fc784790",
       "alphaExtrema": [
         0,
         255
@@ -216,7 +216,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "b5b91d627051a50b06019310e6f1c59bab4687607a3916c4975e3f5af74bf7f0",
+      "sha256": "08b589e7674434bcafc1457006b0ef79ac23a298a66f49afe264586f8c78e6e2",
       "alphaExtrema": [
         0,
         255
@@ -234,7 +234,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "d53fe234df8339652b778e54da5a06434c753653f3c5904cf1e817e6afa55e76",
+      "sha256": "98987f25bc8260398c03237bf44ac0152682627679f5ac5027292ddfba584071",
       "alphaExtrema": [
         0,
         255
@@ -252,7 +252,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "e6b1c32b70ecd1ada657afbec94a74edfd010994eaac4cffd6398420840aa98d",
+      "sha256": "354fd474145c9a299857b9ae49520c54582ec44040cbb7f0c55ae58584d7a1cf",
       "alphaExtrema": [
         0,
         255
@@ -270,28 +270,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "ce99f2b71b8b4decba1b9d4fcaa9936e5c246b6b5a16f1ba6854c86dbcd38a2a"
+      "sha256": "f3252a34adb1b921197987fe8aab0304a88f857ebdebe36ec0a917481d1ede3d"
     },
     {
       "id": "ch02-boss",
       "kind": "background",
       "width": 2032,
       "height": 774,
-      "sha256": "fa69b57dbd72800526cd15d236a2c2cc9b65b7b6f4f18385ab17582f2d549aab"
+      "sha256": "b588d2c75e4438fd113bc24ed3485dbbeb772dbd16026205daea45eca62ce660"
     },
     {
       "id": "ch02-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "f94cd720fcc270cff35a34cbedc0d22e9f139a0f3a0cf4ae2542a305705852eb"
+      "sha256": "3ffb402205965861ead63b5312267edc69b00fbcb6d0d1c6cbb17c8623aca58b"
     },
     {
       "id": "ch03-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "72c7747c2390d916e5947f7b61034d937dc311b34ce8c03d68afae2e2090bf7d",
+      "sha256": "76fa04df75763f30d44774c4a0f647eb587cc49d68cb517e6db5dd78535714e9",
       "alphaExtrema": [
         0,
         255
@@ -309,7 +309,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "234ae2db321dc4d29d988f281f9c366b8ec7bd3f3371998b3d11c9a5390fafac",
+      "sha256": "a3f6e6686952385f8c930f36771bc68fe3bb47fdb04141c6590aaa61ecc14d30",
       "alphaExtrema": [
         0,
         255
@@ -327,7 +327,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "d081f0885a2cf307cd259f99142b99abf0a9a8e36452d868d52ec045a1ce7131",
+      "sha256": "5d58eb5b8dfc70b13ba19f97f968d277eed67e9517c1ed175ae8d2e6bd2e5358",
       "alphaExtrema": [
         0,
         255
@@ -345,7 +345,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "77b859e13f9699b9aa596afc48b91a721f29d83d15b5393f2bd930e96d29f479",
+      "sha256": "5303af86f94f913b056d6edae205dd6f6b1513fba937e2da372b055bc9fe4e73",
       "alphaExtrema": [
         0,
         255
@@ -363,7 +363,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "e898b7b557256b3bf7cd2d6754fb49d077df60294d368c6dec5078c79909eece",
+      "sha256": "02955bf792f4c3178a542ae04c3b9338d5a5e098f515daee401daaf10d75bf52",
       "alphaExtrema": [
         0,
         255
@@ -381,7 +381,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "72e5bee5cb4dd21e7489fff710dfd294decccaf8b07d883737687b4301a8f505",
+      "sha256": "8a9a5f2897ac2793c01dc6f27d649876716fc5c761ff63444a732382d9ef8ea6",
       "alphaExtrema": [
         0,
         255
@@ -399,28 +399,28 @@
       "kind": "background",
       "width": 2172,
       "height": 724,
-      "sha256": "8c6cbe8bd9ba6cfb6f2881d612d7ca61589d915bf903f99de3f428635222b0b1"
+      "sha256": "144406dbd58f8d9483db69d93316b06dda7cd90436fbdf67ccf4d0c665cf24ec"
     },
     {
       "id": "ch03-boss",
       "kind": "background",
       "width": 2056,
       "height": 765,
-      "sha256": "77f777508bd82269920073e7d612fe24c1c9f0ac56dd33c90198ba8874db7830"
+      "sha256": "86a084f9deb090d3a229d02deb4787e6cf03086babd0cb0fb1b2749d0eed8945"
     },
     {
       "id": "ch03-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "42afb6981192663787f0337a0ea6e908cfc61cbfd2448d0332f95ec29570e50a"
+      "sha256": "e7258c8c012a34f4580b311826b344572d576687b979c50bd5b209ae03e18d9e"
     },
     {
       "id": "ch04-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "4ba8cfeeef50b0230fc3d4796e1de4653c9409d7cb526c3d65f607b9fe5b8f67",
+      "sha256": "d06efd7398109ec03b29f4f89dd81124cf22e6f360d4dd6025c02f23b88ccf5f",
       "alphaExtrema": [
         0,
         255
@@ -438,7 +438,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "fbb82153868079c12c572803f89fd6943621e95983f545a1a4a6d78be6991200",
+      "sha256": "ea280f7a85f44d3bc92aa37a95f00190e32cc113ea656f60c6bd06e1cd30d010",
       "alphaExtrema": [
         0,
         255
@@ -456,7 +456,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "2f75d1e09672b67cd4087d5d2e2347b6b19b05d1e8c59f3fb2a80844b37c29da",
+      "sha256": "32b5ebd802b5851f1041274ee598620794cfecfdd11986733a359a3367dd950a",
       "alphaExtrema": [
         0,
         255
@@ -474,7 +474,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "70d928a9af0d01779039598eb102e6295f315c79863a8a75f1ac9b84a22dc095",
+      "sha256": "9a103bbb8bd4c5bdf89042209329fccdc744892f78215f763bbe11a5c50a2020",
       "alphaExtrema": [
         0,
         255
@@ -492,7 +492,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "5e3118e026034d68b05186240c733ba16f69df633508315c95c10bcb4ff90127",
+      "sha256": "e9bffcd18b7045212ed57e522008e925094e924832dfda463dd8e00959ec1be3",
       "alphaExtrema": [
         0,
         255
@@ -510,7 +510,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "2afe570d87d6509fad0df0412a17b8b4ae66d7ae5e3a5ce1db4deb88f1c2a208",
+      "sha256": "fc4f9f0c9e720a2b1ed8832db9ae217f3b79b575a27f695366ac92be030c55e2",
       "alphaExtrema": [
         0,
         255
@@ -528,28 +528,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "442d6bc7beda399c2722c719e0f3faf193de07c3ce38f1b6bc8eb8a9a8541e95"
+      "sha256": "39ec7246655606d9766676228fb67d34875a4bc6640e57a91d4fc75085947801"
     },
     {
       "id": "ch04-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "33f17c7d7ed6d3b606c1db541d834130224c0975906d2e6b2c72654d4b52dfbd"
+      "sha256": "2129976b25ff6dd728dc68f502c706bad82b0d65589da198463287f5d5b3da9f"
     },
     {
       "id": "ch04-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "38a96403ab2cc96733a3059cd43454e9e224b6b9e9fddc2bdb54392e5d492e37"
+      "sha256": "4b80ab4cfd6762083cba64885976e3dd56f69c101a97d37a4460019f03e5c27e"
     },
     {
       "id": "ch05-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "d7fc14456b8675ef0e33ae5e5a22198c83284fd6b86221f7d6e09fd4a163f372",
+      "sha256": "eb1e33cbce43c79bfa3a96b6944a34b35d0f6700cb27f54d4dd7623b77c8478d",
       "alphaExtrema": [
         0,
         255
@@ -567,7 +567,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "aa1f130103f9b54c6d1a5a8ff4f112ab35126ea8c54d823aff53befb5d82bbb8",
+      "sha256": "aa51660587c28162fb95dfa826710bc3607fabfb00d0cd51675d9a6b75d0ee91",
       "alphaExtrema": [
         0,
         255
@@ -585,7 +585,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "e2e7924d3975ded0451b7bb705f4ef0cf72683820ddcb97cb575d2a7910580f2",
+      "sha256": "dd0ef932dd7163c1c7f4ca903962c8c400cb3217b93389f954c1a79ab0626b18",
       "alphaExtrema": [
         0,
         255
@@ -603,7 +603,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "584cb312ff0485a68bb36bceb07063ff26dcafa3d967f38dbffab275ef7dfd13",
+      "sha256": "bfe2410265f538e7a385df0c972536d7b09e6e3f45d9aa4d9f1f97e047b4a25a",
       "alphaExtrema": [
         0,
         255
@@ -621,7 +621,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "3bda3c1014adaa0e35555fd20383775279cceefc7c6eb5e3f0086afb51d92563",
+      "sha256": "2a5cf993e2c08173a05f40c827cb05cd8fcd026693aa7cda170f12e41bf4fce2",
       "alphaExtrema": [
         0,
         255
@@ -639,7 +639,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "6541c46424e1a3d6431f1515c2fd6387e57434540bf91655b167d575d0753852",
+      "sha256": "ffa67b6b9e9ff643d0ad1df50f3252bcdf571207178dd6732c6e5193ed6037e3",
       "alphaExtrema": [
         0,
         255
@@ -657,28 +657,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "6bc83f03935c937ddab1dd3b1accf7af5561625a018bb1794b73e4b5a77b79b9"
+      "sha256": "bb26d020693f562a156388ad1a1f5e732c32e3590ce2ee1ecb6c34b494bf8e45"
     },
     {
       "id": "ch05-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "7549a51523e0a27e3c168fbdc5617da229790df1eecb3263b9c4a120ee1b3461"
+      "sha256": "b5976f7a443d8b68e843690caf98e162da177f471f401ce57215b0e48e2cd9c5"
     },
     {
       "id": "ch05-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "91717a5e037b40e7895eee34c300e54ddd6aa6a9bf3e3478ce5749dacac362aa"
+      "sha256": "3ffe38217d8ef09c0f42ecea453498613ad268a48a085f701d9bf0d7272b5fad"
     },
     {
       "id": "ch06-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "28a3c8b772f9e42e93baf992bc231403903c4fdb517a6eeb0e895c432b07c88f",
+      "sha256": "b768c545c7ecc5e981383cccd0a753d6d469415d23dba84bac298f6d1e853389",
       "alphaExtrema": [
         0,
         255
@@ -696,7 +696,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "cc3ee5c664932d0ee9fd36ac69ebc1da87b6abcd1fc7a2e92cd0cbaf0228e0d4",
+      "sha256": "a5c877dfebb8eef19cdaaa42b5c471a2554a751e137c3111c6321ede7fc47170",
       "alphaExtrema": [
         0,
         255
@@ -714,7 +714,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "27021f79ec2281d2c4d0549aaf7b30f551011d0f67b961cd59538d094f21a282",
+      "sha256": "3ca3d638b317beec270e948498be21d9b836580021489d8c32a30198a11fdc6a",
       "alphaExtrema": [
         0,
         255
@@ -732,7 +732,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "749bc58022a1bc1cafe6809186367c31bd9e94f5bbce6b3a5598d858167ed633",
+      "sha256": "0669a56dae9a5c4500b8630b0ff20b3734442f1e339489649baaffa086c17d75",
       "alphaExtrema": [
         0,
         255
@@ -750,7 +750,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "0ae51b089d60693460575d1a9a2c049e8dc65428e73df1a0aaccd9452351dff5",
+      "sha256": "e10aa860ed1ca24d31c906ae8e6d532dd9293263aa17115c34968d34527ccf98",
       "alphaExtrema": [
         0,
         255
@@ -768,7 +768,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "928b4b4ae21fdfa37607961b0f41535021c7d2529de23867761a41bb1df65c3e",
+      "sha256": "e5a9a613f5e8daea3e2234ba8be8777a279d186082ce51af631b342697b3550b",
       "alphaExtrema": [
         0,
         255
@@ -786,28 +786,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "4450b54932cc399e34f0eba23b4a95b6b42889575b6b67898f58f1fd364ee27f"
+      "sha256": "3dae7411b46a6d863f28d7bb6400d996702a85b3de2ab0bff15ecbb0b054eb68"
     },
     {
       "id": "ch06-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "1950d8654e53b34d18bcae95c89fc81adb87c0b96dc92e33689ccef9eaa85eaf"
+      "sha256": "69cd8e9adc8f6628f6766785dc59f0a02e5bfcd2b0262586017a35e75ed53f4e"
     },
     {
       "id": "ch06-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "e51c94a3a694f85cf97e546e81fd23f38f124980447341f9f48d45dcc13c7cdf"
+      "sha256": "1f7b9f26bd1ac81b99ccf8194d8ca9c7c3f0a8b7237bfeafa47b635e2bbe45de"
     },
     {
       "id": "ch07-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "34a9615e011d5841f4bfe71f83f278d76a5d15270c786c99eaf39f79115c59d8",
+      "sha256": "7793873c3fc7eec910773148f1f08bcbb1d2fee092cf41d89fe6b65293983b64",
       "alphaExtrema": [
         0,
         255
@@ -825,7 +825,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "d6ca130dda572d01581cfab5a19749e2d7df34e0cc67af0e7cfc8deee41ce91c",
+      "sha256": "6e4f6a0a71b518f9f48ce9694d25c4e6fedbbd8b1f50e6491ff0f2531395e4a6",
       "alphaExtrema": [
         0,
         255
@@ -843,7 +843,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "21338c9909f76a3e6137a86bc205466960730051537288e4d91316673ef266a1",
+      "sha256": "e35a78759a7daa690153436fd74d0b56be02723500a1238e17113c334b52e37d",
       "alphaExtrema": [
         0,
         255
@@ -861,7 +861,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "e50e58bc88b7c0ebb85b758275d06290ba7047fbc62449f684f616f8f2a5c57e",
+      "sha256": "b8b155802884eb2c39926e812aefea56846f56afd22b48d7ad04ba53fd91d0bc",
       "alphaExtrema": [
         0,
         255
@@ -879,7 +879,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "660005507705e1579ed8dc10eac75c4255ac593e96ab4e5235fcb4065bfa8461",
+      "sha256": "f7dcc10e0391920c796251cd4a5f3a52744ff99fe165e83783776d3df42833aa",
       "alphaExtrema": [
         0,
         255
@@ -897,7 +897,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "fbc4e327e35b2227fdc08e5bd23957fa66552e525a3c82348e93034b86e45238",
+      "sha256": "924c82d023c16a70d17579cf37c36b1a2aa644c9b658a6d95d9fe5d83f0fb487",
       "alphaExtrema": [
         0,
         255
@@ -915,28 +915,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "e415ab5f97373207fcfc977c5bd8c68a4c6158435ac0c8ae23993bf04ca18f6c"
+      "sha256": "393c67c8a50353974599b5664d49c382b7d51c2498365e5c50db3b2514e5b9f5"
     },
     {
       "id": "ch07-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "7e59e8301acb6e72b8ec0ba409618586791c511b706bdd5787a7d6c08bdebd05"
+      "sha256": "234ce5a3caab6a94c12562fc64f75768500a5591345efc8db67c8e3877f50e5d"
     },
     {
       "id": "ch07-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "344ec42a391b59a21b354ba2657c35217431410da2b683aec035d4ea1d21a47f"
+      "sha256": "76e2e40be1c5681bc29806c168dbd4ba6bf13c1ff8ebf0bd3a06b828907c88bb"
     },
     {
       "id": "ch08-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "f24f2f79aedf03aafd10bb5799f621153b5d5eed6e179f1c3559dd571bf9ca68",
+      "sha256": "a2fc883e52ffece6e99603b4d44a6bc91a38fb000be44e62a76f1970e489faf5",
       "alphaExtrema": [
         0,
         255
@@ -954,7 +954,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "f426aa0852e12e8d4ac2afd78d0db586698175c4b437bc9ae192d60889f9591e",
+      "sha256": "a6364104ac8b3dd5e0f7e8542ef0b5d50f2c5b84b8f35b2b7c2f6517cd838d71",
       "alphaExtrema": [
         0,
         255
@@ -972,7 +972,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "77a10a6402043d5a00b6fed83afec1895af28a59807cd99966676903a9f90705",
+      "sha256": "b740e330984b61604db14bfe3c6a2a315b5f569253f6389b4fbd724a1b85780c",
       "alphaExtrema": [
         0,
         255
@@ -990,7 +990,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "0f34086a2865278bcbf59dfbe241cf80c710a748a020ded304448ea76f3ce2de",
+      "sha256": "cfbf8568883dd8dea70583ab597b703a0046f8885fbee9bcca19f03da4e17b14",
       "alphaExtrema": [
         0,
         255
@@ -1008,7 +1008,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "e0a887d3d7080772c3b82005cb9f3d7818c2c6fe5b0ca60e26e509178f793955",
+      "sha256": "e623796af60b82d9e9dd590f19434a0c02bc55dee0d3567e77f5e8b4021f4988",
       "alphaExtrema": [
         0,
         255
@@ -1026,7 +1026,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "47e0c39fb68e65fe81ea32867bb55e502efb186db5f2df994f21555607512a36",
+      "sha256": "4156515ae9809efe876ebacee475a30896df8a8c0a81b3b3d97dde717a34ba84",
       "alphaExtrema": [
         0,
         255
@@ -1044,28 +1044,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "dd66a7cd7863a7cff686d4b2fd91ac3091729d3737cc6c3be52e0babd7dfbcf4"
+      "sha256": "f50c5a245eae7b15dd3ec98e00cc0defe4abe0683eb53738f44220d239ae9070"
     },
     {
       "id": "ch08-boss",
       "kind": "background",
       "width": 1983,
       "height": 793,
-      "sha256": "00e59fda8984d90f17f49cc54c82c3d17253359e4eee7cb34358302e839fe932"
+      "sha256": "f846c863547a490276a2f8f00029799e04154974c97525a6b3327c695226293b"
     },
     {
       "id": "ch08-promotion",
       "kind": "background",
       "width": 2079,
       "height": 756,
-      "sha256": "b9ce1f10c58943c17fc378b0c144874c0b3c7e25f56f9cdffcd9bf0d935f0709"
+      "sha256": "cc01c7eb266f7b9f52a519345718e74d9cf5f9d8dc551c41533bd903e13c93b9"
     },
     {
       "id": "ch09-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "ab69b561cb5ba71392171f1e76faefc0091458c056c91ff08f2db861572047bd",
+      "sha256": "f36ca548b3a9c80ef0b70017f4192edc40f2054e74d934e9ac660b5ed3d2e327",
       "alphaExtrema": [
         0,
         255
@@ -1083,7 +1083,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "c49e66fef800586a6f7ef16fa42a9da81537512d2258eb5d07dea4a400d2cce0",
+      "sha256": "60cbf125d77166cb53b5966f62d4576164e3cfd34988383f6f9431f43adfe644",
       "alphaExtrema": [
         0,
         255
@@ -1101,7 +1101,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "a1e34e16386c5e9f761c5283e23f767ec5a049215d88fc4af01ef80ffc504eb5",
+      "sha256": "7d9d8815a2f26a55fa684fce9252133450adda388e8044c405144e3f411e3cc7",
       "alphaExtrema": [
         0,
         255
@@ -1119,7 +1119,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "78034da3c9077ab1eaee34048b46a8c71f4922037c6d0c255a71e1988cf7a2a7",
+      "sha256": "fd33f041f50a457eabbb3d840fc750047f12ba87cefe3b4d3c3ec40035e77a74",
       "alphaExtrema": [
         0,
         255
@@ -1137,7 +1137,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "c18b1c4d8aeb0954f823b34a4f8d95e26bd3113da9af4a85377479d806e97cf2",
+      "sha256": "fb60aab9e9a6a7ea8d8c32fb1f4187b86d409f10b745b7afa86693a807e5be20",
       "alphaExtrema": [
         0,
         255
@@ -1155,7 +1155,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "e4e07c2fb35540a8bb0c99ed83e7dee658ee4ad89a8bc02fe3d194f350a73617",
+      "sha256": "5eb17516aca091be7d922adb17c8e188e5a15bfacda5ecc95a2369eb3c455d11",
       "alphaExtrema": [
         0,
         255
@@ -1173,28 +1173,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "024de4d52c54c6c5101584215976cc163275659783e3af081caff39634840ad8"
+      "sha256": "3a31704f268b0a83837e321e7b157822cdafd137e351598bd92f0a423091b57c"
     },
     {
       "id": "ch09-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "81670699b2c64c4bdfe656bf2faa0bd9b13370c7ff84983a116b8f52a05f9b1a"
+      "sha256": "f837362d657037c61d489c1956dc0323f9f271fb0c3dcbdef14ce88fb0e220a7"
     },
     {
       "id": "ch09-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "de2ebcb79e3022ed4dc05aef1792c52af0efd556f54e53618bdc20fe7862c71c"
+      "sha256": "b8e1343e731d18ad4127ef1f5ecbdc32bb95163a25483c4513ad20082218dd0d"
     },
     {
       "id": "ch10-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "c8d0911d47ed616ab1711f44cc041c2223ed85fc99d5d592dc10e8a768ae9a72",
+      "sha256": "489c94f431770e041019d775f50506721968b1a01289edd9ccec5974005599bc",
       "alphaExtrema": [
         0,
         255
@@ -1212,7 +1212,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "409c1abacd36afc1cca41dfa43c8b7860bc86258b5db590d0345317d4f50db85",
+      "sha256": "1eda09558a56fbcc81f8422e716b2abd401d9ebd661284d91b2173596fe5830a",
       "alphaExtrema": [
         0,
         255
@@ -1230,7 +1230,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "fc671b9ba98656983738ee3fa7c7a31f0e3eba94709e039cdfc53278c49f79f3",
+      "sha256": "27825741f208dc582e0402760e66743e0b697f2810b28e2b44f567dca5abe293",
       "alphaExtrema": [
         0,
         255
@@ -1248,7 +1248,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "c8ab9a9d7f16d7c69f180a415ce4dd47684da48498d85c4484a07452f812c35a",
+      "sha256": "36f07c51b3bba415d6b7eb54393a6e7b9d7e0baf895794f221923e7f85af06b7",
       "alphaExtrema": [
         0,
         255
@@ -1266,7 +1266,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "e7196f95081abbe27570a56f58028e563126db61186bb14f90b74a2ce3d013be",
+      "sha256": "cbbd9d7ae41590c525cfc06761e30d5266542036873f2e99bfc482e5b904f240",
       "alphaExtrema": [
         0,
         255
@@ -1284,7 +1284,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "0edf37f41c35ded3343d87bdbde5e907d40255f01df2ba6b38860e6b142f1d84",
+      "sha256": "38521b9b6718451c3a00db9970ae21cc3b4e5001baa3a1dd16ea0692fd2390c2",
       "alphaExtrema": [
         0,
         255
@@ -1302,28 +1302,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "62cdb92477359745232728a244f52718fc80a73a21503cc5f99d27a32e3b812a"
+      "sha256": "856c4552d0bfbde73de34d42a0a90eeec0543f44dc968ed7adb7a2f8b9aef7e2"
     },
     {
       "id": "ch10-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "0b0b9891dc5da9b361cd1848eb15d7985f9e30f214f4ed5fdd0f5c1de1ffae83"
+      "sha256": "ef9cb385dc5cceb87ddb8b482b6e6344a1681018ff8c4f72196c6cb7718654d0"
     },
     {
       "id": "ch10-promotion",
       "kind": "background",
       "width": 2056,
       "height": 765,
-      "sha256": "e284f2f6cafca2f31b519607a120aadd4d69bf28390336594d0c3e34b4a087a1"
+      "sha256": "6768b4ac5f870abac1e235756d63babe08a2a6702e46eebb58b21432fc95de67"
     },
     {
       "id": "ch11-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "ab52af6253377eebde462a1d25d7abb8c9a31ad3d28ec258a3d6f1bc110cf656",
+      "sha256": "168eb0ba6912526df84ec9fe31d406970a146d2737f43591f7a57556e73520da",
       "alphaExtrema": [
         0,
         255
@@ -1341,7 +1341,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "4dff2cb7e287cbb422971be135e80f8a0b6fbe9fa93cc1725b3b57fd6bafb8d3",
+      "sha256": "777617becaf78b94496d96f1b0724e8fe38c6e444f7f463c05e83f13b5c4e52d",
       "alphaExtrema": [
         0,
         255
@@ -1359,7 +1359,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "6e7e4d845a15a353c287395421b07e2c132c63a7f6c002edc9754d35b92411ed",
+      "sha256": "566fc834b5ee7f3ef33bd515022ff934d7aa043daccd3f7ee4e5914472b7f22c",
       "alphaExtrema": [
         0,
         255
@@ -1377,7 +1377,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "a889d7fdd0a5a579bd23d9600400f79c8716b9eaaa026d97992f69670bd590dd",
+      "sha256": "8fa3bfefda1daedc754dc1cb1b3d6f3b3bcd2374e0a27337aa302272a9c5ec67",
       "alphaExtrema": [
         0,
         255
@@ -1395,7 +1395,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "28dab0c30adb9975754409895d31e17b4d4f48c0960d430be9c49548f090d8f1",
+      "sha256": "45dcc3980aeff8ad9b69142f4d8857f6ef06f332e74f1d061e770c48d4e29158",
       "alphaExtrema": [
         0,
         255
@@ -1413,7 +1413,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "d90359a639577869b7ae962c9cc9b08113d72aea4b5d744554a1216378659911",
+      "sha256": "f99254118fd50b38978e196f1daa7dedf93c6b06add1cf6d007f9745bb020bf4",
       "alphaExtrema": [
         0,
         255
@@ -1431,28 +1431,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "9c3e48a44e287780f7d4a6d4e0fd9c0922aaaa4ab7b8e493ee416d087d248ab5"
+      "sha256": "fb5479c9452e6708ac5f3779dc7c23f73c293c4b48e24424ac1cd56fbccd5569"
     },
     {
       "id": "ch11-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "67411b11f059d9eb4d80ee5df7f87ec337365f406e6d77ab5d3a27d344f508a3"
+      "sha256": "ce6ea672527a30ee1b17fb49c73c87ca3f284ae6ad8de03ea6ce674c37b70f6b"
     },
     {
       "id": "ch11-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "cccde37721bd963ce396efd8eedfb7fe296a1a5383a2e37df103580588c2fef9"
+      "sha256": "a2589759433601f62042bf6f2451ebfd3801864baca405b51f4c8453c56afbda"
     },
     {
       "id": "ch12-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "8571c4452e2adb8bba451e3c320d8de6d3f234e899b318985c44eae27a5eaf24",
+      "sha256": "50d6b3142b9a53550fb4fb6e528e346a64bbdfa223ed0d3beaed0ab3cb76b214",
       "alphaExtrema": [
         0,
         255
@@ -1470,7 +1470,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "a2f44cc38e3bef14a3afe52ac08f198c7d5ca7745d48cb21de633dd19d6d4dbd",
+      "sha256": "8c9ee8f3fc0d636d114a3ff4e7fd87c4a2a5e43eb53aacc6de3579b77646077f",
       "alphaExtrema": [
         0,
         255
@@ -1488,7 +1488,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "8f870c8f2494d22b16eadd15eb43fe48027b0ace745ab2c27953c73ef2a1d60b",
+      "sha256": "6759acdfdc0ed553e3473b44c969762cb3ca539c4b8e8bb2e3e73689611c16e6",
       "alphaExtrema": [
         0,
         255
@@ -1506,7 +1506,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "38aadec5bacc72d5ff3d73f8e874eb94e6ec2d32842edd02ce4578eebc34b023",
+      "sha256": "f67d10b0242f7f3639c80bd59fe1e3a81939164b212d97ea0ed9803a065a984e",
       "alphaExtrema": [
         0,
         255
@@ -1524,7 +1524,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "f82bd1a13ec27c9097b197e9a463a127d6b45947aff4a142d40f62ac86d5e52c",
+      "sha256": "14bca60c2ae2b9f5b7cc3a7dc996efd957b5a8b0d13d5187acf80aeeafee76a7",
       "alphaExtrema": [
         0,
         255
@@ -1542,7 +1542,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "e9faf5b24342a01dd7018a8b1e4109ae66e22b4be3028ff763285ea39be668df",
+      "sha256": "ea348361c7efade0feaba02c6fc64afb84b919512c8334c9c9ebd641970c4fb2",
       "alphaExtrema": [
         0,
         255
@@ -1560,28 +1560,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "c6542567d7240b9873e828c1da95b6a967714afb7b4aae473b3f1434b308efcb"
+      "sha256": "6c829da6af4ec54d0299e2f3326f62195fc33ee75b1ca9ec82d7dff3ad224824"
     },
     {
       "id": "ch12-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "932eea9f21d3c4351cffe2625ca0f75cd59dd5f3db8b234331ad5b74a471abcd"
+      "sha256": "e02461af2102477b195f41a29b049f9263bccfd5e898749715108cdaecd4e9e8"
     },
     {
       "id": "ch12-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "81253b3ceb21fa0ad009ab98a4a23ee9e8739c7c92a6c35133e608ce9d9f0310"
+      "sha256": "8e7a64d3db12ba7b2cb05adc3880499b5823136bd9efa6e61164ba0b99feb7d0"
     },
     {
       "id": "ch13-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "11ae53c0c29a95ac7b9de5d605dc45883540fbf1018c4ab44b586cd1036845db",
+      "sha256": "202030a0d89d6e2370b9553f139904f4bb072aebd36a7a1e269078f77da80372",
       "alphaExtrema": [
         0,
         255
@@ -1599,7 +1599,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "f601a0a382a457d14a17cf6a3828580548a92b817ee62f2fa0029add9fbf346b",
+      "sha256": "336b5b835e366528a8a20c8ee03bf57bcfd144be4459415cef38b3f57bb9ebef",
       "alphaExtrema": [
         0,
         255
@@ -1617,7 +1617,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "98a8c28a8e38c5f22892d96d0a4728abb29275565f859b8df31961ff5d95d5c9",
+      "sha256": "4a92adbd10936cb683a4ef03e45833dfc120fd60ca0d019fb55b79f55eb98681",
       "alphaExtrema": [
         0,
         255
@@ -1635,7 +1635,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "9817903706b8896ecb7dc5675919c0b946095c3cce9adbe2a3e8dcc63396d119",
+      "sha256": "988e6b743b7412b8df40aaf45f6ea131f2bc351145a63ac009825645a1ff51a0",
       "alphaExtrema": [
         0,
         255
@@ -1653,7 +1653,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "d90e386761a58a5f992801015f1b4aa9bdf6a4fb37db4b82517c5d00de123b37",
+      "sha256": "9342afaa49dc31371706a97ba3a6360b459ef7d4eb491f0e3862776f05b48fd1",
       "alphaExtrema": [
         0,
         255
@@ -1671,7 +1671,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "39057a1ffc8251833d00fc66eb8b2b8d5a831fdb7e1c872a8cfb83ac5dcd242b",
+      "sha256": "e7afed3e95581fe28abc88657a1a8af3ade5ebf9e3fbde7ffc55a56c51f8b61e",
       "alphaExtrema": [
         0,
         255
@@ -1689,28 +1689,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "62d3aa7bc93d082f66372dba8ef60401358232dbedd1dad63c14f51b3d811e51"
+      "sha256": "652d38a130cdfec1167ab4a929b48e87c53d7edf42945f0b61e987e0ffa29b6b"
     },
     {
       "id": "ch13-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "5f68f0a892e239eb2aac055b27152d7c344588248a0ee6289dcf2e2ee4370cac"
+      "sha256": "5036a5536ee3f46f82c2ac66e611e62cd66b477a5150614b196ecf75bc7306e8"
     },
     {
       "id": "ch13-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "246d67794b06f0f94ee1a1a1ed028af394a620b8445add87e56c5f417d23d2b6"
+      "sha256": "a6e07bfbf7a5ddc7bb149f02c393a271753403929c5ac3ba66f2ba0f9c7cb56d"
     },
     {
       "id": "ch14-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "e83b4acf401115b1d0f02ea860bba1ae340373fe2511856bd68681419339ebe8",
+      "sha256": "8921a8eaaba8b2b9dc4cd2f1e2d9983cbb9f4bb3380aa192682556149f82c4b3",
       "alphaExtrema": [
         0,
         255
@@ -1728,7 +1728,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "1666892d55064ac107dc202cd4dd7604993afa653c91b68fa018eb9e258f933c",
+      "sha256": "f559c391181813e83fb12249e898e57f450d38625728cbe6c3d30169832d60cd",
       "alphaExtrema": [
         0,
         255
@@ -1746,7 +1746,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "f3c9dd5e47ece133fd73d34ad44000ebe6d643fff5160c03daa974c08dafccce",
+      "sha256": "1c1d1d592b665fb349769369a1232d837616e1930864ecbb77583b3922ab6140",
       "alphaExtrema": [
         0,
         255
@@ -1764,7 +1764,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "d90117bb521f93ba9006b9766b7910bba301e765d3e6c08172b45725d3e42e65",
+      "sha256": "74cf68496a95bcbbd288888666865e0d7a830c2a172dfc79430d78797611b5fa",
       "alphaExtrema": [
         0,
         255
@@ -1782,7 +1782,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "bc133a513d68b9edc652b2f4433d14b760a60eeae083eb7472df8fb397173751",
+      "sha256": "101a591c9833da576c48257a02d0933caab9145df648cc8a5af14c8ef1c6a7b3",
       "alphaExtrema": [
         0,
         255
@@ -1800,7 +1800,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "64170a1a1f31400900932100729aad5b95e8a9443d8350ba4b36baeb59195cd6",
+      "sha256": "7dc70ad2d1ac372832021a80dec5d2b35b319baa9b0689db7c1f7d9edee96393",
       "alphaExtrema": [
         0,
         255
@@ -1818,28 +1818,28 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "13f72d192f135730a6e163a270fdff5ae35893e7413ccbdfd165ddc2b80263c0"
+      "sha256": "c61d00d1ee54b385d08b021d655ce099ba8df23b59bb4f63740eb456b54ca8cf"
     },
     {
       "id": "ch14-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "b3a9825cb2106d07ae7d272ddc17db6fbf4f28052ceef3ce96df94ef0d9c785e"
+      "sha256": "b04e31d884092f8fda13b8bac6acc78dcbbb1c40c4936af3925645a063c73d46"
     },
     {
       "id": "ch14-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "d3cf0a2b3329db5fb65aaa240ada409ecb35dcef84b13b2437580e50515c82d3"
+      "sha256": "bfe62b34b8bcf9d94ce9b96143d390e1b356b0e5995b0ae62af0f6f3ba838843"
     },
     {
       "id": "ch15-normal0",
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "fb460af04ca5dfc10285da2b91cce858d829f5ae874bb617042258346f1a7460",
+      "sha256": "379f54d94ea9b886cdcb5226e520431828f846c90350a25663be4591db146b76",
       "alphaExtrema": [
         0,
         255
@@ -1857,7 +1857,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "1194607941fe37ffcac5320d9e1bb9491a144da6ff23a71b0856370681133f60",
+      "sha256": "8b7305bcdd7a56f97ab90fcfbdb1101dab9516d8ce1af7a28cf623eda4c05cb8",
       "alphaExtrema": [
         0,
         255
@@ -1875,7 +1875,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "3f80194fb2c10a07bb9c25766ea95444758da8635d35c822bd28ac85bdcf984e",
+      "sha256": "2f691a1c2ad0d80434935fbb3497ed171599753a28d13c5df15ec6b4ba689ce4",
       "alphaExtrema": [
         0,
         255
@@ -1893,7 +1893,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "4d9e56d1d70e2b4b6e97d021c88c4809d133b945cd552953529369837f8a1c58",
+      "sha256": "72c42277711fcf36752f89ffa859d0c3303834efc8dce856d4633b60698ee221",
       "alphaExtrema": [
         0,
         255
@@ -1911,7 +1911,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "8e3766f587459bce8ef735bd787962ab73b333136170a639244a8d959660a262",
+      "sha256": "61f072ee75e0be7ee1eeb7b61cf486d2a13385ab89a0a31dc30be91d40eb57ca",
       "alphaExtrema": [
         0,
         255
@@ -1929,7 +1929,7 @@
       "kind": "monster",
       "width": 1254,
       "height": 1254,
-      "sha256": "316cf9c4b0f9d9e234d35c345aaf67b993f18f3b4be975adfa3736f74218a28f",
+      "sha256": "dc868eada2ab7a040659914e5ec6c5f04fb0b1545faeb86b9e99a05246390ed0",
       "alphaExtrema": [
         0,
         255
@@ -1947,21 +1947,21 @@
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "413b05975d3051a0868f5cdca2151f41b396514fa6fa7ce0127b90ce92cdebcf"
+      "sha256": "545676d3c4d37791b1d5b536816c75b3466e7d098ae1fdccd59c51bdc443339e"
     },
     {
       "id": "ch15-boss",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "491d387e2dbdbb544e41264941e9a6b592b1d3bb108954a6267fb848b5a77ebc"
+      "sha256": "87f1868494c72f7783d89409aa620bb9d3dd207dde05e7ae4b382a0971fe2f5a"
     },
     {
       "id": "ch15-promotion",
       "kind": "background",
       "width": 2048,
       "height": 768,
-      "sha256": "ece2b25f2f816ef1ba095d881374ec09a811a90a51faa27756084e14adda77b5"
+      "sha256": "993729fbb94dedd5859e71865368b6dcc2117b531df85e0208a381ca18534c88"
     }
   ]
 }

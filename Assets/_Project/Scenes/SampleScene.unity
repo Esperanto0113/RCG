@@ -785,7 +785,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 3be2807a7963f44899cc52d7ae8341e0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f27cebb83737d42e397fe9f5b61d5f92, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1367,7 +1367,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4ece0122338444dcb8b1db6f1807dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelWorkshopUI
-  portraitTexture: {fileID: 2800000, guid: 3be2807a7963f44899cc52d7ae8341e0, type: 3}
+  portraitTexture: {fileID: 2800000, guid: f27cebb83737d42e397fe9f5b61d5f92, type: 3}
 --- !u!1 &2300000000
 GameObject:
   m_ObjectHideFlags: 0

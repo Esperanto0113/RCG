@@ -11,10 +11,12 @@ for job in manifest['jobs']:
         path=base/(key+'_sheet.png'); data=json.loads((base/(key+'.json')).read_text())
         digest=hashlib.sha256(path.read_bytes()).hexdigest()
         assert digest not in hashes,'duplicate atlas';hashes.add(digest)
-        assert digest==hashlib.sha256(Path(job['source']).read_bytes()).hexdigest(),'generated pixels changed'
         assert data.get('geometryVersion')==2,'stale frame geometry'
         assert len(data['frames'])==16,'frame count'
         with Image.open(path) as image:
+            # Lossless PNG recompression changes file bytes, not the generated artwork.
+            with Image.open(job['source']) as source:
+                assert image.size==source.size and image.mode==source.mode and image.tobytes()==source.tobytes(),'generated pixels changed'
             assert 'A' in image.getbands(),'missing transparency'
             for index,frame in enumerate(data['frames']):
                 x,y,w,h=(frame[k] for k in ('x','y','width','height'))

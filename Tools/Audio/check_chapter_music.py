@@ -4,6 +4,7 @@ import hashlib
 import json
 import numpy as np
 import soundfile as sf
+from chapter_score_v3 import designs, compose
 
 ROOT=Path(__file__).resolve().parents[2]
 tracks=json.loads((ROOT/'Docs/Design/chapter-music/manifest.json').read_text())
@@ -12,6 +13,7 @@ assert len(tracks)==45 and {t['id'] for t in tracks}==expected
 assert all(t['version']==3 for t in tracks)
 assert len({tuple(t['melody']) for t in tracks})==45, 'Every map must have its own theme'
 assert len({t['score_sha256'] for t in tracks})==45
+briefs = {d['id']: d for d in designs()}
 for c in range(1,16):
     chapter=[t for t in tracks if t['chapter']==c]
     assert len({t['feel'] for t in chapter})==3
@@ -19,6 +21,12 @@ for c in range(1,16):
 hashes=set()
 seconds=0
 for t in tracks:
+    if t.get('sound_style') == '8-bit chiptune':
+        score = compose(briefs[t['id']])
+        digest = hashlib.sha256(json.dumps(score, separators=(',', ':')).encode()).hexdigest()
+        assert digest == t['score_sha256'], ('Original score changed', t['id'])
+        assert len(score['events']) == t['note_count']
+        assert set(t['chip_timbres']) == {lane['name'] for lane in score['lanes']}
     path=ROOT/'Assets/_Project/Resources/ChapterMusic'/(t['id']+'.ogg')
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
     assert digest==t['sha256'] and digest not in hashes, t['id']

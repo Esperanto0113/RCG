@@ -1,3 +1,18 @@
+# 현재 게임 음원: 원곡 유지 · 8비트 음색
+
+2026-10-04: 아래 v3의 45곡(15챕터 × 일반·보스·승급)을 원본 악보 그대로 칩 음색으로 렌더링했다. 음정, 음표 시작 시각·길이·강약, 템포, 박자, 화성, 곡 구성, 동시 발음과 루프 길이를 보존했다. 15챕터의 별도 악보와 「무명의 신」도 포함한다.
+
+사각파·펄스파·삼각파·노이즈 드럼으로 악기 음색만 교체했다. 음표 수를 줄이거나 화음을 아르페지오로 바꾸는 하드웨어 채널 제한은 적용하지 않는다. 단순히 기존 음원을 저음질로 압축하는 방식이 아니다. 원래의 악기 이름은 악보와 manifest에 남기고, 실제 칩 음색 매핑은 `chip_timbres`에 기록한다.
+
+- 생성: `python Tools/Audio/render_chiptune.py` (`Tools/Audio/requirements.txt` 필요)
+- 검증: `python Tools/Audio/check_chapter_music.py`
+- 모든 곡의 원본 악보 SHA-256을 대조한 뒤 렌더링한다. 45곡 전체 검증을 통과해야 게임 파일을 교체한다.
+- MIDI 파일, Unity 리소스 경로와 `.meta` GUID는 유지한다. 원래 음원 해시는 `original_sha256`, 원래 음량은 `original_rms_dbfs`에 보관한다. 이전 원본 Ogg는 Git 이력과 렌더링 임시 폴더의 `originals/`에서 복원할 수 있다.
+- `index.html`과 `preview-v3.ogg`는 현재 칩 음색으로 갱신했다. 나머지 별도 preview 파일과 아래 제작 기록은 이전 버전의 기록이다.
+- `generate_chapter_music.py`는 이전 샘플 악기 렌더러이므로 현재 칩 음색 재생성에는 `render_chiptune.py`를 사용한다.
+
+---
+
 # RCG 맵별 배경음악 v3 — 45곡 전면 재작곡
 
 [맵과 함께 전곡 듣기](index.html) · [전곡 매핑과 분석 수치](manifest.json) · [비교 미리듣기](preview-v3.ogg)

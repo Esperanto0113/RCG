@@ -61,7 +61,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch01-normal",
-    "sha256": "7b518c87540a8cb6bf627e2ee4c2e05078f82e02c78dee0d0245b9459fe40358",
+    "sha256": "e61188f416c6a43380241dbd5efe8cf95c3ec5dd6d0851740bbc37390a20b96d",
     "map_name": "주택가 골목",
     "instruments": [
       "clarinet",
@@ -73,10 +73,21 @@
     "note_count": 880,
     "score_sha256": "25e4d384410630559ddbb6eb50f741dc62abdfd8943a2cc5974aef80a93573b8",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.02,
-    "rms_dbfs": -19.84,
-    "loop_step": 0.0006662909290753305,
-    "time_signature": "4/4"
+    "peak_dbfs": -8.77,
+    "rms_dbfs": -19.81,
+    "loop_step": 0.00023593369405716658,
+    "time_signature": "4/4",
+    "original_sha256": "7b518c87540a8cb6bf627e2ee4c2e05078f82e02c78dee0d0245b9459fe40358",
+    "original_rms_dbfs": -19.84,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "clarinet": "square",
+      "acousticbass": "square",
+      "drums": "noise-drums",
+      "guitar": "pulse-25",
+      "pizz": "pulse-25"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 1,
@@ -139,7 +150,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch01-boss",
-    "sha256": "0176b09a0c3f5bea77d458d93ca4238a8b518687c3cd8f4324486c13c1a6c237",
+    "sha256": "33aa290aa8ab607f225069777a10e767daec9ce05c08e18c96fa9c35ebc6d89b",
     "map_name": "주택가 골목 오염 중심부",
     "instruments": [
       "cello",
@@ -154,10 +165,24 @@
     "note_count": 500,
     "score_sha256": "83df0a6707a394d1da7b79e88a6943590538b5982c789afb87e608a5785a7eaf",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.12,
-    "rms_dbfs": -20.56,
-    "loop_step": 0.002677423879504204,
-    "time_signature": "4/4"
+    "peak_dbfs": -8.85,
+    "rms_dbfs": -20.53,
+    "loop_step": 0.00015102216275408864,
+    "time_signature": "4/4",
+    "original_sha256": "0176b09a0c3f5bea77d458d93ca4238a8b518687c3cd8f4324486c13c1a6c237",
+    "original_rms_dbfs": -20.56,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "cello": "triangle",
+      "trombone": "square",
+      "bassoon": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "clarinet": "square",
+      "horn": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 1,
@@ -218,7 +243,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch01-promotion",
-    "sha256": "6d8d29b185b66e0164eab94ecfa3dfdc46168547653a2bd04304ed03e09ab61f",
+    "sha256": "d51e451e3e419f4f7b704d67023504e5cdfd7d1872a000ac3d311b25b4794818",
     "map_name": "세척 실기시험장",
     "instruments": [
       "horn",
@@ -233,10 +258,24 @@
     "note_count": 496,
     "score_sha256": "2d714ea72e263f4d00f0c6bbc5b01d86a31ffb28e2a8b15660bf0479909c061b",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.09,
-    "rms_dbfs": -19.5,
-    "loop_step": 0.01015517394989729,
-    "time_signature": "4/4"
+    "peak_dbfs": -6.62,
+    "rms_dbfs": -19.47,
+    "loop_step": 0.0006441392470151186,
+    "time_signature": "4/4",
+    "original_sha256": "6d8d29b185b66e0164eab94ecfa3dfdc46168547653a2bd04304ed03e09ab61f",
+    "original_rms_dbfs": -19.5,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "horn": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "clarinet": "square",
+      "oboe": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 2,
@@ -299,7 +338,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch02-normal",
-    "sha256": "501bc30e742ea62411c68448d970d984999315cbf193f443529507e22b1d8d21",
+    "sha256": "d491a291bf57c39d74bf62a27cb80ab1e12a85918f52851a9d19f162557a8f5a",
     "map_name": "도시 하수도",
     "instruments": [
       "vibes",
@@ -310,10 +349,20 @@
     "note_count": 338,
     "score_sha256": "20c9009ed0846ccb44d5eee384177d4853c9d0f41e4555bc0abe1f8b73a8c2f7",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.94,
-    "rms_dbfs": -21.98,
-    "loop_step": 0.0008221448515541852,
-    "time_signature": "4/4"
+    "peak_dbfs": -10.62,
+    "rms_dbfs": -21.94,
+    "loop_step": 0.0007512727752327919,
+    "time_signature": "4/4",
+    "original_sha256": "501bc30e742ea62411c68448d970d984999315cbf193f443529507e22b1d8d21",
+    "original_rms_dbfs": -21.98,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "vibes": "stepped-triangle",
+      "acousticbass": "square",
+      "kalimba": "square",
+      "drums": "noise-drums"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 2,
@@ -376,7 +425,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch02-boss",
-    "sha256": "a165d370f0516674cce5f0baf0f329a3c1adf26f8338535ab902566b0d5a45d7",
+    "sha256": "2dc72038d4ddfe942da30803c570f20b14641b01b3c2a9b753156ad0adc17f4c",
     "map_name": "도시 하수도 오염 중심부",
     "instruments": [
       "cello",
@@ -392,10 +441,25 @@
     "note_count": 580,
     "score_sha256": "c4391f0ac553bbc5270965963bd41e15004132e11ea22501e62d5c753f92b630",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.97,
-    "rms_dbfs": -19.56,
-    "loop_step": 0.0016624827403575182,
-    "time_signature": "5/4"
+    "peak_dbfs": -6.07,
+    "rms_dbfs": -19.54,
+    "loop_step": 0.0006538947345688939,
+    "time_signature": "5/4",
+    "original_sha256": "a165d370f0516674cce5f0baf0f329a3c1adf26f8338535ab902566b0d5a45d7",
+    "original_rms_dbfs": -19.56,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "cello": "triangle",
+      "horn": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "pizz": "pulse-25",
+      "drums": "noise-drums",
+      "vibes": "stepped-triangle",
+      "bassoon": "square",
+      "trombone": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 2,
@@ -456,7 +520,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch02-promotion",
-    "sha256": "b1cde51810363968ab18de8ecc3eb74034b5c7e9492bdd9cc199f2adfb3ee02b",
+    "sha256": "c61bc34a6395654345d34c3309d4c578b3c1fb021733455a2d64216c4dce23b0",
     "map_name": "중앙 배수시험장",
     "instruments": [
       "englishhorn",
@@ -472,10 +536,25 @@
     "note_count": 689,
     "score_sha256": "2d87217d36f32b198f9d3c48e74e9b950c165edc3a86517e098526d7583a96e1",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.1,
-    "rms_dbfs": -19.57,
-    "loop_step": 0.0019383690087124705,
-    "time_signature": "3/4"
+    "peak_dbfs": -6.79,
+    "rms_dbfs": -19.54,
+    "loop_step": 0.0007527407724410295,
+    "time_signature": "3/4",
+    "original_sha256": "b1cde51810363968ab18de8ecc3eb74034b5c7e9492bdd9cc199f2adfb3ee02b",
+    "original_rms_dbfs": -19.57,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "englishhorn": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "harp": "stepped-triangle",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "vibes": "stepped-triangle",
+      "horn": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 3,
@@ -538,7 +617,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch03-normal",
-    "sha256": "2f36043589ade9354271762cdb045665e3fe5f577ca54152af842b52c18e40f4",
+    "sha256": "4d9edb6d672fb5ba151453b879711b54721c31831898c9a45b6ed5b39718f3c5",
     "map_name": "곰팡이 폐건물",
     "instruments": [
       "celesta",
@@ -550,10 +629,21 @@
     "note_count": 475,
     "score_sha256": "63925229db856906299ff70622b70805447c9de55383537d14a18c03915467c9",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.13,
-    "rms_dbfs": -20.76,
-    "loop_step": 0.0002962009748443961,
-    "time_signature": "3/4"
+    "peak_dbfs": -5.83,
+    "rms_dbfs": -20.72,
+    "loop_step": 0.0002969679480884224,
+    "time_signature": "3/4",
+    "original_sha256": "2f36043589ade9354271762cdb045665e3fe5f577ca54152af842b52c18e40f4",
+    "original_rms_dbfs": -20.76,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "celesta": "stepped-triangle",
+      "acousticbass": "square",
+      "drums": "noise-drums",
+      "pizz": "pulse-25",
+      "bassoon": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 3,
@@ -616,7 +706,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch03-boss",
-    "sha256": "c81a50fa06a5be897e6510d8052fafce4605d08cb8f3137d693df24a0828a669",
+    "sha256": "c73faaca44be4261108159c79d2f416c2c6ff0719dec7b181a449da602ca434b",
     "map_name": "곰팡이 폐건물 오염 중심부",
     "instruments": [
       "cello",
@@ -632,10 +722,25 @@
     "note_count": 436,
     "score_sha256": "02797a4f782930a545a97e5eed555bf5e88b39b490f2db3b5eabab915aeb8656",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.99,
-    "rms_dbfs": -19.62,
-    "loop_step": 0.0019875888247042894,
-    "time_signature": "4/4"
+    "peak_dbfs": -5.54,
+    "rms_dbfs": -19.6,
+    "loop_step": 0.00042955123353749514,
+    "time_signature": "4/4",
+    "original_sha256": "c81a50fa06a5be897e6510d8052fafce4605d08cb8f3137d693df24a0828a669",
+    "original_rms_dbfs": -19.62,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "cello": "triangle",
+      "organ": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "pizz": "pulse-25",
+      "drums": "noise-drums",
+      "celesta": "stepped-triangle",
+      "englishhorn": "square",
+      "trombone": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 3,
@@ -696,7 +801,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch03-promotion",
-    "sha256": "18bd40676ae9046cde9776b5b22084a14ac83a5dc55b79a78f66e7d17da895cb",
+    "sha256": "67b89222f8ec421158be97a399f342108dfe08ebd4034e51c83017bee2fd34a7",
     "map_name": "격리 방역시험장",
     "instruments": [
       "oboe",
@@ -712,10 +817,25 @@
     "note_count": 548,
     "score_sha256": "c07ac570a19922711bec3059bb05b62d5e367b9a31e4be368a0459280da2445f",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.29,
-    "rms_dbfs": -19.0,
-    "loop_step": 0.005390362814068794,
-    "time_signature": "4/4"
+    "peak_dbfs": -6.04,
+    "rms_dbfs": -18.97,
+    "loop_step": 0.0003918919537682086,
+    "time_signature": "4/4",
+    "original_sha256": "18bd40676ae9046cde9776b5b22084a14ac83a5dc55b79a78f66e7d17da895cb",
+    "original_rms_dbfs": -19.0,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "oboe": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "celesta": "stepped-triangle",
+      "horn": "square",
+      "organ": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 4,
@@ -779,7 +899,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch04-normal",
-    "sha256": "90d558fa463c77b517c22887bcbce924e0048cae1a64e900a883839d89577e4b",
+    "sha256": "2ac8f37df5034a01c607493dded8d33168a7373329bfe89a697af133eac8e910",
     "map_name": "폐유 공장",
     "instruments": [
       "marimba",
@@ -790,10 +910,20 @@
     "note_count": 808,
     "score_sha256": "912be77b9e291b31ccb0d40e5220bd5a93fd2e8a8bf12d0b1c024ead88efbd03",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.91,
-    "rms_dbfs": -21.72,
-    "loop_step": 0.00608754251152277,
-    "time_signature": "4/4"
+    "peak_dbfs": -6.93,
+    "rms_dbfs": -21.68,
+    "loop_step": 0.0007574459305033088,
+    "time_signature": "4/4",
+    "original_sha256": "90d558fa463c77b517c22887bcbce924e0048cae1a64e900a883839d89577e4b",
+    "original_rms_dbfs": -21.72,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "marimba": "stepped-triangle",
+      "acousticbass": "square",
+      "drums": "noise-drums",
+      "guitar": "pulse-25"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 4,
@@ -856,7 +986,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch04-boss",
-    "sha256": "778bef913bbb209cea098a1d33e12991bc66c28d1347afd6652e6fb8d1b0dcfa",
+    "sha256": "d70cf66e79862e70f4cd5a1d3e72b236b7ca0d100eb54501e8aef39dc57ca76c",
     "map_name": "폐유 공장 오염 중심부",
     "instruments": [
       "cello",
@@ -869,10 +999,22 @@
     "note_count": 478,
     "score_sha256": "8bb5bcee269a095652f285b83ae0ac8b032a25fb6d8de2bd625d2ac5caed074c",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.02,
-    "rms_dbfs": -20.63,
-    "loop_step": 0.0014060009270906448,
-    "time_signature": "4/4"
+    "peak_dbfs": -7.18,
+    "rms_dbfs": -20.6,
+    "loop_step": 0.000346253567840904,
+    "time_signature": "4/4",
+    "original_sha256": "778bef913bbb209cea098a1d33e12991bc66c28d1347afd6652e6fb8d1b0dcfa",
+    "original_rms_dbfs": -20.63,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "cello": "triangle",
+      "trombone": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "overdrive": "square",
+      "drums": "noise-drums"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 4,
@@ -933,7 +1075,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch04-promotion",
-    "sha256": "15f4b08e625cf98e1170cdd381cd366f5c4621f7a6d23550d8f9bf19973648a4",
+    "sha256": "b90a2799a9f9598d04122a861adb38b076672756c5014dd016b7a8f320f3b349",
     "map_name": "고온 세척시험장",
     "instruments": [
       "horn",
@@ -948,10 +1090,24 @@
     "note_count": 562,
     "score_sha256": "d21b0ca94288938010b2054915e235d22e5b6c16379b20ef1a3d2d21784f0b29",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.61,
-    "rms_dbfs": -18.43,
-    "loop_step": 0.013549387454986572,
-    "time_signature": "3/4"
+    "peak_dbfs": -6.0,
+    "rms_dbfs": -18.41,
+    "loop_step": 0.00031213965849019587,
+    "time_signature": "3/4",
+    "original_sha256": "15f4b08e625cf98e1170cdd381cd366f5c4621f7a6d23550d8f9bf19973648a4",
+    "original_rms_dbfs": -18.43,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "horn": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "marimba": "stepped-triangle",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "trombone": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 5,
@@ -1016,7 +1172,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch05-normal",
-    "sha256": "a653e44a2009bc07a0333ea9dea9859346ac5e7546c681e845a7d4feb25ad47d",
+    "sha256": "6f00324b090ca9e56e260b5432a07943a31b6385b67f8cfa3ddde429327fffea",
     "map_name": "폐기물 처리시설",
     "instruments": [
       "epiano",
@@ -1027,10 +1183,20 @@
     "note_count": 879,
     "score_sha256": "879edfc4db0f5072916373bd11ced2f445a6d3d14581bc3139f1b613bc748be9",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.1,
-    "rms_dbfs": -19.35,
-    "loop_step": 0.0010808687657117844,
-    "time_signature": "4/4"
+    "peak_dbfs": -5.12,
+    "rms_dbfs": -19.32,
+    "loop_step": 0.000554695026949048,
+    "time_signature": "4/4",
+    "original_sha256": "a653e44a2009bc07a0333ea9dea9859346ac5e7546c681e845a7d4feb25ad47d",
+    "original_rms_dbfs": -19.35,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "epiano": "stepped-triangle",
+      "acousticbass": "square",
+      "drums": "noise-drums",
+      "square": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 5,
@@ -1093,7 +1259,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch05-boss",
-    "sha256": "c062d4ca0588eb0ac43206704e2759b6faedc40b23362df11bb99861d777fe2c",
+    "sha256": "b25e7624afb166b8ef3bfe643148eebd2a5091640f580aa9df63c51a0137336b",
     "map_name": "폐기물 처리시설 오염 중심부",
     "instruments": [
       "synthbass",
@@ -1107,10 +1273,23 @@
     "note_count": 608,
     "score_sha256": "15807123fff26d9803296fe404f5fcbbd67097cb26573afddc940201fdb3365e",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.91,
-    "rms_dbfs": -20.51,
-    "loop_step": 0.001377401757054031,
-    "time_signature": "7/8"
+    "peak_dbfs": -7.65,
+    "rms_dbfs": -20.49,
+    "loop_step": 0.00025981341605074704,
+    "time_signature": "7/8",
+    "original_sha256": "c062d4ca0588eb0ac43206704e2759b6faedc40b23362df11bb99861d777fe2c",
+    "original_rms_dbfs": -20.51,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "synthbass": "triangle",
+      "horn": "square",
+      "saw": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "trombone": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 5,
@@ -1171,7 +1350,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch05-promotion",
-    "sha256": "e840ea457d8dc1ffa4b829f9105f65485f730959f6f0f2a86cfd2b83133ca7d7",
+    "sha256": "3af9df24d2091369819f2b8e9fa87a19732241f41d912a1ecfebac037b3410da",
     "map_name": "자동화 청소시험장",
     "instruments": [
       "horn",
@@ -1186,10 +1365,24 @@
     "note_count": 629,
     "score_sha256": "5fe7957473d6fa7d0a4c13da6842be39e3baf7cf985e725cc5b4f01bf396ad3a",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.0,
-    "rms_dbfs": -18.53,
-    "loop_step": 0.0015804874710738659,
-    "time_signature": "4/4"
+    "peak_dbfs": -5.35,
+    "rms_dbfs": -18.5,
+    "loop_step": 0.0007035807939246297,
+    "time_signature": "4/4",
+    "original_sha256": "e840ea457d8dc1ffa4b829f9105f65485f730959f6f0f2a86cfd2b83133ca7d7",
+    "original_rms_dbfs": -18.53,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "horn": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "square": "square",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "epiano": "stepped-triangle"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 6,
@@ -1251,7 +1444,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch06-normal",
-    "sha256": "7a481f9631c338d9cb3c31d21bffbcddc31e184223c3d67ad36f021bcb3dcd59",
+    "sha256": "011e9ce28b1ff98634ccb8bea8da2430ed361772117b1a7a0871ff83eb414695",
     "map_name": "국가 봉쇄 매립지",
     "instruments": [
       "englishhorn",
@@ -1262,10 +1455,20 @@
     "note_count": 258,
     "score_sha256": "06df4e008fd06083a35049688962faeb969d0c2c793e66a7c66f6be8f77e4553",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.09,
-    "rms_dbfs": -19.03,
-    "loop_step": 0.0009037705603986979,
-    "time_signature": "4/4"
+    "peak_dbfs": -5.64,
+    "rms_dbfs": -19.0,
+    "loop_step": 0.0016137990169227123,
+    "time_signature": "4/4",
+    "original_sha256": "7a481f9631c338d9cb3c31d21bffbcddc31e184223c3d67ad36f021bcb3dcd59",
+    "original_rms_dbfs": -19.03,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "englishhorn": "square",
+      "cello": "triangle",
+      "strings": "soft-square",
+      "drums": "noise-drums"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 6,
@@ -1328,7 +1531,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch06-boss",
-    "sha256": "82312a5205c13994207003662f830039b33a29dc03e3b1acbee03d6b1366a58b",
+    "sha256": "eaa1eda2c4be2d9bbea19ee7b05d34d135c75aae6da13b13faeb9a417d2021ea",
     "map_name": "국가 봉쇄 매립지 오염 중심부",
     "instruments": [
       "cello",
@@ -1343,10 +1546,24 @@
     "note_count": 608,
     "score_sha256": "98b5af4e003668237d4972b48a3c6647ef8e5445ef3c261e8ae0f570b730cebd",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -3.41,
-    "rms_dbfs": -18.42,
-    "loop_step": 0.0032159776892513037,
-    "time_signature": "5/4"
+    "peak_dbfs": -6.43,
+    "rms_dbfs": -18.39,
+    "loop_step": 0.00047290208749473095,
+    "time_signature": "5/4",
+    "original_sha256": "82312a5205c13994207003662f830039b33a29dc03e3b1acbee03d6b1366a58b",
+    "original_rms_dbfs": -18.42,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "cello": "triangle",
+      "horn": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "glass": "stepped-triangle",
+      "trombone": "square",
+      "choir": "soft-square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 6,
@@ -1407,7 +1624,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch06-promotion",
-    "sha256": "caf53edfc54d1b181b793b3aea83d00efaa368e9f89952bae99427c51caeb9f6",
+    "sha256": "df539f7c578f65e0b548e604bb8cedb7f5c116f0b72aba4a310f5885c7ae8f96",
     "map_name": "국가재난 정화구역",
     "instruments": [
       "horn",
@@ -1424,10 +1641,26 @@
     "note_count": 598,
     "score_sha256": "1e4919b19f32b26600a441de9d97c04fb985cacd5dada2f3ca02095108b19323",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.09,
-    "rms_dbfs": -18.43,
-    "loop_step": 0.0029948875308036804,
-    "time_signature": "4/4"
+    "peak_dbfs": -5.78,
+    "rms_dbfs": -18.41,
+    "loop_step": 0.0004758418072015047,
+    "time_signature": "4/4",
+    "original_sha256": "caf53edfc54d1b181b793b3aea83d00efaa368e9f89952bae99427c51caeb9f6",
+    "original_rms_dbfs": -18.43,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "horn": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "timpani": "chip-tom",
+      "taiko": "chip-tom",
+      "drums": "noise-drums",
+      "glass": "stepped-triangle",
+      "brass": "square",
+      "violin": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 7,
@@ -1490,7 +1723,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch07-normal",
-    "sha256": "bc19eb73f564e0e64ae55ac43f4cb42b74c54fa7b3c2f7f9b3d6b300bfc8e541",
+    "sha256": "c9f40009127907944d80f26ab360fede30d86a33e6244e41958539d501c0775b",
     "map_name": "오염된 왕궁",
     "instruments": [
       "harpsichord",
@@ -1502,10 +1735,21 @@
     "note_count": 675,
     "score_sha256": "e5f4d93acc537cb8542861e1ee5308299932e65e4618c3ad7d2d6b53e3dfb07b",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.93,
-    "rms_dbfs": -21.85,
-    "loop_step": 0.0009620591881684959,
-    "time_signature": "3/4"
+    "peak_dbfs": -5.14,
+    "rms_dbfs": -21.82,
+    "loop_step": 0.00033209403045475483,
+    "time_signature": "3/4",
+    "original_sha256": "bc19eb73f564e0e64ae55ac43f4cb42b74c54fa7b3c2f7f9b3d6b300bfc8e541",
+    "original_rms_dbfs": -21.85,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "harpsichord": "pulse-25",
+      "acousticbass": "square",
+      "drums": "noise-drums",
+      "pizz": "pulse-25",
+      "oboe": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 7,
@@ -1568,7 +1812,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch07-boss",
-    "sha256": "4e023ff42cd14fc5ebe2a22d826bc5340a2cf5d9c69ae9ee6da3723e63cd4835",
+    "sha256": "4d75ad13885e8222e08d6279a85b2ef4b0a93db8c7adeaea8b27e60ce4c80286",
     "map_name": "오염된 왕궁 오염 중심부",
     "instruments": [
       "cello",
@@ -1583,10 +1827,24 @@
     "note_count": 490,
     "score_sha256": "28f11793a116fd699728326d21540b313d095f607dbf58e419917431ff767fc7",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.27,
-    "rms_dbfs": -19.67,
-    "loop_step": 0.0023323623463511467,
-    "time_signature": "3/4"
+    "peak_dbfs": -6.67,
+    "rms_dbfs": -19.65,
+    "loop_step": 0.0001872711582109332,
+    "time_signature": "3/4",
+    "original_sha256": "4e023ff42cd14fc5ebe2a22d826bc5340a2cf5d9c69ae9ee6da3723e63cd4835",
+    "original_rms_dbfs": -19.67,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "cello": "triangle",
+      "organ": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "harpsichord": "pulse-25",
+      "trombone": "square",
+      "choir": "soft-square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 7,
@@ -1647,7 +1905,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch07-promotion",
-    "sha256": "d84b889c41708d1045bac2adab77d6b920a9e5f1bac2a4c7d6bf376b6ef86a56",
+    "sha256": "d2eb10219e5da7e7cd4dbc070dba6795ca5c6d409e6c9fc8e5d4175b02e47987",
     "map_name": "왕실 기사 시험회랑",
     "instruments": [
       "trumpet",
@@ -1664,10 +1922,26 @@
     "note_count": 618,
     "score_sha256": "6724b7c625938e6edd18d6c1ec2c51ce897b81453af4bf6681e8c3b00e7ed9f8",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.21,
-    "rms_dbfs": -19.14,
-    "loop_step": 0.0007465363014489412,
-    "time_signature": "4/4"
+    "peak_dbfs": -6.75,
+    "rms_dbfs": -19.11,
+    "loop_step": 0.0005859556840732694,
+    "time_signature": "4/4",
+    "original_sha256": "d84b889c41708d1045bac2adab77d6b920a9e5f1bac2a4c7d6bf376b6ef86a56",
+    "original_rms_dbfs": -19.14,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "trumpet": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "horn": "square",
+      "timpani": "chip-tom",
+      "taiko": "chip-tom",
+      "drums": "noise-drums",
+      "harpsichord": "pulse-25",
+      "organ": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 8,
@@ -1731,7 +2005,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch08-normal",
-    "sha256": "e01124dcd31b15ee776b944029c2fe3ed739b302ead40d6c398a8859f8ceead6",
+    "sha256": "58828946128d12500360df25ddf39a60c2381315ababcd906413bc40f4242df2",
     "map_name": "제국 마도공장",
     "instruments": [
       "celesta",
@@ -1742,10 +2016,20 @@
     "note_count": 562,
     "score_sha256": "275317de8f650bdba4d747f93d333bb511af881cf3cbaf0928b437ee57675033",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.06,
-    "rms_dbfs": -19.76,
-    "loop_step": 0.0011563190491870046,
-    "time_signature": "3/4"
+    "peak_dbfs": -5.69,
+    "rms_dbfs": -19.72,
+    "loop_step": 0.0005337960319593549,
+    "time_signature": "3/4",
+    "original_sha256": "e01124dcd31b15ee776b944029c2fe3ed739b302ead40d6c398a8859f8ceead6",
+    "original_rms_dbfs": -19.76,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "celesta": "stepped-triangle",
+      "acousticbass": "square",
+      "harpsichord": "pulse-25",
+      "drums": "noise-drums"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 8,
@@ -1808,7 +2092,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch08-boss",
-    "sha256": "27adfc1bc7c4b5c7145f0f0cbaa8938313a34b3e8508bb903f137e1bb6356c19",
+    "sha256": "071f215cb3c06c932103b97c68355ed9feb54e9e077804db15454f02e2767d9d",
     "map_name": "제국 마도공장 오염 중심부",
     "instruments": [
       "synthbass",
@@ -1823,10 +2107,24 @@
     "note_count": 658,
     "score_sha256": "2123614ff68495f9f24fa38e6e3a31311b6893bbb6902d923f9399e50b80a317",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.31,
-    "rms_dbfs": -20.73,
-    "loop_step": 0.000634903903119266,
-    "time_signature": "7/8"
+    "peak_dbfs": -7.54,
+    "rms_dbfs": -20.7,
+    "loop_step": 0.00036389619344845414,
+    "time_signature": "7/8",
+    "original_sha256": "27adfc1bc7c4b5c7145f0f0cbaa8938313a34b3e8508bb903f137e1bb6356c19",
+    "original_rms_dbfs": -20.73,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "synthbass": "triangle",
+      "trombone": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "saw": "square",
+      "drums": "noise-drums",
+      "glass": "stepped-triangle",
+      "choir": "soft-square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 8,
@@ -1887,7 +2185,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch08-promotion",
-    "sha256": "91ab0f9544eda8b2d1fe5d07dd4155113567ec3d728133a8828ef3ca829313b1",
+    "sha256": "8523082ac1f3583502ac6ebb86aea22dbbdd4b59474393a67cab21acc782da6d",
     "map_name": "제국 대소각로",
     "instruments": [
       "brass",
@@ -1905,10 +2203,27 @@
     "note_count": 672,
     "score_sha256": "814c5e96331bce83a5349bbb56ff25e44dc620e9c8bf1b7b51c829038106ce00",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.58,
-    "rms_dbfs": -18.44,
-    "loop_step": 0.003839098149910569,
-    "time_signature": "6/8"
+    "peak_dbfs": -6.74,
+    "rms_dbfs": -18.42,
+    "loop_step": 0.0007509334827773273,
+    "time_signature": "6/8",
+    "original_sha256": "91ab0f9544eda8b2d1fe5d07dd4155113567ec3d728133a8828ef3ca829313b1",
+    "original_rms_dbfs": -18.44,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "brass": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "horn": "square",
+      "square": "square",
+      "timpani": "chip-tom",
+      "taiko": "chip-tom",
+      "drums": "noise-drums",
+      "glass": "stepped-triangle",
+      "organ": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 9,
@@ -1970,7 +2285,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch09-normal",
-    "sha256": "55baf6f1914070a2168e783b9d85f92e1ed065aeb013304c7d5be760fe62f943",
+    "sha256": "b17cedea8067b542ec881a54d85347407bab92ad0905da014129c8d39c0ae989",
     "map_name": "병든 세계수",
     "instruments": [
       "panflute",
@@ -1982,10 +2297,21 @@
     "note_count": 505,
     "score_sha256": "e155b904d655dd44ad59b1cc6adfaa4664081c21744912cb904397e09af40b60",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -3.54,
-    "rms_dbfs": -18.37,
-    "loop_step": 0.001889319159090519,
-    "time_signature": "3/4"
+    "peak_dbfs": -6.19,
+    "rms_dbfs": -18.33,
+    "loop_step": 0.000919342739507556,
+    "time_signature": "3/4",
+    "original_sha256": "55baf6f1914070a2168e783b9d85f92e1ed065aeb013304c7d5be760fe62f943",
+    "original_rms_dbfs": -18.37,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "panflute": "square",
+      "acousticbass": "square",
+      "harp": "stepped-triangle",
+      "drums": "noise-drums",
+      "slowstrings": "soft-square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 9,
@@ -2048,7 +2374,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch09-boss",
-    "sha256": "1aa60ce8b2805b03e46b9081d53cc6390bbcff354ae1433c259017605f57970d",
+    "sha256": "8fa8076b896e32fb760f3873d5323775a670f35c8a42a85857f5fb0b4d9d5826",
     "map_name": "병든 세계수 오염 중심부",
     "instruments": [
       "cello",
@@ -2065,10 +2391,26 @@
     "note_count": 626,
     "score_sha256": "1936c5e68da48628465da69b658b17ffb09ae0a0a546592280b0a1017804cba0",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.44,
-    "rms_dbfs": -18.43,
-    "loop_step": 0.0038402951322495937,
-    "time_signature": "3/4"
+    "peak_dbfs": -4.32,
+    "rms_dbfs": -18.4,
+    "loop_step": 0.0013268257025629282,
+    "time_signature": "3/4",
+    "original_sha256": "1aa60ce8b2805b03e46b9081d53cc6390bbcff354ae1433c259017605f57970d",
+    "original_rms_dbfs": -18.43,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "cello": "triangle",
+      "horn": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "pizz": "pulse-25",
+      "drums": "noise-drums",
+      "harp": "stepped-triangle",
+      "oboe": "square",
+      "trombone": "square",
+      "choir": "soft-square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 9,
@@ -2129,7 +2471,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch09-promotion",
-    "sha256": "9b0e0acc9151bcbfb06503ade5443cc5688f2c9084639c4a4951e377ea8ee055",
+    "sha256": "4bea540c5f3348fcfdaaf419d0c35f10588245213b994420285f351c9682d27f",
     "map_name": "세계수 뿌리 심장부",
     "instruments": [
       "flute",
@@ -2145,10 +2487,25 @@
     "note_count": 763,
     "score_sha256": "fea9786940318ec23460eb02fb5851ba0f727c16a0c1aa2a4882045886057e1e",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.25,
-    "rms_dbfs": -18.4,
-    "loop_step": 0.001758390455506742,
-    "time_signature": "6/8"
+    "peak_dbfs": -5.68,
+    "rms_dbfs": -18.36,
+    "loop_step": 0.0012386421440169215,
+    "time_signature": "6/8",
+    "original_sha256": "9b0e0acc9151bcbfb06503ade5443cc5688f2c9084639c4a4951e377ea8ee055",
+    "original_rms_dbfs": -18.4,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "flute": "soft-square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "horn": "square",
+      "harp": "stepped-triangle",
+      "timpani": "chip-tom",
+      "taiko": "chip-tom",
+      "drums": "noise-drums"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 10,
@@ -2210,7 +2567,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch10-normal",
-    "sha256": "4ece24d52fd984141e029ef9c1468dec16188d44bc09ce54add12ba53fbe12c7",
+    "sha256": "7b8d08a106e7a44c23f371c26020aaa59c351383e06687f6f0ad20c2957caca2",
     "map_name": "용골 산맥",
     "instruments": [
       "horn",
@@ -2222,10 +2579,21 @@
     "note_count": 276,
     "score_sha256": "4db22985d2b21fa1458bc515fa7a855ca56ff124baa4a2621ce1f57385dc2a8a",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.01,
-    "rms_dbfs": -19.02,
-    "loop_step": 0.0008994412492029369,
-    "time_signature": "4/4"
+    "peak_dbfs": -6.17,
+    "rms_dbfs": -18.99,
+    "loop_step": 0.0004040618659928441,
+    "time_signature": "4/4",
+    "original_sha256": "4ece24d52fd984141e029ef9c1468dec16188d44bc09ce54add12ba53fbe12c7",
+    "original_rms_dbfs": -19.02,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "horn": "square",
+      "cello": "triangle",
+      "strings": "soft-square",
+      "drums": "noise-drums",
+      "flute": "soft-square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 10,
@@ -2288,7 +2656,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch10-boss",
-    "sha256": "c6c7986bca6342e8a6403edd11099fc7d895110ac1d8cf1d789532cd119875f7",
+    "sha256": "c893fd6ef2f25e70e79129188392700695b6a2af298ac6962eaeeac6e2ae9be8",
     "map_name": "용골 산맥 오염 중심부",
     "instruments": [
       "cello",
@@ -2303,10 +2671,24 @@
     "note_count": 480,
     "score_sha256": "c137f934b5438c1fd07951248f9feeb92f078899a6dea1afb21e956eb23e15ec",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.43,
-    "rms_dbfs": -18.43,
-    "loop_step": 0.0008861675160005689,
-    "time_signature": "6/8"
+    "peak_dbfs": -5.67,
+    "rms_dbfs": -18.41,
+    "loop_step": 0.0007134543266147375,
+    "time_signature": "6/8",
+    "original_sha256": "c6c7986bca6342e8a6403edd11099fc7d895110ac1d8cf1d789532cd119875f7",
+    "original_rms_dbfs": -18.43,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "cello": "triangle",
+      "trombone": "square",
+      "horn": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "flute": "soft-square",
+      "choir": "soft-square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 10,
@@ -2367,7 +2749,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch10-promotion",
-    "sha256": "b3fbbe4e4b80420789e00437f37d7de59b610f53f11e4ee42db91bcb18c2458f",
+    "sha256": "27c7145fccd1472f99a1fcc21a3e282d9b393e264e9fc269627d879d438213fd",
     "map_name": "용왕의 탈피 둥지",
     "instruments": [
       "horn",
@@ -2384,10 +2766,26 @@
     "note_count": 604,
     "score_sha256": "197c3aabbe2855918215ef890a5c80d2b69d6ad3099d0b37b00af7bb77fc9629",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.88,
-    "rms_dbfs": -19.01,
-    "loop_step": 0.004334289114922285,
-    "time_signature": "4/4"
+    "peak_dbfs": -6.07,
+    "rms_dbfs": -18.99,
+    "loop_step": 0.0005561434081755579,
+    "time_signature": "4/4",
+    "original_sha256": "b3fbbe4e4b80420789e00437f37d7de59b610f53f11e4ee42db91bcb18c2458f",
+    "original_rms_dbfs": -19.01,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "horn": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "timpani": "chip-tom",
+      "taiko": "chip-tom",
+      "drums": "noise-drums",
+      "flute": "soft-square",
+      "brass": "square",
+      "violin": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 11,
@@ -2451,7 +2849,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch11-normal",
-    "sha256": "367c719b359412c5f5f89ed182ba4bfb453f92d16437ef0d1e569b1baecb028c",
+    "sha256": "ad9fff65055d51347e1455408771a0b80645fcd49fb7b11ea1253c14d0d15015",
     "map_name": "마계 폐기물 황야",
     "instruments": [
       "distortion",
@@ -2462,10 +2860,20 @@
     "note_count": 558,
     "score_sha256": "7aea91eeb36eb0551dc25c1ee50c43acfb49ff9ae035c0809c468a61c8285b10",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.04,
-    "rms_dbfs": -21.13,
-    "loop_step": 0.0001631199847906828,
-    "time_signature": "4/4"
+    "peak_dbfs": -6.54,
+    "rms_dbfs": -21.1,
+    "loop_step": 0.0015590415569022298,
+    "time_signature": "4/4",
+    "original_sha256": "367c719b359412c5f5f89ed182ba4bfb453f92d16437ef0d1e569b1baecb028c",
+    "original_rms_dbfs": -21.13,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "distortion": "square",
+      "cello": "triangle",
+      "drums": "noise-drums",
+      "bassoon": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 11,
@@ -2528,7 +2936,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch11-boss",
-    "sha256": "b3620d43e5cfa72c637afcb6617eb2c3af782897f46bb9e99a904af73f112559",
+    "sha256": "d7db1f335b9ee42320ef0998f476b86dc1765e1fe5979d0f4ee2e798317bd23c",
     "map_name": "마계 폐기물 황야 오염 중심부",
     "instruments": [
       "cello",
@@ -2542,10 +2950,23 @@
     "note_count": 554,
     "score_sha256": "d2d99a3c8ca072d90d34d8e94a0b65ebd79e20c9ebffcb0b14636c1bb8b65c63",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.97,
-    "rms_dbfs": -20.2,
-    "loop_step": 0.0012891667429357767,
-    "time_signature": "4/4"
+    "peak_dbfs": -7.5,
+    "rms_dbfs": -20.18,
+    "loop_step": 0.00013943885278422385,
+    "time_signature": "4/4",
+    "original_sha256": "b3620d43e5cfa72c637afcb6617eb2c3af782897f46bb9e99a904af73f112559",
+    "original_rms_dbfs": -20.2,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "cello": "triangle",
+      "trombone": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "organ": "square",
+      "choir": "soft-square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 11,
@@ -2606,7 +3027,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch11-promotion",
-    "sha256": "79e25dc6c5f8954e9f6ddccfe5b6f276c3e9e93ce74401b2ad0556221c32491c",
+    "sha256": "f9721b14a3f05e38bd5104d471f7b24e90db94bb0665028ee46a6f6193787747",
     "map_name": "마왕성 폐기물 왕좌",
     "instruments": [
       "organ",
@@ -2621,10 +3042,24 @@
     "note_count": 620,
     "score_sha256": "3dbf00560c9f0a6796291099e2ed6d0fa655d6009f8ca7be9454252b71839715",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.16,
-    "rms_dbfs": -18.46,
-    "loop_step": 0.0012747636064887047,
-    "time_signature": "4/4"
+    "peak_dbfs": -6.14,
+    "rms_dbfs": -18.44,
+    "loop_step": 0.00040588650153949857,
+    "time_signature": "4/4",
+    "original_sha256": "79e25dc6c5f8954e9f6ddccfe5b6f276c3e9e93ce74401b2ad0556221c32491c",
+    "original_rms_dbfs": -18.46,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "organ": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "horn": "square",
+      "timpani": "chip-tom",
+      "taiko": "chip-tom",
+      "drums": "noise-drums"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 12,
@@ -2686,7 +3121,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch12-normal",
-    "sha256": "c1ee08c7b535eb4adbb6d82f4e9fa1baf1360ac9e6f16d3ecac045f42aa354fe",
+    "sha256": "dd6ede8814e874dc1066827a2b3af32f29138009ef42e73e1a7701108491023b",
     "map_name": "빛바랜 천상도시",
     "instruments": [
       "harp",
@@ -2699,10 +3134,22 @@
     "note_count": 296,
     "score_sha256": "757ab4df61f01586a01ab1a2021479e6eaba2523242ccedf01aa41d9ca6a525f",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.14,
-    "rms_dbfs": -20.45,
-    "loop_step": 0.0009315141942352057,
-    "time_signature": "4/4"
+    "peak_dbfs": -6.47,
+    "rms_dbfs": -20.41,
+    "loop_step": 0.00016865655197761953,
+    "time_signature": "4/4",
+    "original_sha256": "c1ee08c7b535eb4adbb6d82f4e9fa1baf1360ac9e6f16d3ecac045f42aa354fe",
+    "original_rms_dbfs": -20.45,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "harp": "stepped-triangle",
+      "cello": "triangle",
+      "slowstrings": "soft-square",
+      "flute": "soft-square",
+      "choir": "soft-square",
+      "drums": "noise-drums"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 12,
@@ -2765,7 +3212,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch12-boss",
-    "sha256": "8fc395ce5d3dc358b9bb38dbbc1d591180b3cfead13582ea3273d5685d504c34",
+    "sha256": "e64b59c611ae838742c69eef076b9c53c5469611403dd043b4e96fced984a13c",
     "map_name": "빛바랜 천상도시 오염 중심부",
     "instruments": [
       "cello",
@@ -2781,10 +3228,25 @@
     "note_count": 548,
     "score_sha256": "7bf68a64ae930b2b558b7d65af7faf4d5ae7d1827d2f2b51b8501ae6334a09a2",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -3.62,
-    "rms_dbfs": -18.42,
-    "loop_step": 0.0017673171823844314,
-    "time_signature": "3/4"
+    "peak_dbfs": -6.29,
+    "rms_dbfs": -18.39,
+    "loop_step": 0.0003724591515492648,
+    "time_signature": "3/4",
+    "original_sha256": "8fc395ce5d3dc358b9bb38dbbc1d591180b3cfead13582ea3273d5685d504c34",
+    "original_rms_dbfs": -18.42,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "cello": "triangle",
+      "horn": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "harp": "stepped-triangle",
+      "violin": "square",
+      "trombone": "square",
+      "choir": "soft-square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 12,
@@ -2845,7 +3307,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch12-promotion",
-    "sha256": "f8943be8b5e90dc188a05c86d3426595af7044312d11d21ced97667b719556a1",
+    "sha256": "a9fc430b7c1af18cbb9fbf862ca3da4c6588b623539353f59ed8e45f36f691a9",
     "map_name": "타락한 천사의 성소",
     "instruments": [
       "choir",
@@ -2861,10 +3323,25 @@
     "note_count": 567,
     "score_sha256": "accedd7697467e6838dab6974268acf7acabadb8dcb6368b1b747d6ba4160439",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.89,
-    "rms_dbfs": -18.97,
-    "loop_step": 0.0012823233846575022,
-    "time_signature": "4/4"
+    "peak_dbfs": -6.81,
+    "rms_dbfs": -18.94,
+    "loop_step": 0.0003475169069133699,
+    "time_signature": "4/4",
+    "original_sha256": "f8943be8b5e90dc188a05c86d3426595af7044312d11d21ced97667b719556a1",
+    "original_rms_dbfs": -18.97,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "choir": "soft-square",
+      "slowstrings": "soft-square",
+      "cello": "triangle",
+      "horn": "square",
+      "timpani": "chip-tom",
+      "taiko": "chip-tom",
+      "drums": "noise-drums",
+      "harp": "stepped-triangle",
+      "englishhorn": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 13,
@@ -2925,7 +3402,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch13-normal",
-    "sha256": "eb7c6e1da8ad752ba9f25e98ca4498e1598aeb9baabade598504bf221fd570b5",
+    "sha256": "f64d08641eadfee19d47df80cda90f8c33a8e7f746e147ae41759b406d563e31",
     "map_name": "부패한 신전",
     "instruments": [
       "organ",
@@ -2936,10 +3413,20 @@
     "note_count": 183,
     "score_sha256": "6add9c3f0e571af4ce206cc78571c2d2586ee074cbc779bd92e4669bb95bd23e",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.91,
-    "rms_dbfs": -22.22,
-    "loop_step": 0.0010908297263085842,
-    "time_signature": "4/4"
+    "peak_dbfs": -8.23,
+    "rms_dbfs": -22.19,
+    "loop_step": 0.001356116496026516,
+    "time_signature": "4/4",
+    "original_sha256": "eb7c6e1da8ad752ba9f25e98ca4498e1598aeb9baabade598504bf221fd570b5",
+    "original_rms_dbfs": -22.22,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "organ": "square",
+      "cello": "triangle",
+      "drums": "noise-drums",
+      "englishhorn": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 13,
@@ -3002,7 +3489,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch13-boss",
-    "sha256": "7a12bfeee555e8dc47c8a99336a27090cb825376e23b390eb1ed85a1e5753216",
+    "sha256": "c6fcc78304361c93fb23e1766df57653f9aef3dbe06fd8352bec0da499cf67a9",
     "map_name": "부패한 신전 오염 중심부",
     "instruments": [
       "cello",
@@ -3017,10 +3504,24 @@
     "note_count": 510,
     "score_sha256": "74026df818315225cd6adaaa1f3070474b9a1e1b233524c1af7cea8800910d50",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.96,
-    "rms_dbfs": -19.36,
-    "loop_step": 0.0003555866423994303,
-    "time_signature": "5/4"
+    "peak_dbfs": -6.29,
+    "rms_dbfs": -19.34,
+    "loop_step": 0.0004771444364450872,
+    "time_signature": "5/4",
+    "original_sha256": "7a12bfeee555e8dc47c8a99336a27090cb825376e23b390eb1ed85a1e5753216",
+    "original_rms_dbfs": -19.36,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "cello": "triangle",
+      "organ": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "tubular": "stepped-triangle",
+      "choir": "soft-square",
+      "trombone": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 13,
@@ -3081,7 +3582,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch13-promotion",
-    "sha256": "1577585c30336a4f197bfedc7320865b738c9a2774aab3f4e3bbba31edd70593",
+    "sha256": "495f523246a0cf44b7aec26047708e3cbd56ccc7f8def45154e704c0eefd541c",
     "map_name": "부패신의 신좌",
     "instruments": [
       "brass",
@@ -3099,10 +3600,27 @@
     "note_count": 652,
     "score_sha256": "0506c6887c2ad69f19cc0a76a3328cd9c929dd12926a86a7c8b980237b236e74",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.6,
-    "rms_dbfs": -18.44,
-    "loop_step": 0.007636058144271374,
-    "time_signature": "4/4"
+    "peak_dbfs": -6.47,
+    "rms_dbfs": -18.42,
+    "loop_step": 0.0009319926612079144,
+    "time_signature": "4/4",
+    "original_sha256": "1577585c30336a4f197bfedc7320865b738c9a2774aab3f4e3bbba31edd70593",
+    "original_rms_dbfs": -18.44,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "brass": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "horn": "square",
+      "timpani": "chip-tom",
+      "taiko": "chip-tom",
+      "drums": "noise-drums",
+      "tubular": "stepped-triangle",
+      "organ": "square",
+      "violin": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 14,
@@ -3165,7 +3683,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch14-normal",
-    "sha256": "0e300352ad1fdacc85ca81577649e68b0fc3881ee90d444bfcfab01b92bfeaa6",
+    "sha256": "a9628a32d2730271daf1294a962d26468d49a5126c75592dfef06502f42a4b20",
     "map_name": "차원 잔해 회랑",
     "instruments": [
       "glass",
@@ -3176,10 +3694,20 @@
     "note_count": 591,
     "score_sha256": "0701a5642494809381b5b3cd5874e2fc6d47e0426628fe599786c4411f34ee48",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.24,
-    "rms_dbfs": -20.51,
-    "loop_step": 0.002514549531042576,
-    "time_signature": "5/4"
+    "peak_dbfs": -2.02,
+    "rms_dbfs": -20.46,
+    "loop_step": 0.0006713796756230295,
+    "time_signature": "5/4",
+    "original_sha256": "0e300352ad1fdacc85ca81577649e68b0fc3881ee90d444bfcfab01b92bfeaa6",
+    "original_rms_dbfs": -20.51,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "glass": "stepped-triangle",
+      "synthbass": "triangle",
+      "drums": "noise-drums",
+      "epiano": "stepped-triangle"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 14,
@@ -3242,7 +3770,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch14-boss",
-    "sha256": "fc57429bd65c28aca7dc866039730e3d04e2c1f2c5797d9caf22fb7cb1247cc5",
+    "sha256": "8f7ca0ee2817a62d5bc04c9cdd07ad31624e4ac234b4c98be60fea66a2cad8c1",
     "map_name": "차원 잔해 회랑 오염 중심부",
     "instruments": [
       "synthbass",
@@ -3258,10 +3786,25 @@
     "note_count": 548,
     "score_sha256": "cf8d27c8d8251bafcc4424450d6e5d7a711e04214cbc462223fb28ad02e8c2e4",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -2.1,
-    "rms_dbfs": -21.16,
-    "loop_step": 0.0022355085238814354,
-    "time_signature": "7/8"
+    "peak_dbfs": -9.14,
+    "rms_dbfs": -21.14,
+    "loop_step": 0.0006010049255564809,
+    "time_signature": "7/8",
+    "original_sha256": "fc57429bd65c28aca7dc866039730e3d04e2c1f2c5797d9caf22fb7cb1247cc5",
+    "original_rms_dbfs": -21.16,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "synthbass": "triangle",
+      "horn": "square",
+      "saw": "square",
+      "strings": "soft-square",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "echoes": "stepped-triangle",
+      "trombone": "square",
+      "choir": "soft-square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 14,
@@ -3322,7 +3865,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch14-promotion",
-    "sha256": "f733180668ecc9e4c04dd4b0588dd14bbf5cf17f18f3ac06af90ea063ac78cf5",
+    "sha256": "26affcf1dac642874ffa70d5314f6c1ad67a1daa15f15a02c5636a4af0e006b1",
     "map_name": "세계 폐기장",
     "instruments": [
       "horn",
@@ -3340,10 +3883,27 @@
     "note_count": 598,
     "score_sha256": "6c287f9b9fb58a06996150b8af7db243d9bf6d1fcf43d95911b392573d7bc51b",
     "composition_revision": "cbce0f3684e093cedce616d8b0ffc3bc90c269374fe34e5b49b2c39ab2a6b4ce",
-    "peak_dbfs": -1.91,
-    "rms_dbfs": -19.19,
-    "loop_step": 0.0012460683938115835,
-    "time_signature": "5/4"
+    "peak_dbfs": -6.38,
+    "rms_dbfs": -19.16,
+    "loop_step": 0.0003279990633018315,
+    "time_signature": "5/4",
+    "original_sha256": "f733180668ecc9e4c04dd4b0588dd14bbf5cf17f18f3ac06af90ea063ac78cf5",
+    "original_rms_dbfs": -19.19,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "horn": "square",
+      "slowstrings": "soft-square",
+      "choir": "soft-square",
+      "cello": "triangle",
+      "timpani": "chip-tom",
+      "taiko": "chip-tom",
+      "drums": "noise-drums",
+      "echoes": "stepped-triangle",
+      "piano": "stepped-triangle",
+      "brass": "square",
+      "violin": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 15,
@@ -3405,7 +3965,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch15-normal",
-    "sha256": "f54de84ca4d1c3c36556b794a06d5c3395864c2b940d84900b82c73854749790",
+    "sha256": "27d5e55032ebd35eaa44acbcca806152292e9ab3338c9c4fb19f6573eaffc469",
     "map_name": "창세 이전의 공백",
     "instruments": [
       "organ",
@@ -3421,10 +3981,25 @@
     "note_count": 133,
     "score_sha256": "e648d7eac0820caa7cdabf06f70ef03ed887e0234a3098de0beac078ad5d9832",
     "composition_revision": "6a1f0675aff24ce03b14dc114961265371f706d319cfb6a52dec6cd4c9502255",
-    "peak_dbfs": -1.88,
-    "rms_dbfs": -19.84,
-    "loop_step": 0.0012409823248162866,
-    "time_signature": "4/4"
+    "peak_dbfs": -5.76,
+    "rms_dbfs": -19.85,
+    "loop_step": 0.00032476766500622034,
+    "time_signature": "4/4",
+    "original_sha256": "f54de84ca4d1c3c36556b794a06d5c3395864c2b940d84900b82c73854749790",
+    "original_rms_dbfs": -19.84,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "organ": "square",
+      "slowstrings": "soft-square",
+      "voice": "square",
+      "horn": "square",
+      "timpani": "chip-tom",
+      "tubular": "stepped-triangle",
+      "glass": "stepped-triangle",
+      "choir": "soft-square",
+      "taiko": "chip-tom"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 15,
@@ -3486,7 +4061,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch15-boss",
-    "sha256": "76744fe359a3cf78deba1363b070cca9c947fa104a01367e25429e5afe680fb8",
+    "sha256": "165b322950d63129f20456f02c4a9675e20ea054b124da836c99fefd8e890989",
     "map_name": "창세 이전의 공백 오염 중심부",
     "instruments": [
       "organ",
@@ -3505,10 +4080,28 @@
     "note_count": 470,
     "score_sha256": "002b6ea54b68ef36ae3dd5ef859c209da91c735ff797e4dacdc7e22838307160",
     "composition_revision": "6a1f0675aff24ce03b14dc114961265371f706d319cfb6a52dec6cd4c9502255",
-    "peak_dbfs": -2.29,
-    "rms_dbfs": -19.39,
-    "loop_step": 0.0007327520288527012,
-    "time_signature": "5/4"
+    "peak_dbfs": -5.9,
+    "rms_dbfs": -19.43,
+    "loop_step": 0.0008036188082769513,
+    "time_signature": "5/4",
+    "original_sha256": "76744fe359a3cf78deba1363b070cca9c947fa104a01367e25429e5afe680fb8",
+    "original_rms_dbfs": -19.39,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "organ": "square",
+      "synthbass": "triangle",
+      "trombone": "square",
+      "taiko": "chip-tom",
+      "timpani": "chip-tom",
+      "strings": "soft-square",
+      "choir": "soft-square",
+      "drums": "noise-drums",
+      "brass": "square",
+      "tubular": "stepped-triangle",
+      "slowstrings": "soft-square",
+      "horn": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   },
   {
     "chapter": 15,
@@ -3571,7 +4164,7 @@
     "sample_rate": 44100,
     "channels": 2,
     "resource": "ChapterMusic/ch15-promotion",
-    "sha256": "68e2eff2e3ba4737925eafe4d7315ec7a43db17bfeebecfa37123f26bfa0e04a",
+    "sha256": "c856dd4b22c82df43a5dc42e80f754a992dbdfe50699fa53683c957a6503d930",
     "map_name": "최초의 얼룩이 남은 자리",
     "instruments": [
       "trombone",
@@ -3592,9 +4185,29 @@
     "note_count": 389,
     "score_sha256": "943f9704eaa9c814a075449fb28d362962d500e4994ffeb01836f3933a8b3a53",
     "composition_revision": "d01b4bfcf5fdcab2e957c97ba331807938f0d753c5c7a6f3fed72776112836db",
-    "peak_dbfs": -2.1,
+    "peak_dbfs": -3.85,
     "rms_dbfs": -21.37,
-    "loop_step": 0.0008411286398768425,
-    "time_signature": "6/8"
+    "loop_step": 0.0005347739206627011,
+    "time_signature": "6/8",
+    "original_sha256": "68e2eff2e3ba4737925eafe4d7315ec7a43db17bfeebecfa37123f26bfa0e04a",
+    "original_rms_dbfs": -21.37,
+    "sound_style": "8-bit chiptune",
+    "chip_timbres": {
+      "trombone": "square",
+      "horn": "square",
+      "choir": "soft-square",
+      "taiko": "chip-tom",
+      "timpani": "chip-tom",
+      "drums": "noise-drums",
+      "tubular": "stepped-triangle",
+      "cello": "triangle",
+      "synthbass": "triangle",
+      "slowstrings": "soft-square",
+      "englishhorn": "square",
+      "harp": "stepped-triangle",
+      "strings": "soft-square",
+      "voice": "square"
+    },
+    "render_revision": "a5b0b35b3b24e8e87a759611bacaae695e9c511c03b766d50e6f2f824b8b422b"
   }
 ]

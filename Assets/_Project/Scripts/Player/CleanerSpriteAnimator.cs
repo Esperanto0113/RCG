@@ -28,12 +28,16 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     Sprite[] movementFrames;
     bool isRunning;
     Sprite[] attackFrames;
+    SkillEffectData basicDustData;
+    SkillSpriteEffect activeBasicEffect;
     Sprite[] defeatFrames;
     SkillMotionData activeSkillMotion;
     SkillSpriteEffect activeSkillEffect;
     float skillElapsedTime;
     float timedSkillRemaining;
     float timedSkillDuration;
+    float timedSkillRecovery;
+    SkillMotionData timedSkillMotion;
     System.Action timedImpact;
 
     bool initialized;
@@ -51,8 +55,9 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     public bool IsRunning => isWalking && isRunning;
     public bool IsPlayingSkill => activeSkillMotion != null || timedSkillRemaining > 0;
     public bool IsAttacking => isAttacking || IsPlayingSkill;
-    public SkillMotionData ActiveSkillMotion => activeSkillMotion;
+    public SkillMotionData ActiveSkillMotion => activeSkillMotion != null ? activeSkillMotion : timedSkillMotion;
     public SkillSpriteEffect ActiveSkillEffect => activeSkillEffect;
+    public SkillSpriteEffect ActiveBasicEffect => activeBasicEffect;
     public float SkillTimeRemaining
     {
         get
@@ -67,16 +72,22 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     }
     public int AttackSequence { get; private set; }
 
-    // New skill artwork stays outside Assets. Keep action lock and death sequencing on this clock.
-    public bool TryPlayTimedSkill(float duration, System.Action impact)
+    // Recovery keeps the action locked after the artwork has finished.
+    public bool TryPlayTimedSkill(float duration, System.Action impact, SkillMotionData motion = null,
+        SkillEffectData effect = null, Transform effectTarget = null, int direction = 1, float recovery = 0f)
     {
         if (!isActiveAndEnabled || !EnsureInitialized() || isDefeated || IsPlayingSkill || duration <= 0) return false;
         if (!isAttacking) AttackSequence++;
+        ClearBasicEffect();
         pendingBasicImpact = null;
         wantsToMove = isWalking = isAttacking = false;
-        timedSkillDuration = timedSkillRemaining = duration;
+        timedSkillDuration = duration;
+        timedSkillRecovery = Mathf.Max(0f, recovery);
+        timedSkillRemaining = duration + timedSkillRecovery;
         timedImpact = impact;
-        spriteRenderer.sprite = idleSprite;
+        timedSkillMotion = motion != null && motion.IsValid ? motion : null;
+        spriteRenderer.sprite = timedSkillMotion != null ? timedSkillMotion.frames[0] : idleSprite;
+        activeSkillEffect = SkillSpriteEffect.Play(effect, transform, effectTarget, direction);
         return true;
     }
 
@@ -164,6 +175,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         ResetFrameClock();
         attackFrameDuration = Mathf.Max(attackCycleDuration / attackFrames.Length, 1f / 120f);
         spriteRenderer.sprite = attackFrames[0];
+        activeBasicEffect = SkillSpriteEffect.Play(basicDustData, transform, null, 1);
     }
 
     public bool TryPlaySkill(SkillMotionData motion, SkillEffectData effect = null, Transform effectTarget = null, int direction = 1)
@@ -174,6 +186,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         // 기본 공격을 스킬로 대체할 때 같은 행동 번호를 유지합니다.
         // 그 기본 공격에 죽은 적도 우선 재생된 스킬이 끝날 때까지 남아 있습니다.
         if (!isAttacking) AttackSequence++;
+        ClearBasicEffect();
         pendingBasicImpact = null;
         wantsToMove = isWalking = isAttacking = false;
         activeSkillMotion = motion;
@@ -203,10 +216,11 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     public void CancelSkill()
     {
+        bool wasPlaying = IsPlayingSkill;
         timedSkillRemaining = 0;
         timedImpact = null;
         ClearSkillEffect();
-        if (!IsPlayingSkill) return;
+        if (!wasPlaying) return;
         activeSkillMotion = null;
         skillElapsedTime = 0f;
         ResetFrameClock();
@@ -217,6 +231,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     {
         timedSkillRemaining = 0;
         timedImpact = null;
+        timedSkillMotion = null;
         pendingSkillImpact = null;
         if (activeSkillEffect != null) activeSkillEffect.Stop();
         activeSkillEffect = null;
@@ -228,8 +243,30 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
         if (timedSkillRemaining > 0)
         {
             timedSkillRemaining = Mathf.Max(0, timedSkillRemaining - deltaTime);
-            if (timedImpact != null && timedSkillRemaining <= timedSkillDuration * .5f)
+            float progress = Mathf.Clamp01(1f - (timedSkillRemaining - timedSkillRecovery) / timedSkillDuration);
+            if (timedSkillMotion != null)
+            {
+                float elapsed = progress * timedSkillMotion.Duration;
+                int pose = 0;
+                while (pose < timedSkillMotion.frames.Length - 1 && elapsed >= timedSkillMotion.frameDurations[pose])
+                    elapsed -= timedSkillMotion.frameDurations[pose++];
+                spriteRenderer.sprite = timedSkillMotion.frames[pose];
+            }
+            if (progress >= 1f)
+            {
+                if (activeSkillEffect != null) activeSkillEffect.Stop();
+                activeSkillEffect = null;
+                spriteRenderer.sprite = idleSprite;
+            }
+            else if (activeSkillEffect != null)
+                activeSkillEffect.Sample(progress * activeSkillEffect.Data.Duration);
+            if (timedImpact != null && timedSkillRemaining <= timedSkillDuration * .5f + timedSkillRecovery)
             { var impact = timedImpact; timedImpact = null; impact(); }
+            if (timedSkillRemaining <= 0)
+            {
+                ClearSkillEffect();
+                spriteRenderer.sprite = idleSprite;
+            }
             return;
         }
         skillElapsedTime += deltaTime;
@@ -253,6 +290,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     void OnDisable()
     {
+        ClearBasicEffect();
         ClearSkillEffect();
         activeSkillMotion = null;
         pendingBasicImpact = null;
@@ -263,6 +301,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
     // 패배 모션을 시작하고 전체 재생 시간을 반환합니다. 마지막 프레임은 복구 전까지 유지합니다.
     public float PlayDefeat()
     {
+        ClearBasicEffect();
         ClearSkillEffect();
         if (!EnsureInitialized())
         {
@@ -284,6 +323,7 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     public void ResetAfterDefeat()
     {
+        ClearBasicEffect();
         ClearSkillEffect();
         isDefeated = false;
         defeatPlaybackComplete = false;
@@ -327,24 +367,28 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
     void UpdateAttackAnimation()
     {
+        if (!isAttacking) return;
         frameTimer += Time.deltaTime;
+        float elapsed = frameIndex * attackFrameDuration + frameTimer;
+        float duration = attackFrames.Length * attackFrameDuration;
+        // Keep the old 6/9-cycle damage time independently of the new eight poses.
+        if (elapsed >= duration * BasicAttackImpactFrame / AttackFrameCount && pendingBasicImpact != null)
+        {
+            spriteRenderer.sprite = attackFrames[Mathf.Min((int)(elapsed / attackFrameDuration), attackFrames.Length - 1)];
+            var impact = pendingBasicImpact;
+            pendingBasicImpact = null;
+            impact();
+            if (!isAttacking) return;
+        }
 
         while (frameTimer >= attackFrameDuration)
         {
             frameTimer -= attackFrameDuration;
             frameIndex++;
 
-            if (frameIndex >= BasicAttackImpactFrame && pendingBasicImpact != null)
-            {
-                if (frameIndex < attackFrames.Length) spriteRenderer.sprite = attackFrames[frameIndex];
-                var impact = pendingBasicImpact;
-                pendingBasicImpact = null;
-                impact();
-                if (!isAttacking) return;
-            }
-
             if (frameIndex >= attackFrames.Length)
             {
+                ClearBasicEffect();
                 pendingBasicImpact = null;
                 isAttacking = false;
                 ResetFrameClock();
@@ -355,6 +399,14 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
 
             spriteRenderer.sprite = attackFrames[frameIndex];
         }
+        if (activeBasicEffect != null)
+            activeBasicEffect.Sample(Mathf.Clamp01(elapsed / duration) * activeBasicEffect.Data.Duration);
+    }
+
+    void ClearBasicEffect()
+    {
+        if (activeBasicEffect != null) activeBasicEffect.Stop();
+        activeBasicEffect = null;
     }
 
     void UpdateDefeatAnimation()
@@ -417,9 +469,13 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
             // Only locomotion is approved for import. Do not switch to the previous character in combat.
             for (int i = 0; i < defeatFrames.Length; i++) defeatFrames[i] = idleSprite;
         }
-        // Keep attack timing and hit callbacks without loading unused attack artwork.
-        attackFrames = new Sprite[AttackFrameCount];
-        for (int i = 0; i < attackFrames.Length; i++) attackFrames[i] = idleSprite;
+        attackFrames = LoadFrames("Characters/FormalCleaner/basicAttack", 8);
+        basicDustData = Resources.Load<SkillEffectData>("CombatAnimations/BasicSweepDust");
+        if (attackFrames == null)
+        {
+            attackFrames = new Sprite[AttackFrameCount];
+            for (int i = 0; i < attackFrames.Length; i++) attackFrames[i] = idleSprite;
+        }
         movementFrames = walkingFrames;
 
         if (idleSprite == null || walkingFrames == null || attackFrames == null || defeatFrames == null)

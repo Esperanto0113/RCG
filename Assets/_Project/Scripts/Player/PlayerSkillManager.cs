@@ -323,10 +323,10 @@ public sealed class PlayerSkillManager : MonoBehaviour
         if (data.actionDuration <= 0)
             return cleanerAnimator.TryPlaySkill(data.motion, showEffects ? data.visualEffect : null, effectTarget, direction);
         LastHitCount = LastDamageTicks = 0;
-        return cleanerAnimator.TryPlayTimedSkill(data.actionDuration, () =>
+        return cleanerAnimator.TryPlayTimedSkill(data.PlaybackDuration, () =>
         {
             if (isActiveAndEnabled && player.currentHP > 0) CastRevised(data, primary, direction);
-        });
+        }, data.motion, showEffects ? data.visualEffect : null, effectTarget, direction, data.RecoveryDuration);
     }
 
     void CastRevised(SkillData data, EnemyStats primary, int direction)

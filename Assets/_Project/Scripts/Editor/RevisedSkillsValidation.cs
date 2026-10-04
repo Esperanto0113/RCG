@@ -80,7 +80,51 @@ public static class RevisedSkillsValidation
         Require(catalog != null && catalog.IsValid(out _) && catalog.skills.Count == 26, "26 valid skills");
         foreach (var data in catalog.skills)
         {
-            Require(data.motion == null && data.visualEffect == null, "No imported skill animation binding");
+            Require(data.motion != null && data.motion.IsValid, "Approved skill animation binding");
+            if (data.category == SkillCategory.Sweep)
+            {
+                Require(data.visualEffect != null && data.visualEffect.IsValid && data.visualEffect.frames.Length == 12,
+                    "Approved sweep dust wave binding");
+                Require(data.visualEffect.anchor == SkillEffectAnchor.CasterFeet && data.visualEffect.rotationDegrees == 0,
+                    "Ground-aligned caster sweep effect");
+                var dust = data.visualEffect;
+                Near(dust.horizontalScale, .7475f, "Sweep width increased by thirty percent");
+                Near(dust.frames[0].bounds.size.x * dust.scale * dust.horizontalScale, 2.99f,
+                    "Sweep canvas spans thirty percent beyond the three-enemy footprint");
+                Require(dust.FrameAt(0f) == -1 && dust.FrameAt(dust.StartDelay - .001f) == -1,
+                    "Sweep effect hidden during windup");
+                Require(dust.FrameAt(dust.StartDelay) == 0 && dust.FrameAt(dust.Duration + .001f) == -1,
+                    "Delayed sweep starts at first frame and finishes on time");
+            }
+            Require(data.PlaybackDuration + .00001f >= data.motion.Duration * 1.15f,
+                "Do not compress approved motion " + data.skillId + ": " + data.PlaybackDuration);
+            Near(data.RecoveryDuration, .25f, "Readable gap between skills");
+            Require(data.category != SkillCategory.Wipe ||
+                (data.visualEffect != null && data.visualEffect.IsValid && data.visualEffect.frames.Length == 12 &&
+                 data.visualEffect.name == "Wipe_PaleDown"), "Descending pale wipe water binding");
+            if (data.category == SkillCategory.Spray)
+            {
+                var water = data.visualEffect;
+                Require(water != null && water.IsValid && water.frames.Length == 12 &&
+                    water.name == "Spray_WaterColumn", "Approved water column binding");
+                Near(water.startProgress, .24f, "Water waits until bottle is aimed");
+                Near(water.endProgress, .54f, "Water ends before bottle recovery");
+                Require(water.FrameAt(water.StartDelay - .001f) == -1 &&
+                    water.FrameAt(water.StartDelay) == 0 && water.FrameAt(water.EndTime) == -1,
+                    "Water visibility follows the shooting window");
+                Fresh();
+                var waterFx = SkillSpriteEffect.Play(water, player.transform, null, 1);
+                Require(waterFx != null && !waterFx.Renderer.enabled, "Water initially hidden");
+                waterFx.Sample(water.StartDelay + .001f);
+                Require(waterFx.Renderer.enabled && waterFx.Renderer.sprite == water.frames[0], "Full column starts immediately");
+                Near(waterFx.transform.position.x - player.transform.position.x, .36f, "Water aligns horizontally with nozzle");
+                Near(waterFx.transform.position.y - player.transform.position.y, .195f, "Water lowered to requested chest height");
+                Near(waterFx.transform.localScale.x, .6f, "Water horizontal length reduced to sixty percent");
+                Near(waterFx.transform.localScale.y, .7f, "Water thickness reduced by thirty percent");
+                waterFx.Sample(water.EndTime + .001f);
+                Require(!waterFx.Renderer.enabled, "No residual water during recovery");
+                waterFx.Stop();
+            }
             Fresh(); var e = Enemy(); Cast(data.skillId);
             Require(data.damageMultiplier == 0 || e.currentHP < e.maxHP, "Skill deals damage " + data.skillName);
             End();
@@ -136,23 +180,156 @@ public static class RevisedSkillsValidation
             Near(sprite.pivot.x,128,"Approved preview horizontal anchor");
             Near(sprite.pivot.y,26f+23f/48f*224f,"Approved preview world foot baseline");
         }
-        Require(Resources.LoadAll<Sprite>("Characters/FormalCleaner").Length==16,"Only 16 locomotion images");
+        Require(Resources.LoadAll<Sprite>("Characters/FormalCleaner").Length==58,"16 locomotion, 34 skill and 8 basic attack poses");
         Require(Resources.LoadAll<Sprite>("Characters/Cleaner/basicAttack").Length==0,"Unused attack sprites removed");
         var visual=player.GetComponentInChildren<SpriteRenderer>(); Require(visual.sprite.name=="frame_000","New idle pose");
         var idlePose=visual.sprite;
         int basicHits=0;
         animator.PlayBasicAttack(.9f,()=>basicHits++);
+        Require(visual.sprite==Resources.Load<Sprite>("Characters/FormalCleaner/basicAttack/frame_000"),"Basic floor sweep starts");
+        Require(animator.ActiveBasicEffect != null && animator.ActiveBasicEffect.Renderer.enabled,"Small basic dust starts separately");
+        Near(animator.ActiveBasicEffect.Renderer.sprite.pixelsPerUnit,224f,"Basic dust shares character pixel scale");
+        var initialPosition=player.transform.position;
         typeof(CleanerSpriteAnimator).GetField("frameTimer",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(animator,.61f);
         typeof(CleanerSpriteAnimator).GetMethod("UpdateAttackAnimation",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(animator,null);
-        Require(basicHits==1 && visual.sprite==idlePose,"Basic attack retains damage without attack animation");
+        Require(basicHits==1 && visual.sprite!=idlePose,"Basic motion retains exactly one damage callback");
+        Require(player.transform.position==initialPosition,"Floor sweeping does not move the player root");
+        Require(animator.ActiveBasicEffect.Renderer.sprite==animator.ActiveBasicEffect.Data.frames[5],"Dust follows the return pose");
         typeof(CleanerSpriteAnimator).GetField("frameTimer",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(animator,1f);
         typeof(CleanerSpriteAnimator).GetMethod("UpdateAttackAnimation",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(animator,null);
-        Require(!animator.IsAttacking && basicHits==1,"Unanimated attack completes without duplicate damage");
+        Require(!animator.IsAttacking && basicHits==1 && visual.sprite==idlePose && animator.ActiveBasicEffect==null,"Basic attack ends without duplicate damage or dust");
+        animator.PlayBasicAttack(.9f,()=>basicHits++);
+        Require(animator.TryPlayTimedSkill(.5f,null),"Skill interrupts basic sweep");
+        Require(animator.ActiveBasicEffect==null,"Skill interruption clears basic dust");
+        animator.CancelSkill();
+        animator.PlayBasicAttack(.9f,()=>basicHits++);
+        animator.PlayDefeat();
+        Require(animator.ActiveBasicEffect==null,"Defeat clears basic dust");
+        typeof(CleanerSpriteAnimator).GetMethod("UpdateAttackAnimation",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(animator,null);
+        Require(basicHits==1,"Defeat cancels pending basic impact");
+        animator.ResetAfterDefeat();
+        CheckApprovedMotionPlayback();
+        CaptureApprovedSkills();
         player.gameObject.AddComponent<Rigidbody>().useGravity=false;
         var controller=player.gameObject.AddComponent<PlayerController>(); controller.moveSpeed=1; animator.SetMoving(true);
         Require(animator.IsWalking,"Walking starts");
         CheckRunDelay(controller);
         CaptureCharacter();
+    }
+
+    static void CheckApprovedMotionPlayback()
+    {
+        var data = catalog.Find("wipe_focus");
+        var visual = player.GetComponentInChildren<SpriteRenderer>();
+        var idle = visual.sprite;
+        int hits = 0;
+        Require(animator.TryPlayTimedSkill(1f, () => hits++, data.motion, data.visualEffect), "Wipe playback starts");
+        Require(visual.sprite == data.motion.frames[0], "Approved opening pose");
+        Require(animator.ActiveSkillEffect != null && !animator.ActiveSkillEffect.Renderer.enabled,
+            "Wipe effect waits for raised rag");
+        Advance(.25f);
+        Require(visual.sprite != data.motion.frames[0] && hits == 0, "Poses advance before unchanged impact time");
+        Require(!animator.ActiveSkillEffect.Renderer.enabled, "Wipe water remains hidden in preparation");
+        Advance(.25f);
+        Require(hits == 1 && animator.IsPlayingSkill, "Exactly one midpoint impact");
+        Require(animator.ActiveSkillEffect.Renderer.enabled && animator.ActiveSkillEffect.Renderer.sprite != null,
+            "Water is visible on downward wipe");
+        Advance(.2f);
+        Require(animator.IsPlayingSkill && animator.ActiveSkillEffect != null &&
+            !animator.ActiveSkillEffect.Renderer.enabled && animator.ActiveSkillEffect.Renderer.sprite == null,
+            "Wipe water finishes before character recovery");
+        Advance(.3f);
+        Require(!animator.IsPlayingSkill && animator.ActiveSkillEffect == null && visual.sprite == idle, "Motion and effect finish together");
+        Require(animator.TryPlayTimedSkill(1f, () => hits++, data.motion, data.visualEffect), "Wipe restarts");
+        animator.CancelSkill(); Advance(2f);
+        Require(hits == 1 && !animator.IsPlayingSkill && animator.ActiveSkillEffect == null && visual.sprite == idle, "Cancel clears pose, effect and pending damage");
+        Require(animator.TryPlayTimedSkill(1f, () => hits++, data.motion, data.visualEffect, null, 1, .25f), "Recovery playback starts");
+        Advance(1f);
+        Require(animator.IsPlayingSkill && animator.ActiveSkillEffect == null && visual.sprite == idle && hits == 2, "Recovery is idle without residual effect");
+        Require(!animator.TryPlayTimedSkill(1f, null), "Next skill blocked during recovery");
+        Near(animator.SkillTimeRemaining, .25f, "Recovery remains on action clock");
+        Advance(.24f); Require(animator.IsPlayingSkill, "Recovery holds until boundary");
+        Advance(.02f); Require(!animator.IsPlayingSkill && hits == 2, "Recovery completes without duplicate damage");
+    }
+
+    static void CheckTornadoTarget(SkillData data)
+    {
+        var effect = data.visualEffect;
+        Require(effect.anchor == SkillEffectAnchor.TargetFeet, "Tornado follows target feet");
+        Near(effect.Duration, 2.02f, "Authored tornado timing");
+        for (int i = 0; i < 8; i++)
+            Require(effect.frames[2+i] == effect.frames[10+i], "Two matching sustain cycles");
+        var target = Enemy(1.5f);
+        var box = target.gameObject.AddComponent<BoxCollider>();
+        box.size = new Vector3(.7f, 1.2f, .2f);
+        var targetVisual = target.gameObject.AddComponent<SpriteRenderer>();
+        targetVisual.sprite = Resources.Load<Sprite>("Characters/Monsters/grime");
+        Require(targetVisual.sprite != null, "Target preview sprite");
+        targetVisual.sortingOrder = 10;
+        float height = targetVisual.sprite.bounds.size.y;
+        target.transform.localScale = Vector3.one * (1.2f / height);
+        Require(animator.TryPlayTimedSkill(data.PlaybackDuration, null, data.motion, effect, target.transform), "Targeted tornado starts");
+        Advance(data.PlaybackDuration * .35f);
+        var fx = animator.ActiveSkillEffect;
+        Near(fx.Renderer.bounds.center.x, target.transform.position.x, "Rotated tornado stays centered on target");
+        Near(fx.Renderer.bounds.center.y, box.bounds.min.y + effect.frames[0].bounds.center.y * effect.scale, "Rotation preserves height");
+        Vector3 flow = fx.transform.TransformDirection(Vector3.up);
+        Require(flow.x > .6f && flow.y < -.6f, "Right-facing tornado points down-right");
+        target.transform.position += Vector3.right * .2f;
+        Advance(.01f);
+        Near(fx.Renderer.bounds.center.x, target.transform.position.x, "Rotated tornado follows moving target");
+        var go = new GameObject("Tornado target preview", typeof(Camera));
+        var cam = go.GetComponent<Camera>();
+        cam.orthographic = true; cam.orthographicSize = 1.35f;
+        cam.transform.position = new Vector3(.9f,.4f,-10);
+        cam.backgroundColor = new Color(.18f,.22f,.25f); cam.clearFlags = CameraClearFlags.SolidColor;
+        var rt = new RenderTexture(800,500,24); cam.targetTexture = rt;
+        var old = RenderTexture.active;
+        cam.Render(); RenderTexture.active = rt;
+        var image = new Texture2D(800,500,TextureFormat.RGB24,false);
+        image.ReadPixels(new Rect(0,0,800,500),0,0); image.Apply();
+        System.IO.Directory.CreateDirectory("Logs");
+        System.IO.File.WriteAllBytes("Logs/WipeTornado.png",image.EncodeToPNG());
+        RenderTexture.active = old; cam.targetTexture = null;
+        Object.DestroyImmediate(image); Object.DestroyImmediate(rt); Object.DestroyImmediate(go);
+        animator.CancelSkill();
+        Require(animator.ActiveSkillEffect == null, "Target tornado cleared on cancel");
+        Require(animator.TryPlayTimedSkill(data.PlaybackDuration, null, data.motion, effect, target.transform, -1), "Left-facing tornado starts");
+        var mirrored = animator.ActiveSkillEffect;
+        flow = mirrored.transform.TransformDirection(Vector3.up);
+        Require(flow.x < -.6f && flow.y < -.6f, "Left-facing tornado mirrors down-left");
+        Near(mirrored.Renderer.bounds.center.x, target.transform.position.x, "Mirrored tornado stays centered");
+        animator.CancelSkill();
+        Object.DestroyImmediate(target.gameObject);
+    }
+
+    static void CaptureApprovedSkills()
+    {
+        var go = new GameObject("Approved skill preview", typeof(Camera));
+        var cam = go.GetComponent<Camera>();
+        cam.orthographic = true; cam.orthographicSize = 1.3f;
+        cam.transform.position = new Vector3(.65f, .45f, -10f);
+        cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(.18f,.22f,.25f);
+        var rt = new RenderTexture(480, 400, 24); cam.targetTexture = rt;
+        var sheet = new Texture2D(1440, 800, TextureFormat.RGB24, false);
+        var old = RenderTexture.active;
+        var ids = new[] { "sweep_basic", "wipe_focus", "spray_strong" };
+        for (int column = 0; column < ids.Length; column++)
+        {
+            var data = catalog.Find(ids[column]);
+            for (int row = 0; row < 2; row++)
+            {
+                animator.TryPlayTimedSkill(1f, null, data.motion, data.visualEffect);
+                Advance(row == 0 ? .35f : .7f);
+                cam.Render(); RenderTexture.active = rt;
+                sheet.ReadPixels(new Rect(0,0,480,400), column * 480, (1-row)*400);
+                animator.CancelSkill();
+            }
+        }
+        sheet.Apply(); System.IO.Directory.CreateDirectory("Logs");
+        System.IO.File.WriteAllBytes("Logs/ApprovedSkills.png", sheet.EncodeToPNG());
+        RenderTexture.active = old; cam.targetTexture = null;
+        Object.DestroyImmediate(sheet); Object.DestroyImmediate(rt); Object.DestroyImmediate(go);
     }
 
     static void CheckTreeUI()

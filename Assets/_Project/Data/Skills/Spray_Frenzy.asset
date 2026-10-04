@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Spray_Frenzy
   m_EditorClassIdentifier:
   icon: {fileID: 0}
-  motion: {fileID: 0}
-  visualEffect: {fileID: 0}
+  motion: {fileID: 11400000, guid: 73d51321ad74e0bdd290e8eeeeae76ba, type: 2}
+  visualEffect: {fileID: 11400000, guid: 0340f485582abead53edb2d756792512, type: 2}
   displayOrder: 2
   range: 16
   laneRadius: 1.5

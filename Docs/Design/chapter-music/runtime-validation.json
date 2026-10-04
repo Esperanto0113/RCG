@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "unity_version": "6000.5.0f1",
+  "clips_imported_and_played": 45,
+  "normal_same_track_continuity_cases": 15,
+  "checks": [
+    "Resources path mapping",
+    "AudioSource playback and advancing samples",
+    "stereo loop and streaming import",
+    "old stream stops after fade",
+    "same normal track does not restart across districts",
+    "rapid transitions settle to normal",
+    "unscaled transition at timeScale zero",
+    "music pitch remains one",
+    "volume mute",
+    "disable releases clips",
+    "tutorial uses ch01-normal"
+  ],
+  "scope": "Isolated Unity Play Mode with actual ChapterMusicPlayer and ChapterProgress; minimal StageManager holder. Full repository runtime/editor compilation and 12,247 progression tests also passed. This is not a full scene end-to-end or subjective listening test.",
+  "tested_audio_matches_workspace": true
+}

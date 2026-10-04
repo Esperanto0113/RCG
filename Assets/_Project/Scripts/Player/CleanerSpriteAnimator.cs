@@ -4,11 +4,9 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class CleanerSpriteAnimator : MonoBehaviour
 {
-    const string IdleResourcePath = "Characters/Cleaner/east";
-    const string WalkingResourceRoot = "Characters/Cleaner/walking";
-    const string DefeatResourceRoot = "Characters/Cleaner/lose";
+    const string WalkingResourceRoot = "Characters/FormalCleaner/walk";
     const string VisualObjectName = "CleanerVisual";
-    const int WalkingFrameCount = 4;
+    const int WalkingFrameCount = 8;
     const int AttackFrameCount = 9;
     public const int BasicAttackImpactFrame = 6;
     System.Action pendingBasicImpact;
@@ -456,19 +454,13 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
             return true;
         }
 
-        idleSprite = Resources.Load<Sprite>(IdleResourcePath);
         walkingFrames = LoadFrames(WalkingResourceRoot, WalkingFrameCount);
-        defeatFrames = LoadFrames(DefeatResourceRoot, DefeatFrameCount);
-        var revisedWalk = LoadFrames("Characters/FormalCleaner/walk", 8);
         runningFrames = LoadFrames("Characters/FormalCleaner/run", 8);
-        if (revisedWalk != null && runningFrames != null)
-        {
-            walkingFrames = revisedWalk;
-            idleSprite = revisedWalk[0];
-            defeatFrames = new Sprite[DefeatFrameCount];
-            // Only locomotion is approved for import. Do not switch to the previous character in combat.
-            for (int i = 0; i < defeatFrames.Length; i++) defeatFrames[i] = idleSprite;
-        }
+        idleSprite = walkingFrames != null ? walkingFrames[0] : null;
+        defeatFrames = new Sprite[DefeatFrameCount];
+        // Keep the current character until dedicated defeat artwork is available.
+        for (int i = 0; i < defeatFrames.Length; i++) defeatFrames[i] = idleSprite;
+        // Preserve the authored basic attack frames, hit timing and dust effect.
         attackFrames = LoadFrames("Characters/FormalCleaner/basicAttack", 8);
         basicDustData = Resources.Load<SkillEffectData>("CombatAnimations/BasicSweepDust");
         if (attackFrames == null)
@@ -476,15 +468,16 @@ public sealed class CleanerSpriteAnimator : MonoBehaviour
             attackFrames = new Sprite[AttackFrameCount];
             for (int i = 0; i < attackFrames.Length; i++) attackFrames[i] = idleSprite;
         }
+
         movementFrames = walkingFrames;
 
-        if (idleSprite == null || walkingFrames == null || attackFrames == null || defeatFrames == null)
+        if (idleSprite == null || walkingFrames == null || runningFrames == null || attackFrames == null || defeatFrames == null)
         {
             if (!loadErrorLogged)
             {
                 Debug.LogError(
                     "[CleanerSpriteAnimator] Cleaner 스프라이트를 불러오지 못했습니다. " +
-                    "Assets/_Project/Resources/Characters/Cleaner 경로와 Sprite 임포트 설정을 확인하세요.",
+                    "Assets/_Project/Resources/Characters/FormalCleaner 경로와 Sprite 임포트 설정을 확인하세요.",
                     this
                 );
                 loadErrorLogged = true;

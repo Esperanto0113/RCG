@@ -1,13 +1,44 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using CleaningLoading;
 
-// 역할: 시작 화면 버튼에서 실제 게임 씬으로 넘어가게 하는 간단한 씬 전환 스크립트입니다.
+// Keeps the existing full-screen Button binding while loading the gameplay scene asynchronously.
 public class StartScene : MonoBehaviour
 {
+    [SerializeField] string nextScene = "SampleScene";
+    bool loading;
     public void ChangeScene()
     {
-        // Build Settings에 등록된 SampleScene을 이름으로 불러옵니다.
-        SceneManager.LoadScene("SampleScene");
-        //test
+        if (loading || CleaningSceneLoader.Active != null) return;
+        if (!Application.CanStreamedLevelBeLoaded(nextScene))
+        {
+            Debug.LogError(nextScene + " must be enabled in Build Profiles.", this);
+            return;
+        }
+        var motion = FindAnyObjectByType<StartScreenMotion>();
+        CanvasGroup titleGroup = null;
+        if (motion != null && motion.artwork != null)
+        {
+            var canvas = motion.artwork.GetComponentInParent<Canvas>();
+            if (canvas != null)
+            {
+                var root = canvas.rootCanvas.gameObject;
+                titleGroup = root.GetComponent<CanvasGroup>();
+                if (titleGroup == null) titleGroup = root.AddComponent<CanvasGroup>();
+            }
+            // Let the loading transition own prompt alpha while artwork motion continues.
+            motion.SetTransitioning(true);
+        }
+        loading = true;
+        if (!CleaningSceneLoader.Load(nextScene, titleGroup, motion != null ? motion.touchPrompt : null,
+            error =>
+            {
+                if (this == null) return;
+                loading = false;
+                if (motion != null) motion.SetTransitioning(false);
+            }))
+        {
+            loading = false;
+            if (motion != null) motion.SetTransitioning(false);
+        }
     }
 }

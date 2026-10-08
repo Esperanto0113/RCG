@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// Version 1: equipped IDs. Version 2: original tree. Version 3: five introductory sweep prerequisites.
+// V1: equipped IDs. V2: original tree. V3: intro sweep actives. V4: early branches and achievement receipts.
 [Serializable]
 public sealed class SkillLoadoutData
 {
@@ -9,4 +9,5 @@ public sealed class SkillLoadoutData
     public string[] equippedSkillIds = new string[5];
     public int[] earnedTreePoints;
     public List<SkillNodeRank> nodeRanks;
+    public List<string> achievementReceipts = new List<string>();
 }

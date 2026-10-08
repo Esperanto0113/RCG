@@ -40,6 +40,7 @@ public class EnemySpawner : MonoBehaviour
         var mode = manager != null ? manager.Mode : EncounterMode.Normal;
         spawnCount = mode == EncounterMode.Promotion ? 1 : EnemiesPerStage;
         aliveEnemyCount = spawnCount;
+        groupDeaths.Clear();
         pendingBoss = mode == EncounterMode.ChapterBoss;
         // The chapter boss is instantiated only after every normal enemy has died.
         int initialCount = pendingBoss ? spawnCount - 1 : spawnCount;
@@ -47,6 +48,7 @@ public class EnemySpawner : MonoBehaviour
     }
 
     bool pendingBoss;
+    readonly System.Collections.Generic.Dictionary<int, int> groupDeaths = new System.Collections.Generic.Dictionary<int, int>();
 
     void SpawnOne(int index, EncounterMode mode)
     {
@@ -114,10 +116,17 @@ public class EnemySpawner : MonoBehaviour
         enemyStats.rewardExp = Mathf.Ceil(enemyStats.rewardExp * rewardMultiplier);
     }
 
-    public void EnemyDead()
+    public void EnemyDead(EnemyStats enemy = null)
     {
         if (aliveEnemyCount <= 0) return;
         aliveEnemyCount--;
+        if (enemy != null && spawnCount >= EnemiesPerWave)
+        {
+            int group = enemy.SpawnGroupIndex;
+            groupDeaths.TryGetValue(group, out int count);
+            groupDeaths[group] = count + 1;
+            if (count + 1 == EnemiesPerWave) QuestManager.Instance?.Report("groups");
+        }
 
         Debug.Log($"남은 적 : {aliveEnemyCount}");
 

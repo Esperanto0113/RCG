@@ -91,6 +91,7 @@ public class EnemyStats : MonoBehaviour
     {
         if (isDead) return;
         isDead = true;
+        QuestManager.Instance?.ReportKilled(this);
         currentHP = 0f;
 
         // 모습은 잠시 남기되, 사망 판정과 반격 중단은 즉시 처리합니다.
@@ -142,7 +143,7 @@ public class EnemyStats : MonoBehaviour
         }
 
         // 플레이어가 없어도 적은 정상적으로 처리
-        spawner?.EnemyDead();
+        spawner?.EnemyDead(this);
         Destroy(gameObject);
     }
 

@@ -24,7 +24,7 @@ public sealed class SkillTreeNode
     {
         this.id = id; this.title = title; this.category = category; this.tier = tier; this.branch = branch;
         this.skillId = skillId; this.passive = passive; this.perRank = perRank;
-        this.requiredSpent = requiredSpent; this.parents = parents; maxRank = IsActive ? 1 : 5;
+        this.requiredSpent = requiredSpent; this.parents = parents; maxRank = IsActive ? 1 : id.StartsWith("sweep_intro_p", StringComparison.Ordinal) ? 3 : 5;
     }
 
     public string EffectAt(int rank)
@@ -52,7 +52,7 @@ public sealed class SkillTreeNode
 
 public static class SkillTreeDefinition
 {
-    public static int PointsToMaxTree(SkillCategory category) => category == SkillCategory.Sweep ? 52 : 47;
+    public static int PointsToMaxTree(SkillCategory category) => category == SkillCategory.Sweep ? 82 : 47;
     public static readonly string[] IntroSweepIds = { "sweep_intro_basic", "sweep_intro_chain", "sweep_intro_frenzy", "sweep_intro_serious", "sweep_intro_combo" };
     public static readonly string[] CategoryNames = { "쓸기", "닦기", "뿌리기" };
     public static readonly int[] TierRequirements = { 0, 4, 10, 18, 28, 36, 42 };
@@ -99,18 +99,31 @@ public static class SkillTreeDefinition
         float[][] values = { new[] { 2f, 3f, 4f, 3f, 1f, 2f, 3f, .2f },
             new[] { 2f, 3f, 4f, 2f, 4f, 5f, 4f, 4f }, new[] { 3f, 5f, 2f, 4f, 5f, 3f, 2f, 3f } };
         string[] introTitles = { "열심히 쓸기", "더 열심히 쓸기", "마구 쓸기", "진심 쓸기", "진심 연속 쓸기" };
+        SkillPassive[] earlyEffects = { SkillPassive.Attack, SkillPassive.MaxHP, SkillPassive.CriticalChance, SkillPassive.Gold,
+            SkillPassive.SweepDamage, SkillPassive.Defense, SkillPassive.EliteDamage, SkillPassive.Experience, SkillPassive.SweepKillCooldown, SkillPassive.HPRegen };
+        string[] earlyNames = { "기본 공격력", "튼튼한 청소부", "정확한 쓸기", "알뜰한 청소", "힘껏 쓸기", "작업 방어", "강적 청소", "현장 경험", "빠른 뒷정리", "작업 중 회복" };
+        float[] earlyValues = { 1, 2, .5f, 2, 2, 2, 2, 2, .1f, 3 };
         for (int i = 0; i < IntroSweepIds.Length; i++)
+        {
+            string[] parents = i == 0 ? Array.Empty<string>() : new[] { "sweep_intro_p" + ((i-1)*2), "sweep_intro_p" + ((i-1)*2+1) };
             nodes.Add(new SkillTreeNode(IntroSweepIds[i], introTitles[i], SkillCategory.Sweep, i, 0,
-                IntroSweepIds[i], SkillPassive.None, 0, i, i == 0 ? Array.Empty<string>() : new[] { IntroSweepIds[i - 1] }));
+                IntroSweepIds[i], SkillPassive.None, 0, i*2, parents));
+            for (int side=0; side<2; side++)
+            {
+                int index=i*2+side;
+                nodes.Add(new SkillTreeNode("sweep_intro_p"+index, earlyNames[index], SkillCategory.Sweep, i, side==0?-1:1,
+                    null, earlyEffects[index], earlyValues[index], 0, IntroSweepIds[i]));
+            }
+        }
         for (int c = 0; c < 3; c++)
         for (int tier = 0; tier < 7; tier++)
         {
             string activeId = skills[c][tier];
             string[] parents = tier == 0 ? Array.Empty<string>() : tier >= 5 ? new[] { skills[c][tier - 1] } : new[] { prefixes[c] + "_p" + ((tier - 1) * 2), prefixes[c] + "_p" + ((tier - 1) * 2 + 1) };
             int offset = c == 0 ? 5 : 0;
-            if (c == 0 && tier == 0) parents = new[] { IntroSweepIds[4] };
+            if (c == 0 && tier == 0) parents = new[] { "sweep_intro_p8", "sweep_intro_p9" };
             nodes.Add(new SkillTreeNode(activeId, titles[c][tier], (SkillCategory)c, tier + offset, 0,
-                activeId, SkillPassive.None, 0, TierRequirements[tier] + offset, parents));
+                activeId, SkillPassive.None, 0, TierRequirements[tier] + (c == 0 ? 10 : 0), parents));
             if (tier >= 4) continue;
             for (int side = 0; side < 2; side++)
             {

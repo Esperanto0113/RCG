@@ -82,6 +82,8 @@ public class PlayerController : MonoBehaviour
         // 이동 중에도 충전하지만 일시정지/패배/스테이지 페이드 중에는 멈춥니다.
         if (movementEnabled && currentState != PlayerState.Dead)
         {
+            if (currentState == PlayerState.Fighting && HasLivingEnemy)
+                QuestManager.Instance?.ReportCombatTime(Time.deltaTime, currentEnemyStats);
             if (skills != null && skills.isActiveAndEnabled) skills.Tick(Time.deltaTime);
             else if (skills == null) tripleStrike?.TickCooldown(Time.deltaTime);
         }

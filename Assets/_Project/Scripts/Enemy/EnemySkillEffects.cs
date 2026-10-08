@@ -15,6 +15,16 @@ public sealed class EnemySkillEffects : MonoBehaviour
     float dotRemaining;
     public float DotVulnerabilityPercent { get; private set; }
     public int WearCount => wear.Count;
+    public float FiveStackRemaining
+    {
+        get
+        {
+            if (wear.Count < 5) return 0;
+            float remaining = float.PositiveInfinity;
+            foreach (var stack in wear) remaining = Mathf.Min(remaining, stack.remaining);
+            return remaining;
+        }
+    }
     public bool HasEffects => WetRemaining > 0 || ArmorRemaining > 0 || AttackRemaining > 0 || wear.Count > 0 || dotRemaining > 0;
 
     public void AddWear(int count, float attack, float armorIgnore, bool refresh)
@@ -97,7 +107,12 @@ public sealed class EnemySkillEffects : MonoBehaviour
             stack.remaining -= elapsed;
             if (stack.remaining <= 0) wear.RemoveAt(i); else wear[i] = stack;
         }
-        if (damage > 0 && enemy != null) enemy.TakeResolvedDamage(damage, false);
+        if (damage > 0 && enemy != null)
+        {
+            bool alive = !enemy.IsDead;
+            enemy.TakeResolvedDamage(damage, false);
+            if (alive && enemy.IsDead) QuestManager.Instance?.ReportDotKill(enemy, DotVulnerabilityPercent > 0 && dotRemaining > 0);
+        }
         dotRemaining = Mathf.Max(0, dotRemaining - deltaTime);
         if (dotRemaining <= 0) DotVulnerabilityPercent = 0;
         WetRemaining = Mathf.Max(0, WetRemaining - deltaTime);

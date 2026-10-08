@@ -1,0 +1,9 @@
+{
+  "Assets/_Project/Scripts/UI/QuestWindowUI.cs": "4ff12f76ee6b6fd4d693260baad1478e9e50ed16ab37d4363be81169e22e3785",
+  "Assets/_Project/Scripts/UI/ContentMenuUI.cs": "f4d64342a3e15fae0dc3c816be7c82e1c62b70e5cef956dc785b72ae571d0fe5",
+  "Assets/_Project/Scripts/Editor/QuestWindowValidation.cs": "e5a68a17094571b1586d1857d94cb7b4e346453effdec336a11e3d34f268ab55",
+  "Assets/_Project/Scripts/Quests/QuestManager.cs": "bfc88ffc0d6447e747de60e80557cb6e30242c54001ceee6cc7182949188ab58",
+  "Assets/_Project/Scripts/Quests/QuestCombatTracker.cs": "cff7aaf837fc6f4fcd4916b05d1fb2abeba11ae94613ca84c33b1c598d4b1a36",
+  "Assets/_Project/Scripts/Quests/QuestProgress.cs": "6b4818071659f7b2573e9406e1c17ee4064cbe691a968bf161ecfd6b4ec4a6d4",
+  "Assets/_Project/Scripts/Quests/QuestDefinitions.cs": "65f6b489b0a0888e2a6d9bbd32b9c1a687056ac67726d7743f2276bbe43f909f"
+}

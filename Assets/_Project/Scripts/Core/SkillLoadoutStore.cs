@@ -10,8 +10,8 @@ public static class SkillLoadoutStore
 
     public static void Save(string path, SkillLoadoutData data)
     {
-        if (data == null || (data.version != 1 && data.version != 2) || data.equippedSkillIds == null ||
-            (data.version == 2 && !SkillTreeProgress.TryRestore(data, out _)))
+        if (data == null || (data.version < 1 || data.version > 4) || data.equippedSkillIds == null ||
+            (data.version >= 2 && !SkillTreeProgress.TryRestore(data, out _)))
             throw new ArgumentException("Invalid skill loadout.", nameof(data));
         string directory = Path.GetDirectoryName(path);
         if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);

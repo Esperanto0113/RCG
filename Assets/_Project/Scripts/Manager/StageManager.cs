@@ -197,6 +197,7 @@ public class StageManager : MonoBehaviour
 
         ResetPlayerPosition();
 
+        QuestManager.Instance?.ReportStageClear(Progress.Chapter, Progress.CombatStage, Mode == EncounterMode.Normal);
         Progress.Clear();
         RefreshEncounter();
         if (playerController != null) playerController.RestoreAfterRoundRestart();

@@ -47,6 +47,7 @@ public class EnemyController : MonoBehaviour
             if (stats == null || stats.IsDead || player == null || player.currentHP <= 0) yield break;
             float reduction = GetComponent<EnemySkillEffects>()?.AttackReductionPercent ?? 0f;
             player.TakeDamage(stats.attackPower * (1f - reduction / 100f));
+            QuestManager.Instance?.ReportEnemyAttack(stats, reduction > 0);
             yield return attackWait;
         }
     }

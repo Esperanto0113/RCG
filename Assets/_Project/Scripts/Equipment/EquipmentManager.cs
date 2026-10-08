@@ -36,6 +36,8 @@ public class EquipmentManager : MonoBehaviour
             inventory = new List<OwnedEquipment>();
     }
 
+    bool addingStartingInventory;
+
     void Start()
     {
         AddStartingInventory();
@@ -51,6 +53,7 @@ public class EquipmentManager : MonoBehaviour
 
         OwnedEquipment equipment = new OwnedEquipment(data);
         inventory.Add(equipment);
+        if (!addingStartingInventory) QuestManager.Instance?.Report("equipment");
         NotifyEquipmentChanged();
         return equipment;
     }
@@ -63,22 +66,25 @@ public class EquipmentManager : MonoBehaviour
         // 테스트 시작 시 비어 있는 인벤토리에 기본 장비만 한 번 넣는다.
         if (!addStartingInventoryOnStart || inventory.Count > 0) return;
 
-        foreach (EquipmentData data in startingInventoryData)
+        addingStartingInventory = true;
+        try
         {
-            AddEquipment(data);
+            foreach (EquipmentData data in startingInventoryData) AddEquipment(data);
         }
+        finally { addingStartingInventory = false; }
     }
 
     public bool Equip(OwnedEquipment equipment)
     {
         // 장착은 인벤토리에서 빼는 것이 아니라 해당 슬롯 참조만 교체하는 방식입니다.
-        if (equipment == null || equipment.data == null) return false;
+        if (equipment == null || equipment.data == null || GetEquipped(equipment.data.slot) == equipment) return false;
 
         if (!inventory.Contains(equipment))
             inventory.Add(equipment);
 
         // 장비는 인벤토리에 남겨두고, 해당 슬롯 참조만 교체한다.
         SetEquippedSlot(equipment.data.slot, equipment);
+        QuestManager.Instance?.Report("equipment");
         RefreshEquipmentStats();
         NotifyEquipmentChanged();
         return true;
@@ -87,7 +93,9 @@ public class EquipmentManager : MonoBehaviour
     public void Unequip(EquipmentSlot slot)
     {
         // 해당 슬롯을 비우고 최종 스탯을 다시 계산합니다.
+        if (GetEquipped(slot) == null) return;
         SetEquippedSlot(slot, null);
+        QuestManager.Instance?.Report("equipment");
         RefreshEquipmentStats();
         NotifyEquipmentChanged();
     }

@@ -141,7 +141,7 @@ public static class RevisedSkillsValidation
             nodeRanks=new List<SkillNodeRank>{new SkillNodeRank{nodeId="sweep_basic",rank=1}} };
         Require(skills.RestoreLoadout(saved) && skills.GetEquipped(0).skillId=="sweep_basic", "Migration preserves equipped national sweep");
         Require(skills.NodeRank("sweep_intro_combo")==1 && skills.TreePoints(SkillCategory.Sweep)==0,"Migration preserves balance and prerequisites");
-        Require(skills.CaptureLoadout().version==3,"Updated save version");
+        Require(skills.CaptureLoadout().version==4,"Updated save version");
         Fresh(); var enemies = new List<EnemyStats>();
         for(int i=0;i<20;i++) enemies.Add(Enemy(1+i*.65f));
         var other = Enemy(1.1f); other.AssignSpawnGroup(null, 7);
@@ -368,7 +368,7 @@ public static class RevisedSkillsValidation
         CheckPixelFont(root.Find("SkillDetails/Title").GetComponent<TMP_Text>());
         var scroll=root.Find("SkillScroll").GetComponent<ScrollRect>();
         Near(scroll.verticalNormalizedPosition,1,"Tree opens at top");
-        Require(root.GetComponentsInChildren<SkillTreeCircle>(true).Length==50,"50 nodes in UI");
+        Require(root.GetComponentsInChildren<SkillTreeCircle>(true).Length==60,"60 nodes in UI");
         var position=typeof(SkillWindowUI).GetMethod("NodePosition",BindingFlags.Static|BindingFlags.NonPublic);
         foreach(var node in SkillTreeDefinition.Nodes)
         foreach(string parentId in node.parents)
@@ -415,7 +415,7 @@ public static class RevisedSkillsValidation
             "Closing and reopening retains the equipped skill and unequip action");
         window.OpenCategory(1); Near(scroll.verticalNormalizedPosition,1,"Category starts at top");
         Near(scroll.content.sizeDelta.y,1920,"Short tree has no excess scroll tail");
-        window.OpenCategory(0); Near(scroll.content.sizeDelta.y,2820,"Extended sweep tree height");
+        window.OpenCategory(0); Near(scroll.content.sizeDelta.y,3320,"Extended sweep tree height");
         // Keep the actual prefab and window, but stabilize the preview layout for rendering.
         popup.enabled=false; popup.ContentRoot.parent.parent.gameObject.SetActive(true);
         menu.GetComponent<ContentMenuUI>().enabled=false; menu.transform.Find("MenuRoot").gameObject.SetActive(false);

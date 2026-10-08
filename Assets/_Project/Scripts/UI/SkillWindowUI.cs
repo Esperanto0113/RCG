@@ -14,7 +14,7 @@ public class SkillWindowUI : MonoBehaviour
     static readonly Color Ink = PixelWorkshopTheme.Ink;
     static readonly Color Muted = PixelWorkshopTheme.Muted;
     static readonly Color[] Accents = { PixelWorkshopTheme.Muted, PixelWorkshopTheme.Orange, PixelWorkshopTheme.Ink };
-    const float GraphHeight = 2820;
+    const float GraphHeight = 3320;
     sealed class NodeView
     {
         public SkillTreeNode node;
@@ -270,7 +270,7 @@ public class SkillWindowUI : MonoBehaviour
     static Vector2 NodePosition(SkillTreeNode node, float width)
     {
         float depth = node.category == SkillCategory.Sweep
-            ? Mathf.Min(node.tier, 5) * 180 + Mathf.Max(0, node.tier - 5) * 280 : node.tier * 280;
+            ? node.tier * 280 : node.tier * 280;
         return new Vector2(width * (.5f + node.branch * .245f), -(140 + depth + (node.IsActive ? 0 : 140)));
     }
     void Layout()

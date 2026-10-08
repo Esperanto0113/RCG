@@ -104,6 +104,11 @@ public class PlayerStats : MonoBehaviour
         currentHP = GetFinalMaxHP();
     }
 
+    void Start()
+    {
+        if (GetComponent<QuestManager>() == null) gameObject.AddComponent<QuestManager>();
+    }
+
     void Update()
     {
         RegenerateHP();
@@ -185,12 +190,15 @@ public class PlayerStats : MonoBehaviour
 
     /* ================= 공격 계산 ================= */
 
+    public bool LastAttackWasCritical { get; private set; }
+
     public float RollAttackDamage()
     {
         // 기본 공격력에 치명타 확률/피해량을 반영해 이번 공격 데미지를 뽑습니다.
         float damage = GetFinalAttackPower();
 
-        if (Random.Range(0f, 100f) < GetFinalCriticalChance())
+        LastAttackWasCritical = Random.Range(0f, 100f) < GetFinalCriticalChance();
+        if (LastAttackWasCritical)
             damage *= GetFinalCriticalDamage() / 100f;
 
         return damage;
@@ -218,15 +226,21 @@ public class PlayerStats : MonoBehaviour
         // 경험치가 여러 레벨 분량으로 들어와도 while로 한 번에 처리합니다.
         float earnedExp = Mathf.Max(0f, baseAmount) * (GetExpGainMultiplier() +
             (eliteOrBoss ? TreeBonus(SkillPassive.EliteExperience) / 100f : 0));
-        currentExp += earnedExp;
+        AddFixedExp(earnedExp);
+        return earnedExp;
+    }
 
-        while (currentExp >= maxExp)
+    public void AddFixedExp(float amount)
+    {
+        if (float.IsNaN(amount) || float.IsInfinity(amount) || amount <= 0) return;
+        currentExp += amount;
+
+        while (currentExp >= maxExp && maxExp > 0 && !float.IsInfinity(maxExp))
         {
             currentExp -= maxExp;
             LevelUp();
         }
 
-        return earnedExp;
     }
 
     void LevelUp()
@@ -250,6 +264,7 @@ public class PlayerStats : MonoBehaviour
         if (freeStatPoint <= 0) return;
         freeStatPoint--;
         levelAttackPower += 1f;
+        QuestManager.Instance?.Report("growth");
     }
 
     public void AddAttackSpeed()
@@ -257,6 +272,7 @@ public class PlayerStats : MonoBehaviour
         if (freeStatPoint <= 0) return;
         freeStatPoint--;
         levelAttackSpeed += 0.01f;
+        QuestManager.Instance?.Report("growth");
     }
 
     public void AddHPRegen()
@@ -264,6 +280,7 @@ public class PlayerStats : MonoBehaviour
         if (freeStatPoint <= 0) return;
         freeStatPoint--;
         levelHPRegen += 0.1f;
+        QuestManager.Instance?.Report("growth");
     }
 
     /* ================= 골드 강화 ================= */
@@ -276,6 +293,7 @@ public class PlayerStats : MonoBehaviour
         gold -= cost;
         stat += add;
         level++;
+        QuestManager.Instance?.Report("growth");
 
         return true;
     }

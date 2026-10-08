@@ -28,27 +28,27 @@ public sealed class SkillTreeProgress
         earned[(int)category] += amount;
         return true;
     }
-    public string InvestmentBlock(string id) => InvestmentBlock(id, false);
-    string InvestmentBlock(string id, bool previousSchema)
+    public string InvestmentBlock(string id) => InvestmentBlock(id, 4);
+    string InvestmentBlock(string id, int schema)
     {
         var node = SkillTreeDefinition.Find(id);
         if (node == null) return "알 수 없는 노드입니다.";
         if (Rank(id) >= node.maxRank) return "최대 단계입니다.";
-        if (node.parents.Length > 0 && !(previousSchema && id == "sweep_basic"))
+        if (node.parents.Length > 0 && !(schema < 4 && (id == "sweep_basic" || Array.IndexOf(SkillTreeDefinition.IntroSweepIds, id) >= 0)))
         {
             bool connected = false;
             foreach (string parent in node.parents) connected |= Rank(parent) > 0;
             if (!connected) return node.IsActive ? "연결된 선행 노드를 먼저 해금하세요." : "위의 액티브를 먼저 해금하세요.";
         }
-        int required = node.requiredSpent - (previousSchema && node.IsActive && node.category == SkillCategory.Sweep ? 5 : 0);
+        int required = node.requiredSpent - (node.IsActive && node.category == SkillCategory.Sweep ? schema == 2 ? 10 : schema == 3 ? (Array.IndexOf(SkillTreeDefinition.IntroSweepIds, id) >= 0 ? node.tier : 5) : 0 : 0);
         if (Spent(node.category) < required) return $"이 트리에 누적 {required}포인트 투자 필요 (현재 {Spent(node.category)})";
         if (Available(node.category) < 1) return "이 트리의 포인트가 부족합니다.";
         return null;
     }
-    public bool Invest(string id) => Invest(id, false);
-    bool Invest(string id, bool previousSchema)
+    public bool Invest(string id) => Invest(id, 4);
+    bool Invest(string id, int schema)
     {
-        if (InvestmentBlock(id, previousSchema) != null) return false;
+        if (InvestmentBlock(id, schema) != null) return false;
         ranks[id] = Rank(id) + 1;
         return true;
     }
@@ -66,7 +66,7 @@ public sealed class SkillTreeProgress
     }
     public void Capture(SkillLoadoutData data)
     {
-        data.version = 3;
+        data.version = 4;
         data.earnedTreePoints = (int[])earned.Clone();
         data.nodeRanks = new List<SkillNodeRank>();
         foreach (var node in SkillTreeDefinition.Nodes)
@@ -75,8 +75,8 @@ public sealed class SkillTreeProgress
     public static bool TryRestore(SkillLoadoutData data, out SkillTreeProgress progress)
     {
         progress = null;
-        if (data == null || (data.version != 2 && data.version != 3) || data.earnedTreePoints == null || data.earnedTreePoints.Length != 3 || data.nodeRanks == null) return false;
-        bool previousSchema = data.version == 2;
+        if (data == null || (data.version < 2 || data.version > 4) || data.earnedTreePoints == null || data.earnedTreePoints.Length != 3 || data.nodeRanks == null) return false;
+        int schema = data.version;
         var candidate = new SkillTreeProgress();
         for (int i = 0; i < 3; i++)
         {
@@ -89,7 +89,8 @@ public sealed class SkillTreeProgress
         {
             var node = entry == null ? null : SkillTreeDefinition.Find(entry.nodeId);
             if (node == null || entry.rank <= 0 || entry.rank > node.maxRank || desired.ContainsKey(entry.nodeId)) return false;
-            if (previousSchema && Array.IndexOf(SkillTreeDefinition.IntroSweepIds, node.id) >= 0) return false;
+            if (schema < 4 && node.id.StartsWith("sweep_intro_p", StringComparison.Ordinal)) return false;
+            if (schema == 2 && Array.IndexOf(SkillTreeDefinition.IntroSweepIds, node.id) >= 0) return false;
             desired.Add(entry.nodeId, entry.rank); remaining += entry.rank;
         }
         // Replay legal purchases, rather than trusting totals from a malformed save.
@@ -99,13 +100,25 @@ public sealed class SkillTreeProgress
             foreach (var node in SkillTreeDefinition.Nodes)
             {
                 if (!desired.TryGetValue(node.id, out int target)) continue;
-                while (candidate.Rank(node.id) < target && candidate.Invest(node.id, previousSchema)) remaining--;
+                while (candidate.Rank(node.id) < target && candidate.Invest(node.id, schema)) remaining--;
             }
             if (before == remaining) return false;
         }
         // Only after validating the old graph: preserve its purchases and available balance.
-        // The five inserted prerequisites are credited once; capturing version 3 prevents repeat grants.
-        if (previousSchema && candidate.Rank("sweep_basic") > 0 && !candidate.CreditIntroSweep()) return false;
+        // Inserted prerequisites are credited once; capturing version 4 prevents repeat grants.
+        if (schema == 2 && candidate.Rank("sweep_basic") > 0 && !candidate.CreditIntroSweep()) return false;
+        if (schema < 4)
+        {
+            for (int i=0; i<5; i++)
+            {
+                string next=i==4?"sweep_basic":SkillTreeDefinition.IntroSweepIds[i+1];
+                if (candidate.Rank(next)>0)
+                {
+                    if(!candidate.Grant(SkillCategory.Sweep,1)) return false;
+                    candidate.ranks["sweep_intro_p"+(i*2)]=1;
+                }
+            }
+        }
         progress = candidate;
         return true;
     }
@@ -129,10 +142,14 @@ public sealed class SkillTreeProgress
         {
             var node = SkillTreeDefinition.ForSkill(oldId == "spray_coating" ? "spray_detergent" : oldId);
             if (node == null || Array.IndexOf(SkillTreeDefinition.IntroSweepIds, node.id) >= 0) continue;
-            int offset = node.category == SkillCategory.Sweep ? 5 : 0;
-            int originalTier = node.tier - offset;
+            int offset = node.category == SkillCategory.Sweep ? 10 : 0;
+            int originalTier = node.tier - (node.category == SkillCategory.Sweep ? 5 : 0);
             if (originalTier > 1 || result.Rank(node.id) > 0) continue;
-            if (offset > 0 && result.Rank(SkillTreeDefinition.IntroSweepIds[0]) == 0) result.CreditIntroSweep();
+            if (offset > 0 && result.Rank(SkillTreeDefinition.IntroSweepIds[0]) == 0)
+            {
+                result.CreditIntroSweep(); result.Grant(SkillCategory.Sweep,5);
+                for(int i=0;i<5;i++) result.ranks["sweep_intro_p"+(i*2)]=1;
+            }
             // Old saves only contained the first two tiers. Preserve these equipped skills
             // with exactly the prerequisite credit needed; don't infer any achievements.
             if (originalTier == 1)

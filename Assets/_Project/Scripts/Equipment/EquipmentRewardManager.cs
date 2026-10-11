@@ -31,7 +31,9 @@ public class EquipmentRewardManager : MonoBehaviour
         // 일반 적과 보스의 드랍 확률을 다르게 적용합니다.
         float dropChance = isBoss ? bossDropChance : normalDropChance;
 
-        if (Random.Range(0f, 100f) > dropChance)
+        var stats = GetComponent<PlayerStats>();
+        dropChance = stats != null ? stats.GetEquipmentDropChance(dropChance) : Mathf.Clamp(dropChance, 0, 100);
+        if (dropChance <= 0 || Random.Range(0f, 100f) >= dropChance)
             return null;
 
         return CreateReward(stageLevel);

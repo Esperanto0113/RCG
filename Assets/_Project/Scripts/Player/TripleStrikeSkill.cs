@@ -62,13 +62,13 @@ public sealed class TripleStrikeSkill
         // 한 번의 시전은 치명타/공격력을 공유하고, 각 적의 방어력은 개별 적용합니다.
         float damage = player.RollAttackDamage() * Mathf.Max(0.01f, damageMultiplier);
         float armorIgnore = player.GetFinalArmorIgnoreRate();
-        remainingCooldown = Mathf.Max(0.1f, cooldown);
+        remainingCooldown = Mathf.Max(0.1f, cooldown * player.GetPetCooldownMultiplier());
 
         LastHitCount = 0;
         foreach (EnemyStats target in targets)
         {
             if (target == null || target.IsDead) continue;
-            target.TakeDamage(damage, armorIgnore);
+            target.TakePlayerDamage(player, damage, armorIgnore);
             LastHitCount++;
         }
         return LastHitCount;

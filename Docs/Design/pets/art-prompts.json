@@ -1,0 +1,66 @@
+{
+  "generator": "built-in image_gen",
+  "transparentBackground": true,
+  "pets": [
+    {
+      "id": "sprout",
+      "name": "새싹 정령",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent-background full-body pet sprite for a Korean pixel-art idle RPG collection UI. Style: polished hand-crafted 16-bit pixel art, deliberately chunky square pixels, restrained 24-color palette, dark charcoal outline, stepped 3-tone shading, cute chibi proportions, readable silhouette at 64px. Front three-quarter view facing slightly left, centered, entire body visible, occupy about 75 percent of square canvas with generous clear margins. Friendly collectible companion rather than enemy. Consistent soft upper-left light. No text, no labels, no frame, no ground, no checkerboard, no scenery, no other characters, no photorealism, no smooth vector art, no soft bloom. Actual transparent alpha outside the subject.  Subject: Common rarity: small round cream-colored forest spirit, two large emerald leaves sprouting from its head, tiny root feet, small warm black eyes, rosy cheeks, holds a single dew drop. Simple humble organic design with sage-green accents.",
+      "sourcePath": "/Users/shindonghwi/.codex/generated_images/01a11937-1aef-7193-9f5b-f5bf6d43cd33/exec-4f394ba3-8af5-432e-a56d-dd3472373e08.png"
+    },
+    {
+      "id": "mole",
+      "name": "보물 두더지",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent-background full-body pet sprite for a Korean pixel-art idle RPG collection UI. Style: polished hand-crafted 16-bit pixel art, deliberately chunky square pixels, restrained 24-color palette, dark charcoal outline, stepped 3-tone shading, cute chibi proportions, readable silhouette at 64px. Front three-quarter view facing slightly left, centered, entire body visible, occupy about 75 percent of square canvas with generous clear margins. Friendly collectible companion rather than enemy. Consistent soft upper-left light. No text, no labels, no frame, no ground, no checkerboard, no scenery, no other characters, no photorealism, no smooth vector art, no soft bloom. Actual transparent alpha outside the subject.  Subject: Uncommon rarity: adorable plump warm-brown mole, cream muzzle, tiny digging paws, small green explorer scarf, carrying one little gold nugget with a gentle gleam. Distinct rounded ears and short tail, no shovel.",
+      "sourcePath": "/Users/shindonghwi/.codex/generated_images/01a11937-1aef-7193-9f5b-f5bf6d43cd33/exec-a9122dfc-0d20-404e-aaa5-40c7db5a17b2.png"
+    },
+    {
+      "id": "fox",
+      "name": "불꽃 여우",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent-background full-body pet sprite for a Korean pixel-art idle RPG collection UI. Style: polished hand-crafted 16-bit pixel art, deliberately chunky square pixels, restrained 24-color palette, dark charcoal outline, stepped 3-tone shading, cute chibi proportions, readable silhouette at 64px. Front three-quarter view facing slightly left, centered, entire body visible, occupy about 75 percent of square canvas with generous clear margins. Friendly collectible companion rather than enemy. Consistent soft upper-left light. No text, no labels, no frame, no ground, no checkerboard, no scenery, no other characters, no photorealism, no smooth vector art, no soft bloom. Actual transparent alpha outside the subject.  Subject: Rare rarity: cute little vermilion-orange fox seated with one large curling flame-shaped tail, cream muzzle and chest, oversized pointed ears, amber eyes; a few crisp orange fire pixels hugging the tip of the tail, no floating debris.",
+      "sourcePath": "/Users/shindonghwi/.codex/generated_images/01a11937-1aef-7193-9f5b-f5bf6d43cd33/exec-b0534a07-97b5-4edd-8e9e-b06c3296d49e.png"
+    },
+    {
+      "id": "turtle",
+      "name": "바위 거북",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent-background full-body pet sprite for a Korean pixel-art idle RPG collection UI. Style: polished hand-crafted 16-bit pixel art, deliberately chunky square pixels, restrained 24-color palette, dark charcoal outline, stepped 3-tone shading, cute chibi proportions, readable silhouette at 64px. Front three-quarter view facing slightly left, centered, entire body visible, occupy about 75 percent of square canvas with generous clear margins. Friendly collectible companion rather than enemy. Consistent soft upper-left light. No text, no labels, no frame, no ground, no checkerboard, no scenery, no other characters, no photorealism, no smooth vector art, no soft bloom. Actual transparent alpha outside the subject.  Subject: Epic rarity: sturdy chibi stone turtle, sage-green face and feet, chunky slate shell made of geometric stone plates with small amethyst crystals growing on shell, kind eyes, compact silhouette.",
+      "sourcePath": "/Users/shindonghwi/.codex/generated_images/01a11937-1aef-7193-9f5b-f5bf6d43cd33/exec-42439fd5-f7fa-4329-8d5f-b51cb343ae0f.png"
+    },
+    {
+      "id": "cat",
+      "name": "달빛 고양이",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent-background full-body pet sprite for a Korean pixel-art idle RPG collection UI. Style: polished hand-crafted 16-bit pixel art, deliberately chunky square pixels, restrained 24-color palette, dark charcoal outline, stepped 3-tone shading, cute chibi proportions, readable silhouette at 64px. Front three-quarter view facing slightly left, centered, entire body visible, occupy about 75 percent of square canvas with generous clear margins. Friendly collectible companion rather than enemy. Consistent soft upper-left light. No text, no labels, no frame, no ground, no checkerboard, no scenery, no other characters, no photorealism, no smooth vector art, no soft bloom. Actual transparent alpha outside the subject.  Subject: Legendary rarity: elegant cute midnight-indigo cat, huge fluffy curled tail, ivory face markings, golden crescent on forehead, warm gold eyes and tiny gold collar bell, subtle pale blue highlights, sitting pose.",
+      "sourcePath": "/Users/shindonghwi/.codex/generated_images/01a11937-1aef-7193-9f5b-f5bf6d43cd33/exec-ddfd4565-5943-4098-b125-519bd31e50ed.png"
+    },
+    {
+      "id": "phoenix",
+      "name": "새벽 불사조",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent-background full-body pet sprite for a Korean pixel-art idle RPG collection UI. Style: polished hand-crafted 16-bit pixel art, deliberately chunky square pixels, restrained 24-color palette, dark charcoal outline, stepped 3-tone shading, cute chibi proportions, readable silhouette at 64px. Front three-quarter view facing slightly left, centered, entire body visible, occupy about 75 percent of square canvas with generous clear margins. Friendly collectible companion rather than enemy. Consistent soft upper-left light. No text, no labels, no frame, no ground, no checkerboard, no scenery, no other characters, no photorealism, no smooth vector art, no soft bloom. Actual transparent alpha outside the subject.  Subject: Mythic rarity: baby phoenix with coral-orange feathers, peach-gold breast, graceful three-feather crest and fan-shaped tail, tiny partially spread wings with ember tips; optimistic and cute, vivid orange-gold accents.",
+      "sourcePath": "/Users/shindonghwi/.codex/generated_images/01a11937-1aef-7193-9f5b-f5bf6d43cd33/exec-dbc8a9c4-5eb6-4c1f-833a-4f3ab76f8ec2.png"
+    },
+    {
+      "id": "whale",
+      "name": "고대 하늘고래",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent-background full-body pet sprite for a Korean pixel-art idle RPG collection UI. Style: polished hand-crafted 16-bit pixel art, deliberately chunky square pixels, restrained 24-color palette, dark charcoal outline, stepped 3-tone shading, cute chibi proportions, readable silhouette at 64px. Front three-quarter view facing slightly left, centered, entire body visible, occupy about 75 percent of square canvas with generous clear margins. Friendly collectible companion rather than enemy. Consistent soft upper-left light. No text, no labels, no frame, no ground, no checkerboard, no scenery, no other characters, no photorealism, no smooth vector art, no soft bloom. Actual transparent alpha outside the subject.  Subject: Ancient rarity: adorable small floating sky whale, deep teal body, ivory belly, ancient gold markings and two little luminous turquoise crystal fins; gently curved tail upward, kind sleepy eyes, strong whale silhouette without water.",
+      "sourcePath": "/Users/shindonghwi/.codex/generated_images/01a11937-1aef-7193-9f5b-f5bf6d43cd33/exec-864c6162-7c01-4f6f-8fab-67551032c5eb.png"
+    },
+    {
+      "id": "dragon",
+      "name": "태초의 용",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent-background full-body pet sprite for a Korean pixel-art idle RPG collection UI. Style: polished hand-crafted 16-bit pixel art, deliberately chunky square pixels, restrained 24-color palette, dark charcoal outline, stepped 3-tone shading, cute chibi proportions, readable silhouette at 64px. Front three-quarter view facing slightly left, centered, entire body visible, occupy about 75 percent of square canvas with generous clear margins. Friendly collectible companion rather than enemy. Consistent soft upper-left light. No text, no labels, no frame, no ground, no checkerboard, no scenery, no other characters, no photorealism, no smooth vector art, no soft bloom. Actual transparent alpha outside the subject.  Subject: Primordial rarity: chibi primordial dragon, wine-crimson scales, warm ivory horns and belly, small folded wings, curled tail with gold tip, a single ruby-like chest scale, mighty but lovable; no weapons.",
+      "sourcePath": "/Users/shindonghwi/.codex/generated_images/01a11937-1aef-7193-9f5b-f5bf6d43cd33/exec-3544d49a-c935-46a2-97c0-dff498a90c0d.png"
+    },
+    {
+      "id": "deer",
+      "name": "별빛 사슴",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent-background full-body pet sprite for a Korean pixel-art idle RPG collection UI. Style: polished hand-crafted 16-bit pixel art, deliberately chunky square pixels, restrained 24-color palette, dark charcoal outline, stepped 3-tone shading, cute chibi proportions, readable silhouette at 64px. Front three-quarter view facing slightly left, centered, entire body visible, occupy about 75 percent of square canvas with generous clear margins. Friendly collectible companion rather than enemy. Consistent soft upper-left light. No text, no labels, no frame, no ground, no checkerboard, no scenery, no other characters, no photorealism, no smooth vector art, no soft bloom. Actual transparent alpha outside the subject.  Subject: Transcendent rarity: small ethereal silver-white fawn with icy-lavender shadows, delicate small antlers shaped like crystalline stars, pearl-blue hooves, two star-shaped coat markings, serene dark blue eyes, standing with all four legs visible.",
+      "sourcePath": "/Users/shindonghwi/.codex/generated_images/01a11937-1aef-7193-9f5b-f5bf6d43cd33/exec-5aaf7059-3229-4b16-a65f-69af2623271b.png"
+    },
+    {
+      "id": "aurora",
+      "name": "오로라 정령",
+      "prompt": "Use case: stylized-concept. Asset type: one transparent-background full-body pet sprite for a Korean pixel-art idle RPG collection UI. Style: polished hand-crafted 16-bit pixel art, deliberately chunky square pixels, restrained 24-color palette, dark charcoal outline, stepped 3-tone shading, cute chibi proportions, readable silhouette at 64px. Front three-quarter view facing slightly left, centered, entire body visible, occupy about 75 percent of square canvas with generous clear margins. Friendly collectible companion rather than enemy. Consistent soft upper-left light. No text, no labels, no frame, no ground, no checkerboard, no scenery, no other characters, no photorealism, no smooth vector art, no soft bloom. Actual transparent alpha outside the subject.  Subject: Unique highest rarity: charming luminous pearl-white spirit with rounded small body, two flowing ribbon-like ears and a large curved fluffy tail containing clearly separated pastel aurora bands mint, cyan, lavender, pink and gold; small golden crown-like three-point head crest, large kind violet eyes. Ornate but readable, exceptional celestial companion, solid crisp pixel edges rather than blur.",
+      "sourcePath": "/Users/shindonghwi/.codex/generated_images/01a11937-1aef-7193-9f5b-f5bf6d43cd33/exec-774b8125-dc80-4a88-ad1e-bf5900ac2d27.png"
+    }
+  ]
+}

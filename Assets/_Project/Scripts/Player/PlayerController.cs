@@ -82,6 +82,7 @@ public class PlayerController : MonoBehaviour
         // 이동 중에도 충전하지만 일시정지/패배/스테이지 페이드 중에는 멈춥니다.
         if (movementEnabled && currentState != PlayerState.Dead)
         {
+            stats.TickPetShield(Time.deltaTime);
             if (skills != null && skills.isActiveAndEnabled) skills.Tick(Time.deltaTime);
             else if (skills == null) tripleStrike?.TickCooldown(Time.deltaTime);
         }
@@ -277,7 +278,7 @@ public class PlayerController : MonoBehaviour
                         target == null || target.IsDead) return;
                     int hitCount = skills == null && tripleStrike != null
                         ? tripleStrike.TryAttack(stats, target, moveDirection) : 0;
-                    if (hitCount == 0) target.TakeDamage(stats.RollAttackDamage(), stats.GetFinalArmorIgnoreRate());
+                    if (hitCount == 0) target.TakePlayerDamage(stats, stats.RollAttackDamage(), stats.GetFinalArmorIgnoreRate());
                 };
                 if (cleanerAnimator != null) cleanerAnimator.PlayBasicAttack(attackInterval, impact);
                 else impact();

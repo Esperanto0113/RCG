@@ -185,6 +185,15 @@ public class StageManager : MonoBehaviour
 
         GiveStageClearGold();
         GiveStageClearExp();
+        if (Mode == EncounterMode.Normal)
+        {
+            var stats = playerController != null ? playerController.GetComponent<PlayerStats>() : FindAnyObjectByType<PlayerStats>();
+            if (stats != null)
+            {
+                var pets = stats.GetComponent<PetManager>() ?? stats.gameObject.AddComponent<PetManager>();
+                pets.RewardStage(Progress.Chapter, Progress.Stage);
+            }
+        }
 
         // 마지막 타격의 모션이 끝날 때까지 이동과 페이드를 모두 기다립니다.
         if (playerController != null)

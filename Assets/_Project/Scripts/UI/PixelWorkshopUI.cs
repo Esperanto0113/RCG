@@ -71,6 +71,14 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         menu = GetComponentInChildren<ContentMenuUI>(true);
         popup = GetComponentInChildren<ContentPopupUI>(true);
         skillWindow = GetComponentInChildren<SkillWindowUI>(true);
+        var pets = player.GetComponent<PetManager>() ?? player.gameObject.AddComponent<PetManager>();
+        if (menu != null && popup != null)
+        {
+            var petWindow = GetComponent<PetCollectionUI>() ?? gameObject.AddComponent<PetCollectionUI>();
+            var entry = new ContentMenuUI.ContentEntry { id = "pets", displayName = "펫 도감", icon = PetArtwork.Get(PetCatalog.Get(PetFamily.Attack, 0)) };
+            entry.onOpen.AddListener(() => petWindow.Open(pets, popup));
+            menu.RegisterContent(entry);
+        }
         leftGutter = Rect("PortraitLeftGutter", transform).gameObject.AddComponent<Image>();
         rightGutter = Rect("PortraitRightGutter", transform).gameObject.AddComponent<Image>();
         leftGutter.color = rightGutter.color = Ink;

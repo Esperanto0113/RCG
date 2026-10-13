@@ -311,7 +311,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
             // 피해를 적용하기 전에 모션을 시작해야 즉사한 적도 이 모션의 완료를 기다립니다.
             Transform effectTarget = data.behavior == SkillBehavior.Shield ? transform : primary.transform;
             if (!BeginSkill(data, primary, direction, effectTarget)) return false;
-            cooldowns[data.skillId] = data.cooldown * (data.category == SkillCategory.Spray ?
+            cooldowns[data.skillId] = data.cooldown * player.GetPetCooldownMultiplier() * (data.category == SkillCategory.Spray ?
                 1f - Mathf.Clamp(player.TreeBonus(SkillPassive.SprayCooldown), 0, 25) / 100f : 1f);
             if (data.actionDuration <= 0) ScheduleImpact(data, primary, direction);
             LastCastId = data.skillId;
@@ -362,7 +362,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
             regenBuff.Apply(data.regenMaxHPPerSecond, data.effectDuration);
             if (Living(primary))
             {
-                if (data.damageMultiplier > 0) { primary.TakeDamage(rolled * data.damageMultiplier, ignore); LastDamageTicks++; }
+                if (data.damageMultiplier > 0) { primary.TakePlayerDamage(player, rolled * data.damageMultiplier, ignore); LastDamageTicks++; }
                 LastHitCount = 1;
                 if (Living(primary))
                 {
@@ -408,15 +408,15 @@ public sealed class PlayerSkillManager : MonoBehaviour
             float raw = data.behavior == SkillBehavior.Chain ? chainPower : scaled * (data.damageMultiplier + (data.consumeWear ? stacks * data.wearBurstPerStack : 0));
             raw *= (1 + bonus / 100f) * fx.ConsumeWetMultiplier();
             float healthBefore = enemy.currentHP;
-            float expected = enemy.CalculateDamage(raw, ignore);
+            float expected = enemy.CalculatePlayerDamage(player, raw, ignore);
             for (int hit = 0; hit < data.hitCount && Living(enemy); hit++)
-            { enemy.TakeDamage(raw / data.hitCount, ignore); LastDamageTicks++; }
+            { enemy.TakePlayerDamage(player, raw / data.hitCount, ignore); LastDamageTicks++; }
             LastHitCount++;
             if (Living(enemy) && settlement > 0) enemy.TakeResolvedDamage(settlement);
             if (Living(enemy))
             {
                 if (data.armorReductionPercent > 0) fx.ApplyArmorReduction(data.armorReductionPercent + stacks * data.armorReductionPerWear, data.effectDuration);
-                if (data.wearStacks > 0) fx.AddWear(data.wearStacks, attack, player.GetFinalArmorIgnoreRate(), data.refreshWear);
+                if (data.wearStacks > 0) fx.AddWear(data.wearStacks, attack * player.GetBossDamageMultiplier(enemy.isBoss), player.GetFinalArmorIgnoreRate(), data.refreshWear);
                 float threshold = enemy.isBoss ? data.executeBossPercent : enemy.GetComponent<EliteMonster>() != null ? data.executeElitePercent : data.executeNormalPercent;
                 if (threshold > 0 && enemy.currentHP <= enemy.maxHP * threshold / 100f)
                 { executed = true; enemy.TakeResolvedDamage(enemy.currentHP); }
@@ -458,7 +458,7 @@ public sealed class PlayerSkillManager : MonoBehaviour
                 {
                     float rawSpray = player.RollAttackDamage() * data.damageMultiplier / data.hitCount;
                     for (int hit = 0; hit < data.hitCount && Living(enemy); hit++)
-                    { enemy.TakeDamage(rawSpray, player.GetFinalArmorIgnoreRate()); LastDamageTicks++; }
+                    { enemy.TakePlayerDamage(player, rawSpray, player.GetFinalArmorIgnoreRate()); LastDamageTicks++; }
                 }
                 if (Living(enemy))
                 {
@@ -498,10 +498,10 @@ public sealed class PlayerSkillManager : MonoBehaviour
                     targetRaw *= 1f + bonus / 100f;
                 }
                 float healthBefore = enemy.currentHP;
-                float expected = enemy.CalculateDamage(targetRaw * wet / hits, player.GetFinalArmorIgnoreRate());
+                float expected = enemy.CalculatePlayerDamage(player, targetRaw * wet / hits, player.GetFinalArmorIgnoreRate());
                 for (int i = 0; i < hits && Living(enemy); i++)
                 {
-                    enemy.TakeDamage(targetRaw * wet / hits, player.GetFinalArmorIgnoreRate());
+                    enemy.TakePlayerDamage(player, targetRaw * wet / hits, player.GetFinalArmorIgnoreRate());
                     LastDamageTicks++;
                 }
                 affectedTargets.Add(enemy);
@@ -539,7 +539,8 @@ public sealed class PlayerSkillManager : MonoBehaviour
         int direction = primary != null && primary.transform.position.x < transform.position.x ? -1 : 1;
         Transform target = data.behavior == SkillBehavior.Shield ? transform : primary.transform;
         if (!BeginSkill(data, primary, direction, target)) return false;
-        cooldowns[id] = IgnoreCooldown ? 0 : data.cooldown;
+        cooldowns[id] = IgnoreCooldown ? 0 : data.cooldown * player.GetPetCooldownMultiplier() *
+            (data.category == SkillCategory.Spray ? 1 - Mathf.Clamp(player.TreeBonus(SkillPassive.SprayCooldown), 0, 25) / 100f : 1);
         if (data.actionDuration <= 0) ScheduleImpact(data, primary, direction);
         LastCastId = id;
         CastCount++;

@@ -136,9 +136,29 @@ public static class ChapterFrameAnimationValidation
                 animator.PlayAttack(root + Vector3.left);
                 Invoke(animator, "Advance", .24f);
                 Require(body.sprite == animation.Sample(0, .24f, 0, false, 0), "Runtime impact pose");
+                var attackSprite = body.sprite;
+                var posePosition = body.transform.localPosition;
+                var poseScale = body.transform.localScale;
                 animator.PlayHit();
-                Require(body.sprite == animation.Sample(0, -1, .12f, false, 0), "Runtime recoil pose");
+                Require(body.sprite == attackSprite, "Hit preserves attack pose instead of selecting recoil frames");
+                Require(body.transform.localPosition == posePosition && body.transform.localScale == poseScale,
+                    "Hit never shakes or squashes the enemy");
+                Require(Mathf.Approximately(body.color.a, 1f), "Blink starts at normal opacity");
+                for (int pulse = 0; pulse < 3; pulse++)
+                {
+                    Invoke(animator, "Advance", .06f);
+                    Require(Mathf.Abs(body.color.a - .55f) < .001f, "Each pulse gently fades the enemy");
+                    animator.PlayHit();
+                    Require(Mathf.Abs(body.color.a - .55f) < .001f, "Repeated hits do not rewind an active pulse");
+                    Invoke(animator, "Advance", .06f);
+                    Require(Mathf.Abs(body.color.a - 1f) < .001f, "Each of three pulses restores opacity");
+                }
+                Invoke(animator, "Advance", .04f);
+                Require(Mathf.Approximately(body.color.a, 1f), "Opacity remains normal after the third pulse");
+                animator.PlayHit();
+                Invoke(animator, "Advance", .06f);
                 animator.PlayDeath();
+                Require(Mathf.Approximately(body.color.a, 1f), "Death clears hit transparency");
                 Invoke(animator, "Advance", .25f);
                 Require(animator.DeathComplete && body.sprite == animation.Sample(0, -1, 0, true, .25f), "Runtime death finishes");
                 Require(enemy.transform.position == root, "Animation never moves combat root");

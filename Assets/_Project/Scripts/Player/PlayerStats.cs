@@ -79,6 +79,39 @@ public class PlayerStats : MonoBehaviour
     /* ================= 장비 보너스 ================= */
 
     public EquipmentStatBonus equipmentBonus = new EquipmentStatBonus();
+    public float PetShield { get; private set; }
+    float petShieldTime;
+    public float PetShieldCapacity => GetFinalMaxHP() * PetBonus(PetBuff.Shield) / 100f;
+    public float GetPetCooldownMultiplier() => 1 - Mathf.Clamp(PetBonus(PetBuff.CooldownReduction), 0, 50) / 100f;
+    public float GetBossDamageMultiplier(bool isBoss) => isBoss ? 1 + PetBonus(PetBuff.BossDamage) / 100f : 1;
+    // Reserved integration point; no special currency is awarded until that system exists.
+    public float GetSpecialCurrencyGainMultiplier() => 1 + PetBonus(PetBuff.SpecialCurrency) / 100f;
+    public float GetEquipmentDropChance(float baseChance) => Mathf.Clamp(baseChance * (1 + PetBonus(PetBuff.EquipmentDrop) / 100f), 0, 100);
+    public void TickPetShield(float deltaTime)
+    {
+        if (currentHP <= 0 || deltaTime <= 0 || float.IsNaN(deltaTime) || float.IsInfinity(deltaTime)) return;
+        if (PetShieldCapacity <= 0) { PetShield = 0; petShieldTime = 0; return; }
+        petShieldTime += deltaTime;
+        PetShield = Mathf.Min(PetShield, PetShieldCapacity);
+        if (petShieldTime >= PetCatalog.ShieldRefillSeconds)
+        {
+            petShieldTime %= PetCatalog.ShieldRefillSeconds;
+            PetShield = PetShieldCapacity; // Refresh, never stack.
+        }
+    }
+
+    readonly float[] petBonuses = new float[System.Enum.GetValues(typeof(PetBuff)).Length];
+    public float PetBonus(PetBuff effect) => petBonuses[(int)effect];
+    public void SetPetBonuses(PetCollection collection)
+    {
+        float ratio = Mathf.Clamp01(currentHP / Mathf.Max(1, GetFinalMaxHP()));
+        foreach (PetBuff effect in System.Enum.GetValues(typeof(PetBuff)))
+            petBonuses[(int)effect] = collection != null ? collection.Bonus(effect) : 0;
+        currentHP = GetFinalMaxHP() * ratio;
+        PetShield = Mathf.Min(PetShield, PetShieldCapacity);
+        if (PetShieldCapacity <= 0) petShieldTime = 0;
+    }
+
     readonly float[] treeBonuses = new float[System.Enum.GetValues(typeof(SkillPassive)).Length];
 
     public float TreeBonus(SkillPassive effect) => treeBonuses[(int)effect];
@@ -125,34 +158,34 @@ public class PlayerStats : MonoBehaviour
     }
 
     public float GetFinalAttackPower()
-        => (baseAttackPower + levelAttackPower + goldAttackPower + GetEquipmentBonus().attackPower) * (1f + TreeBonus(SkillPassive.Attack) / 100f);
+        => (baseAttackPower + levelAttackPower + goldAttackPower + GetEquipmentBonus().attackPower) * (1f + (TreeBonus(SkillPassive.Attack) + PetBonus(PetBuff.Attack)) / 100f);
 
     public float GetFinalAttackSpeed()
-        => (baseAttackSpeed + levelAttackSpeed + goldAttackSpeed + GetEquipmentBonus().attackSpeed) * (1f + (GetComponent<PlayerSkillManager>()?.AttackSpeedBuff ?? 0f) / 100f);
+        => (baseAttackSpeed + levelAttackSpeed + goldAttackSpeed + GetEquipmentBonus().attackSpeed) * (1f + ((GetComponent<PlayerSkillManager>()?.AttackSpeedBuff ?? 0f) + PetBonus(PetBuff.AttackSpeed)) / 100f);
 
     public float GetFinalHPRegen()
-        => (baseHPRegen + levelHPRegen + goldHPRegen + GetEquipmentBonus().hpRegen) * (1f + TreeBonus(SkillPassive.HPRegen) / 100f);
+        => (baseHPRegen + levelHPRegen + goldHPRegen + GetEquipmentBonus().hpRegen) * (1f + (TreeBonus(SkillPassive.HPRegen) + PetBonus(PetBuff.HPRegen)) / 100f);
 
     public float GetFinalMaxHP()
-        => (maxHP + GetEquipmentBonus().maxHP) * (1f + TreeBonus(SkillPassive.MaxHP) / 100f);
+        => (maxHP + GetEquipmentBonus().maxHP) * (1f + (TreeBonus(SkillPassive.MaxHP) + PetBonus(PetBuff.MaxHP)) / 100f);
 
     public float GetFinalDefense()
-        => (defense + GetEquipmentBonus().defense) * (1f + TreeBonus(SkillPassive.Defense) / 100f);
+        => (defense + GetEquipmentBonus().defense) * (1f + (TreeBonus(SkillPassive.Defense) + PetBonus(PetBuff.Defense)) / 100f);
 
     public float GetFinalCriticalChance()
-        => Mathf.Clamp(criticalChance + GetEquipmentBonus().criticalChance + TreeBonus(SkillPassive.CriticalChance) + (GetComponent<PlayerSkillManager>()?.CriticalChanceBuff ?? 0f), 0, 100);
+        => Mathf.Clamp(criticalChance + PetBonus(PetBuff.CriticalChance) + GetEquipmentBonus().criticalChance + TreeBonus(SkillPassive.CriticalChance) + (GetComponent<PlayerSkillManager>()?.CriticalChanceBuff ?? 0f), 0, 100);
 
     public float GetFinalCriticalDamage()
-        => criticalDamage + GetEquipmentBonus().criticalDamage + TreeBonus(SkillPassive.CriticalDamage) + (GetComponent<PlayerSkillManager>()?.CriticalDamageBuff ?? 0f);
+        => criticalDamage + PetBonus(PetBuff.CriticalDamage) + GetEquipmentBonus().criticalDamage + TreeBonus(SkillPassive.CriticalDamage) + (GetComponent<PlayerSkillManager>()?.CriticalDamageBuff ?? 0f);
 
     public float GetFinalArmorIgnoreRate()
         => Mathf.Clamp(armorIgnoreRate + GetEquipmentBonus().armorIgnoreRate + TreeBonus(SkillPassive.ArmorIgnore), 0, 100);
 
     public float GetGoldGainMultiplier()
-        => (goldGainPercent + TreeBonus(SkillPassive.Gold)) / 100f;
+        => (goldGainPercent + TreeBonus(SkillPassive.Gold) + PetBonus(PetBuff.Gold)) / 100f;
 
     public float GetExpGainMultiplier()
-        => (expGainPercent + TreeBonus(SkillPassive.Experience)) / 100f;
+        => (expGainPercent + TreeBonus(SkillPassive.Experience) + PetBonus(PetBuff.Experience)) / 100f;
 
     // 모든 골드 보상은 이 메서드를 거쳐 골드 획득량 강화가 빠지지 않게 한다.
     public float AddGold(float baseAmount)
@@ -211,12 +244,19 @@ public class PlayerStats : MonoBehaviour
         if (currentHP <= 0f) return;
         // 방어력을 적용하되 최소 1 피해는 들어오게 합니다.
         float damage = Mathf.Max(enemyAttack - GetFinalDefense(), 1f);
+        damage *= 1 - Mathf.Clamp(PetBonus(PetBuff.DamageReduction), 0, 50) / 100f;
         var skills = GetComponent<PlayerSkillManager>();
         if (skills != null) damage = skills.AbsorbDamage(damage);
+        float absorbed = Mathf.Min(damage, PetShield);
+        PetShield -= absorbed;
+        damage -= absorbed;
         currentHP -= damage;
 
         if (currentHP <= 0f)
+        {
+            PetShield = 0; petShieldTime = 0;
             GetComponent<PlayerController>()?.OnDeath();
+        }
     }
 
     /* ================= 경험치 ================= */

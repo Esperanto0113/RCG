@@ -55,6 +55,12 @@ public class EnemyStats : MonoBehaviour
         LogLifecycle($"[Enemy] {enemyName} 생성");
     }
 
+    public float CalculatePlayerDamage(PlayerStats source, float attack, float armorIgnoreRate)
+        => CalculateDamage(attack * (source != null ? source.GetBossDamageMultiplier(isBoss) : 1), armorIgnoreRate);
+
+    public void TakePlayerDamage(PlayerStats source, float attack, float armorIgnoreRate)
+        => TakeResolvedDamage(CalculatePlayerDamage(source, attack, armorIgnoreRate));
+
     public void TakeDamage(float attackPower, float armorIgnoreRate)
     {
         // 플레이어의 방어 무시율을 반영해 최종 피해를 계산합니다.

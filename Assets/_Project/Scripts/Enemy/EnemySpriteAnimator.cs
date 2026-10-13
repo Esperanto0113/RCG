@@ -8,6 +8,9 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
     public enum MonsterKind { Dust, Elite, Boss }
     public const float AttackImpactTime = 0.24f;
     const float AttackDuration = 0.68f;
+    const float HitDuration = 0.12f;
+    const float BlinkDuration = 0.36f;
+    const int BlinkCount = 3;
     const float DeathDuration = 0.24f;
     const float BurstTime = 0.03f;
     const float GroundY = -0.5f;
@@ -73,6 +76,7 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
     float clock;
     float attackTime = -1f;
     float hitTime;
+    float blinkTime;
     float deathTime;
     bool dying;
     Vector3 restingScale;
@@ -149,7 +153,7 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         atlas = CachedData[index];
         ClearBurst();
         dying = false;
-        deathTime = hitTime = 0f;
+        deathTime = hitTime = blinkTime = 0f;
         attackTime = -1f;
         body.sprite = frames[0];
         float scale = Heights[index] * 128f / atlas.referenceHeight;
@@ -179,7 +183,14 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         if (!dying) RenderFrame();
     }
 
-    public void PlayHit() { if (!dying && hitTime <= 0f) { hitTime = 0.12f; RenderFrame(); } }
+    // Visual pulses have their own timer so they never extend combat hit-stun.
+    public void PlayHit()
+    {
+        if (dying) return;
+        if (hitTime <= 0f) hitTime = HitDuration;
+        if (blinkTime <= 0f) blinkTime = BlinkDuration;
+        RenderFrame();
+    }
 
     public void PlayDeath()
     {
@@ -188,6 +199,7 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         deathTime = 0f;
         attackTime = -1f;
         hitTime = 0f;
+        blinkTime = 0f;
         if (frameAnimation == null) CreateBurst();
         RenderFrame();
     }
@@ -212,6 +224,7 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
                 if (attackTime >= AttackDuration) { attackTime = -1f; clock = 0f; }
             }
             hitTime = Mathf.Max(0f, hitTime - dt);
+            blinkTime = Mathf.Max(0f, blinkTime - dt);
         }
         RenderFrame();
     }
@@ -221,11 +234,12 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         if (body == null || frames == null) return;
         if (frameAnimation != null)
         {
-            body.sprite = frameAnimation.Sample(clock, attackTime, hitTime, dying, deathTime);
+            // Damage changes opacity only; never switch to authored recoil frames.
+            body.sprite = frameAnimation.Sample(clock, attackTime, 0f, dying, deathTime);
             body.transform.localScale = restingScale;
             body.transform.localPosition = new Vector3(0, GroundY, -.02f);
             body.transform.localRotation = Quaternion.identity;
-            body.color = Color.white;
+            body.color = HitBlink(Color.white);
             return;
         }
         if (dying) { RenderBurst(); return; }
@@ -235,12 +249,22 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
         int index = clip.frames[Sample(time, clip.starts)];
         body.sprite = frames[index];
         FrameData frame = atlas.frames[index];
-        // A single gentle warm pulse replaces repeated transparency strobes.
-        float hit = Mathf.SmoothStep(0f, 1f, hitTime / 0.12f);
         Color tint = new Color(frame.tintR, frame.tintG, frame.tintB, 1f);
         if (QualitySettings.activeColorSpace == ColorSpace.Gamma) tint = tint.gamma;
-        body.color = chapterTint * new Color(tint.r, tint.g * (1f - 0.10f * hit),
-            tint.b * (1f - 0.16f * hit), 1f);
+        body.color = HitBlink(chapterTint * tint);
+    }
+
+    Color HitBlink(Color color)
+    {
+        // Three smooth opacity dips: fully visible -> slightly faded -> fully visible.
+        // Incoming hits do not rewind an active sequence.
+        if (!dying && blinkTime > 0f)
+        {
+            float progress = 1f - blinkTime / BlinkDuration;
+            float pulse = .5f - .5f * Mathf.Cos(progress * BlinkCount * Mathf.PI * 2f);
+            color.a *= Mathf.Lerp(1f, .55f, pulse);
+        }
+        return color;
     }
 
     void RenderOriginalArtwork()
@@ -254,16 +278,15 @@ public sealed class EnemySpriteAnimator : MonoBehaviour
             if (attackTime < AttackImpactTime) anticipation = attackTime / AttackImpactTime;
             else strike = Mathf.Sin(Mathf.Clamp01((attackTime - AttackImpactTime) / (AttackDuration - AttackImpactTime)) * Mathf.PI);
         }
-        float hit = Mathf.Clamp01(hitTime / .12f);
-        float sx = 1f + pulse - anticipation * .05f + strike * .09f + hit * .025f;
-        float sy = 1f - pulse + anticipation * .035f - strike * .05f - hit * .025f;
+        float sx = 1f + pulse - anticipation * .05f + strike * .09f;
+        float sy = 1f - pulse + anticipation * .035f - strike * .05f;
         body.transform.localScale = Vector3.Scale(restingScale, new Vector3(sx, sy, 1));
         float direction = body.flipX ? 1 : -1;
         float lunge = direction * VisualHeight * (.09f * strike - .025f * anticipation);
         body.transform.localPosition = new Vector3(lunge,
             GroundY - artworkMinY * restingScale.y * sy, -.02f);
         body.transform.localRotation = Quaternion.identity;
-        body.color = new Color(1, 1 - .10f * hit, 1 - .16f * hit, 1);
+        body.color = HitBlink(Color.white);
     }
 
     void CreateBurst()

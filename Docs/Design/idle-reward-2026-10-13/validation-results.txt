@@ -1,0 +1,104 @@
+Unity 6000.5.0f1; isolated clone /private/tmp/rcg-idle-ui-20261013
+IdleRewardWindowValidation.Run: exit code 0
+[IdleRewardWindowValidation] PASS New player with no offline reward has no empty automatic popup
+[IdleRewardWindowValidation] PASS Quest page has no idle claim button
+[IdleRewardWindowValidation] PASS Login loads isolated saved progress
+[IdleRewardWindowValidation] PASS Login automatically opens independent reward popup
+[IdleRewardWindowValidation] PASS 48 hours offline plus stored time is capped at 12 hours
+[IdleRewardWindowValidation] PASS Popup displays capped time
+[IdleRewardWindowValidation] PASS Popup shows highest stage used for rewards
+[IdleRewardWindowValidation] PASS Higher stage increases both rewards for equal time
+[IdleRewardWindowValidation] PASS Gold preview uses payout calculation
+[IdleRewardWindowValidation] PASS Experience preview uses payout calculation
+[IdleRewardWindowValidation] PASS Readable label Welcome
+[IdleRewardWindowValidation] PASS Readable label IdleTimeTitle
+[IdleRewardWindowValidation] PASS Readable label IdleTime
+[IdleRewardWindowValidation] PASS Readable label RewardStage
+[IdleRewardWindowValidation] PASS Readable label GoldTitle
+[IdleRewardWindowValidation] PASS Readable label GoldAmount
+[IdleRewardWindowValidation] PASS Readable label ExperienceTitle
+[IdleRewardWindowValidation] PASS Readable label ExperienceAmount
+[IdleRewardWindowValidation] PASS Readable label IdleLimit
+[IdleRewardWindowValidation] PASS Readable label IdleRewardNotice
+[IdleRewardWindowValidation] PASS Readable label Label
+[IdleRewardWindowValidation] PASS Dismissal preserves rewards without repeating popup
+[IdleRewardWindowValidation] PASS Menu contains no idle reward entry
+[IdleRewardWindowValidation] PASS Existing login reward page can be reused
+[IdleRewardWindowValidation] PASS Button state ClaimIdleReward
+[IdleRewardWindowValidation] PASS Failed save keeps popup and rolls back time, gold, experience
+[IdleRewardWindowValidation] PASS Save failure offers retry
+[IdleRewardWindowValidation] PASS Button state ClaimIdleReward
+[IdleRewardWindowValidation] PASS Successful reward claim closes popup and clears accrued time
+[IdleRewardWindowValidation] PASS Gold payout equals preview
+[IdleRewardWindowValidation] PASS Experience payout equals preview
+[IdleRewardWindowValidation] PASS Receipt saved and idle quest tracks independent claim
+[IdleRewardWindowValidation] PASS Repeated click cannot grant a second payout
+[IdleRewardWindowValidation] PASS Claimed login popup stays closed
+[IdleRewardWindowValidation] PASS Button state ClaimIdleReward
+[IdleRewardWindowValidation] PASS Readable label Welcome
+[IdleRewardWindowValidation] PASS Readable label IdleTimeTitle
+[IdleRewardWindowValidation] PASS Readable label IdleTime
+[IdleRewardWindowValidation] PASS Readable label RewardStage
+[IdleRewardWindowValidation] PASS Readable label GoldTitle
+[IdleRewardWindowValidation] PASS Readable label GoldAmount
+[IdleRewardWindowValidation] PASS Readable label ExperienceTitle
+[IdleRewardWindowValidation] PASS Readable label ExperienceAmount
+[IdleRewardWindowValidation] PASS Readable label IdleLimit
+[IdleRewardWindowValidation] PASS Readable label IdleRewardNotice
+[IdleRewardWindowValidation] PASS Readable label Label
+[IdleRewardWindowValidation] PASS Desktop focus change creates no offline reward or popup session
+[IdleRewardWindowValidation] PASS Mobile resume announces two accrued hours once
+[IdleRewardWindowValidation] PASS Automatic reward waits for other content popup to close
+[IdleRewardWindowValidation] PASS Deferred resume reward opens when popup becomes available
+[IdleRewardWindowValidation] PASS Readable label Welcome
+[IdleRewardWindowValidation] PASS Readable label IdleTimeTitle
+[IdleRewardWindowValidation] PASS Readable label IdleTime
+[IdleRewardWindowValidation] PASS Readable label RewardStage
+[IdleRewardWindowValidation] PASS Readable label GoldTitle
+[IdleRewardWindowValidation] PASS Readable label GoldAmount
+[IdleRewardWindowValidation] PASS Readable label ExperienceTitle
+[IdleRewardWindowValidation] PASS Readable label ExperienceAmount
+[IdleRewardWindowValidation] PASS Readable label IdleLimit
+[IdleRewardWindowValidation] PASS Readable label IdleRewardNotice
+[IdleRewardWindowValidation] PASS Readable label Label
+[IdleRewardWindowValidation] PASS Scroll remains usable at (650.00, 840.00)
+[IdleRewardWindowValidation] PASS No horizontal overflow at (650.00, 840.00)
+[IdleRewardWindowValidation] PASS Readable label Welcome
+[IdleRewardWindowValidation] PASS Readable label IdleTimeTitle
+[IdleRewardWindowValidation] PASS Readable label IdleTime
+[IdleRewardWindowValidation] PASS Readable label RewardStage
+[IdleRewardWindowValidation] PASS Readable label GoldTitle
+[IdleRewardWindowValidation] PASS Readable label GoldAmount
+[IdleRewardWindowValidation] PASS Readable label ExperienceTitle
+[IdleRewardWindowValidation] PASS Readable label ExperienceAmount
+[IdleRewardWindowValidation] PASS Readable label IdleLimit
+[IdleRewardWindowValidation] PASS Readable label IdleRewardNotice
+[IdleRewardWindowValidation] PASS Readable label Label
+[IdleRewardWindowValidation] PASS Scroll remains usable at (360.00, 620.00)
+[IdleRewardWindowValidation] PASS No horizontal overflow at (360.00, 620.00)
+[IdleRewardWindowValidation] PASS Readable label Welcome
+[IdleRewardWindowValidation] PASS Readable label IdleTimeTitle
+[IdleRewardWindowValidation] PASS Readable label IdleTime
+[IdleRewardWindowValidation] PASS Readable label RewardStage
+[IdleRewardWindowValidation] PASS Readable label GoldTitle
+[IdleRewardWindowValidation] PASS Readable label GoldAmount
+[IdleRewardWindowValidation] PASS Readable label ExperienceTitle
+[IdleRewardWindowValidation] PASS Readable label ExperienceAmount
+[IdleRewardWindowValidation] PASS Readable label IdleLimit
+[IdleRewardWindowValidation] PASS Readable label IdleRewardNotice
+[IdleRewardWindowValidation] PASS Readable label Label
+[IdleRewardWindowValidation] PASS Scroll remains usable at (908.00, 380.00)
+[IdleRewardWindowValidation] PASS No horizontal overflow at (908.00, 380.00)
+[IdleRewardWindowValidation] PASS Readable label Welcome
+[IdleRewardWindowValidation] PASS Readable label IdleTimeTitle
+[IdleRewardWindowValidation] PASS Readable label IdleTime
+[IdleRewardWindowValidation] PASS Readable label RewardStage
+[IdleRewardWindowValidation] PASS Readable label GoldTitle
+[IdleRewardWindowValidation] PASS Readable label GoldAmount
+[IdleRewardWindowValidation] PASS Readable label ExperienceTitle
+[IdleRewardWindowValidation] PASS Readable label ExperienceAmount
+[IdleRewardWindowValidation] PASS Readable label IdleLimit
+[IdleRewardWindowValidation] PASS Readable label IdleRewardNotice
+[IdleRewardWindowValidation] PASS Readable label Label
+[IdleRewardWindowValidation] PASS Repeated open reuses one reward page
+[IdleRewardWindowValidation] PASS 101 checks passed

@@ -162,7 +162,7 @@ public static class PixelWorkshopValidation
         uiCamera.enabled = false; captureCanvas.worldCamera = uiCamera;
         Camera.main.cullingMask &= ~uiCamera.cullingMask;
         Canvas.ForceUpdateCanvases();
-        ui.SendMessage("Layout", SendMessageOptions.RequireReceiver);
+        typeof(PixelWorkshopUI).GetMethod("Layout", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(ui, null);
     }
     static Texture2D Render(Camera camera)
     {

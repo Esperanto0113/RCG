@@ -1,5 +1,7 @@
 # 퀘스트·업적 UI
 
+2026-10-13 변경: 일반 방치 보상은 접속 시 자동 표시하는 독립 창으로 분리되었습니다. 별도 메뉴 항목은 없으며 퀘스트 하단에는 모두 수령 버튼만 남습니다. 아래는 10월 8일 구현 기록이며 최신 화면은 [방치 보상 분리 작업](../idle-reward-2026-10-13/README.md)을 참조하세요.
+
 브랜치: SKILL. 기존 도트 작업실 프레임, NeoDunggeunmo 한글 폰트 및 ContentPopupUI를 사용합니다.
 
 - Canva 시안: https://www.canva.com/d/mRYmB1X_U-qpOo5 (`DAHXM3PiMWI`, 일일·주간·업적 3페이지).

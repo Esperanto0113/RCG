@@ -21,9 +21,9 @@ public sealed class QuestWindowUI : MonoBehaviour
     QuestManager manager;
     RectTransform root, viewport, board, footer, summary, filterBar, rowsRoot;
     ScrollRect scroll;
-    TMP_Text wallet, reset, activity, helper, rewardDetail, notice, idleLabel;
+    TMP_Text wallet, reset, activity, helper, rewardDetail, notice;
     Image activityFill;
-    Button selectedRewardClaim, claimAll, idleClaim;
+    Button selectedRewardClaim, claimAll;
     readonly Button[] tabs = new Button[3], filters = new Button[3], milestones = new Button[4];
     readonly List<Row> rows = new List<Row>();
     int selectedTab, selectedCategory, selectedMilestone = 25;
@@ -124,10 +124,7 @@ public sealed class QuestWindowUI : MonoBehaviour
         footer = Rect("QuestFooter", root);
         notice = Text("QuestNotice", footer, "", 10, 4, 0, Width - 8, 30);
         notice.textWrappingMode = TextWrappingModes.Normal;
-        idleClaim = Button("ClaimIdleReward", footer, "", 0, 34, 166, 52, ClaimIdle);
-        idleLabel = idleClaim.GetComponentInChildren<TMP_Text>(); idleLabel.textWrappingMode = TextWrappingModes.Normal;
-        FitTextSize(idleLabel, 12);
-        claimAll = Button("ClaimAllQuests", footer, "모두 수령", 174, 34, 186, 52, ClaimAll, "green");
+        claimAll = Button("ClaimAllQuests", footer, "모두 수령", 0, 34, Width, 52, ClaimAll, "green");
     }
     void Layout()
     {
@@ -157,15 +154,13 @@ public sealed class QuestWindowUI : MonoBehaviour
         {
             wallet.text = "반짝 -    입장권 -"; reset.text = "퀘스트 정보를 불러오지 못했습니다.";
             notice.text = "창을 닫고 다시 열어주세요.";
-            claimAll.interactable = idleClaim.interactable = selectedRewardClaim.interactable = false;
+            claimAll.interactable = selectedRewardClaim.interactable = false;
             return;
         }
         wallet.text = $"반짝 {manager.Sparkles:N0}    입장권 {manager.DungeonTickets:N0}";
         notice.text = !string.IsNullOrEmpty(manager.LastError) ? manager.LastError :
             !string.IsNullOrEmpty(feedback) ? feedback : manager.LastNotice;
         notice.color = string.IsNullOrEmpty(manager.LastError) ? Muted : Orange;
-        idleLabel.text = "방치 수당\n" + Duration(TimeSpan.FromHours(Math.Max(0, manager.IdleHoursAvailable)));
-        idleClaim.interactable = manager.IdleHoursAvailable >= 1.0 / 60;
         int count, ready = 0;
         if (achievements)
         {
@@ -255,7 +250,6 @@ public sealed class QuestWindowUI : MonoBehaviour
         Refresh();
     }
     void ClaimMilestone() { Claim(() => manager.ClaimMilestone(Period, selectedMilestone), "활약도 단계 보상을 받았습니다."); }
-    void ClaimIdle() { Claim(() => manager.ClaimIdleReward(), "방치 수당을 받았습니다."); }
     void ClaimAll()
     {
         if (manager == null) return;

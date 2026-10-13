@@ -1,0 +1,776 @@
+Unity 6000.5.0f1, QuestWindowValidation.Run, exit code 0
+[QuestWindowValidation] PASS Exactly one menu entry
+[QuestWindowValidation] PASS Content_quests expected state
+[QuestWindowValidation] PASS Menu opens real quest window
+[QuestWindowValidation] PASS Daily tasks loaded from runtime API
+[QuestWindowValidation] PASS Idle reward action is separate from quests
+[QuestWindowValidation] PASS Independent idle claim prepares daily task fixture
+[QuestWindowValidation] PASS Idle payout clears accrued time
+[QuestWindowValidation] PASS Claim expected state
+[QuestWindowValidation] PASS Claim expected state
+[QuestWindowValidation] PASS Claim expected state
+[QuestWindowValidation] PASS Three individual claims grant activity 30
+[QuestWindowValidation] PASS ClaimMilestone expected state
+[QuestWindowValidation] PASS Selected milestone pays through UI
+[QuestWindowValidation] PASS ClaimMilestone expected state
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 0    입장권 0
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 초기화까지 13:57:07 · 매일 04시
+[QuestWindowValidation] PASS No truncated text: ActivityValue / 오늘의 활약도  30/100
+[QuestWindowValidation] PASS No truncated text: Label / 25
+[QuestWindowValidation] PASS No truncated text: Label / 50
+[QuestWindowValidation] PASS No truncated text: Label / 75
+[QuestWindowValidation] PASS No truncated text: Label / 100
+[QuestWindowValidation] PASS No truncated text: MilestoneReward / 25 활약도 보상
+[QuestWindowValidation] PASS No truncated text: Label / 수령 완료
+[QuestWindowValidation] PASS No truncated text: ActivityHint / 12개 중 10개 수령하면 활약도 100
+[QuestWindowValidation] PASS No truncated text: Title / 오늘도 출근
+[QuestWindowValidation] PASS No truncated text: Description / 오늘 게임에 접속하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 기본 청소
+[QuestWindowValidation] PASS No truncated text: Description / 적 100마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 100 / 100
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 구역 정리
+[QuestWindowValidation] PASS No truncated text: Description / 적 20마리 묶음 1회 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 청소 기술 연습
+[QuestWindowValidation] PASS No truncated text: Description / 적 150마리 청소하기 (기술 연습 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 150 / 150
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 수령
+[QuestWindowValidation] PASS No truncated text: Title / 근무 시간
+[QuestWindowValidation] PASS No truncated text: Description / 실제 전투 5분 참여하기
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 300
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 수령
+[QuestWindowValidation] PASS No truncated text: Title / 추가 작업
+[QuestWindowValidation] PASS No truncated text: Description / 적 200마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 200 / 200
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 수령
+[QuestWindowValidation] PASS No truncated text: Title / 실력 향상
+[QuestWindowValidation] PASS No truncated text: Description / 골드 강화 또는 자유 스탯 1회 투자하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 수령
+[QuestWindowValidation] PASS No truncated text: Title / 장비 점검
+[QuestWindowValidation] PASS No truncated text: Description / 장비 획득 또는 착용 변경 1회 하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 수령
+[QuestWindowValidation] PASS No truncated text: Title / 쉬는 동안 번 수당
+[QuestWindowValidation] PASS No truncated text: Description / 일반 방치 수당 1회 받기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 수령
+[QuestWindowValidation] PASS No truncated text: Title / 까다로운 청소
+[QuestWindowValidation] PASS No truncated text: Description / 정예 또는 보스 1마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 수령
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 출근
+[QuestWindowValidation] PASS No truncated text: Description / 적 250마리 청소하기 (던전 입장 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 250 / 250
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 수령
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 완료
+[QuestWindowValidation] PASS No truncated text: Description / 적 묶음 5회 청소하기 (던전 완료 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 5 / 5
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 수령
+[QuestWindowValidation] PASS No truncated text: QuestNotice / 활약도 단계 보상을 받았습니다.
+[QuestWindowValidation] PASS No truncated text: Label / 모두 수령 (9)
+[QuestWindowValidation] PASS ClaimAllQuests expected state
+[QuestWindowValidation] PASS UI claim all reaches activity 100 without dungeon
+[QuestWindowValidation] PASS UI claim all pays four real milestones
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 30    입장권 1
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 초기화까지 13:57:07 · 매일 04시
+[QuestWindowValidation] PASS No truncated text: ActivityValue / 오늘의 활약도  100/100
+[QuestWindowValidation] PASS No truncated text: Label / 25
+[QuestWindowValidation] PASS No truncated text: Label / 50
+[QuestWindowValidation] PASS No truncated text: Label / 75
+[QuestWindowValidation] PASS No truncated text: Label / 100
+[QuestWindowValidation] PASS No truncated text: MilestoneReward / 25 활약도 보상
+[QuestWindowValidation] PASS No truncated text: Label / 수령 완료
+[QuestWindowValidation] PASS No truncated text: ActivityHint / 12개 중 10개 수령하면 활약도 100
+[QuestWindowValidation] PASS No truncated text: Title / 오늘도 출근
+[QuestWindowValidation] PASS No truncated text: Description / 오늘 게임에 접속하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 기본 청소
+[QuestWindowValidation] PASS No truncated text: Description / 적 100마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 100 / 100
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 구역 정리
+[QuestWindowValidation] PASS No truncated text: Description / 적 20마리 묶음 1회 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 청소 기술 연습
+[QuestWindowValidation] PASS No truncated text: Description / 적 150마리 청소하기 (기술 연습 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 150 / 150
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 근무 시간
+[QuestWindowValidation] PASS No truncated text: Description / 실제 전투 5분 참여하기
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 300
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 추가 작업
+[QuestWindowValidation] PASS No truncated text: Description / 적 200마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 200 / 200
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 실력 향상
+[QuestWindowValidation] PASS No truncated text: Description / 골드 강화 또는 자유 스탯 1회 투자하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 장비 점검
+[QuestWindowValidation] PASS No truncated text: Description / 장비 획득 또는 착용 변경 1회 하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 쉬는 동안 번 수당
+[QuestWindowValidation] PASS No truncated text: Description / 일반 방치 수당 1회 받기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 까다로운 청소
+[QuestWindowValidation] PASS No truncated text: Description / 정예 또는 보스 1마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 출근
+[QuestWindowValidation] PASS No truncated text: Description / 적 250마리 청소하기 (던전 입장 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 250 / 250
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 완료
+[QuestWindowValidation] PASS No truncated text: Description / 적 묶음 5회 청소하기 (던전 완료 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 5 / 5
+[QuestWindowValidation] PASS No truncated text: Reward / 보상 수령 완료
+[QuestWindowValidation] PASS No truncated text: Label / 받음
+[QuestWindowValidation] PASS No truncated text: Label / 수령할 보상 없음
+[QuestWindowValidation] PASS ClaimAllQuests expected state
+[QuestWindowValidation] PASS Already claimed rewards cannot be taken twice
+[QuestWindowValidation] PASS All twelve rows available by scrolling
+[QuestWindowValidation] PASS Weekly API contains 12 tasks
+[QuestWindowValidation] PASS Milestone_25 expected state
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 30    입장권 1
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 초기화까지 5일 13:57 · 월요일 04시
+[QuestWindowValidation] PASS No truncated text: ActivityValue / 주간 활약도  0/100
+[QuestWindowValidation] PASS No truncated text: Label / 25
+[QuestWindowValidation] PASS No truncated text: Label / 50
+[QuestWindowValidation] PASS No truncated text: Label / 75
+[QuestWindowValidation] PASS No truncated text: Label / 100
+[QuestWindowValidation] PASS No truncated text: MilestoneReward / 25 활약도 보상
+[QuestWindowValidation] PASS No truncated text: Label / 미달성
+[QuestWindowValidation] PASS No truncated text: ActivityHint / 12개 중 10개 수령하면 활약도 100
+[QuestWindowValidation] PASS No truncated text: Title / 꾸준한 출근
+[QuestWindowValidation] PASS No truncated text: Description / 서로 다른 3일 접속하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 주간 업무 실적
+[QuestWindowValidation] PASS No truncated text: Description / 일일 과제 보상 30회 받기
+[QuestWindowValidation] PASS No truncated text: Progress / 12 / 30
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 성실한 청소부
+[QuestWindowValidation] PASS No truncated text: Description / 일일 활약도 100을 서로 다른 3일 달성하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 대량 청소
+[QuestWindowValidation] PASS No truncated text: Description / 적 2,000마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 2,000
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 구역 담당자
+[QuestWindowValidation] PASS No truncated text: Description / 적 묶음 30회 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 5 / 30
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 기술 숙련
+[QuestWindowValidation] PASS No truncated text: Description / 적 2,500마리 청소하기 (기술 숙련 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 2,500
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 주간 근무
+[QuestWindowValidation] PASS No truncated text: Description / 실제 전투 1시간 참여하기
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 3,600
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 성장 투자
+[QuestWindowValidation] PASS No truncated text: Description / 골드 강화 또는 자유 스탯 5회 투자하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 5
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 어려운 작업
+[QuestWindowValidation] PASS No truncated text: Description / 정예 또는 보스 10마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 방치 수당 정산
+[QuestWindowValidation] PASS No truncated text: Description / 서로 다른 3일 일반 방치 수당 받기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 참여
+[QuestWindowValidation] PASS No truncated text: Description / 적 3,000마리 청소하기 (던전 입장 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 3,000
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 전문가
+[QuestWindowValidation] PASS No truncated text: Description / 적 묶음 40회 청소하기 (던전 완료 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 5 / 40
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Label / 수령할 보상 없음
+[QuestWindowValidation] PASS Milestone_50 expected state
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 30    입장권 1
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 초기화까지 5일 13:57 · 월요일 04시
+[QuestWindowValidation] PASS No truncated text: ActivityValue / 주간 활약도  0/100
+[QuestWindowValidation] PASS No truncated text: Label / 25
+[QuestWindowValidation] PASS No truncated text: Label / 50
+[QuestWindowValidation] PASS No truncated text: Label / 75
+[QuestWindowValidation] PASS No truncated text: Label / 100
+[QuestWindowValidation] PASS No truncated text: MilestoneReward / 50 활약도 보상
+[QuestWindowValidation] PASS No truncated text: Label / 미달성
+[QuestWindowValidation] PASS No truncated text: ActivityHint / 12개 중 10개 수령하면 활약도 100
+[QuestWindowValidation] PASS No truncated text: Title / 꾸준한 출근
+[QuestWindowValidation] PASS No truncated text: Description / 서로 다른 3일 접속하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 주간 업무 실적
+[QuestWindowValidation] PASS No truncated text: Description / 일일 과제 보상 30회 받기
+[QuestWindowValidation] PASS No truncated text: Progress / 12 / 30
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 성실한 청소부
+[QuestWindowValidation] PASS No truncated text: Description / 일일 활약도 100을 서로 다른 3일 달성하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 대량 청소
+[QuestWindowValidation] PASS No truncated text: Description / 적 2,000마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 2,000
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 구역 담당자
+[QuestWindowValidation] PASS No truncated text: Description / 적 묶음 30회 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 5 / 30
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 기술 숙련
+[QuestWindowValidation] PASS No truncated text: Description / 적 2,500마리 청소하기 (기술 숙련 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 2,500
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 주간 근무
+[QuestWindowValidation] PASS No truncated text: Description / 실제 전투 1시간 참여하기
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 3,600
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 성장 투자
+[QuestWindowValidation] PASS No truncated text: Description / 골드 강화 또는 자유 스탯 5회 투자하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 5
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 어려운 작업
+[QuestWindowValidation] PASS No truncated text: Description / 정예 또는 보스 10마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 방치 수당 정산
+[QuestWindowValidation] PASS No truncated text: Description / 서로 다른 3일 일반 방치 수당 받기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 참여
+[QuestWindowValidation] PASS No truncated text: Description / 적 3,000마리 청소하기 (던전 입장 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 3,000
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 전문가
+[QuestWindowValidation] PASS No truncated text: Description / 적 묶음 40회 청소하기 (던전 완료 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 5 / 40
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Label / 수령할 보상 없음
+[QuestWindowValidation] PASS Milestone_75 expected state
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 30    입장권 1
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 초기화까지 5일 13:57 · 월요일 04시
+[QuestWindowValidation] PASS No truncated text: ActivityValue / 주간 활약도  0/100
+[QuestWindowValidation] PASS No truncated text: Label / 25
+[QuestWindowValidation] PASS No truncated text: Label / 50
+[QuestWindowValidation] PASS No truncated text: Label / 75
+[QuestWindowValidation] PASS No truncated text: Label / 100
+[QuestWindowValidation] PASS No truncated text: MilestoneReward / 75 활약도 보상
+[QuestWindowValidation] PASS No truncated text: Label / 미달성
+[QuestWindowValidation] PASS No truncated text: ActivityHint / 12개 중 10개 수령하면 활약도 100
+[QuestWindowValidation] PASS No truncated text: Title / 꾸준한 출근
+[QuestWindowValidation] PASS No truncated text: Description / 서로 다른 3일 접속하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 주간 업무 실적
+[QuestWindowValidation] PASS No truncated text: Description / 일일 과제 보상 30회 받기
+[QuestWindowValidation] PASS No truncated text: Progress / 12 / 30
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 성실한 청소부
+[QuestWindowValidation] PASS No truncated text: Description / 일일 활약도 100을 서로 다른 3일 달성하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 대량 청소
+[QuestWindowValidation] PASS No truncated text: Description / 적 2,000마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 2,000
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 구역 담당자
+[QuestWindowValidation] PASS No truncated text: Description / 적 묶음 30회 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 5 / 30
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 기술 숙련
+[QuestWindowValidation] PASS No truncated text: Description / 적 2,500마리 청소하기 (기술 숙련 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 2,500
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 주간 근무
+[QuestWindowValidation] PASS No truncated text: Description / 실제 전투 1시간 참여하기
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 3,600
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 성장 투자
+[QuestWindowValidation] PASS No truncated text: Description / 골드 강화 또는 자유 스탯 5회 투자하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 5
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 어려운 작업
+[QuestWindowValidation] PASS No truncated text: Description / 정예 또는 보스 10마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 방치 수당 정산
+[QuestWindowValidation] PASS No truncated text: Description / 서로 다른 3일 일반 방치 수당 받기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 참여
+[QuestWindowValidation] PASS No truncated text: Description / 적 3,000마리 청소하기 (던전 입장 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 3,000
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 전문가
+[QuestWindowValidation] PASS No truncated text: Description / 적 묶음 40회 청소하기 (던전 완료 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 5 / 40
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Label / 수령할 보상 없음
+[QuestWindowValidation] PASS Milestone_100 expected state
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 30    입장권 1
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 초기화까지 5일 13:57 · 월요일 04시
+[QuestWindowValidation] PASS No truncated text: ActivityValue / 주간 활약도  0/100
+[QuestWindowValidation] PASS No truncated text: Label / 25
+[QuestWindowValidation] PASS No truncated text: Label / 50
+[QuestWindowValidation] PASS No truncated text: Label / 75
+[QuestWindowValidation] PASS No truncated text: Label / 100
+[QuestWindowValidation] PASS No truncated text: MilestoneReward / 100 활약도 보상
+[QuestWindowValidation] PASS No truncated text: Label / 미달성
+[QuestWindowValidation] PASS No truncated text: ActivityHint / 12개 중 10개 수령하면 활약도 100
+[QuestWindowValidation] PASS No truncated text: Title / 꾸준한 출근
+[QuestWindowValidation] PASS No truncated text: Description / 서로 다른 3일 접속하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 주간 업무 실적
+[QuestWindowValidation] PASS No truncated text: Description / 일일 과제 보상 30회 받기
+[QuestWindowValidation] PASS No truncated text: Progress / 12 / 30
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 성실한 청소부
+[QuestWindowValidation] PASS No truncated text: Description / 일일 활약도 100을 서로 다른 3일 달성하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 대량 청소
+[QuestWindowValidation] PASS No truncated text: Description / 적 2,000마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 2,000
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 구역 담당자
+[QuestWindowValidation] PASS No truncated text: Description / 적 묶음 30회 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 5 / 30
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 기술 숙련
+[QuestWindowValidation] PASS No truncated text: Description / 적 2,500마리 청소하기 (기술 숙련 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 2,500
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 주간 근무
+[QuestWindowValidation] PASS No truncated text: Description / 실제 전투 1시간 참여하기
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 3,600
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 성장 투자
+[QuestWindowValidation] PASS No truncated text: Description / 골드 강화 또는 자유 스탯 5회 투자하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 5
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 어려운 작업
+[QuestWindowValidation] PASS No truncated text: Description / 정예 또는 보스 10마리 청소하기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 방치 수당 정산
+[QuestWindowValidation] PASS No truncated text: Description / 서로 다른 3일 일반 방치 수당 받기
+[QuestWindowValidation] PASS No truncated text: Progress / 1 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 참여
+[QuestWindowValidation] PASS No truncated text: Description / 적 3,000마리 청소하기 (던전 입장 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 300 / 3,000
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 특별 청소 전문가
+[QuestWindowValidation] PASS No truncated text: Description / 적 묶음 40회 청소하기 (던전 완료 대체)
+[QuestWindowValidation] PASS No truncated text: Progress / 5 / 40
+[QuestWindowValidation] PASS No truncated text: Reward / 활약도 +10
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Label / 수령할 보상 없음
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 30    입장권 1
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 업적 보상은 해당 계열의 스킬 포인트입니다.
+[QuestWindowValidation] PASS No truncated text: Label / 쓸기
+[QuestWindowValidation] PASS No truncated text: Label / 닦기
+[QuestWindowValidation] PASS No truncated text: Label / 뿌리기
+[QuestWindowValidation] PASS No truncated text: Title / 빗자루는 거들 뿐
+[QuestWindowValidation] PASS No truncated text: Description / 쓸기 스킬 10회 사용
+[QuestWindowValidation] PASS No truncated text: Progress / 10 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 쓸기 +3P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 수령
+[QuestWindowValidation] PASS No truncated text: Title / 한 번에 끝내자
+[QuestWindowValidation] PASS No truncated text: Description / 한 번의 쓸기로 적 3마리 처치
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 쓸기 +3P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 먼지 하나 남기지 않고
+[QuestWindowValidation] PASS No truncated text: Description / 한 번의 쓸기로 20마리 묶음 전부 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 쓸기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 앞으로 받을 일 줄이기
+[QuestWindowValidation] PASS No truncated text: Description / 현재 교전 대상이 아닌 후방 적 처치 10회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 쓸기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 다음 분 들어오세요
+[QuestWindowValidation] PASS No truncated text: Description / 연쇄 쓸기 한 번으로 적 3마리 처치
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 쓸기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 뒷정리 담당
+[QuestWindowValidation] PASS No truncated text: Description / 체력 20% 이하인 적을 쓸기로 마무리 10회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 쓸기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 청소 시작과 동시에 종료
+[QuestWindowValidation] PASS No truncated text: Description / 쓸기 한 번으로 체력이 가득 찬 적 3마리 처치
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 3
+[QuestWindowValidation] PASS No truncated text: Reward / 쓸기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 불리고 싹쓸이
+[QuestWindowValidation] PASS No truncated text: Description / 불림을 소비한 쓸기로 적 처치 10회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 쓸기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Label / 모두 수령 (1)
+[QuestWindowValidation] PASS Completed achievement displayed
+[QuestWindowValidation] PASS ClaimAllQuests expected state
+[QuestWindowValidation] PASS Achievement claim collects both completed tiers
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 30    입장권 1
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 업적 보상은 해당 계열의 스킬 포인트입니다.
+[QuestWindowValidation] PASS No truncated text: Label / 쓸기
+[QuestWindowValidation] PASS No truncated text: Label / 닦기
+[QuestWindowValidation] PASS No truncated text: Label / 뿌리기
+[QuestWindowValidation] PASS No truncated text: Title / 박박 닦는 장인
+[QuestWindowValidation] PASS No truncated text: Description / 닦기 스킬 10회 사용
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 닦기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 지워질 때까지
+[QuestWindowValidation] PASS No truncated text: Description / 같은 적에게 닦기 5회 이상 적중 후 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 닦기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 묵은 때 전문가
+[QuestWindowValidation] PASS No truncated text: Description / 한 적에게 문지름 5중첩 만들기 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 닦기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 끝까지 문질렀다
+[QuestWindowValidation] PASS No truncated text: Description / 보스에게 문지름 5중첩을 끊김 없이 5초 유지
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 5
+[QuestWindowValidation] PASS No truncated text: Reward / 닦기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 한 번이면 충분해
+[QuestWindowValidation] PASS No truncated text: Description / 체력이 가득 찬 정예를 닦기 한 번으로 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 닦기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 마지막 흔적까지
+[QuestWindowValidation] PASS No truncated text: Description / 닦기 처형 효과로 정예 또는 보스 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 닦기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 쌓고 지우는 기술
+[QuestWindowValidation] PASS No truncated text: Description / 세계창조 닦기로 문지름 5중첩 소비 후 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 닦기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 단단할수록 잘 닦인다
+[QuestWindowValidation] PASS No truncated text: Description / 이전 닦기로 방어력을 낮춘 적을 다른 닦기로 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 닦기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Label / 수령할 보상 없음
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 30    입장권 1
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 업적 보상은 해당 계열의 스킬 포인트입니다.
+[QuestWindowValidation] PASS No truncated text: Label / 쓸기
+[QuestWindowValidation] PASS No truncated text: Label / 닦기
+[QuestWindowValidation] PASS No truncated text: Label / 뿌리기
+[QuestWindowValidation] PASS No truncated text: Title / 분무기와 한몸
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기 스킬 10회 사용
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 불려놓으면 편하다
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기의 불림을 쓸기 또는 닦기로 소비 10회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 청소 순서의 정석
+[QuestWindowValidation] PASS No truncated text: Description / 한 보스에게 불림→닦기를 5회 연계한 뒤 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 약해진 틈을 노려라
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기로 공격력을 낮춘 적의 공격을 버틴 뒤 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 이슬 한 방울의 여유
+[QuestWindowValidation] PASS No truncated text: Description / 태초의 이슬로 실제 회복 후 정예 또는 보스 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 스며들수록 강해진다
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기로 지속 피해를 높인 적을 문지름으로 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 결정적인 한 방 준비
+[QuestWindowValidation] PASS No truncated text: Description / 신성용해 뿌리기 강화 중 닦기 치명타로 정예 또는 보스 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 창세의 작업 순서
+[QuestWindowValidation] PASS No truncated text: Description / 창세의 첫물 강화 중 쓸기·닦기를 모두 적중한 뒤 적 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Label / 수령할 보상 없음
+[QuestWindowValidation] PASS No horizontal overflow (650.00, 840.00)
+[QuestWindowValidation] PASS Quest scroll usable (650.00, 840.00)
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 30    입장권 1
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 업적 보상은 해당 계열의 스킬 포인트입니다.
+[QuestWindowValidation] PASS No truncated text: Label / 쓸기
+[QuestWindowValidation] PASS No truncated text: Label / 닦기
+[QuestWindowValidation] PASS No truncated text: Label / 뿌리기
+[QuestWindowValidation] PASS No truncated text: Title / 분무기와 한몸
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기 스킬 10회 사용
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 불려놓으면 편하다
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기의 불림을 쓸기 또는 닦기로 소비 10회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 청소 순서의 정석
+[QuestWindowValidation] PASS No truncated text: Description / 한 보스에게 불림→닦기를 5회 연계한 뒤 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 약해진 틈을 노려라
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기로 공격력을 낮춘 적의 공격을 버틴 뒤 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 이슬 한 방울의 여유
+[QuestWindowValidation] PASS No truncated text: Description / 태초의 이슬로 실제 회복 후 정예 또는 보스 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 스며들수록 강해진다
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기로 지속 피해를 높인 적을 문지름으로 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 결정적인 한 방 준비
+[QuestWindowValidation] PASS No truncated text: Description / 신성용해 뿌리기 강화 중 닦기 치명타로 정예 또는 보스 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 창세의 작업 순서
+[QuestWindowValidation] PASS No truncated text: Description / 창세의 첫물 강화 중 쓸기·닦기를 모두 적중한 뒤 적 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Label / 수령할 보상 없음
+[QuestWindowValidation] PASS No horizontal overflow (360.00, 620.00)
+[QuestWindowValidation] PASS Quest scroll usable (360.00, 620.00)
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 30    입장권 1
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 업적 보상은 해당 계열의 스킬 포인트입니다.
+[QuestWindowValidation] PASS No truncated text: Label / 쓸기
+[QuestWindowValidation] PASS No truncated text: Label / 닦기
+[QuestWindowValidation] PASS No truncated text: Label / 뿌리기
+[QuestWindowValidation] PASS No truncated text: Title / 분무기와 한몸
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기 스킬 10회 사용
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 불려놓으면 편하다
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기의 불림을 쓸기 또는 닦기로 소비 10회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 청소 순서의 정석
+[QuestWindowValidation] PASS No truncated text: Description / 한 보스에게 불림→닦기를 5회 연계한 뒤 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 약해진 틈을 노려라
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기로 공격력을 낮춘 적의 공격을 버틴 뒤 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 이슬 한 방울의 여유
+[QuestWindowValidation] PASS No truncated text: Description / 태초의 이슬로 실제 회복 후 정예 또는 보스 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 스며들수록 강해진다
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기로 지속 피해를 높인 적을 문지름으로 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 결정적인 한 방 준비
+[QuestWindowValidation] PASS No truncated text: Description / 신성용해 뿌리기 강화 중 닦기 치명타로 정예 또는 보스 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 창세의 작업 순서
+[QuestWindowValidation] PASS No truncated text: Description / 창세의 첫물 강화 중 쓸기·닦기를 모두 적중한 뒤 적 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Label / 수령할 보상 없음
+[QuestWindowValidation] PASS No horizontal overflow (908.00, 380.00)
+[QuestWindowValidation] PASS Quest scroll usable (908.00, 380.00)
+[QuestWindowValidation] PASS No truncated text: Balances / 반짝 30    입장권 1
+[QuestWindowValidation] PASS No truncated text: Label / 일일
+[QuestWindowValidation] PASS No truncated text: Label / 주간
+[QuestWindowValidation] PASS No truncated text: Label / 업적
+[QuestWindowValidation] PASS No truncated text: ResetCountdown / 업적 보상은 해당 계열의 스킬 포인트입니다.
+[QuestWindowValidation] PASS No truncated text: Label / 쓸기
+[QuestWindowValidation] PASS No truncated text: Label / 닦기
+[QuestWindowValidation] PASS No truncated text: Label / 뿌리기
+[QuestWindowValidation] PASS No truncated text: Title / 분무기와 한몸
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기 스킬 10회 사용
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 불려놓으면 편하다
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기의 불림을 쓸기 또는 닦기로 소비 10회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 10
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +2P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 청소 순서의 정석
+[QuestWindowValidation] PASS No truncated text: Description / 한 보스에게 불림→닦기를 5회 연계한 뒤 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 약해진 틈을 노려라
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기로 공격력을 낮춘 적의 공격을 버틴 뒤 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 이슬 한 방울의 여유
+[QuestWindowValidation] PASS No truncated text: Description / 태초의 이슬로 실제 회복 후 정예 또는 보스 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 스며들수록 강해진다
+[QuestWindowValidation] PASS No truncated text: Description / 뿌리기로 지속 피해를 높인 적을 문지름으로 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 결정적인 한 방 준비
+[QuestWindowValidation] PASS No truncated text: Description / 신성용해 뿌리기 강화 중 닦기 치명타로 정예 또는 보스 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Title / 창세의 작업 순서
+[QuestWindowValidation] PASS No truncated text: Description / 창세의 첫물 강화 중 쓸기·닦기를 모두 적중한 뒤 적 처치 1회
+[QuestWindowValidation] PASS No truncated text: Progress / 0 / 1
+[QuestWindowValidation] PASS No truncated text: Reward / 뿌리기 +1P · 1/5단계
+[QuestWindowValidation] PASS No truncated text: Label / 진행 중
+[QuestWindowValidation] PASS No truncated text: Label / 수령할 보상 없음
+[QuestWindowValidation] PASS Repeated open reuses one UI
+[QuestWindowValidation] PASS 774 checks passed; fixture runtime captures saved

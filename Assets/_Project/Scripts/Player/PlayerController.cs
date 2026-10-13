@@ -84,6 +84,7 @@ public class PlayerController : MonoBehaviour
         {
             if (currentState == PlayerState.Fighting && HasLivingEnemy)
                 QuestManager.Instance?.ReportCombatTime(Time.deltaTime, currentEnemyStats);
+            stats.TickPetShield(Time.deltaTime);
             if (skills != null && skills.isActiveAndEnabled) skills.Tick(Time.deltaTime);
             else if (skills == null) tripleStrike?.TickCooldown(Time.deltaTime);
         }
@@ -279,7 +280,7 @@ public class PlayerController : MonoBehaviour
                         target == null || target.IsDead) return;
                     int hitCount = skills == null && tripleStrike != null
                         ? tripleStrike.TryAttack(stats, target, moveDirection) : 0;
-                    if (hitCount == 0) target.TakeDamage(stats.RollAttackDamage(), stats.GetFinalArmorIgnoreRate());
+                    if (hitCount == 0) target.TakePlayerDamage(stats, stats.RollAttackDamage(), stats.GetFinalArmorIgnoreRate());
                 };
                 if (cleanerAnimator != null) cleanerAnimator.PlayBasicAttack(attackInterval, impact);
                 else impact();

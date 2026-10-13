@@ -62,11 +62,12 @@ public static class QuestWindowValidation
                 manager.Report("elite", 1);
                 var progress = (QuestProgress)typeof(QuestManager).GetField("progress", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(manager);
                 progress.Data.idleSeconds = 7200;
-                window.SendMessage("Refresh");
+                InvokeWindow("Refresh");
                 float goldBeforeIdle = manager.GetComponent<PlayerStats>().gold;
-                Click(window.PageRoot, "ClaimIdleReward");
-                Require(manager.IdleHoursAvailable == 0 && manager.GetComponent<PlayerStats>().gold > goldBeforeIdle, "Idle button pays actual balance and clears accrued time");
-                Click(window.PageRoot, "ClaimIdleReward", false);
+                Require(!window.PageRoot.GetComponentsInChildren<Button>(true).Any(b => b.name == "ClaimIdleReward"), "Idle reward action is separate from quests");
+                Require(manager.ClaimIdleReward(), "Independent idle claim prepares daily task fixture");
+                Require(manager.IdleHoursAvailable == 0 && manager.GetComponent<PlayerStats>().gold > goldBeforeIdle, "Idle payout clears accrued time");
+                InvokeWindow("Refresh");
                 for (int i = 0; i < 3; i++)
                     Click(window.PageRoot.GetComponentsInChildren<RectTransform>().First(t => t.name == "QuestRow_" + i), "Claim");
                 Require(manager.Activity(QuestPeriod.Daily) == 30, "Three individual claims grant activity 30");
@@ -100,7 +101,7 @@ public static class QuestWindowValidation
             }
             if (phase == 4)
             {
-                window.SendMessage("Refresh"); CheckLabels(); Capture("achievements-sweep.png");
+                InvokeWindow("Refresh"); CheckLabels(); Capture("achievements-sweep.png");
                 var achievement = manager.GetAchievements(SkillCategory.Sweep).First(a => a.id == "sweep_casts");
                 Require(achievement.complete && !achievement.claimed, "Completed achievement displayed");
                 Click(window.PageRoot, "ClaimAllQuests");
@@ -119,7 +120,7 @@ public static class QuestWindowValidation
                 foreach (var size in new[] { new Vector2(650, 840), new Vector2(360, 620), new Vector2(908, 380) })
                 {
                     page.anchorMin = page.anchorMax = new Vector2(0, 1); page.sizeDelta = size;
-                    Canvas.ForceUpdateCanvases(); window.SendMessage("Layout"); Canvas.ForceUpdateCanvases();
+                    Canvas.ForceUpdateCanvases(); InvokeWindow("Layout"); Canvas.ForceUpdateCanvases();
                     var scroll = page.GetComponentInChildren<ScrollRect>();
                     Require(Mathf.Abs(scroll.content.rect.width * scroll.content.localScale.x - size.x) < .1f, "No horizontal overflow " + size);
                     Require(scroll.viewport.rect.height > 0, "Quest scroll usable " + size);
@@ -140,6 +141,7 @@ public static class QuestWindowValidation
             text.ForceMeshUpdate(); Require(!text.isTextTruncated, "No truncated text: " + text.name + " / " + text.text);
         }
     }
+    static void InvokeWindow(string method) => typeof(QuestWindowUI).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(window, null);
     static void Click(Transform root, string name, bool expected = true)
     {
         var button = root.GetComponentsInChildren<Button>(true).First(b => b.name == name);

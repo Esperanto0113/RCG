@@ -81,11 +81,12 @@ public class ContentMenuUI : MonoBehaviour
         pressedButtonSprite = PixelWorkshopTheme.Sprite("frame-green");
         panelSprite = PixelWorkshopTheme.Sprite("frame-paper");
         buttonSize = 132; drawerWidth = 564; maxDrawerHeight = 900; edgeMargin = 36;
-        contents.RemoveAll(entry => entry != null && entry.id == "skills");
+        contents.RemoveAll(entry => entry != null && (entry.id == "skills" || entry.id == "idle_rewards"));
         var questWindow = GetComponent<QuestWindowUI>() ?? gameObject.AddComponent<QuestWindowUI>();
         var questEntry = new ContentEntry { id = "quests", displayName = "퀘스트 · 업적", icon = PixelWorkshopTheme.Sprite("check") };
         questEntry.onOpen.AddListener(questWindow.Open);
         RegisterContent(questEntry);
+        if (GetComponent<IdleRewardWindowUI>() == null) gameObject.AddComponent<IdleRewardWindowUI>();
         BuildIfNeeded();
         RefreshContents();
         Close();

@@ -29,13 +29,21 @@ public class ContentPopupUI : MonoBehaviour
     Button closeButton;
     Canvas parentCanvas;
     GameObject previousSelection;
+    Vector2 maximumSize;
 
     public bool IsOpen => overlay != null && overlay.gameObject.activeSelf;
     public RectTransform ContentRoot { get; private set; }
 
     public void Open(string title)
     {
+        Open(title, Vector2.zero);
+    }
+
+    // Compact content windows may cap their size; regular content keeps the configured fractions.
+    public void Open(string title, Vector2 maximumSize)
+    {
         if (!BuildIfNeeded()) return;
+        this.maximumSize = maximumSize;
 
         if (!IsOpen)
             previousSelection = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
@@ -206,6 +214,8 @@ public class ContentPopupUI : MonoBehaviour
         panel.anchorMin = panel.anchorMax = new Vector2(0.5f, 0.5f);
         Vector2 position = (min + max) * 0.5f - root.rect.center;
         Vector2 size = Vector2.Scale(max - min, new Vector2(Mathf.Clamp(widthFraction, 0.5f, 0.96f), Mathf.Clamp(heightFraction, 0.5f, 0.96f)));
+        if (maximumSize.x > 0) size.x = Mathf.Min(size.x, maximumSize.x);
+        if (maximumSize.y > 0) size.y = Mathf.Min(size.y, maximumSize.y);
         if (panel.anchoredPosition != position) panel.anchoredPosition = position;
         if (panel.sizeDelta != size) panel.sizeDelta = size;
     }

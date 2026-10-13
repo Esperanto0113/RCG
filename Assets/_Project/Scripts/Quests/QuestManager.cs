@@ -20,6 +20,11 @@ public sealed partial class QuestManager : MonoBehaviour
     public long Sparkles=>Ensure()?progress.Data.sparkle:0;
     public int DungeonTickets=>Ensure()?progress.Data.tickets:0;
     public double IdleHoursAvailable=>Ensure()?Math.Min(12,progress.Data.idleSeconds/3600):0;
+    public int IdleRewardStage=>Ensure()?progress.Data.highestStage:1;
+    // A new login/resume can announce rewards once without polling a notification every frame.
+    public int IdleRewardSession {get;private set;}
+    public QuestReward PreviewIdleReward()=>Ensure()&&progress.Data.idleSeconds>=60
+        ? BaselineReward(progress.Data.highestStage,IdleHoursAvailable) : new QuestReward();
     public bool HasClaimableRewards
     {
         get
@@ -85,7 +90,7 @@ public sealed partial class QuestManager : MonoBehaviour
                 data.idleSeconds=Math.Min(43200,data.idleSeconds+Math.Max(0,(UtcNow.Ticks-data.lastSeenUtcTicks)/(double)TimeSpan.TicksPerSecond));
         }
         RefreshClock();
-        ApplyPending();dirty=true;SaveNow();return true;
+        ApplyPending();dirty=true;SaveNow();IdleRewardSession++;return true;
     }
     static bool FiniteNonnegative(double value)=>value>=0&&!double.IsNaN(value)&&!double.IsInfinity(value);
     static bool ValidCounters(List<QuestCounter> counters)
@@ -235,7 +240,7 @@ public sealed partial class QuestManager : MonoBehaviour
     {
         if(!initialized||blocked||value==offline)return;
         if(value){offline=true;suspendedAt=UtcNow.Ticks;SaveNow();}
-        else {offline=false;progress.Data.idleSeconds=Math.Min(43200,progress.Data.idleSeconds+Math.Max(0,(UtcNow.Ticks-suspendedAt)/(double)TimeSpan.TicksPerSecond));RefreshClock();SaveNow();}
+        else {offline=false;progress.Data.idleSeconds=Math.Min(43200,progress.Data.idleSeconds+Math.Max(0,(UtcNow.Ticks-suspendedAt)/(double)TimeSpan.TicksPerSecond));RefreshClock();SaveNow();IdleRewardSession++;}
     }
     void OnApplicationQuit(){if(initialized&&!blocked)SaveNow();}
     void OnDestroy(){if(instance==this)instance=null;}

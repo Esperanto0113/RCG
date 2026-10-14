@@ -20,6 +20,21 @@ public static class PixelWorkshopTheme
         }
         return sprite;
     }
+    public static Sprite SkillIcon(SkillData skill) => skill == null ? Sprite("lock") :
+        skill.icon != null ? skill.icon : Sprite(new[] { "sweep", "wipe", "spray" }[(int)skill.category]);
+    public static Sprite PassiveIcon(SkillPassive passive)
+    {
+        switch (passive)
+        {
+            case SkillPassive.Gold: return Sprite("coin");
+            case SkillPassive.MaxHP: case SkillPassive.HPRegen: case SkillPassive.LowHPReduction: return Sprite("status");
+            case SkillPassive.Defense: case SkillPassive.SprayShield: return Sprite("equipment");
+            case SkillPassive.WetBonus: case SkillPassive.WetDuration: case SkillPassive.SprayCooldown: return Sprite("spray");
+            case SkillPassive.WipeDamage: case SkillPassive.SameTargetDamage: return Sprite("wipe");
+            case SkillPassive.SweepDamage: case SkillPassive.MultiTargetDamage: case SkillPassive.SweepKillCooldown: return Sprite("sweep");
+            default: return Sprite("upgrade");
+        }
+    }
     public static RectTransform Rect(string name, Transform parent)
     {
         var obj = new GameObject(name, typeof(RectTransform)); obj.layer = parent.gameObject.layer;

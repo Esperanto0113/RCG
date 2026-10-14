@@ -3,181 +3,109 @@ using UnityEngine;
 using UnityEngine.UI;
 using static PixelWorkshopTheme;
 
-// Certificate collection and encounter entry points. ChapterProgress owns every unlock.
+// Presentation and entry points only. ChapterProgress owns every eligibility rule.
 [DisallowMultipleComponent, RequireComponent(typeof(ContentPopupUI)), DefaultExecutionOrder(230)]
 public sealed class PromotionWindowUI : MonoBehaviour
 {
-    sealed class ChapterCard
-    {
-        public RectTransform root;
-        public RawImage art;
-        public Image shade, badge;
-        public TMP_Text title, map, certificate, progress;
-        public readonly Button[] actions = new Button[2];
-        public readonly Image[] chains = new Image[2];
-        public readonly Image[] lockPlates = new Image[2];
-    }
-    readonly ChapterCard[] cards = new ChapterCard[ChapterCatalog.All.Length];
     ContentPopupUI popup;
-    RectTransform root, header, viewport, list, footer, conditionOverlay, conditionPanel;
+    RectTransform root, header, viewport, board, footer, conditionOverlay, conditionPanel;
     ScrollRect scroll;
-    Image rankBadge;
-    TMP_Text rankTitle, rankSubtitle, rankStatus, journey, conditionTitle, requirements;
+    RawImage hero;
+    Image rankBadge, targetBadge, stageFill;
+    TMP_Text rankTitle, rankSubtitle, targetTitle, targetMap, requirementStage, requirementBoss, requirementPrevious, readyCount, conditionTitle, requirements;
+    readonly Button[] farming = new Button[3], challenges = new Button[2];
+    readonly Button[] journey = new Button[16];
     Button conditionClose;
-    readonly Button[] farming = new Button[3];
     PlayerController player;
-    float nextRefresh;
-    Vector2 lastSize;
-    int shownRank = int.MinValue;
-    int conditionChapter;
+    int selectedChapter, conditionChapter;
     EncounterMode conditionMode;
     GameObject conditionSource;
-    const float HeaderHeight = 250, FooterHeight = 86, CardHeight = 404, CardGap = 16;
-
+    Vector2 lastSize;
+    public RectTransform PageRoot => root;
+    float nextRefresh;
     public void Open()
     {
-        popup = GetComponent<ContentPopupUI>();
-        popup.Open("승급 · 자격증");
-        Build();
-        conditionOverlay.gameObject.SetActive(false);
-        popup.ShowContent(root);
-        Canvas.ForceUpdateCanvases();
-        Layout(); Refresh();
+        popup = GetComponent<ContentPopupUI>(); popup.Open("승급 · 자격증");
+        if (popup.ContentRoot == null) return;
+        selectedChapter = StageManager.Instance != null ? StageManager.Instance.Progress.Chapter : 0;
+        Build(); conditionOverlay.gameObject.SetActive(false); popup.ShowContent(root);
+        Canvas.ForceUpdateCanvases(); lastSize = Vector2.zero; Layout(); Refresh();
+        scroll.StopMovement(); scroll.verticalNormalizedPosition = 1;
     }
-
     void LateUpdate()
     {
         if (root == null || !root.gameObject.activeInHierarchy) return;
-        Layout();
-        if (Time.unscaledTime >= nextRefresh) { nextRefresh = Time.unscaledTime + .1f; Refresh(); }
+        Layout(); if (Time.unscaledTime >= nextRefresh) { nextRefresh = Time.unscaledTime + .2f; Refresh(); }
     }
-
     void Build()
     {
         if (root != null) return;
-        root = Rect("PromotionPage", popup.ContentRoot); Stretch(root);
-        header = Surface("CurrentCertificate", root, "dark");
-        rankBadge = Icon("CurrentRankBadge", header, null, 18, 24, 156, 156);
-        rankSubtitle = Text("CurrentRankCaption", header, "보유 자격증", 27, 196, 24, 600, 38);
-        rankSubtitle.color = new Color(.77f, .79f, .68f);
-        rankTitle = Text("CurrentRankName", header, "", 42, 196, 64, 600, 64);
-        rankTitle.color = PixelWorkshopTheme.Light;
-        rankStatus = Text("RankStatus", header, "", 28, 196, 134, 600, 50);
-        rankStatus.color = PixelWorkshopTheme.Light;
-        journey = Text("JourneyLabel", root, "자격증 여정 · 챕터 순서", 30, 8, 208, 800, 42);
-        viewport = Rect("ChapterViewport", root); Stretch(viewport, 0, FooterHeight + 10, 0, HeaderHeight + 8);
-        viewport.gameObject.AddComponent<RectMask2D>();
-        var hit = viewport.gameObject.AddComponent<Image>(); hit.color = Color.clear;
-        list = Rect("ChapterList", viewport);
-        list.anchorMin = new Vector2(0, 1); list.anchorMax = Vector2.one; list.pivot = new Vector2(.5f, 1);
-        list.sizeDelta = new Vector2(0, cards.Length * (CardHeight + CardGap) - CardGap);
-        scroll = viewport.gameObject.AddComponent<ScrollRect>();
-        scroll.viewport = viewport; scroll.content = list; scroll.horizontal = false; scroll.vertical = true;
-        scroll.movementType = ScrollRect.MovementType.Clamped; scroll.scrollSensitivity = 60;
-        scroll.decelerationRate = .12f;
-        for (int chapter = 0; chapter < cards.Length; chapter++) BuildCard(chapter);
+        root = Rect("PromotionPage", popup.ContentRoot);
+        header = Panel("CurrentCertificate", root, 0, 0, 360, 64, "dark").rectTransform;
+        rankBadge = Icon("CurrentRankBadge", header, null, 8, 10, 44, 44);
+        rankSubtitle = Text("CurrentRankCaption", header, "보유 자격증", 11, 62, 6, 286, 18); rankSubtitle.color = PixelWorkshopTheme.Light;
+        rankTitle = Text("CurrentRankName", header, "", 14, 62, 27, 286, 30); rankTitle.color = PixelWorkshopTheme.Light;
+        viewport = Rect("ChapterViewport", root); viewport.gameObject.AddComponent<RectMask2D>();
+        viewport.gameObject.AddComponent<Image>().color = Color.clear;
+        board = Rect("ChapterList", viewport);
+        scroll = viewport.gameObject.AddComponent<ScrollRect>(); scroll.viewport = viewport; scroll.content = board;
+        scroll.horizontal = false; scroll.movementType = ScrollRect.MovementType.Clamped; scroll.scrollSensitivity = 60;
+        hero = Rect("TargetChapterArt", board).gameObject.AddComponent<RawImage>(); Box(hero.rectTransform, 0, 0, 360, 126); hero.raycastTarget = false;
+        var shade = Rect("ArtShade", hero.transform).gameObject.AddComponent<Image>(); Stretch(shade.rectTransform); shade.color = new Color(.04f,.07f,.05f,.72f); shade.raycastTarget = false;
+        Text("TargetCaption", hero.transform, "선택한 승급 목표", 11, 12, 13, 270, 22).color = PixelWorkshopTheme.Light;
+        targetTitle = Text("TargetCertificate", hero.transform, "", 17, 12, 43, 280, 30); targetTitle.color = PixelWorkshopTheme.Light;
+        targetMap = Text("TargetMap", hero.transform, "", 12, 12, 86, 310, 24); targetMap.color = PixelWorkshopTheme.Light;
+        targetBadge = Icon("TargetBadge", hero.transform, null, 300, 18, 48, 48);
+        Text("PreparationTitle", board, "도전 준비", 15, 0, 140, 200, 24);
+        readyCount = Text("ReadyCount", board, "", 11, 230, 140, 130, 24, TextAlignmentOptions.MidlineRight); readyCount.color = Muted;
+        requirementPrevious = Text("RequirementPrevious", board, "", 12, 0, 172, 360, 24);
+        requirementStage = Text("RequirementStage", board, "", 13, 0, 205, 360, 32);
+        requirementBoss = Text("RequirementBoss", board, "", 12, 0, 242, 360, 42); requirementBoss.textWrappingMode = TextWrappingModes.Normal;
+        var track = Rect("StageTrack", board).gameObject.AddComponent<Image>(); Box(track.rectTransform, 0, 291, 360, 5); track.color = Shade; track.raycastTarget = false;
+        stageFill = Rect("StageFill", track.transform).gameObject.AddComponent<Image>(); stageFill.color = Green; stageFill.raycastTarget = false;
+        for (int i = 0; i < 2; i++)
+        { int index = i; challenges[i] = Button("Challenge_" + i, board, "", i * 184, 310, 176, 44,
+            () => Challenge(selectedChapter, index == 0 ? EncounterMode.ChapterBoss : EncounterMode.Promotion)); FitTextSize(challenges[i].GetComponentInChildren<TMP_Text>(), 12); }
+        Text("JourneyTitle", board, "자격증 여정", 15, 0, 374, 220, 24);
+        Text("JourneyHint", board, "선택해서 조건 보기", 11, 224, 374, 136, 24, TextAlignmentOptions.MidlineRight).color = Muted;
+        for (int chapter = 0; chapter < journey.Length; chapter++)
+        {
+            int index = chapter;
+            journey[chapter] = Button("ChapterCard_" + chapter, board, "", (chapter % 4) * 92, 412 + (chapter / 4) * 90, 84, 82,
+                () => { selectedChapter = index; Refresh(); scroll.verticalNormalizedPosition = 1; });
+            Icon("Badge", journey[chapter].transform, Badge(chapter), 24, 5, 36, 36);
+            var label = journey[chapter].GetComponentInChildren<TMP_Text>(); Box(label.rectTransform, 3, 44, 78, 32); label.textWrappingMode = TextWrappingModes.Normal; FitTextSize(label, 11);
+        }
         footer = Rect("FarmingControls", root);
-        farming[0] = Button("ReturnToFarm", footer, "일반전 복귀", 0, 0, 240, 72, () => Farm(0));
-        farming[1] = Button("FarmPrevious", footer, "이전 단계", 0, 0, 240, 72, () => Farm(-1));
-        farming[2] = Button("FarmFrontier", footer, "최신 단계", 0, 0, 240, 72, () => Farm(1));
-        foreach (var button in farming) StyleButton(button, 30);
+        farming[0] = Button("ReturnToFarm", footer, "일반전 복귀", 0, 0, 114, 44, () => Farm(0), "green");
+        farming[1] = Button("FarmPrevious", footer, "이전 단계", 123, 0, 114, 44, () => Farm(-1));
+        farming[2] = Button("FarmFrontier", footer, "최신 단계", 246, 0, 114, 44, () => Farm(1));
+        foreach (var button in farming) FitTextSize(button.GetComponentInChildren<TMP_Text>(), 12);
         BuildConditions();
     }
-
-    RectTransform Surface(string name, Transform parent, string style = "paper")
-    {
-        var image = Panel(name, parent, 0, 0, 0, 0, style);
-        Frame(image, style, 3); return image.rectTransform;
-    }
-
-    void BuildCard(int chapter)
-    {
-        var definition = ChapterCatalog.Get(chapter);
-        var card = cards[chapter] = new ChapterCard();
-        card.root = Surface("ChapterCard_" + chapter, list);
-        card.art = Rect("ChapterArt", card.root).gameObject.AddComponent<RawImage>();
-        card.art.texture = ChapterArtLibrary.Background(chapter, chapter == 0 ? EncounterMode.Promotion : EncounterMode.Normal);
-        card.art.raycastTarget = false;
-        card.shade = Rect("ArtShade", card.root).gameObject.AddComponent<Image>();
-        card.shade.color = new Color(.03f, .055f, .04f, .57f); card.shade.raycastTarget = false;
-        card.badge = Icon("CertificateCrest", card.root, Badge(chapter), 24, 36, 132, 132);
-        card.title = Text("MapTitle", card.root, $"CH.{chapter:00}  {definition.Title}", 42, 176, 38, 660, 64);
-        card.title.color = PixelWorkshopTheme.Light;
-        card.map = Text("MapName", card.root, chapter == 0 ? definition.PromotionMap : definition.Background, 30, 178, 111, 660, 44);
-        card.map.color = PixelWorkshopTheme.Light;
-        card.certificate = Text("CertificateName", card.root, definition.Certificate, 37, 24, 208, 800, 48);
-        card.progress = Text("ChapterProgress", card.root, "", 28, 24, 263, 800, 36);
-        for (int action = 0; action < 2; action++)
-        {
-            int captured = action;
-            card.actions[action] = Button((action == 0 ? "ChapterBossChallenge_" : "PromotionChallenge_") + chapter,
-                card.root, action == 0 ? "보스전" : "승급전", 0, 308, 380, 78,
-                () => Challenge(chapter, captured == 0 ? EncounterMode.ChapterBoss : EncounterMode.Promotion), "green");
-            StyleButton(card.actions[action], 32);
-            card.chains[action] = Icon("ChainLock", card.actions[action].transform, Sprite("promotion-chain"), 4, 3, 372, 40);
-            card.chains[action].preserveAspect = false;
-            var plate = card.lockPlates[action] = Rect("LockCaptionPlate", card.actions[action].transform).gameObject.AddComponent<Image>();
-            plate.color = new Color(.12f, .17f, .13f, .96f);
-            plate.raycastTarget = false;
-            plate.rectTransform.anchorMin = plate.rectTransform.anchorMax = plate.rectTransform.pivot = new Vector2(.5f, .5f);
-            plate.rectTransform.sizeDelta = new Vector2(196, 46);
-            Icon("Padlock", plate.transform, Sprite("promotion-lock"), 8, 3, 32, 40);
-            card.actions[action].GetComponentInChildren<TMP_Text>().transform.SetAsLastSibling();
-        }
-    }
-
     public static Sprite Badge(int rank) => Sprite(rank < 0 ? "rank-trainee" : $"rank-{Mathf.Clamp(rank, 0, 15):00}");
-
-    void StyleButton(Button button, float fontSize)
-    {
-        Frame(button.GetComponent<Image>(), "paper", 3);
-        FitTextSize(button.GetComponentInChildren<TMP_Text>(), fontSize);
-        Stretch(button.GetComponentInChildren<TMP_Text>().rectTransform, 8, 6, 8, 6);
-    }
-
     void Layout()
     {
-        if (root == null || root.rect.size == lastSize) return;
-        lastSize = root.rect.size;
-        float width = root.rect.width;
-        Box(header, 0, 0, width, 200);
-        Box(rankTitle.rectTransform, 196, 64, width - 220, 64);
-        Box(rankSubtitle.rectTransform, 196, 24, width - 220, 38);
-        Box(rankStatus.rectTransform, 196, 134, width - 220, 50);
-        Box(journey.rectTransform, 8, 208, width - 16, 42);
-        for (int chapter = 0; chapter < cards.Length; chapter++)
-        {
-            var card = cards[chapter];
-            Box(card.root, 0, chapter * (CardHeight + CardGap), width, CardHeight);
-            Box(card.art.rectTransform, 12, 12, width - 24, 180);
-            Box(card.shade.rectTransform, 12, 12, width - 24, 180);
-            if (card.art.texture != null)
-            {
-                float fraction = Mathf.Min(1, ((width - 24) / 180) / ((float)card.art.texture.width / card.art.texture.height));
-                card.art.uvRect = new Rect((1 - fraction) / 2, 0, fraction, 1);
-            }
-            Box(card.title.rectTransform, 176, 38, width - 200, 64);
-            Box(card.map.rectTransform, 178, 111, width - 202, 44);
-            Box(card.certificate.rectTransform, 24, 208, width - 48, 48);
-            Box(card.progress.rectTransform, 24, 263, width - 48, 36);
-            float cell = (width - 60) / 2;
-            for (int action = 0; action < 2; action++)
-            {
-                Box((RectTransform)card.actions[action].transform, 24 + action * (cell + 12), 308, cell, 78);
-                Stretch(card.chains[action].rectTransform, 5, 5, 5, 5);
-            }
-        }
-        Box(footer, 0, root.rect.height - FooterHeight, width, FooterHeight);
-        for (int i = 0; i < farming.Length; i++)
-            Box((RectTransform)farming[i].transform, i * (width / 3), 10, width / 3 - 8, 72);
-        float dialogWidth = Mathf.Max(200, width - 48), dialogHeight = Mathf.Min(800, root.rect.height - 32);
+        if (root == null) return;
+        var parent = (RectTransform)root.parent;
+        float scale = Mathf.Min(parent.rect.width / 360, parent.rect.height / 520);
+        if (scale <= 0) return;
+        Vector2 size = parent.rect.size / scale;
+        root.localScale = Vector3.one * scale; Box(root, 0, 0, size.x, size.y);
+        if (size == lastSize) return; lastSize = size;
+        Box(header, 0, 0, size.x, 64); Box(rankTitle.rectTransform, 62, 27, size.x - 74, 30);
+        Stretch(viewport, 0, 58, 0, 76);
+        board.anchorMin = board.anchorMax = board.pivot = new Vector2(0, 1);
+        board.localScale = Vector3.one * (size.x / 360); board.sizeDelta = new Vector2(360, 778);
+        Box(footer, 0, size.y - 44, size.x, 44);
+        for (int i = 0; i < 3; i++) Box((RectTransform)farming[i].transform, i * size.x / 3, 0, size.x / 3 - 7, 44);
+        float dialogHeight = Mathf.Min(430, size.y - 24);
         conditionPanel.anchorMin = conditionPanel.anchorMax = conditionPanel.pivot = new Vector2(.5f, .5f);
-        conditionPanel.anchoredPosition = Vector2.zero; conditionPanel.sizeDelta = new Vector2(dialogWidth, dialogHeight);
-        Box(conditionTitle.rectTransform, 28, 24, dialogWidth - 56, 64);
-        Stretch(requirements.rectTransform, 28, 124, 28, 110);
-        Box((RectTransform)conditionClose.transform, 28, dialogHeight - 104, dialogWidth - 56, 76);
+        conditionPanel.anchoredPosition = Vector2.zero; conditionPanel.sizeDelta = new Vector2(Mathf.Min(360, size.x - 16), dialogHeight);
+        Box(conditionTitle.rectTransform, 12, 12, conditionPanel.rect.width - 24, 40);
+        Box(requirements.rectTransform, 12, 62, conditionPanel.rect.width - 24, dialogHeight - 128);
+        Box((RectTransform)conditionClose.transform, 12, dialogHeight - 56, conditionPanel.rect.width - 24, 44);
     }
-
     // Empty means eligible now. This is called again on click, so stale visuals cannot bypass progression.
     public string BlockReason(int chapter, EncounterMode mode)
     {
@@ -200,7 +128,7 @@ public sealed class PromotionWindowUI : MonoBehaviour
             return "아직 도전할 수 없습니다.\n\n" +
                 $"{(progress.Cleared >= 200 ? "[완료]" : "[미달]")} 일반 스테이지 {progress.Cleared}/200 클리어\n" +
                 (mode == EncounterMode.Promotion ? $"{(progress.BossCleared ? "[완료]" : "[미달]")} 챕터 보스 처치\n{definition.Boss}\n" : "") +
-                "\n조건을 달성하면 사슬이 해제됩니다.";
+                "\n조건을 달성하면 도전할 수 있습니다.";
         if (manager.IsTransitioning) return "전투 전환 중입니다.\n전환이 끝난 뒤 다시 도전하세요.";
         if (manager.Mode != EncounterMode.Normal)
             return manager.Mode == mode ? "이미 해당 도전이 진행 중입니다." : "현재 도전을 진행 중입니다.\n일반전으로 복귀한 뒤 도전하세요.";
@@ -218,45 +146,47 @@ public sealed class PromotionWindowUI : MonoBehaviour
         if (root == null || !root.gameObject.activeInHierarchy) return;
         var manager = StageManager.Instance;
         if (manager == null) { rankTitle.text = "불러오는 중"; return; }
-        var progress = manager.Progress;
-        if (shownRank != progress.Rank)
+        var progress = manager.Progress; var definition = ChapterCatalog.Get(selectedChapter);
+        rankBadge.sprite = Badge(progress.Rank); rankBadge.enabled = rankBadge.sprite != null;
+        rankTitle.text = progress.Rank < 0 ? "수습 청소부" : ChapterCatalog.Get(progress.Rank).Certificate;
+        rankSubtitle.text = progress.Completed ? "모든 자격증 취득 완료" : "보유 자격증";
+        targetTitle.text = definition.Certificate; targetMap.text = definition.Title + " · " + definition.PromotionMap;
+        targetBadge.sprite = Badge(selectedChapter); targetBadge.enabled = targetBadge.sprite != null;
+        hero.texture = ChapterArtLibrary.Background(selectedChapter, EncounterMode.Promotion);
+        if (hero.texture != null)
         {
-            shownRank = progress.Rank; rankBadge.sprite = Badge(shownRank); rankBadge.enabled = rankBadge.sprite != null;
-            rankTitle.text = shownRank < 0 ? "수습 청소부" : ChapterCatalog.Get(shownRank).Certificate;
+            float fraction = Mathf.Min(1, (360f / 126) / ((float)hero.texture.width / hero.texture.height));
+            hero.uvRect = new Rect((1 - fraction) / 2, 0, fraction, 1);
         }
-        rankSubtitle.text = shownRank < 0 ? "아직 취득한 자격증이 없습니다" : $"현재 등급 · 자격증 {shownRank + 1}/{cards.Length}";
-        rankStatus.text = progress.Completed ? "창세 자격 취득 · 모든 승급 완료" : $"진행 중 · CH.{progress.Chapter:00} {manager.Chapter.Title}";
-        for (int chapter = 0; chapter < cards.Length; chapter++)
+        bool earned = selectedChapter <= progress.Rank, current = selectedChapter == progress.Chapter;
+        bool previous = selectedChapter == 0 || selectedChapter - 1 <= progress.Rank;
+        int cleared = earned ? 200 : current ? progress.Cleared : 0;
+        bool stageReady = selectedChapter == 0 || cleared >= 200;
+        bool bossReady = selectedChapter == 0 || earned || current && progress.BossCleared;
+        requirementPrevious.text = previous ? "[완료] 이전 자격 조건" : "[미달] " + ChapterCatalog.Get(selectedChapter - 1).Certificate;
+        requirementPrevious.color = previous ? Muted : Orange;
+        requirementStage.text = selectedChapter == 0 ? "첫 실기시험 · 정식 청소부 자격 취득" : $"{(stageReady ? "[완료]" : "[미달]")} 일반 스테이지 {cleared}/200";
+        requirementBoss.text = selectedChapter == 0 ? "시험 상대 · " + definition.PromotionBoss : $"{(bossReady ? "[완료]" : "[미달]")} 챕터 보스 처치\n{definition.Boss}";
+        requirementStage.color = stageReady ? Muted : Ink; requirementBoss.color = bossReady ? Muted : Ink;
+        readyCount.text = earned ? "취득 완료" : selectedChapter == 0 ? "튜토리얼 시험" : $"{(previous ? 1 : 0) + (stageReady ? 1 : 0) + (bossReady ? 1 : 0)} / 3 충족";
+        Box(stageFill.rectTransform, 0, 0, 360 * (selectedChapter == 0 ? earned ? 1 : 0 : cleared / 200f), 5);
+        for (int i = 0; i < 2; i++)
         {
-            var card = cards[chapter];
-            bool earned = chapter <= progress.Rank;
-            card.progress.text = earned ? "취득 완료" : chapter > progress.Chapter ? "이전 자격증 취득 후 개방" :
-                chapter == 0 ? "정식 자격 취득을 위한 첫 시험" : $"현재 도전 · 스테이지 {progress.Cleared}/200 · 보스 {(progress.BossCleared ? "완료" : "미완료")}";
-            card.progress.color = earned ? Green : chapter == progress.Chapter ? Orange : Muted;
-            for (int action = 0; action < 2; action++)
-            {
-                bool cleared = action == 0
-                    ? chapter > 0 && (earned || chapter == progress.Chapter && progress.BossCleared)
-                    : earned;
-                bool locked = !cleared && BlockReason(chapter, action == 0 ? EncounterMode.ChapterBoss : EncounterMode.Promotion).Length > 0;
-                var button = card.actions[action];
-                bool readyToChallenge = !cleared && !locked;
-                Frame(button.GetComponent<Image>(), locked ? "dark" : readyToChallenge ? "paper" : "green", 3);
-                button.GetComponent<Image>().color = locked ? new Color(.72f, .75f, .7f) :
-                    readyToChallenge ? new Color(.82f, .32f, .29f) : Color.white;
-                card.chains[action].gameObject.SetActive(locked);
-                card.lockPlates[action].gameObject.SetActive(locked);
-                var label = button.GetComponentInChildren<TMP_Text>();
-                label.color = locked ? new Color(.77f, .79f, .68f) : PixelWorkshopTheme.Light;
-                if (locked)
-                {
-                    label.rectTransform.anchorMin = label.rectTransform.anchorMax = label.rectTransform.pivot = new Vector2(.5f, .5f);
-                    label.rectTransform.anchoredPosition = new Vector2(20, 0);
-                    label.rectTransform.sizeDelta = new Vector2(144, 44);
-                }
-                else Stretch(label.rectTransform, 8, 4, 8, 4);
-                label.text = cleared ? "클리어!" : action == 0 ? "보스전" : "승급전";
-            }
+            var mode = i == 0 ? EncounterMode.ChapterBoss : EncounterMode.Promotion;
+            bool done = i == 0 ? selectedChapter > 0 && (earned || current && progress.BossCleared) : earned;
+            string block = BlockReason(selectedChapter, mode); bool ready = !done && block.Length == 0;
+            challenges[i].name = (i == 0 ? "ChapterBossChallenge_" : "PromotionChallenge_") + selectedChapter;
+            challenges[i].interactable = !done;
+            Frame(challenges[i].GetComponent<Image>(), ready ? "green" : "paper");
+            var label = challenges[i].GetComponentInChildren<TMP_Text>(); label.color = ready ? PixelWorkshopTheme.Light : Muted;
+            label.text = (i == 0 ? "보스전" : "승급전") + (done ? " · 완료" : ready ? " 도전" : " · 조건 보기");
+        }
+        for (int c = 0; c < journey.Length; c++)
+        {
+            Selected(journey[c], c == selectedChapter);
+            string title = ChapterCatalog.Get(c).Certificate.Replace(" 청소 기술자격증", "");
+            journey[c].GetComponentInChildren<TMP_Text>().text = title + "\n" + (c <= progress.Rank ? "취득" : c == progress.Chapter ? "도전 준비" : "잠김");
+            journey[c].transform.Find("Badge").GetComponent<Image>().color = c <= progress.Chapter ? Color.white : new Color(1,1,1,.45f);
         }
         bool canFarm = progress.Chapter > 0 && !manager.IsTransitioning;
         farming[0].interactable = canFarm && manager.Mode != EncounterMode.Normal;
@@ -265,52 +195,39 @@ public sealed class PromotionWindowUI : MonoBehaviour
         if (conditionOverlay.gameObject.activeSelf)
         {
             string reason = BlockReason(conditionChapter, conditionMode);
-            requirements.text = ChapterCatalog.Get(conditionChapter).Certificate + "\n\n" +
-                (reason.Length > 0 ? reason : "조건을 모두 달성했습니다.\n목록으로 돌아가 밝아진 도전 버튼을 누르세요.");
+            requirements.text = ChapterCatalog.Get(conditionChapter).Certificate + "\n\n" + (reason.Length > 0 ? reason : "조건을 모두 달성했습니다. 도전 버튼을 눌러주세요.");
         }
     }
-
     void Challenge(int chapter, EncounterMode mode)
     {
         string reason = BlockReason(chapter, mode);
         if (reason.Length == 0 && StageManager.Instance.Challenge(mode)) { popup.Close(); return; }
         conditionChapter = chapter; conditionMode = mode;
-        conditionTitle.text = (mode == EncounterMode.ChapterBoss ? "보스전" : "승급전") + " · 도전 자격";
-        conditionSource = UnityEngine.EventSystems.EventSystem.current != null ?
-            UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject : null;
-        conditionOverlay.gameObject.SetActive(true);
-        Refresh();
+        conditionTitle.text = (mode == EncounterMode.ChapterBoss ? "보스전" : "승급전") + " · 도전 조건";
+        conditionSource = UnityEngine.EventSystems.EventSystem.current != null ? UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject : null;
+        conditionOverlay.gameObject.SetActive(true); Refresh();
         if (reason.Length == 0) requirements.text = "전투 준비 중입니다. 잠시 후 다시 도전하세요.";
-        if (UnityEngine.EventSystems.EventSystem.current != null)
-            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(conditionClose.gameObject);
+        if (UnityEngine.EventSystems.EventSystem.current != null) UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(conditionClose.gameObject);
     }
-
     void BuildConditions()
     {
         conditionOverlay = Rect("ChallengeConditions", root); Stretch(conditionOverlay);
-        var shade = conditionOverlay.gameObject.AddComponent<Image>(); shade.color = new Color(0, 0, 0, .64f);
-        conditionPanel = Surface("ConditionPanel", conditionOverlay);
-        conditionPanel.GetComponent<Image>().raycastTarget = true;
-        conditionTitle = Text("ConditionTitle", conditionPanel, "", 42, 0, 0, 600, 64);
-        requirements = Text("Requirements", conditionPanel, "", 34, 0, 0, 600, 450);
-        requirements.alignment = TextAlignmentOptions.TopLeft; requirements.textWrappingMode = TextWrappingModes.Normal;
-        conditionClose = Button("ConditionClose", conditionPanel, "확인 · 목록으로", 0, 0, 600, 76, () =>
+        var shade = conditionOverlay.gameObject.AddComponent<Image>(); shade.color = new Color(0,0,0,.64f);
+        conditionPanel = Panel("ConditionPanel", conditionOverlay, 0,0, 360, 430).rectTransform; conditionPanel.GetComponent<Image>().raycastTarget = true;
+        conditionTitle = Text("ConditionTitle", conditionPanel, "", 17,12,12,336,40); conditionTitle.textWrappingMode = TextWrappingModes.Normal;
+        requirements = Text("Requirements", conditionPanel, "", 14,12,62,336,302, TextAlignmentOptions.TopLeft); requirements.textWrappingMode = TextWrappingModes.Normal;
+        conditionClose = Button("ConditionClose", conditionPanel, "확인 · 목록으로",12,374,336,44, () =>
         {
             conditionOverlay.gameObject.SetActive(false);
-            if (conditionSource != null && UnityEngine.EventSystems.EventSystem.current != null)
+            if (conditionSource != null && conditionSource.activeInHierarchy && UnityEngine.EventSystems.EventSystem.current != null)
                 UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(conditionSource);
         }, "green");
-        StyleButton(conditionClose, 36);
-        Frame(conditionClose.GetComponent<Image>(), "green", 3);
         conditionOverlay.gameObject.SetActive(false);
     }
-
     void Farm(int direction)
     {
-        var manager = StageManager.Instance;
-        if (manager == null) return;
-        int stage = direction == 1 ? Mathf.Min(200, manager.Progress.Cleared + 1) :
-            direction == -1 ? manager.currentStage - 1 : manager.currentStage;
+        var manager = StageManager.Instance; if (manager == null) return;
+        int stage = direction == 1 ? Mathf.Min(200, manager.Progress.Cleared + 1) : direction == -1 ? manager.currentStage - 1 : manager.currentStage;
         if (manager.FarmStage(stage)) popup.Close();
     }
 }

@@ -19,6 +19,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     const float PanelTransitionDuration = .24f;
     Button panelToggle, promotionTab;
     PromotionWindowUI promotionWindow;
+    bool promotionWasOpen;
     RectTransform panelChevron;
     float panelExpansion;
     bool layoutDirty;
@@ -29,6 +30,9 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     ContentMenuUI menu;
     ContentPopupUI popup;
     SkillWindowUI skillWindow;
+    PlayerProfileWindowUI profileWindow;
+    RectTransform identity;
+    TMP_Text nickname;
     RectTransform root, safe, panel, navigation, combat, profile, stageGroup;
     Image leftGutter, rightGutter;
     readonly RectTransform[] pages = new RectTransform[4];
@@ -71,6 +75,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         menu = GetComponentInChildren<ContentMenuUI>(true);
         popup = GetComponentInChildren<ContentPopupUI>(true);
         skillWindow = GetComponentInChildren<SkillWindowUI>(true);
+        if (popup != null) profileWindow = popup.GetComponent<PlayerProfileWindowUI>() ?? popup.gameObject.AddComponent<PlayerProfileWindowUI>();
         var pets = player.GetComponent<PetManager>() ?? player.gameObject.AddComponent<PetManager>();
         if (menu != null && popup != null)
         {
@@ -94,7 +99,8 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         for (int i = 0; i < 4; i++)
         {
             int index = i;
-            tabs[i] = Button("Tab_" + icons[i], navigation, names[i], 6 + i * 87, 6, 81, 52, () => SelectTab(index));
+            tabs[i] = Button("Tab_" + icons[i], navigation, names[i], 6 + i * 87, 6, 81, 52,
+                () => { SelectTab(index); if (index == 3) skillWindow?.Open(); });
             Box(tabs[i].GetComponentInChildren<TMP_Text>().rectTransform, 3, 31, 75, 18);
             Icon("Icon", tabs[i].transform, Sprite(icons[i]), 27, 4, 28, 28);
             pages[i] = Rect("Page_" + icons[i], panel); Stretch(pages[i], 10, 8, 10, 30);
@@ -134,9 +140,11 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     public void SelectTab(int index)
     {
         if (index < 0 || index >= pages.Length || pages[index] == null) return;
+        bool leavingUpgrade = SelectedTab == 1 && index != 1;
         SelectedTab = index;
         for (int i = 0; i < 4; i++) { pages[i].gameObject.SetActive(i == index); Selected(tabs[i], i == index); }
         menu?.Close(); popup?.Close(); UpdateValues();
+        if (index == 1 || leavingUpgrade) SetPanelExpanded(index == 1);
     }
     void BuildPanelToggle()
     {
@@ -195,9 +203,15 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         float safeWidth = safeRight - left;
         float safeHeight = height * Screen.safeArea.height / Screen.height / fit;
         Box(safe, left, top, safeWidth, safeHeight);
+        float identityWidth = safeWidth - 76;
+        Box(profile, 12, 12, identityWidth, 90);
+        Box(identity, 0, 0, identityWidth, 54);
+        Box(nickname.rectTransform, 50, 5, identityWidth - 112, 20);
+        Box(level.rectTransform, identityWidth - 62, 5, 54, 20);
+        Box((RectTransform)hpFill.transform.parent, 50, 29, identityWidth - 60, 17);
         float collapsedPlayHeight = Mathf.Round(safeHeight * PlayFraction);
         // Leave room for the profile, stage badge, combat slots and the toggle on short screens.
-        float expandedPlayHeight = Mathf.Min(collapsedPlayHeight, Mathf.Max(248, safeHeight * .4f));
+        float expandedPlayHeight = Mathf.Min(collapsedPlayHeight, Mathf.Max(232, safeHeight * .33f));
         float playHeight = Mathf.Round(Mathf.Lerp(collapsedPlayHeight, expandedPlayHeight,
             Mathf.SmoothStep(0, 1, panelExpansion)));
         float panelHeight = safeHeight - playHeight - 64;
@@ -216,7 +230,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         Box(promotionTab.GetComponentInChildren<TMP_Text>().rectTransform, 3, 31, promotionCell - 12, 18);
         Box((RectTransform)promotionTab.transform.Find("Icon"), (promotionCell - 34) / 2, 4, 28, 28);
         Box(combat, 12, playHeight - 54, safeWidth - 24, 48);
-        Box(stageGroup, (safeWidth - ChapterTitleReveal.Width) / 2, 96, ChapterTitleReveal.Width, ChapterTitleReveal.Height);
+        Box(stageGroup, (safeWidth - ChapterTitleReveal.Width) / 2, 108, ChapterTitleReveal.Width, ChapterTitleReveal.Height);
         // The camera draws the entire play region, so characters never disappear behind a tab.
         if (playCamera != null)
         {
@@ -235,20 +249,25 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     void BuildHud()
     {
         profile = Rect("Profile", safe); Box(profile, 12, 12, 244, 76);
-        var face = Panel("Portrait", profile, 0, 0, 40, 40, "dark");
+        var identityButton = Button("OpenPlayerProfile", profile, "", 0, 0, 284, 54,
+            () => profileWindow?.Open(player, portraitTexture), "dark");
+        identity = (RectTransform)identityButton.transform;
+        identityButton.GetComponentInChildren<TMP_Text>().gameObject.SetActive(false);
+        var face = Rect("Portrait", identity); Box(face, 5, 5, 38, 44);
         if (portraitTexture != null)
         {
-            var raw = Rect("ExistingPortrait", face.transform).gameObject.AddComponent<RawImage>();
-            raw.texture = portraitTexture; raw.raycastTarget = false; Box(raw.rectTransform, 4, 4, 32, 32);
+            var raw = Rect("ExistingPortrait", face).gameObject.AddComponent<RawImage>();
+            raw.texture = portraitTexture; raw.raycastTarget = false; Stretch(raw.rectTransform);
         }
-        else Icon("PortraitIcon", face.transform, Sprite("status"), 4, 4, 32, 32);
-        var badge = Panel("Identity", profile, 44, 0, 160, 40, "dark");
-        level = Text("Level", badge.transform, "", 16, 8, 3, 144, 20); level.color = PixelWorkshopTheme.Light;
-        hpFill = Gauge("HP", badge.transform, 8, 26, 144, 7, Green);
-        hpLabel = Text("HPValue", profile, "", 12, 46, 40, 160, 16); hpLabel.color = PixelWorkshopTheme.Light;
-        var currency = Panel("Currency", profile, 0, 57, 154, 23, "dark");
-        Icon("Coin", currency.transform, Sprite("coin"), 3, 3, 16, 16);
-        gold = Text("Gold", currency.transform, "", 16, 24, 0, 123, 23); gold.color = PixelWorkshopTheme.Light;
+        else Icon("PortraitIcon", face, Sprite("status"), 3, 6, 32, 32);
+        nickname = Text("Nickname", identity, "", 14, 50, 5, 172, 20); nickname.color = PixelWorkshopTheme.Light;
+        level = Text("Level", identity, "", 12, 222, 5, 54, 20, TextAlignmentOptions.MidlineRight); level.color = PixelWorkshopTheme.Light;
+        hpFill = Gauge("HP", identity, 50, 29, 224, 17, Green);
+        hpLabel = Text("HPValue", hpFill.transform.parent, "", 11, 0, 0, 224, 17, TextAlignmentOptions.Center);
+        Stretch(hpLabel.rectTransform); hpLabel.color = PixelWorkshopTheme.Light;
+        var currency = Panel("Currency", profile, 0, 62, 160, 28, "dark");
+        Icon("Coin", currency.transform, Sprite("coin"), 3, 3, 22, 22);
+        gold = Text("Gold", currency.transform, "", 17, 30, 0, 124, 28); gold.color = PixelWorkshopTheme.Light;
         stageGroup = Rect("Stage", safe);
         combat = Rect("CombatSlots", safe);
         var auto = Panel("AutoState", combat, 0, 0, 46, 48, "green");
@@ -292,9 +311,11 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     }
     void Value(Transform parent, string name, string label, Func<string> get, float x, float y, float width = 79)
     {
-        var card = Panel(name, parent, x, y, width, 64);
-        Text("Name", card.transform, label, 12, 5, 5, width - 10, 16).color = Muted;
-        var value = Text("Value", card.transform, "", 24, 5, 25, width - 10, 30);
+        var card = Rect(name, parent); Box(card, x, y, width, 64);
+        Text("Name", card, label, 12, 0, 5, width, 16).color = Muted;
+        var value = Text("Value", card, "", 24, 0, 25, width, 30);
+        var divider = Rect("Divider", card).gameObject.AddComponent<Image>();
+        Box(divider.rectTransform, 0, 62, width, 2); divider.color = Shade; divider.raycastTarget = false;
         refresh.Add(() => value.text = get());
     }
     void BuildStatus()
@@ -325,48 +346,63 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     void BuildUpgrades()
     {
         var page = pages[1];
-        var resource = Text("Resource", page, "", 12, 0, 1, 107, 42);
-        resource.textWrappingMode = TextWrappingModes.Normal;
-        refresh.Add(() => resource.text = useGold ? $"보유 골드\n{player.gold:0}G" : $"성장 포인트\n{player.freeStatPoint}P");
-        pointMode = Button("PointMode", page, "포인트", 112, 0, 108, 44, () => SetUpgradeMode(false));
-        goldMode = Button("GoldMode", page, "골드", 228, 0, 108, 44, () => SetUpgradeMode(true));
-        upgradeScroll = Scroll("UpgradeScroll", page, 46, out pointCards, 80); pointCards.name = "PointCards";
-        goldCards = Rect("GoldCards", upgradeScroll.viewport); Box(goldCards, 0, 0, 340, 282);
-        UpgradeCard(pointCards, "levelAttack", "공격력", 0, () => player.GetFinalAttackPower().ToString("0"), () => 1,
-            () => player.freeStatPoint > 0, player.AddAttackPower, false);
-        UpgradeCard(pointCards, "levelSpeed", "공격속도", 1, () => player.GetFinalAttackSpeed().ToString("0.00"), () => 1,
-            () => player.freeStatPoint > 0, player.AddAttackSpeed, false);
-        UpgradeCard(pointCards, "levelRegen", "체력 회복", 2, () => player.GetFinalHPRegen().ToString("0.0"), () => 1,
-            () => player.freeStatPoint > 0, player.AddHPRegen, false);
+        Text("Heading", page, "능력치 강화", 16, 0, 0, 220, 24);
+        pointMode = Button("PointMode", page, "성장 포인트", 0, 30, 166, 40, () => SetUpgradeMode(false));
+        goldMode = Button("GoldMode", page, "골드 강화", 174, 30, 166, 40, () => SetUpgradeMode(true));
+        var resource = Text("Resource", page, "", 14, 0, 75, 340, 26, TextAlignmentOptions.MidlineRight);
+        refresh.Add(() => resource.text = useGold ? $"보유 골드  {player.gold:N0} G" : $"사용 가능  {player.freeStatPoint} P");
+        upgradeScroll = Scroll("UpgradeScroll", page, 108, out pointCards, 216); pointCards.name = "PointCards";
+        goldCards = Rect("GoldCards", upgradeScroll.viewport); Box(goldCards, 0, 0, 340, 576);
+        UpgradeCard(pointCards, "levelAttack", "공격력", 0, () => 1,
+            () => player.freeStatPoint > 0, player.AddAttackPower, false, () => UpgradePreview(0, 1), () => "성장 포인트");
+        UpgradeCard(pointCards, "levelSpeed", "공격속도", 1, () => 1,
+            () => player.freeStatPoint > 0, player.AddAttackSpeed, false, () => UpgradePreview(1, .01f), () => "성장 포인트");
+        UpgradeCard(pointCards, "levelRegen", "체력 회복", 2, () => 1,
+            () => player.freeStatPoint > 0, player.AddHPRegen, false, () => UpgradePreview(2, .1f), () => "성장 포인트");
         string[] labels = { "공격력", "공격속도", "체력 회복", "치명 확률", "치명 피해", "방어 관통", "골드 획득", "경험 획득" };
         string[] ids = { "goldAttack", "goldSpeed", "goldRegen", "goldCritChance", "goldCritDamage", "goldArmorIgnore", "goldGain", "expGain" };
         Func<int>[] levels = { () => player.goldAttackPowerLevel, () => player.goldAttackSpeedLevel, () => player.goldHPRegenLevel,
             () => player.goldCriticalChanceLevel, () => player.goldCriticalDamageLevel, () => player.goldArmorIgnoreLevel, () => player.goldGainLevel, () => player.expGainLevel };
-        Func<float>[] values = { player.GetFinalAttackPower, player.GetFinalAttackSpeed, player.GetFinalHPRegen,
-            player.GetFinalCriticalChance, player.GetFinalCriticalDamage, player.GetFinalArmorIgnoreRate,
-            () => player.GetGoldGainMultiplier() * 100, () => player.GetExpGainMultiplier() * 100 };
         Func<float, bool>[] actions = { player.UpgradeAttackPower, player.UpgradeAttackSpeed, player.UpgradeHPRegen,
             player.UpgradeCriticalChance, player.UpgradeCriticalDamage, player.UpgradeArmorIgnore, player.UpgradeGoldGain, player.UpgradeExpGain };
+        float[] additions = { 5f, .02f, .2f, 1, 5, 1, 10, 10 };
         for (int i = 0; i < labels.Length; i++)
         {
             int index = i;
             Func<float> cost = () => GoldCost(levels[index]());
-            UpgradeCard(goldCards, ids[i], labels[i], i, () => values[index]().ToString(index == 1 ? "0.00" : "0.#") + (index > 2 ? "%" : ""), cost,
-                () => player.gold >= cost(), () => actions[index](cost()), true);
+            UpgradeCard(goldCards, ids[i], labels[i], i, cost,
+                () => player.gold >= cost(), () => actions[index](cost()), true,
+                () => UpgradePreview(index, additions[index]), () => "Lv." + levels[index]());
         }
         SetUpgradeMode(false);
     }
     float GoldCost(int upgradeLevel) => player.GetGoldUpgradeCost(upgradeLevel);
-    void UpgradeCard(Transform parent, string id, string label, int index, Func<string> value, Func<float> cost, Func<bool> available, Action action, bool goldCost)
+    string UpgradePreview(int stat, float add)
     {
-        var card = Panel(id + "Card", parent, (index % 3) * 116, (index / 3) * 96, 108, 80);
-        Text("Name", card.transform, label, 12, 5, 2, 98, 16).color = Muted;
-        var number = Text("Value", card.transform, "", 16, 5, 18, 98, 20);
-        var button = Button(id + "Button", card.transform, "", 4, 35, 100, 44, () => { action(); UpdateValues(); }, "green");
+        float current = stat == 0 ? player.GetFinalAttackPower() : stat == 1 ? player.GetFinalAttackSpeed() : stat == 2 ? player.GetFinalHPRegen() :
+            stat == 3 ? player.GetFinalCriticalChance() : stat == 4 ? player.GetFinalCriticalDamage() : stat == 5 ? player.GetFinalArmorIgnoreRate() :
+            stat == 6 ? player.GetGoldGainMultiplier() * 100 : player.GetExpGainMultiplier() * 100;
+        if (stat == 0) add *= 1 + (player.TreeBonus(SkillPassive.Attack) + player.PetBonus(PetBuff.Attack)) / 100;
+        if (stat == 1) add *= 1 + ((skills?.AttackSpeedBuff ?? 0) + player.PetBonus(PetBuff.AttackSpeed)) / 100;
+        if (stat == 2) add *= 1 + (player.TreeBonus(SkillPassive.HPRegen) + player.PetBonus(PetBuff.HPRegen)) / 100;
+        float next = current + add;
+        if (stat == 3 || stat == 5) next = Mathf.Clamp(next, 0, 100);
+        string format = stat == 1 ? "0.00" : "0.#", unit = stat >= 3 ? "%" : "";
+        return current.ToString(format) + unit + " → " + next.ToString(format) + unit;
+    }
+    void UpgradeCard(Transform parent, string id, string label, int index, Func<float> cost, Func<bool> available, Action action, bool goldCost, Func<string> preview, Func<string> rank)
+    {
+        var card = Rect(id + "Card", parent); Box(card, 0, index * 72, 340, 68);
+        Icon("Icon", card, Sprite(index == 1 ? "skill" : index == 2 ? "status" : index == 6 ? "coin" : "upgrade"), 0, 16, 30, 30);
+        var title = Text("Name", card, "", 13, 40, 8, 194, 20);
+        var number = Text("Value", card, "", 14, 40, 33, 194, 24);
+        var button = Button(id + "Button", card, "", 242, 12, 98, 44, () => { action(); UpdateValues(); }, "green");
+        var buttonText = button.GetComponentInChildren<TMP_Text>(); buttonText.textWrappingMode = TextWrappingModes.Normal; FitTextSize(buttonText, 12);
+        var divider = Rect("Divider", card).gameObject.AddComponent<Image>(); Box(divider.rectTransform, 0, 67, 340, 1); divider.color = Shade; divider.raycastTarget = false;
         refresh.Add(() =>
         {
-            number.text = value(); button.interactable = available();
-            button.GetComponentInChildren<TMP_Text>().text = $"+ {cost():0}{(goldCost ? "G" : "P")}";
+            title.text = label + "  " + rank(); number.text = preview(); button.interactable = available();
+            buttonText.text = $"강화\n{cost():N0} {(goldCost ? "G" : "P")}";
         });
     }
     public void SetUpgradeMode(bool goldModeSelected)
@@ -375,7 +411,10 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         pointCards.gameObject.SetActive(!useGold); goldCards.gameObject.SetActive(useGold);
         upgradeScroll.content = useGold ? goldCards : pointCards;
         upgradeScroll.StopMovement(); upgradeScroll.verticalNormalizedPosition = 1;
-        Selected(pointMode, !useGold); Selected(goldMode, useGold);
+        Frame(pointMode.GetComponent<Image>(), !useGold ? "green" : "paper");
+        Frame(goldMode.GetComponent<Image>(), useGold ? "green" : "paper");
+        pointMode.GetComponentInChildren<TMP_Text>().color = !useGold ? PixelWorkshopTheme.Light : Ink;
+        goldMode.GetComponentInChildren<TMP_Text>().color = useGold ? PixelWorkshopTheme.Light : Ink;
     }
     void BuildEquipment()
     {
@@ -564,8 +603,14 @@ public sealed class PixelWorkshopUI : MonoBehaviour
             {
                 bool ready = m.Mode == EncounterMode.Normal && !m.IsTransitioning &&
                     (m.Progress.CanChallengeBoss || m.Progress.CanPromote);
-                Frame(promotionTab.GetComponent<Image>(), ready ? "green" : "paper");
-                promotionTab.GetComponentInChildren<TMP_Text>().color = ready ? PixelWorkshopTheme.Light : Muted;
+                bool open = promotionWindow != null && promotionWindow.PageRoot != null && promotionWindow.PageRoot.gameObject.activeInHierarchy;
+                if (open != promotionWasOpen)
+                {
+                    for (int i = 0; i < tabs.Length; i++) Selected(tabs[i], !open && SelectedTab == i);
+                    promotionWasOpen = open;
+                }
+                Frame(promotionTab.GetComponent<Image>(), open ? "orange" : ready ? "green" : "paper");
+                promotionTab.GetComponentInChildren<TMP_Text>().color = open || ready ? PixelWorkshopTheme.Light : Muted;
             }
             promotionWindow?.Refresh();
         });
@@ -582,7 +627,8 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     void UpdateValues()
     {
         if (player == null || level == null) return;
-        level.text = $"청소부  Lv.{player.level}"; gold.text = $"{player.gold:0}";
+        nickname.text = profileWindow != null ? profileWindow.Nickname : "청소부";
+        level.text = $"Lv.{player.level}"; gold.text = $"{player.gold:N0}";
         hpLabel.text = $"HP {player.currentHP:0}/{player.GetFinalMaxHP():0}";
         Fill(hpFill, player.currentHP / Mathf.Max(1, player.GetFinalMaxHP()));
         bool running = controller != null && controller.currentState != PlayerController.PlayerState.Paused && controller.currentState != PlayerController.PlayerState.Dead;
@@ -590,7 +636,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         for (int i = 0; i < 5; i++)
         {
             var skill = skills != null ? skills.GetEquipped(i) : null;
-            combatIcons[i].sprite = skill != null ? Sprite(new[] { "sweep", "wipe", "spray" }[(int)skill.category]) : Sprite("lock");
+            combatIcons[i].sprite = SkillIcon(skill);
             float cooldown = skill != null ? skills.GetCooldown(skill.skillId) : 0;
             cooldowns[i].text = skill == null ? "빈칸" : cooldown > 0 ? cooldown.ToString("0.0") : "준비";
             Fill(cooldownFills[i], skill == null ? 0 : 1 - cooldown / Mathf.Max(.1f, skill.cooldown));

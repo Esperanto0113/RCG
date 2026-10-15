@@ -1,0 +1,1 @@
+PASS: three distinct 32x32 RGBA sprites, binary alpha, existing palette only. Approved gold and all existing assets unchanged.

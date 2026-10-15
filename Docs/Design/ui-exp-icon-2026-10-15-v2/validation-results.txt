@@ -1,0 +1,9 @@
+Unity 6000.5.0f1 / IdleRewardWindowValidation.Run: 101 checks passed; exit 0.
+32x32 size, alpha mask and meta/GUID unchanged; darker icon PNG matches Unity verification clone.
+Actual idle reward window captured at runtime/login-reward.png.
+Known clone SearchDatabase startup exception remains unrelated; no project compile errors or validation failures.
+Log: /tmp/rcg-exp-darker-20261015-unity.log
+
+Display enlargement: 28x28 -> 40x40; title shifted from x48 to x56; amount position unchanged.
+Unity IdleRewardWindowValidation.Run: 101 checks passed; exit 0.
+Log: /tmp/rcg-exp-larger-20261015-unity.log

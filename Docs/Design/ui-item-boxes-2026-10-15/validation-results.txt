@@ -1,0 +1,6 @@
+Unity 6000.5.0f1: WorkshopRefreshValidation.Run — 361 checks passed; exit 0.
+Visual review: compact and expanded status, point and gold upgrade rows.
+The clone validator only adds an expanded-status capture and changes the output folder.
+PixelWorkshopUI.cs SHA-256: e1891a0f5622dcb16abcef4834c07b8a2df8a5e1ebcbf53c33128e9ac53acbb0
+All approved 30 icon PNGs unchanged. EXP icon remains outside Assets.
+Known clone startup SearchDatabase exception remains unrelated; no project C# compile or UI validation failures.

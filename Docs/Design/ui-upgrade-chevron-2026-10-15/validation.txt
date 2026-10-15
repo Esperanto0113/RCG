@@ -1,0 +1,1 @@
+PASS: two separate chevrons; 32x32 RGBA; binary alpha; no hammer; approved gold unchanged; no Assets writes.

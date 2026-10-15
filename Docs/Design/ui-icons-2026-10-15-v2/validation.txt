@@ -1,0 +1,1 @@
+PASS: 30 unique icons; original file dimensions preserved; binary alpha; original palette plus three neutral gear grays; no skill assets; no Assets writes.

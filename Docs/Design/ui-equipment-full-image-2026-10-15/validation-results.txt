@@ -1,0 +1,7 @@
+Unity 6000.5.0f1: EquipmentSynthesisValidation.Run — 78 checks passed; exit 0.
+Inspected actual compact mixed and empty slot captures; equipped art fills the framed slots, empty slots show only category names.
+Slot dimensions and bottom navigation positioning retained.
+Final PixelWorkshopUI.cs SHA-256: cd5ffda7d3ba22cd64b7640bc1cd1e29458afd518e4b7f370f01abc62a64e813
+Runtime source matches the isolated Unity clone. Approved 30 icon PNGs and EXP PNG unchanged.
+No project compile errors, NullReferenceException or validation failures. Existing clone SearchDatabase startup exception remains unrelated.
+Log: /tmp/rcg-equipment-full-image-20261015-unity.log

@@ -1,0 +1,7 @@
+Unity 6000.5.0f1: EquipmentSynthesisValidation.Run — 78 checks passed; process exit 0.
+Inspected compact empty/equipped slots and expanded inventory runtime captures.
+Extra compact and inventory captures were added only in the clone. Clone resize probes use direct reflection instead of broadcasting Layout to unrelated controllers.
+Final PixelWorkshopUI.cs SHA-256: b8ac495030d3f8d2996a0774b67c89ae9a0be69e107fc8627a595a2b0446689a
+Approved 30 icon assets and EXP asset unchanged.
+No project compile errors, NullReferenceException or validation failures in final run. Existing Unity SearchDatabase startup exception remains unrelated.
+Log: /tmp/rcg-equipment-compact-20261015-final.log

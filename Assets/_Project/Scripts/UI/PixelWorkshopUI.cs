@@ -44,7 +44,10 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     readonly Image[] cooldownFills = new Image[5];
     TMP_Text level, gold, autoState, hpLabel;
     Image hpFill;
-    RectTransform inventory;
+    RectTransform inventory, inventoryHeading;
+    readonly RectTransform[] equippedSlots = new RectTransform[4];
+    const float InventoryRowStep = 72;
+    float inventoryTop = 96;
     ScrollRect gearScroll;
     RectTransform equipmentDetails;
     TMP_Text equipmentDescription;
@@ -62,6 +65,15 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     Rect originalCameraRect;
     public Texture portraitTexture;
     readonly string[] slotLabels = { "청소도구", "세제", "장갑", "작업복" };
+    static readonly Color[] itemColors = {
+        new Color32(217, 196, 160, 255), // Attack: warm parchment.
+        new Color32(196, 207, 173, 255), // Health: sage.
+        new Color32(192, 207, 205, 255), // Defense: cool gray.
+        new Color32(196, 210, 220, 255), // Speed: pale blue.
+        new Color32(223, 208, 150, 255), // Critical chance / gold: muted yellow.
+        new Color32(205, 215, 181, 255)  // Experience: pale green.
+    };
+    static readonly int[] upgradeColors = { 0, 3, 1, 4, 0, 2, 4, 5 };
 
     void Start()
     {
@@ -216,6 +228,7 @@ public sealed class PixelWorkshopUI : MonoBehaviour
             Mathf.SmoothStep(0, 1, panelExpansion)));
         float panelHeight = safeHeight - playHeight - 64;
         Box(panel, 0, playHeight, safeWidth, panelHeight);
+        LayoutEquipmentCards();
         Box((RectTransform)panelToggle.transform, (safeWidth - 72) / 2, 4, 72, 20);
         Box(navigation, 0, safeHeight - 64, safeWidth, 64);
         for (int i = 0; i < 4; i++)
@@ -309,13 +322,20 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         scroll.scrollSensitivity = 24; scroll.decelerationRate = .08f;
         return scroll;
     }
-    void Value(Transform parent, string name, string label, Func<string> get, float x, float y, float width = 79)
+    RectTransform ItemBox(string name, Transform parent, float x, float y, float width, float height, int color)
     {
-        var card = Rect(name, parent); Box(card, x, y, width, 64);
-        Text("Name", card, label, 12, 0, 5, width, 16).color = Muted;
-        var value = Text("Value", card, "", 24, 0, 25, width, 30);
-        var divider = Rect("Divider", card).gameObject.AddComponent<Image>();
-        Box(divider.rectTransform, 0, 62, width, 2); divider.color = Shade; divider.raycastTarget = false;
+        var card = Panel(name, parent, x, y, width, height).rectTransform;
+        var fill = Rect("Fill", card).gameObject.AddComponent<Image>();
+        Stretch(fill.rectTransform, 2, 2, 2, 2);
+        fill.color = itemColors[color]; fill.raycastTarget = false;
+        return card;
+    }
+    void Value(Transform parent, string name, string label, Func<string> get, float x, float y, int color)
+    {
+        const float width = 82;
+        var card = ItemBox(name, parent, x, y, width, 64, color);
+        Text("Name", card, label, 12, 6, 5, width - 12, 16).color = Muted;
+        var value = Text("Value", card, "", 24, 6, 25, width - 12, 30);
         refresh.Add(() => value.text = get());
     }
     void BuildStatus()
@@ -323,23 +343,26 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         var page = pages[0];
         Text("Heading", page, "청소부의 기록", 16, 1, 0, 220, 23);
         Text("ScrollHint", page, "아래로 더 보기", 12, 234, 2, 104, 20, TextAlignmentOptions.Right).color = Muted;
-        Scroll("StatsScroll", page, 26, out var content, 292);
-        Value(content, "Attack", "공격력", () => player.GetFinalAttackPower().ToString("0"), 0, 0);
-        Value(content, "Health", "최대 체력", () => player.GetFinalMaxHP().ToString("0"), 87, 0);
-        Value(content, "Defense", "방어력", () => player.GetFinalDefense().ToString("0"), 174, 0);
-        Value(content, "Speed", "공격속도", () => player.GetFinalAttackSpeed().ToString("0.00"), 261, 0);
-        var exp = Gauge("Experience", content, 0, 74, 340, 9, Green);
-        var expText = Text("ExperienceValue", content, "", 12, 3, 88, 334, 18);
+        Scroll("StatsScroll", page, 26, out var content, 304);
+        Value(content, "Attack", "공격력", () => player.GetFinalAttackPower().ToString("0"), 0, 0, 0);
+        Value(content, "Health", "최대 체력", () => player.GetFinalMaxHP().ToString("0"), 86, 0, 1);
+        Value(content, "Defense", "방어력", () => player.GetFinalDefense().ToString("0"), 172, 0, 2);
+        Value(content, "Speed", "공격속도", () => player.GetFinalAttackSpeed().ToString("0.00"), 258, 0, 3);
+        var experience = ItemBox("ExperienceCard", content, 0, 68, 340, 40, 5);
+        var exp = Gauge("Experience", experience, 6, 7, 328, 9, Green);
+        var expText = Text("ExperienceValue", experience, "", 12, 6, 20, 328, 16);
         refresh.Add(() => { Fill(exp, player.currentExp / Mathf.Max(1, player.maxExp)); expText.text = $"경험치 {player.currentExp:0} / {player.maxExp:0}  ·  포인트 {player.freeStatPoint}"; });
         string[] names = { "체력 회복", "치명타 확률", "치명타", "방어 관통", "골드 획득", "경험치 획득" };
         Func<string>[] values = { () => $"{player.GetFinalHPRegen():0.0}/초", () => $"{player.GetFinalCriticalChance():0.0}%",
             () => $"{player.GetFinalCriticalDamage():0}%", () => $"{player.GetFinalArmorIgnoreRate():0.0}%",
             () => $"{player.GetGoldGainMultiplier()*100:0}%", () => $"{player.GetExpGainMultiplier()*100:0}%" };
+        int[] colors = { 1, 4, 0, 2, 4, 5 };
         for (int i = 0; i < names.Length; i++)
         {
-            int index = i; int y = 112 + i * 28;
-            Text("StatLabel_" + i, content, names[i], 16, 4, y, 178, 24);
-            var value = Text("StatValue_" + i, content, "", 16, 184, y, 148, 24, TextAlignmentOptions.Right);
+            int index = i;
+            var card = ItemBox("StatCard_" + i, content, 0, 112 + i * 32, 340, 28, colors[i]);
+            Text("StatLabel_" + i, card, names[i], 16, 8, 2, 174, 24);
+            var value = Text("StatValue_" + i, card, "", 16, 184, 2, 148, 24, TextAlignmentOptions.Right);
             refresh.Add(() => value.text = values[index]());
         }
     }
@@ -349,7 +372,8 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         Text("Heading", page, "능력치 강화", 16, 0, 0, 220, 24);
         pointMode = Button("PointMode", page, "성장 포인트", 0, 30, 166, 40, () => SetUpgradeMode(false));
         goldMode = Button("GoldMode", page, "골드 강화", 174, 30, 166, 40, () => SetUpgradeMode(true));
-        var resource = Text("Resource", page, "", 14, 0, 75, 340, 26, TextAlignmentOptions.MidlineRight);
+        var resourceCard = ItemBox("ResourceCard", page, 0, 74, 340, 28, 5);
+        var resource = Text("Resource", resourceCard, "", 14, 8, 2, 324, 24, TextAlignmentOptions.MidlineRight);
         refresh.Add(() => resource.text = useGold ? $"보유 골드  {player.gold:N0} G" : $"사용 가능  {player.freeStatPoint} P");
         upgradeScroll = Scroll("UpgradeScroll", page, 108, out pointCards, 216); pointCards.name = "PointCards";
         goldCards = Rect("GoldCards", upgradeScroll.viewport); Box(goldCards, 0, 0, 340, 576);
@@ -392,13 +416,12 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     }
     void UpgradeCard(Transform parent, string id, string label, int index, Func<float> cost, Func<bool> available, Action action, bool goldCost, Func<string> preview, Func<string> rank)
     {
-        var card = Rect(id + "Card", parent); Box(card, 0, index * 72, 340, 68);
-        Icon("Icon", card, Sprite(index == 1 ? "skill" : index == 2 ? "status" : index == 6 ? "coin" : "upgrade"), 0, 16, 30, 30);
-        var title = Text("Name", card, "", 13, 40, 8, 194, 20);
-        var number = Text("Value", card, "", 14, 40, 33, 194, 24);
-        var button = Button(id + "Button", card, "", 242, 12, 98, 44, () => { action(); UpdateValues(); }, "green");
+        var card = ItemBox(id + "Card", parent, 0, index * 72, 340, 68, upgradeColors[index]);
+        Icon("Icon", card, Sprite(index == 1 ? "skill" : index == 2 ? "status" : index == 6 ? "coin" : "upgrade"), 6, 16, 30, 30);
+        var title = Text("Name", card, "", 13, 42, 8, 190, 20);
+        var number = Text("Value", card, "", 14, 42, 33, 190, 24);
+        var button = Button(id + "Button", card, "", 242, 12, 92, 44, () => { action(); UpdateValues(); }, "green");
         var buttonText = button.GetComponentInChildren<TMP_Text>(); buttonText.textWrappingMode = TextWrappingModes.Normal; FitTextSize(buttonText, 12);
-        var divider = Rect("Divider", card).gameObject.AddComponent<Image>(); Box(divider.rectTransform, 0, 67, 340, 1); divider.color = Shade; divider.raycastTarget = false;
         refresh.Add(() =>
         {
             title.text = label + "  " + rank(); number.text = preview(); button.interactable = available();
@@ -420,36 +443,75 @@ public sealed class PixelWorkshopUI : MonoBehaviour
     {
         var page = pages[2];
         Text("Heading", page, "장착 장비", 16, 0, 0, 170, 23);
-        var synthesis = Button("Synthesis", page, "장비 합성", 236, 0, 104, 28, () => OpenSynthesis(), "orange");
+        var synthesis = Button("Synthesis", page, "장비 합성", 236, 0, 104, 24, () => OpenSynthesis(), "orange");
         FitTextSize(synthesis.GetComponentInChildren<TMP_Text>(), 14);
-        gearScroll = Scroll("GearScroll", page, 34, out var content, 300);
+        gearScroll = Scroll("GearScroll", page, 28, out var content, 240);
         for (int i = 0; i < 4; i++)
         {
             var slot = (EquipmentSlot)i;
-            var button = Button("GearSlot_" + i, content, "", i * 87, 0, 79, 80, () =>
+            var button = Button("GearSlot_" + i, content, "", i * 87, 0, 79, 60, () =>
             {
                 var item = equipment.GetEquipped(slot);
                 if (item?.data != null) InspectEquipment(item);
                 else gearScroll.verticalNormalizedPosition = 0;
             });
-            var icon = Icon("Icon", button.transform, null, 21, 4, 36, 36);
-            var label = Text("Slot", button.transform, slotLabels[i], 12, 3, 41, 73, 16, TextAlignmentOptions.Center);
-            var state = Text("State", button.transform, "", 12, 3, 59, 73, 16, TextAlignmentOptions.Center);
+            equippedSlots[i] = (RectTransform)button.transform;
+            var artwork = Rect("Artwork", button.transform); Stretch(artwork, 2, 2, 2, 2);
+            artwork.gameObject.AddComponent<RectMask2D>();
+            var icon = Icon("Icon", artwork, null, 0, 0, 75, 56);
+            icon.preserveAspect = false; // The cover layout below preserves the sprite's aspect ratio.
+            var caption = Rect("CaptionBackdrop", button.transform).gameObject.AddComponent<Image>();
+            Box(caption.rectTransform, 2, 46, 75, 12);
+            caption.color = new Color(Ink.r, Ink.g, Ink.b, .63f); caption.raycastTarget = false;
+            var label = Text("Slot", button.transform, slotLabels[i], 12, 3, 46, 73, 12, TextAlignmentOptions.Center);
+            var state = Text("State", button.transform, "", 9, 49, 3, 25, 12, TextAlignmentOptions.MidlineRight);
+            state.color = PixelWorkshopTheme.Light;
             gearRefresh.Add(() =>
             {
                 var item = equipment.GetEquipped(slot);
                 bool occupied = item?.data != null;
-                var preview = equipment.inventory.Find(candidate => candidate?.data != null && candidate.data.slot == slot);
-                icon.sprite = occupied ? item.data.icon : preview?.data?.icon;
+                icon.sprite = occupied ? item.data.icon : null;
                 icon.enabled = icon.sprite != null;
-                icon.color = occupied ? Color.white : new Color(1, 1, 1, .35f);
-                state.text = occupied ? "+" + item.enhanceLevel : "비어 있음";
-                Frame(button.GetComponent<Image>(), occupied ? "green" : "paper");
-                label.color = state.color = occupied ? PixelWorkshopTheme.Light : Ink;
+                artwork.gameObject.SetActive(occupied && icon.sprite != null);
+                caption.gameObject.SetActive(occupied);
+                state.gameObject.SetActive(occupied);
+                state.text = occupied ? "+" + item.enhanceLevel : "";
+                Frame(button.GetComponent<Image>(), occupied ? "green" : "dark");
+                label.color = PixelWorkshopTheme.Light;
+                LayoutEquipmentArtwork(icon, artwork.rect.width, artwork.rect.height);
             });
         }
-        Text("InventoryTitle", content, "보관함 · 눌러서 장착 / 강화", 16, 0, 110, 340, 24);
-        inventory = Rect("Inventory", content); Box(inventory, 0, 140, 340, 176);
+        inventoryHeading = Text("InventoryTitle", content, "보관함 · 눌러서 장착 / 강화", 16, 0, 68, 340, 24).rectTransform;
+        inventory = Rect("Inventory", content); Box(inventory, 0, inventoryTop, 340, 144);
+    }
+    void LayoutEquipmentCards()
+    {
+        if (gearScroll == null || inventory == null) return;
+        // Keep the full equipped row above the menu even with a smaller safe area.
+        float height = Mathf.Clamp(Mathf.Floor(gearScroll.viewport.rect.height) - 4, 48, 60);
+        for (int i = 0; i < equippedSlots.Length; i++)
+        {
+            var card = equippedSlots[i];
+            Box(card, i * 87, 0, 79, height);
+            LayoutEquipmentArtwork(card.Find("Artwork/Icon").GetComponent<Image>(), 75, height - 4);
+            Box((RectTransform)card.Find("CaptionBackdrop"), 2, height - 14, 75, 12);
+            Box((RectTransform)card.Find("Slot"), 3, height - 14, 73, 12);
+            Box((RectTransform)card.Find("State"), 49, 3, 25, 12);
+        }
+        float headingTop = IsPanelExpanded ? height + 8 : Mathf.Max(height + 8, gearScroll.viewport.rect.height + 4);
+        Box(inventoryHeading, 0, headingTop, 340, 24);
+        inventoryTop = headingTop + 28;
+        Box(inventory, 0, inventoryTop, 340, inventory.sizeDelta.y);
+        gearScroll.content.sizeDelta = new Vector2(0, inventoryTop + inventory.sizeDelta.y);
+    }
+    static void LayoutEquipmentArtwork(Image icon, float width, float height)
+    {
+        if (icon.sprite == null || width <= 0 || height <= 0) return;
+        var size = icon.sprite.rect.size;
+        float scale = Mathf.Max(width / size.x, height / size.y);
+        // Cover the slot with the original artwork, clipping overflow inside its frame.
+        Box(icon.rectTransform, (width - size.x * scale) / 2, (height - size.y * scale) / 2,
+            size.x * scale, size.y * scale);
     }
     void RefreshEquipment()
     {
@@ -460,17 +522,17 @@ public sealed class PixelWorkshopUI : MonoBehaviour
         for (int i = 0; i < equipment.inventory.Count; i++)
         {
             var item = equipment.inventory[i]; if (item?.data == null) continue;
-            var button = Button("Inventory_" + i, inventory, "", i % 4 * 87, i / 4 * 90, 79, 82, () => InspectEquipment(item));
-            Icon("Icon", button.transform, item.data.icon, 20, 3, 40, 40);
-            Text("Name", button.transform, item.data.equipmentName, 12, 3, 43, 73, 18, TextAlignmentOptions.Center);
+            var button = Button("Inventory_" + i, inventory, "", i % 4 * 87, i / 4 * InventoryRowStep, 79, 68, () => InspectEquipment(item));
+            Icon("Icon", button.transform, item.data.icon, 23, 3, 32, 32);
+            Text("Name", button.transform, item.data.equipmentName, 12, 3, 36, 73, 15, TextAlignmentOptions.Center);
             string grade = new[] { "일반", "고급", "희귀", "영웅", "전설" }[(int)item.data.grade];
             Text("State", button.transform, (equipment.IsEquipped(item) ? "장착" : grade) + " +" + item.enhanceLevel,
-                12, 3, 62, 73, 17, TextAlignmentOptions.Center);
+                11, 3, 52, 73, 13, TextAlignmentOptions.Center);
         }
         if (equipment.inventory.Count == 0) Text("Empty", inventory, "보유 장비가 없습니다", 16, 0, 0, 340, 44);
-        float height = Mathf.Max(44, Mathf.Ceil(equipment.inventory.Count / 4f) * 90);
+        float height = Mathf.Max(44, Mathf.Ceil(equipment.inventory.Count / 4f) * InventoryRowStep);
         inventory.sizeDelta = new Vector2(340, height);
-        gearScroll.content.sizeDelta = new Vector2(0, 140 + height);
+        gearScroll.content.sizeDelta = new Vector2(0, inventoryTop + height);
         UpdateEquipmentDetails();
     }
     void OpenSynthesis(EquipmentData preferred = null)

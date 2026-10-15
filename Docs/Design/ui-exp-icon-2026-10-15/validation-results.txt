@@ -1,0 +1,6 @@
+Unity 6000.5.0f1 / IdleRewardWindowValidation.Run: 101 checks passed; exit 0.
+Verified rendered EXP icon in login reward window, readable Korean title and amount.
+Existing scenarios passed: 12-hour cap, stage-proportional reward preview, atomic claim/save retry, repeat-click protection, mobile resume and narrow scroll layouts.
+PNG and UI source SHA-256 match the isolated verification clone. User progress was not used.
+Known clone startup SearchDatabase exception is unchanged; no project C# compile or UI validation failures.
+Log: /tmp/rcg-idle-exp-20261015-unity.log

@@ -1,0 +1,6 @@
+Unity 6000.5.0f1 / EquipmentSynthesisValidation.Run: 78 checks passed; exit 0.
+Actual screenshot samples: empty equipment and combat skill slot backgrounds both RGB (72,87,69), #485745.
+Visual review: no gear preview, lock or empty-state text inside empty equipment slots; only category names.
+Final UI source matches the verification clone by SHA-256: 3de00078e3e728c007377048692e181b7031844de628ef0e9ffd46b157f58a27
+Existing clone SearchDatabase startup exception remains unrelated; no project compile errors or validation failures.
+Log: /tmp/rcg-equipment-empty-dark-20261015-unity.log

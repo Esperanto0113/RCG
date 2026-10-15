@@ -1,0 +1,537 @@
+{
+  "version": 3,
+  "applied": false,
+  "palette": {
+    "ink": "#18251e",
+    "shadow": "#465343",
+    "muted": "#74816a",
+    "sage": "#aab78b",
+    "cream": "#e5dcb5",
+    "light": "#fff1c5",
+    "gold": "#d8ac55",
+    "ochre": "#9b6839",
+    "rust": "#a25230",
+    "red": "#d77c51",
+    "green": "#76925b",
+    "blue": "#699799",
+    "pale": "#b7d1c2",
+    "violet": "#897593",
+    "purple": "#574d71",
+    "silver": "#a5b4a5",
+    "gear": "#a2a2a2",
+    "gear_light": "#d0d0d0",
+    "gear_shade": "#777777"
+  },
+  "icons": [
+    {
+      "id": "coin",
+      "label": "골드",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-coin.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-coin.png",
+      "size": [
+        32,
+        32
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "0131fa191e5c3416651db2f7a218eede4c63006f0bbb2dbf9221462a82504a9e"
+    },
+    {
+      "id": "status",
+      "label": "상태 · 프로필",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-status.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-status.png",
+      "size": [
+        32,
+        32
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "4b464d73362a2cf6c5184da45e63e68732ef3f2364e57fbb159fc3ff5f1ffad0"
+    },
+    {
+      "id": "upgrade",
+      "label": "강화",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-upgrade.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-upgrade.png",
+      "size": [
+        32,
+        32
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "06568f09f8b8fd8f553bb4cb948575d79aa64ecb92a6ac1a9d102256a2241fa4"
+    },
+    {
+      "id": "equipment",
+      "label": "장비",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-equipment.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-equipment.png",
+      "size": [
+        32,
+        32
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "e8032d1188954ac4e35ac2323de57d5cf279e990a81a4a6c854a28627ac0a063"
+    },
+    {
+      "id": "promotion",
+      "label": "승급",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-promotion.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-promotion.png",
+      "size": [
+        32,
+        32
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "063f49e1677279aac83938b890e7f70b7999ee18e28184ca715342714cc45b2c"
+    },
+    {
+      "id": "dungeon",
+      "label": "던전",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-dungeon.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-dungeon.png",
+      "size": [
+        32,
+        32
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "ee30984ad89891dde0a3b0eafd705bf74a155a86fcd3fcc8514120fe2e5ead65"
+    },
+    {
+      "id": "check",
+      "label": "퀘스트",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-check.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-check.png",
+      "size": [
+        32,
+        32
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "ae9aa93da7de2d2a0d2d1d3ad183dc67c0d68cafa578868fe3e731d81303315b"
+    },
+    {
+      "id": "settings",
+      "label": "설정",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-settings.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-settings.png",
+      "size": [
+        32,
+        32
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "14c51a09a042160af9d79aac88fb163f79cf26b03dc7745e9e474460e36c0fde"
+    },
+    {
+      "id": "menu",
+      "label": "메뉴",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-menu.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-menu.png",
+      "size": [
+        32,
+        32
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "d9505714d5dc81c8495b6d991d294f3f85042e54ac30cdfdcd0421dbb400dd17"
+    },
+    {
+      "id": "close",
+      "label": "닫기",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-close.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-close.png",
+      "size": [
+        32,
+        32
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "ee1460fd523076a5d3bbec79a696a76641f8ddf337904379c4e3814df476aaf6"
+    },
+    {
+      "id": "lock",
+      "label": "잠김",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-lock.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-lock.png",
+      "size": [
+        32,
+        32
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "4b9285f04d91f56f8512f62070c413ae1246308b354babf689a2c725181889a9"
+    },
+    {
+      "id": "promotion-lock",
+      "label": "승급 잠금",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-promotion-lock.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-promotion-lock.png",
+      "size": [
+        32,
+        40
+      ],
+      "logical_size": [
+        32,
+        40
+      ],
+      "sha256": "792acebad9e8ba38e7eff40dc63a70c4a50de000cf103c1a7b317c0dd52ff155"
+    },
+    {
+      "id": "promotion-chain",
+      "label": "승급 사슬",
+      "group": "common",
+      "motif": "",
+      "file": "png/px-promotion-chain.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-promotion-chain.png",
+      "size": [
+        160,
+        44
+      ],
+      "logical_size": [
+        160,
+        44
+      ],
+      "sha256": "cb1888d5bb10c1baab506de6fadedfa4305da1843669ad33b821c7263f3d78ee"
+    },
+    {
+      "id": "rank-trainee",
+      "label": "수습 청소부",
+      "group": "qualification",
+      "motif": "바느질 패치",
+      "file": "png/px-rank-trainee.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-trainee.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "d05e76b52259d4c4cb5f4a11f98bc3239059f755ed4b1a85aecf46c443de8c47"
+    },
+    {
+      "id": "rank-00",
+      "label": "정식 청소 기술자격증",
+      "group": "qualification",
+      "motif": "정식 인장",
+      "file": "png/px-rank-00.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-00.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "60708484ed13210c776c7a5659f5e1d32e19c70633a476161aec33bdc2293544"
+    },
+    {
+      "id": "rank-01",
+      "label": "5급",
+      "group": "qualification",
+      "motif": "빗자루",
+      "file": "png/px-rank-01.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-01.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "02931c0ff632e574e208f86c2695e3b747b9eee3af9860ed07658696f91d50a3"
+    },
+    {
+      "id": "rank-02",
+      "label": "4급",
+      "group": "qualification",
+      "motif": "물방울",
+      "file": "png/px-rank-02.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-02.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "6b5f09dfd93e1dcaf3df934598c4f1835a37a58d649b196c5f5d34a937941d01"
+    },
+    {
+      "id": "rank-03",
+      "label": "3급",
+      "group": "qualification",
+      "motif": "방호 가면",
+      "file": "png/px-rank-03.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-03.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "01c1747f4c851a52b4073e473e89e596a370588d63414255faf89bfdd7f7b316"
+    },
+    {
+      "id": "rank-04",
+      "label": "2급",
+      "group": "qualification",
+      "motif": "톱니",
+      "file": "png/px-rank-04.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-04.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "763f7bb8f3d909d18b593c953930f7aff76ac48d640019f9b05195ffeb7fe97b"
+    },
+    {
+      "id": "rank-05",
+      "label": "1급",
+      "group": "qualification",
+      "motif": "도시",
+      "file": "png/px-rank-05.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-05.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "1cc0cad41a1424fcc536264bded7bc54e5bf1f43597047bb2b07882974fa196d"
+    },
+    {
+      "id": "rank-06",
+      "label": "국가 권력급",
+      "group": "qualification",
+      "motif": "재난 경고",
+      "file": "png/px-rank-06.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-06.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "9acdd751d3035e72ed9c9dc2c26b4843d4dd320b2f26c6155a94dd5d5b166aa4"
+    },
+    {
+      "id": "rank-07",
+      "label": "왕실 공인",
+      "group": "qualification",
+      "motif": "왕관",
+      "file": "png/px-rank-07.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-07.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "da55f4890ff226666822e073dab758ef0a25265f7245b2b58e13008de29fe5ae"
+    },
+    {
+      "id": "rank-08",
+      "label": "제국 특급",
+      "group": "qualification",
+      "motif": "마력 불꽃",
+      "file": "png/px-rank-08.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-08.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "eb3e0c9c51c80da87e3e6577904cfc5bad71797f2bae6c9d2577c0a57fcfe0b9"
+    },
+    {
+      "id": "rank-09",
+      "label": "세계수 정화",
+      "group": "qualification",
+      "motif": "세계수",
+      "file": "png/px-rank-09.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-09.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "1798b909a7309bf7d3ab4b66472d1f6060201c4f552d2b7f05a0466b71ca25ff"
+    },
+    {
+      "id": "rank-10",
+      "label": "용왕 인정",
+      "group": "qualification",
+      "motif": "용",
+      "file": "png/px-rank-10.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-10.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "3da9f07b6067b1a5840ac34c7eb3805cca7943abf4b08bac07497a3b043d5370"
+    },
+    {
+      "id": "rank-11",
+      "label": "마계 제패",
+      "group": "qualification",
+      "motif": "마계의 뿔",
+      "file": "png/px-rank-11.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-11.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "31fa3f59c2f911fde9e86b59115dfbec61d2e23566c105afc2588982295e3e2c"
+    },
+    {
+      "id": "rank-12",
+      "label": "천계 공인",
+      "group": "qualification",
+      "motif": "천계의 날개",
+      "file": "png/px-rank-12.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-12.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "f0fbc85d8c68fff95e01d5fe5b9140f60178a14e3f613136772616f11e865249"
+    },
+    {
+      "id": "rank-13",
+      "label": "신격",
+      "group": "qualification",
+      "motif": "신성한 눈",
+      "file": "png/px-rank-13.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-13.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "dbdea8829a44c94a0c0c06eace9fd14c2cbd696d8f09f8928aeb453b32a8146d"
+    },
+    {
+      "id": "rank-14",
+      "label": "차원 정화",
+      "group": "qualification",
+      "motif": "차원 문",
+      "file": "png/px-rank-14.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-14.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "91c7cda30bb030cc36c72880cff95660587d60f9a024e5deab6cfd6935f0634e"
+    },
+    {
+      "id": "rank-15",
+      "label": "창세",
+      "group": "qualification",
+      "motif": "창조의 별",
+      "file": "png/px-rank-15.png",
+      "original": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-15.png",
+      "size": [
+        64,
+        64
+      ],
+      "logical_size": [
+        32,
+        32
+      ],
+      "sha256": "5360ed9f4cf88a52f7fd5bc2a9eb6ea4f4109065c3ac2e97a820fce2ad77fc35"
+    }
+  ]
+}

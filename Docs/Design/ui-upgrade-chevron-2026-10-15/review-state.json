@@ -1,0 +1,22 @@
+{
+  "gold": {
+    "status": "approved",
+    "file": "Docs/Design/ui-icons-2026-10-15-v3/png/px-coin.png",
+    "sha256": "0131fa191e5c3416651db2f7a218eede4c63006f0bbb2dbf9221462a82504a9e"
+  },
+  "upgrade": {
+    "status": "approved",
+    "design": "two_upward_chevrons_without_hammer",
+    "file": "png/px-upgrade.png",
+    "sha256": "638cb0304c862707857d0a90d138493f6ffe02434f89a68f235c1794b35c1b3f"
+  },
+  "applied": true,
+  "palette": {
+    "ink": "#18251e",
+    "shadow": "#465343",
+    "green": "#76925b",
+    "sage": "#aab78b",
+    "cream": "#e5dcb5"
+  },
+  "application_manifest": "Docs/Design/ui-icons-applied-2026-10-15/application.json"
+}

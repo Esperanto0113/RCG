@@ -1,0 +1,399 @@
+{
+  "applied": true,
+  "date": "2026-10-15",
+  "backup": "Trash/ui-icons-before-2026-10-15",
+  "selection": "v3 common icons and badges; approved v3 gold; latest double-chevron upgrade",
+  "unchanged": "All existing .meta GUIDs, skill artwork, UI frame sprites, source code, scenes and data",
+  "icons": [
+    {
+      "id": "coin",
+      "label": "골드",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-coin.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-coin.png",
+      "size": [
+        32,
+        32
+      ],
+      "before": "55c91d1e709cc873954d2b49f6c08da26914eb341a52a73371aa3efd53554c91",
+      "after": "0131fa191e5c3416651db2f7a218eede4c63006f0bbb2dbf9221462a82504a9e",
+      "meta_sha256": "10661814ccbb866a94ebd2381932b9a1c18e63f54ff7f11cc5383e9b043ef77e"
+    },
+    {
+      "id": "status",
+      "label": "상태 · 프로필",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-status.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-status.png",
+      "size": [
+        32,
+        32
+      ],
+      "before": "c6cff50244829b319b53f9efe9c6670009ef8e3567223df7faaa029392c8fb41",
+      "after": "4b464d73362a2cf6c5184da45e63e68732ef3f2364e57fbb159fc3ff5f1ffad0",
+      "meta_sha256": "9fb5a1d35da1a583dd2d7afa12a3011b36291d438d557f0f7ce495a8909100fc"
+    },
+    {
+      "id": "upgrade",
+      "label": "강화",
+      "source": "Docs/Design/ui-upgrade-chevron-2026-10-15/png/px-upgrade.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-upgrade.png",
+      "size": [
+        32,
+        32
+      ],
+      "before": "30505d29d3080f7aa9c7f735ef665833547711c18b28e7d940bf3025b560d777",
+      "after": "638cb0304c862707857d0a90d138493f6ffe02434f89a68f235c1794b35c1b3f",
+      "meta_sha256": "101f0b8b4079bea819f4e44f31951505dc39e44a920cd7008682fe78d74cfb32"
+    },
+    {
+      "id": "equipment",
+      "label": "장비",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-equipment.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-equipment.png",
+      "size": [
+        32,
+        32
+      ],
+      "before": "614d8a1f84e7f0f164247b487ce74abd9d6c7da6371546e7c88047a33959b314",
+      "after": "e8032d1188954ac4e35ac2323de57d5cf279e990a81a4a6c854a28627ac0a063",
+      "meta_sha256": "473e1a682d9120578a3458bceac3a7014123a09459ecf5d263746e14702959d9"
+    },
+    {
+      "id": "promotion",
+      "label": "승급",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-promotion.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-promotion.png",
+      "size": [
+        32,
+        32
+      ],
+      "before": "604588717f6ff2dfbbbaf1d3252b1eab5c43b3eba885809ca9e9db77296491db",
+      "after": "063f49e1677279aac83938b890e7f70b7999ee18e28184ca715342714cc45b2c",
+      "meta_sha256": "32bac508fea9724a9c648e2ef89133f328373759e6146016e744efde7d1733f9"
+    },
+    {
+      "id": "dungeon",
+      "label": "던전",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-dungeon.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-dungeon.png",
+      "size": [
+        32,
+        32
+      ],
+      "before": "0397f60d7c28e68e0d7be4acd3fb5cccfdc0cee6d0b73fee23878437bbbbd6c0",
+      "after": "ee30984ad89891dde0a3b0eafd705bf74a155a86fcd3fcc8514120fe2e5ead65",
+      "meta_sha256": "b8b0128fe2f43446e6e6d76b0f9fb63bcbf39c2da1a51b7bac7770c1076fc54d"
+    },
+    {
+      "id": "check",
+      "label": "퀘스트",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-check.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-check.png",
+      "size": [
+        32,
+        32
+      ],
+      "before": "d302f8d7143233294750d65eb751a2678935fa177af37ee25a4f1022f9ffca7a",
+      "after": "ae9aa93da7de2d2a0d2d1d3ad183dc67c0d68cafa578868fe3e731d81303315b",
+      "meta_sha256": "fa4bf87341a3c8b0dd03204ae880771d7304e763b3873e5af49790b335c4c7b7"
+    },
+    {
+      "id": "settings",
+      "label": "설정",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-settings.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-settings.png",
+      "size": [
+        32,
+        32
+      ],
+      "before": "7cb28ddbe87949a5b54650e27c2a5bbac4e3776cc0ea71a7e56a925ab882ec80",
+      "after": "14c51a09a042160af9d79aac88fb163f79cf26b03dc7745e9e474460e36c0fde",
+      "meta_sha256": "f71e130c3f478bc1b6c14573527625ebcdef4cb4277999f57daf069876c0a6cc"
+    },
+    {
+      "id": "menu",
+      "label": "메뉴",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-menu.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-menu.png",
+      "size": [
+        32,
+        32
+      ],
+      "before": "6f3140a95e29115b3cfa84a2797942d87b3fdca58cced45ce87056466869ab9f",
+      "after": "d9505714d5dc81c8495b6d991d294f3f85042e54ac30cdfdcd0421dbb400dd17",
+      "meta_sha256": "1a64dda06e962298b4ebd3cd99a1f1baf33a0e42dd93a566ccb42157451f8311"
+    },
+    {
+      "id": "close",
+      "label": "닫기",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-close.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-close.png",
+      "size": [
+        32,
+        32
+      ],
+      "before": "a6fa8a4387a3a97618f2cbb48b4123c0f94fd8cd06644a001c96fe2a15b47f67",
+      "after": "ee1460fd523076a5d3bbec79a696a76641f8ddf337904379c4e3814df476aaf6",
+      "meta_sha256": "2c41c3685c575ec6b291c62d5ee6521b648d975236752ae50a02536d846a1a28"
+    },
+    {
+      "id": "lock",
+      "label": "잠김",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-lock.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-lock.png",
+      "size": [
+        32,
+        32
+      ],
+      "before": "9b4c4d275545f3ad30188484b50d445b33fca044e4b82d5b8e544c3781f56ec4",
+      "after": "4b9285f04d91f56f8512f62070c413ae1246308b354babf689a2c725181889a9",
+      "meta_sha256": "d50907f735652e1dec999ddab707e2bb3dec2620dc640c090b95c46cb40f4937"
+    },
+    {
+      "id": "promotion-lock",
+      "label": "승급 잠금",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-promotion-lock.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-promotion-lock.png",
+      "size": [
+        32,
+        40
+      ],
+      "before": "ebdc5a4853b4c86a78ac356454b12a555ce898c6b24dcea82c6e96a52350e351",
+      "after": "792acebad9e8ba38e7eff40dc63a70c4a50de000cf103c1a7b317c0dd52ff155",
+      "meta_sha256": "6f4c7441408e11121ddf1e52cf067d14149a02ea374bd0d1e01ebe94bd70f88f"
+    },
+    {
+      "id": "promotion-chain",
+      "label": "승급 사슬",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-promotion-chain.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-promotion-chain.png",
+      "size": [
+        160,
+        44
+      ],
+      "before": "73969921db84f28b5a7bd8f4256931180ce4577ca88d4208d369ad5707b4b9d7",
+      "after": "cb1888d5bb10c1baab506de6fadedfa4305da1843669ad33b821c7263f3d78ee",
+      "meta_sha256": "0b2220cc4c909fcc30a390bb6e2c728869029df9bfdb1133f94f9d308b0c92ef"
+    },
+    {
+      "id": "rank-trainee",
+      "label": "수습 청소부",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-trainee.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-trainee.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "0d4bb76dc0237ec2c5b7a39f19378561ce0a2645d622afd8732f1dcd5badd280",
+      "after": "d05e76b52259d4c4cb5f4a11f98bc3239059f755ed4b1a85aecf46c443de8c47",
+      "meta_sha256": "71b67e04e4baa4302c7168fa427d143a8650279e2f085586042c97b005c269d5"
+    },
+    {
+      "id": "rank-00",
+      "label": "정식 청소 기술자격증",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-00.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-00.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "deb5145465fac2aedc8b2b49830bee01ce2c09a3ccd95a6a9bfbfd5c565a9842",
+      "after": "60708484ed13210c776c7a5659f5e1d32e19c70633a476161aec33bdc2293544",
+      "meta_sha256": "3fa97b672af396befc8ef77824462e1851010ff375e6c4a92b5c54f62b34ca52"
+    },
+    {
+      "id": "rank-01",
+      "label": "5급",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-01.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-01.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "08a52bf7990a5f5e356c5d344186d3dc37903202b69359c5624f9fc229f53c4a",
+      "after": "02931c0ff632e574e208f86c2695e3b747b9eee3af9860ed07658696f91d50a3",
+      "meta_sha256": "adc09d71b2316f664b4318c6d1e156ad72e7f68f7be5b107109fe927cfb56a6a"
+    },
+    {
+      "id": "rank-02",
+      "label": "4급",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-02.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-02.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "c99fc7b961b287e2b767910a6e23b032f38f236315bd454a7e8d4d51dcf3005e",
+      "after": "6b5f09dfd93e1dcaf3df934598c4f1835a37a58d649b196c5f5d34a937941d01",
+      "meta_sha256": "e0ff730e5d038bdfba8d60ca577fd69d91d9d48fd8591f215f3261c07133a837"
+    },
+    {
+      "id": "rank-03",
+      "label": "3급",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-03.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-03.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "f717245f2f27a1aad8a5757b4a644fae30c871164e8536bd5f30808ca5daccbd",
+      "after": "01c1747f4c851a52b4073e473e89e596a370588d63414255faf89bfdd7f7b316",
+      "meta_sha256": "5edb55ea36e3fa97750fb9976664a54a02c205045c405b379b2300d7677b14e9"
+    },
+    {
+      "id": "rank-04",
+      "label": "2급",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-04.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-04.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "778b58785e64bfb561036262c209e225d8fe9524192379b0fb4fb329503439b6",
+      "after": "763f7bb8f3d909d18b593c953930f7aff76ac48d640019f9b05195ffeb7fe97b",
+      "meta_sha256": "7fe01fc44e6d4e974b6886c963c76c345dc100824ebe27b63b9f2dadba20e9a5"
+    },
+    {
+      "id": "rank-05",
+      "label": "1급",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-05.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-05.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "8e93e500b4bcd4f5bb039ea5de778b577334d5652d502c5fcce183b943b4f557",
+      "after": "1cc0cad41a1424fcc536264bded7bc54e5bf1f43597047bb2b07882974fa196d",
+      "meta_sha256": "1d95c7bf40703c439b8f5220636cc31db833c79022e1d862b6d7671a03a470c2"
+    },
+    {
+      "id": "rank-06",
+      "label": "국가 권력급",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-06.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-06.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "980af50f9b64cfa9237da582b5462cf0bb804d8cf02e15fa86bce43bfe6959bc",
+      "after": "9acdd751d3035e72ed9c9dc2c26b4843d4dd320b2f26c6155a94dd5d5b166aa4",
+      "meta_sha256": "3c983f2743125e7494c933b119dda901f96ecf3a4646311a1e7b1438b0190081"
+    },
+    {
+      "id": "rank-07",
+      "label": "왕실 공인",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-07.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-07.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "28cee85edf82c6b72950f878e44cc1ddb1ca1f54d2e70d6651fa00e684342563",
+      "after": "da55f4890ff226666822e073dab758ef0a25265f7245b2b58e13008de29fe5ae",
+      "meta_sha256": "7c55061f16a1350e5f0a6eb3c7e4afb1b3cf9c0a3b33796b286f732d5ae8e989"
+    },
+    {
+      "id": "rank-08",
+      "label": "제국 특급",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-08.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-08.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "0cfb5563c9518a9f41147e643422bfed92f798097d7a3ce8dacfbbe54485c278",
+      "after": "eb3e0c9c51c80da87e3e6577904cfc5bad71797f2bae6c9d2577c0a57fcfe0b9",
+      "meta_sha256": "655bffa891f0b316de52b73ab33ecb82a999d986cec0ff9fd2ffd4c3a142d68e"
+    },
+    {
+      "id": "rank-09",
+      "label": "세계수 정화",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-09.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-09.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "19d1869314880cd20874a71a7efacb2fcaf954581e23c96f5871f2a2bec74a09",
+      "after": "1798b909a7309bf7d3ab4b66472d1f6060201c4f552d2b7f05a0466b71ca25ff",
+      "meta_sha256": "33d46e62b3562c39bb9031425de98c6806f830abe7d70cb88c9e2a5c4ee0890d"
+    },
+    {
+      "id": "rank-10",
+      "label": "용왕 인정",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-10.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-10.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "a6c791d9c992195c62a4283812867fe9c549c82a4426db3b2df2764877ec5413",
+      "after": "3da9f07b6067b1a5840ac34c7eb3805cca7943abf4b08bac07497a3b043d5370",
+      "meta_sha256": "86f20a30645e413d2cfe1ce09abcc28d17e62ebd3412816009120fd5eb6ef275"
+    },
+    {
+      "id": "rank-11",
+      "label": "마계 제패",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-11.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-11.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "80be81995926ce710d1a640b22deba33c0bd98a4df3e72479d3ae2549f7e5554",
+      "after": "31fa3f59c2f911fde9e86b59115dfbec61d2e23566c105afc2588982295e3e2c",
+      "meta_sha256": "d51d2ca04eedc25924ef862667ace150bf06742170faf3ae7f3852b1f99e44d8"
+    },
+    {
+      "id": "rank-12",
+      "label": "천계 공인",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-12.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-12.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "589b20883a6fd30706bec4ac1d03264962be4a0726d4353b6ed45d6dfafb7fdb",
+      "after": "f0fbc85d8c68fff95e01d5fe5b9140f60178a14e3f613136772616f11e865249",
+      "meta_sha256": "d70678e009f8dd46bff309b02b786fd1f172e3e5b4c134ee2b6bd5ddcb87c117"
+    },
+    {
+      "id": "rank-13",
+      "label": "신격",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-13.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-13.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "9102812b592c65ee9a23ac8916cad0157abccfb4561552f94bcb10d6e1d8d826",
+      "after": "dbdea8829a44c94a0c0c06eace9fd14c2cbd696d8f09f8928aeb453b32a8146d",
+      "meta_sha256": "3c9d944f39dbef55f8059a5b808288a56ef20e73e7858cbc286425178e7a5728"
+    },
+    {
+      "id": "rank-14",
+      "label": "차원 정화",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-14.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-14.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "6023540f309da767bd69012f6f7fd11cc5ab4ec8fab207e077659baecad713a9",
+      "after": "91c7cda30bb030cc36c72880cff95660587d60f9a024e5deab6cfd6935f0634e",
+      "meta_sha256": "8b45e9d15557ac5e094aa8e4cff939bcad6ef9186591346671cf1af8b63d8ca0"
+    },
+    {
+      "id": "rank-15",
+      "label": "창세",
+      "source": "Docs/Design/ui-icons-2026-10-15-v3/png/px-rank-15.png",
+      "target": "Assets/_Project/Resources/UI/PixelWorkshop/px-rank-15.png",
+      "size": [
+        64,
+        64
+      ],
+      "before": "24afffffa79be440d7bca7830323a31df7556530333630d615a126643b5f48ee",
+      "after": "5360ed9f4cf88a52f7fd5bc2a9eb6ea4f4109065c3ac2e97a820fce2ad77fc35",
+      "meta_sha256": "23be5329c231526cde11ab99fa44fa42fb8baeec445507c659c93812ec937de0"
+    }
+  ]
+}

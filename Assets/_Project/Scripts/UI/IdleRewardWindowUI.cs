@@ -73,7 +73,8 @@ public sealed class IdleRewardWindowUI : MonoBehaviour
         Text("GoldTitle", goldPanel.transform, "골드", 14, 48, 8, 66, 36);
         gold = Text("GoldAmount", goldPanel.transform, "", 18, 116, 8, 232, 36, TextAlignmentOptions.MidlineRight);
         var expPanel = Panel("ExperienceReward", board, 0, 236, Width, 52);
-        Text("ExperienceTitle", expPanel.transform, "경험치", 14, 12, 8, 102, 36);
+        Icon("ExperienceIcon", expPanel.transform, Sprite("exp"), 8, 6, 40, 40);
+        Text("ExperienceTitle", expPanel.transform, "경험치", 14, 56, 8, 58, 36);
         experience = Text("ExperienceAmount", expPanel.transform, "", 18, 116, 8, 232, 36, TextAlignmentOptions.MidlineRight);
         Text("IdleLimit", board, "최대 12시간 · 1분부터 수령 가능", 11, 0, 298, Width, 24, TextAlignmentOptions.Center).color = Muted;
         footer = Rect("IdleRewardFooter", root);

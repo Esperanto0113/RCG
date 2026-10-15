@@ -1,0 +1,30 @@
+{
+  "status": "approved",
+  "applied": true,
+  "text": "EXP",
+  "size": [
+    32,
+    32
+  ],
+  "palette": {
+    "ink": "#18251e",
+    "shadow": "#465343",
+    "green": "#76925b",
+    "sage": "#aab78b",
+    "cream": "#e5dcb5",
+    "light": "#fff1c5"
+  },
+  "file": "px-exp.png",
+  "sha256": "cdf0a0c2095d80f6c73d903c969e3b762bb294eb30b48f084b785e1a1a93a442",
+  "usage": [
+    "IdleRewardWindowUI.ExperienceReward"
+  ],
+  "runtime_asset": "Assets/_Project/Resources/UI/PixelWorkshop/px-exp.png",
+  "previous_version": "Docs/Design/ui-exp-icon-2026-10-15",
+  "backup": "Trash/exp-before-darkening-2026-10-15",
+  "display_size": [
+    40,
+    40
+  ],
+  "display_context": "IdleRewardWindowUI.ExperienceReward"
+}

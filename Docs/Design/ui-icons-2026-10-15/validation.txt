@@ -1,0 +1,1 @@
+PASS: 30 unique icons; original file dimensions preserved; binary alpha; shared 16-color palette; no skill assets; no Assets writes.

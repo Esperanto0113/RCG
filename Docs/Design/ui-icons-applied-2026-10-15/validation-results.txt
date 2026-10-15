@@ -1,0 +1,7 @@
+PASS: exactly 30 intended PNG changes; no metadata, scenes, code, data, skill or frame changes.
+PASS: selected sources, installed PNGs and Unity verification clone match by SHA-256.
+PASS: 30 old PNGs and 30 meta files backed up outside Assets.
+PASS: Sprite / Point / no mipmap / default uncompressed importers; no enabled platform overrides.
+Unity 6000.5.0f1: WorkshopRefreshValidation.Run — 361 checks passed, process exit 0.
+Runtime captures inspected: play.png and promotion.png.
+Known clone startup issue: UnityEditor.Search.SearchDatabase ArgumentOutOfRangeException, unrelated to project UI; no C# compile or UI validation failures.

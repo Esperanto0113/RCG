@@ -1,0 +1,72 @@
+{
+  "version": "idle-v1",
+  "source": "Assets/_Project/Resources/Characters/FormalCleaner/walk/frame_000.png",
+  "source_sha256": "3fbfaeb29fd62afa42c720423e8597cd29e8b986dd3feea9b72d720236fc253e",
+  "source_meta_sha256": "7b545be646f7328c9ebfca360971b58760fee87d6a8ffffa0e027607e30075b6",
+  "runtime_evidence": "CleanerSpriteAnimator.EnsureInitialized: idleSprite = walkingFrames[0]",
+  "source_canvas": [
+    256,
+    288
+  ],
+  "source_bbox_exclusive": [
+    66,
+    39,
+    206,
+    262
+  ],
+  "source_foot_anchor_top_left": [
+    128,
+    262
+  ],
+  "combat_canvas": [
+    640,
+    512
+  ],
+  "combat_foot_anchor_top_left": [
+    320,
+    430
+  ],
+  "idle_placement_on_combat_canvas": [
+    192,
+    168
+  ],
+  "pixels_per_unit": 224,
+  "world_foot_baseline": -0.4791666666666667,
+  "combat_sprite_pivot_normalized": [
+    0.5,
+    0.3697916666666667
+  ],
+  "native_pixel_step": 1,
+  "default_frame_count": 12,
+  "filter": "Point",
+  "compression": "Uncompressed",
+  "mipmaps": false,
+  "alpha_values": [
+    0,
+    255
+  ],
+  "form_locks": [
+    "원본 얼굴·머리·두건",
+    "앞치마 전체 윤곽·좌우 두 주머니",
+    "허리 리본과 긴 꼬리",
+    "치마의 비대칭 실루엣·사선 주름·밑단",
+    "앞치마의 꺾인 명암·아래쪽 X 바느질",
+    "다리 길이·부츠 모양과 접지"
+  ],
+  "visual_checks": [
+    "face and hair identity",
+    "headscarf",
+    "body and arm proportions",
+    "two apron pockets and X stitch",
+    "waist bow and tails",
+    "asymmetric skirt folds",
+    "boots and foot contact",
+    "material shade distribution",
+    "tool grip and scale",
+    "no frame flicker, clipping, old limb remnants"
+  ],
+  "generation_backend": "built-in image_gen with the frozen idle attached",
+  "optional_backends": "IP-Adapter/InstantStyle only after separately configuring a compatible model.",
+  "integration": "Review GIF first; runtime import only when the user requests/approves that version.",
+  "materials_sha256": "cbbb55f982f130ae8b985b12fb52233590576b6d85ba18be793bae4da166d9d3"
+}

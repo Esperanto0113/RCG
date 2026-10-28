@@ -1,0 +1,4 @@
+interface:
+  display_name: "RCG 플레이어 동작 제작"
+  short_description: "현재 대기 원본과 팔레트를 고정하여 설명한 플레이어 동작을 일관되게 제작·검수"
+  default_prompt: "$rcg-player-motion을 사용해 현재 대기 캐릭터의 외형과 색을 유지하며 설명한 동작의 GIF 시안을 제작해줘."

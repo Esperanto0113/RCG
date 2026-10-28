@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-28",
+  "reference_integrity": "passed",
+  "idle_only_color_count": 127,
+  "behavioral_tests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "skill_format_validation": "passed",
+  "native_identity_roundtrip_job": "청소부_애니메이션_참고자료/임시/player-pipeline/reference-roundtrip-v001",
+  "png_to_gif_visible_rgba": "exact",
+  "normalization_changed_pixels": 0,
+  "source_png_matches_runtime": true,
+  "new_motion_generated": false,
+  "runtime_import_performed": false,
+  "generation_model_installed_or_trained": false,
+  "scope": "Technical tooling and frozen-reference verification; not a quality benchmark of newly generated motions."
+}

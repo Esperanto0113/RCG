@@ -4,6 +4,7 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class CleanerSpriteAnimator : MonoBehaviour
 {
+    public const float FootBaseline = -23f / 48f;
     const string WalkingResourceRoot = "Characters/FormalCleaner/walk";
     const string VisualObjectName = "CleanerVisual";
     const int WalkingFrameCount = 8;

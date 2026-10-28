@@ -12,8 +12,8 @@ public sealed class PetCollectionUI : MonoBehaviour
     PetFamily family;
     int previewTier;
     float contentHeight, nextRefresh;
-    TMP_Text funds, evolutionStatus, shield, notice;
-    Button evolve;
+    TMP_Text funds, enhancementStatus, shield, notice, resetStatus;
+    Button draw, enhance, reset;
     public PetDefinition Preview => PetCatalog.Get(family, previewTier);
 
     public void Open(PetManager owner, ContentPopupUI popup)
@@ -80,13 +80,11 @@ public sealed class PetCollectionUI : MonoBehaviour
         var collection = manager.Collection;
         var equipped = PetCatalog.Find(collection.equippedId);
         var pet = Preview;
-        var current = collection.Current(family);
-        var next = PetCatalog.Next(current);
         var banner = Panel("EquippedBanner", content, 0, 0, 300, 64, "green");
         Icon("EquippedPortrait", banner.transform, PetArtwork.Get(equipped), 7, 6, 49, 49);
         var label = Text("EquippedName", banner.transform, equipped == null ? "동행 펫 없음" : "동행 · " + equipped.Name, 13, 64, 6, 228, 23);
         label.color = PixelWorkshopTheme.Light;
-        Text("CollectionCount", banner.transform, $"진화 도감 {collection.ownedIds.Count}/50 · 1마리 장착", 11, 64, 33, 228, 20).color = PixelWorkshopTheme.Light;
+        Text("CollectionCount", banner.transform, $"펫 도감 {collection.ownedIds.Count}/{PetCatalog.All.Count} · 1마리 장착", 11, 64, 33, 228, 20).color = PixelWorkshopTheme.Light;
         string[] labels = { "공격", "방어", "재화", "보스", "만능" };
         for (int i = 0; i < 5; i++)
         {
@@ -99,12 +97,12 @@ public sealed class PetCollectionUI : MonoBehaviour
         Text("Rarity", hero.transform, $"{pet.Tier + 1:00}  {PetCatalog.RarityNames[pet.Tier]}", 13, 142, 39, 146, 22);
         Text("Type", hero.transform, PetCatalog.FamilyLabels[(int)family], 11, 142, 66, 146, 18).color = Muted;
         bool owned = collection.Owns(pet.Id), active = collection.equippedId == pet.Id;
-        Text("FormState", hero.transform, owned ? (active ? "현재 효과 적용 중" : "보유한 진화 형태") : "미획득 · 진화 미리보기", 10, 142, 88, 146, 18).color = Muted;
+        Text("FormState", hero.transform, owned ? (active ? "현재 효과 적용 중" : "보유한 펫") : "미획득 · 뽑기로 획득", 10, 142, 88, 146, 18).color = Muted;
         var equip = Button("Equip", hero.transform, active ? "장착 해제" : owned ? "동행하기" : "미획득", 142, 112, 144, 29,
             () => manager.Equip(manager.Collection.equippedId == pet.Id ? "" : pet.Id), active ? "orange" : "green");
         equip.interactable = owned;
-        Text("EvolutionTitle", content, "10단계 진화 · 아래로 스크롤하면 효과/진화", 11, 0, 277, 300, 25);
-        for (int tier = 0; tier < 10; tier++)
+        Text("TierTitle", content, $"{PetCatalog.TierCount}등급 · 선택한 펫 강화 +{collection.Level(pet.Id)}", 11, 0, 277, 300, 25);
+        for (int tier = 0; tier < PetCatalog.TierCount; tier++)
         {
             int selectedTier = tier;
             var form = PetCatalog.Get(family, tier);
@@ -115,48 +113,78 @@ public sealed class PetCollectionUI : MonoBehaviour
             art.color = discovered ? Color.white : new Color(.6f, .6f, .6f, .9f);
             Text("Grade", tile.transform, PetCatalog.RarityNames[tier], 10, 2, 58, 52, 17, TextAlignmentOptions.Center).color = tier == previewTier ? PixelWorkshopTheme.Light : Ink;
         }
-        Text("EffectsTitle", content, "선택한 형태의 장착 효과", 14, 0, 495, 300, 25);
-        Text("EffectsRule", content, family == PetFamily.Universal ? "만능형 · 동일 등급 전문형 효과의 40%" : "보유 효과 없음 · 동행 중인 한 마리만 적용", 10, 0, 522, 300, 20).color = Muted;
-        float y = 548;
+        var summon = Panel("SummonPanel", content, 0, 495, 300, 166);
+        Text("SummonTitle", summon.transform, "별빛으로 친구 만나기", 14, 10, 7, 280, 25);
+        Text("SummonRule", summon.transform, $"종류별 20% · 상위 등급은 직전 확률의 1/4", 10, 10, 35, 280, 20);
+        funds = Text("Funds", summon.transform, "", 10, 10, 59, 280, 36);
+        funds.textWrappingMode = TextWrappingModes.Normal;
+        draw = Button("Draw", summon.transform, $"1회 뽑기 · 토큰 {PetCatalog.DrawCost}", 10, 101, 280, 31, () =>
+        {
+            var result = manager.Draw();
+            if (result != null) { family = result.Family; previewTier = result.Tier; Refresh(); }
+            else UpdateLive();
+        }, "orange");
+        Text("TokenSource", summon.transform, $"시작 {PetCatalog.StarterTokens:N0} · 첫 클리어 단계마다 토큰 {PetCatalog.StageTokens}", 10, 10, 138, 280, 20);
+        Text("EffectsTitle", content, "선택한 펫의 장착 효과", 14, 0, 673, 300, 25);
+        Text("EffectsRule", content, family == PetFamily.Universal ? "만능형 · 동일 등급 전문형 효과의 40%" : "보유 효과 없음 · 동행 중인 한 마리만 적용", 10, 0, 700, 300, 20).color = Muted;
+        float y = 726;
         foreach (var effect in pet.Effects)
         {
             var row = Panel("Buff_" + effect.Stat, content, 0, y, 300, 28);
             Text("Stat", row.transform, PetCatalog.BuffName(effect.Stat), 11, 8, 2, 221, 24);
-            Text("Value", row.transform, "+" + effect.Percent.ToString("0.##") + PetCatalog.Unit(effect.Stat), 12, 231, 2, 61, 24, TextAlignmentOptions.MidlineRight);
+            Text("Value", row.transform, "+" + collection.EffectValue(pet, effect).ToString("0.###") + PetCatalog.Unit(effect.Stat), 12, 231, 2, 61, 24, TextAlignmentOptions.MidlineRight);
             y += 31;
         }
         Text("BuffNotes", content, "보호막: 전투 시간 5초마다 재충전 · 중첩 없음\n장비 드랍: 기본 확률에 비례 · 최대 100%", 10, 0, y + 4, 300, 36).textWrappingMode = TextWrappingModes.Normal;
         y += 48;
-        var evolution = Panel("EvolutionPanel", content, 0, y, 300, 151);
-        string step = current == null ? "펫 획득 조건" : next == null ? "최종 진화 달성" : $"{PetCatalog.RarityNames[current.Tier]}  >  {PetCatalog.RarityNames[next.Tier]} 진화";
-        Text("EvolutionStep", evolution.transform, step, 14, 10, 7, 280, 25);
-        Text("EvolutionGate", evolution.transform, current == null ? PetCatalog.Requirement(PetCatalog.Get(family, 0)) + " 시 자동 획득"
-            : next == null ? "유일 등급까지 모든 형태를 수집했어요." : PetCatalog.Requirement(next) + $" · 골드 {next.EvolutionCost:N0}", 11, 10, 37, 280, 22);
-        funds = Text("Funds", evolution.transform, "", 11, 10, 63, 280, 20);
-        evolutionStatus = Text("EvolutionStatus", evolution.transform, "", 10, 10, 85, 280, 20);
-        evolve = Button("Evolve", evolution.transform, next == null ? (current == null ? "스테이지에서 획득" : "최고 등급") : "골드로 진화하기", 10, 112, 280, 31, () =>
-        {
-            if (manager.Evolve(family)) { previewTier = manager.Collection.Current(family).Tier; Refresh(); }
-        }, "orange");
-        shield = Text("ShieldState", content, "", 10, 0, y + 160, 300, 22);
-        notice = Text("Notice", content, manager.LastMessage, 10, 0, y + 185, 300, 38);
+        var upgrade = Panel("EnhancementPanel", content, 0, y, 300, 257);
+        Icon("MaterialIcon", upgrade.transform, PetPixelArt.MaterialIcon, 8, 8, 38, 38);
+        Text("MaterialTitle", upgrade.transform, PetCatalog.MaterialName, 13, 53, 8, 238, 22);
+        Text("EnhancementTitle", upgrade.transform, $"현재 +{collection.Level(pet.Id)} · 강화 제한 없음", 11, 53, 32, 238, 20);
+        enhancementStatus = Text("EnhancementStatus", upgrade.transform, "", 11, 10, 60, 280, 24);
+        Text("EnhancementRule", upgrade.transform, "실패 시 단계 유지 · 시도마다 재료만 소모", 10, 10, 88, 280, 20);
+        var first = pet.Effects[0];
+        Text("EnhancementStep", upgrade.transform,
+            $"매 성공: {PetCatalog.BuffName(first.Stat)} +{PetCatalog.EnhancementStep(pet, first.Stat):0.###}{PetCatalog.Unit(first.Stat)} 등", 10, 10, 111, 280, 20);
+        enhance = Button("Enhance", upgrade.transform, "결정으로 강화하기", 10, 138, 280, 31,
+            () => manager.Enhance(pet.Id), "green");
+        resetStatus = Text("ResetStatus", upgrade.transform, "", 10, 10, 176, 280, 37);
+        resetStatus.textWrappingMode = TextWrappingModes.Normal;
+        reset = Button("ResetEnhancement", upgrade.transform, "강화 초기화 · 90% 환급", 10, 216, 280, 31,
+            () => manager.ResetEnhancement(pet.Id), "orange");
+        y += 267;
+        Text("RefundRule", content, "실패분 포함 누적 사용량의 90% 환급 (소수 버림)\n나머지 10% 소각 · 중복 펫은 등급 × 결정 10개", 10, 0, y, 300, 37).textWrappingMode = TextWrappingModes.Normal;
+        y += 43;
+        shield = Text("ShieldState", content, "", 10, 0, y, 300, 22);
+        notice = Text("Notice", content, manager.LastMessage, 11, 0, y + 27, 300, 48);
         notice.textWrappingMode = TextWrappingModes.Normal;
-        contentHeight = y + 232;
+        y += 83;
+        Text("OddsTitle", content, "뽑기 확률 · 선택 종류 / 모든 종류 합계", 12, 0, y, 300, 25);
+        y += 29;
+        for (int tier = 0; tier < PetCatalog.TierCount; tier++)
+        {
+            Text("Odds_" + tier, content,
+                $"{PetCatalog.RarityNames[tier]}   {PetCatalog.FormProbability(tier) * 100:0.00000000}% / {PetCatalog.TierProbability(tier) * 100:0.00000000}%",
+                11, 0, y, 300, 22);
+            y += 24;
+        }
+        contentHeight = y + 15;
         UpdateLive(); Layout();
     }
     void UpdateLive()
     {
         if (funds == null || manager == null) return;
         var stats = manager.GetComponent<PlayerStats>();
-        var current = manager.Collection.Current(family);
-        var next = PetCatalog.Next(current);
-        funds.text = $"보유 골드 {stats.gold:N0}";
-        bool ready = manager.Collection.CanEvolve(family, stats.gold);
-        evolve.interactable = ready;
-        evolutionStatus.text = current == null ? "일반 스테이지 클리어로 친구를 만나요."
-            : next == null ? "더 이상 진화하지 않습니다."
-            : manager.Collection.highestStage < next.RequiredStage ? "스테이지 조건 미달"
-            : !ready ? $"골드 {Mathf.Max(0, next.EvolutionCost - stats.gold):N0} 부족" : "진화 가능 · 동행 중이라면 즉시 효과 변경";
+        var collection = manager.Collection;
+        var pet = Preview;
+        int level = collection.Level(pet.Id);
+        funds.text = $"{PetCatalog.CurrencyName} {collection.summonTokens:N0}\n결정 {collection.enhancementMaterial:N0} · 골드 {stats.gold:N0}";
+        draw.interactable = manager.TransactionsAvailable && collection.summonTokens >= PetCatalog.DrawCost;
+        enhance.interactable = manager.TransactionsAvailable && collection.CanEnhance(pet.Id);
+        reset.interactable = manager.CanReset(pet.Id);
+        enhancementStatus.text = !collection.Owns(pet.Id) ? "먼저 선택한 펫을 획득하세요."
+            : $"성공 {PetCatalog.EnhancementChance(level) * 100:0.########}% · 결정 {PetCatalog.EnhancementCost(level):N0}개";
+        resetStatus.text = $"비용: {manager.ResetCurrencyName} {PetCatalog.ResetCost(level):N0}\n누적 사용 {collection.Enhancement(pet.Id)?.spent ?? 0:N0} → 환급 {collection.RefundFor(pet.Id):N0}개";
         shield.text = $"현재 펫 보호막 {stats.PetShield:0.#}/{stats.PetShieldCapacity:0.#} · 전투 중 재충전";
         notice.text = manager.LastMessage;
     }

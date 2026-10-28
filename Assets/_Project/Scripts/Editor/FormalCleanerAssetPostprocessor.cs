@@ -24,8 +24,8 @@ public sealed class FormalCleanerAssetPostprocessor : AssetPostprocessor
         // Approved GIF frames are 256x288, with feet at (128,262).
         // Preserve the existing world foot baseline (-23/48).
         settings.spritePivot = fullCanvas
-            ? new Vector2(.5f, (82f + 23f / 48f * 224f) / 512f)
-            : new Vector2(.5f, (26f + 23f / 48f * 224f) / 288f);
+            ? new Vector2(.5f, (82f + -CleanerSpriteAnimator.FootBaseline * 224f) / 512f)
+            : new Vector2(.5f, (26f + -CleanerSpriteAnimator.FootBaseline * 224f) / 288f);
         settings.spriteMeshType = SpriteMeshType.FullRect;
         importer.SetTextureSettings(settings);
     }
